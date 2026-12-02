@@ -1,0 +1,90 @@
+<h2 id="s1"><span class="no">01</span>1. 行列式</h2>
+<h3>1.1 性质（计算依据）</h3>
+<table>
+<tr><th>#</th><th>性质</th></tr>
+<tr><td>1</td><td>\(|A^T|=|A|\)（行列互换值不变）</td></tr>
+<tr><td>2</td><td>交换两行（列），行列式变号</td></tr>
+<tr><td>3</td><td>某行（列）有公因子 \(k\)，可提到行列式外</td></tr>
+<tr><td>4</td><td>某行（列）元素是两数之和，行列式拆成两项之和</td></tr>
+<tr><td>5</td><td>某行（列）的 \(k\) 倍加到另一行（列），值不变（消元依据）</td></tr>
+<tr><td>6</td><td>某行（列）全 0、两行（列）相同或成比例 \(\Rightarrow |A|=0\)</td></tr>
+</table>
+<h3>1.2 余子式与展开</h3>
+<table>
+<tr><th>概念</th><th>定义</th></tr>
+<tr><td>余子式 \(M_{ij}\)</td><td>去掉第 \(i\) 行第 \(j\) 列剩下的 \((n-1)\) 阶行列式</td></tr>
+<tr><td>代数余子式 \(A_{ij}\)</td><td>\(A_{ij}=(-1)^{i+j}M_{ij}\)（符号看 \(i+j\) 奇偶）</td></tr>
+</table>
+<div class="box">
+<p><b>按行展开：</b>\(|A|=\sum_j a_{ij}A_{ij}\)（第 \(i\) 行）；<b>按列展开</b>同理。</p>
+<p><b>展开推论：</b>某行元素 × <i>另一行</i>的代数余子式之和 = 0。用处：求逆矩阵时凑出 \(AA^*=|A|I\)。</p>
+<p><b>注意：</b>\(A_{ij}\) 只与位置有关，与 \(a_{ij}\) 的值无关。</p>
+</div>
+<h3>1.3 必背特殊行列式</h3>
+<table>
+<tr><th>类型</th><th>值</th></tr>
+<tr><td>上/下三角、对角</td><td>对角元乘积 \(a_{11}a_{22}\cdots a_{nn}\)</td></tr>
+<tr><td>副对角（反对角）型</td><td>\((-1)^{n(n-1)/2}\prod \lambda_i\)</td></tr>
+<tr><td>分块 \(\begin{pmatrix}A&O\\ C&B\end{pmatrix}\)</td><td>\(|A||B|\)（三角块都行）</td></tr>
+<tr><td>分块 \(\begin{pmatrix}O&A\\ B&O\end{pmatrix}\)</td><td>\((-1)^{mn}|A||B|\)（\(A,B\) 分别为 \(m,n\) 阶）</td></tr>
+<tr><td>范德蒙</td><td>\(\prod_{i&gt;j}(x_i-x_j)\)</td></tr>
+</table>
+<h3>1.4 抽象行列式公式（二级重点）</h3>
+<table>
+<tr><th>公式</th><th>备注</th></tr>
+<tr><td>\(|\lambda A|=\lambda^n|A|\)</td><td>\(n\) 阶方阵，\(\lambda\) 提出来是 \(n\) 次幂</td></tr>
+<tr><td>\(|AB|=|A||B|=|BA|\)</td><td>乘积行列式可交换</td></tr>
+<tr><td>\(|A^{-1}|=1/|A|\)</td><td>仅当 \(A\) 可逆</td></tr>
+<tr><td>\(|A^*|=|A|^{n-1}\)</td><td>\(n\ge2\)</td></tr>
+<tr><td>\(|A|=\lambda_1\lambda_2\cdots\lambda_n\)</td><td>特征值之积（含重根、复根）</td></tr>
+<tr><td>\(|A+B|\ne|A|+|B|\)</td><td>一般不成立，别乱拆</td></tr>
+</table>
+<h3>1.5 克拉默法则</h3>
+<div class="box">
+<p>\(n\) 元非齐次方程组，系数行列式 \(D\ne0\Rightarrow\) 唯一解 \(x_j=D_j/D\)，\(D_j\) = 把 \(D\) 第 \(j\) 列换成常数项列。</p>
+<p>齐次方程组 \(D\ne0\Rightarrow\) 只有零解。</p>
+</div>
+<h2 id="s2"><span class="no">02</span>2. 矩阵运算、逆、伴随、初等变换</h2>
+<h3>2.1 运算律（重点：矩阵乘法不满足交换律）</h3>
+<table>
+<tr><th>运算</th><th>公式 / 规则</th></tr>
+<tr><td>乘法结合律</td><td>\((AB)C=A(BC)\) ✓</td></tr>
+<tr><td>乘法交换律</td><td>\(AB\ne BA\) 一般不成立；但 \(|AB|=|BA|\)、\(\operatorname{tr}(AB)=\operatorname{tr}(BA)\) ✓</td></tr>
+<tr><td>分配律</td><td>\(A(B+C)=AB+AC\) ✓</td></tr>
+<tr><td>转置</td><td>\((AB)^T=B^TA^T\)（<b>顺序颠倒</b>）；\((A^T)^T=A\)</td></tr>
+<tr><td>逆</td><td>\((AB)^{-1}=B^{-1}A^{-1}\)（<b>顺序颠倒</b>）；\((A^T)^{-1}=(A^{-1})^T\)</td></tr>
+<tr><td>幂</td><td>\(A^mA^n=A^{m+n}\)；\(A^0=I\)；<b>\(A^mA^n=A^{m+n}\) 但 \((AB)^m\ne A^mB^m\)</b></td></tr>
+</table>
+<h3>2.2 逆矩阵</h3>
+<table>
+<tr><th>判定（等价链，见 §8）</th><th>求法</th></tr>
+<tr><td>\(A\) 可逆 \(\Leftrightarrow |A|\ne0\Leftrightarrow r(A)=n\Leftrightarrow Ax=0\) 只有零解</td><td>① 伴随矩阵：\(A^{-1}=\dfrac{A^*}{|A|}\)</td></tr>
+<tr><td></td><td>② 初等变换：\([A\,|\,I]\to[I\,|\,A^{-1}]\)（左乘初等矩阵做消元）</td></tr>
+</table>
+<h3>2.3 伴随矩阵 \(A^*\)</h3>
+<div class="box">
+<p><b>构造：</b>\(A^*\) 的第 \((i,j)\) 元 = \(A\) 的第 \((j,i)\) 位代数余子式（<b>行列互换 + 去位置取余子式</b>）。例：\(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\Rightarrow A^*=\begin{pmatrix}d&-c\\-b&a\end{pmatrix}\)。</p>
+<p><b>核心恒等式：</b>\(AA^*=A^*A=|A|\,I\)；故 \(|A|\ne0\Rightarrow A^{-1}=A^*/|A|\)。</p>
+<p><b>秩的降级：</b>\(r(A^*)=\begin{cases}n&r(A)=n\\1&r(A)=n-1\\0&r(A)&lt;n-1\end{cases}\)</p>
+</div>
+<h3>2.4 初等矩阵与初等变换</h3>
+<table>
+<tr><th>类型</th><th>记号</th><th>对应变换</th></tr>
+<tr><td>互换</td><td>\(E(i,j)\)</td><td>交换第 \(i,j\) 行（列）</td></tr>
+<tr><td>倍加</td><td>\(E(i,j;k)\)</td><td>第 \(i\) 行（列）的 \(k\) 倍加到第 \(j\) 行（列）</td></tr>
+<tr><td>倍乘</td><td>\(E(i;k)\)</td><td>第 \(i\) 行（列）乘 \(k\ne0\)</td></tr>
+</table>
+<div class="box">
+<p><b>性质：</b>初等矩阵都可逆；左乘初等矩阵 = 对 \(A\) 做行变换，右乘 = 列变换。</p>
+<p><b>等价：</b>\(B=P^{-1}AQ\)（\(P,Q\) 可逆）称 \(A,B\) 等价——只差一串可逆行列变换，<b>保秩</b>，不保行列式（差一个非零因子）。</p>
+</div>
+<h3>2.5 特殊矩阵速查</h3>
+<table>
+<tr><th>类型</th><th>定义</th><th>关键性质</th></tr>
+<tr><td>对称</td><td>\(A^T=A\)</td><td>可正交对角化；特征值全实</td></tr>
+<tr><td>正交</td><td>\(Q^TQ=I\)（列为标准正交基）</td><td>\(Q^{-1}=Q^T\)；保持内积、长度、角度</td></tr>
+<tr><td>幂等</td><td>\(P^2=P\)</td><td>特征值只有 0、1；是投影</td></tr>
+<tr><td>对合</td><td>\(S^2=I\)</td><td>\(S^{-1}=S\)</td></tr>
+<tr><td>三角</td><td>对角线一侧全 0</td><td>特征值 = 对角元；行列式 = 对角元积</td></tr>
+<tr><td>秩一</td><td>\(A=\alpha\beta^T\)</td><td>信息压缩到一条直线；\(r=1\)</td></tr>
+</table>

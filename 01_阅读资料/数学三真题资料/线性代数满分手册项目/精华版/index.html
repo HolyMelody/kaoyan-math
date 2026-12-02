@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线代公式精华版｜考研数学三</title>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+<style>
+/* ===== 纸质风格：对齐 mobile 版 book.css / mobile-book.css ===== */
+:root{
+ --ink:#202a35; --navy:#103452; --teal:#0b7d78; --paper:#f7f8f4;
+ --bg:#dfe4df; --line:#d9e2e9; --soft:#eef1ea; --warn:#c0563f;
+ --muted:#5b6d7e; --shadow:0 10px 34px rgba(16,52,82,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+ background:var(--bg);
+ background-image:radial-gradient(1200px 500px at 50% -10%,#eef1ec 0%,#dfe4df 60%);
+ font:16px/1.9 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+ -webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:26px auto;background:var(--paper);
+ padding:46px 54px 80px;min-height:calc(100vh - 60px);
+ box-shadow:var(--shadow);border-radius:6px}
+
+/* ===== 头部 ===== */
+header.hero{margin:-46px -54px 30px;padding:38px 54px 30px;color:#fff;
+ background:linear-gradient(120deg,#103452,#0b7d78);border-radius:6px 6px 0 0;position:relative}
+header.hero h1{margin:0 0 6px;font-family:"YouYuan","幼圆","Microsoft YaHei","PingFang SC",sans-serif;
+ font-size:1.9rem;letter-spacing:.08em;font-weight:700}
+header.hero .sub{opacity:.88;font-size:.9rem}
+header.hero .badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+header.hero .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+ padding:3px 12px;border-radius:999px;font-size:.76rem}
+
+/* ===== 吸顶目录 ===== */
+.stickynav{position:sticky;top:0;z-index:50;background:rgba(247,248,244,.94);
+ backdrop-filter:blur(8px);margin:0 -54px 8px;padding:9px 54px;
+ border-bottom:1px solid var(--line);overflow-x:visible;white-space:normal;flex-wrap:wrap;scrollbar-width:none}
+.stickynav::-webkit-scrollbar{display:none}
+.stickynav a{display:inline-block;color:var(--muted);text-decoration:none;font-size:.8rem;
+ padding:4px 11px;border-radius:999px;margin-right:4px;transition:.15s}
+.stickynav a:hover{background:var(--soft);color:var(--teal)}
+
+/* ===== 章节标题：左侧色条（mobile 同款） ===== */
+h2{font-size:1.3rem;margin:44px 0 16px;padding:10px 0 10px 16px;color:var(--navy);
+ border-left:5px solid var(--teal);background:linear-gradient(90deg,var(--soft),transparent 70%);
+ border-radius:0 8px 8px 0;page-break-after:avoid;letter-spacing:.04em}
+h2 .no{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;
+ border-radius:7px;background:var(--teal);color:#fff;font-size:.8rem;margin-right:12px;
+ vertical-align:-4px;font-family:Consolas,monospace}
+h3{font-size:1.05rem;margin:28px 0 10px;color:var(--navy);
+ border-left:4px solid var(--teal);padding-left:12px;page-break-after:avoid}
+p{margin:9px 0}
+ol,ul{padding-left:26px}
+li{margin:6px 0}
+li::marker{color:var(--teal)}
+b,strong{color:var(--navy)}
+code{background:#eef4f6;padding:1px 5px;border-radius:4px;font:13.5px/1.5 Consolas,monospace;color:#0a5f5b}
+a{color:var(--teal)}
+
+/* ===== 表格：navy 表头 + 斑马纹（book.css 同款） ===== */
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;line-height:1.7;
+ background:#fff;border:1px solid var(--line)}
+th{background:#33475c;color:#fff;text-align:left;font-weight:600;white-space:nowrap;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--soft)}
+tbody tr:hover td{background:#e2ead9}
+td:first-child{font-weight:600;color:var(--navy)}
+
+/* ===== 公式块：稿纸感 ===== */
+.box{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--teal);
+ padding:13px 17px;margin:16px 0;border-radius:0 8px 8px 0}
+.key{background:#f2f7ff;border-left:4px solid #4a6fa5;padding:14px 18px;margin:16px 0;
+ border-radius:0 8px 8px 0;text-align:center}
+.note{background:#fdf0ea;border-left:4px solid var(--warn);padding:11px 15px;margin:14px 0;
+ border-radius:0 8px 8px 0;font-size:.92rem}
+.display-math{background:#eef2ee;border:1px solid var(--line);border-left:4px solid var(--teal);
+ padding:13px 16px;margin:16px 0;overflow-x:auto;text-align:center;border-radius:0 7px 7px 0}
+.katex{font-size:1.03em}
+.badge2{display:inline-block;background:var(--teal);color:#fff;font-size:.72rem;
+ padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:2px}
+footer{margin-top:50px;padding-top:16px;border-top:1px dashed var(--line);
+ color:var(--muted);font-size:.82rem;text-align:center}
+
+/* ===== 打印 ===== */
+@media print{
+ body{background:#fff;font-size:11pt}
+ main{max-width:none;margin:0;padding:0;background:#fff;box-shadow:none;border-radius:0}
+ header.hero{margin:0;padding:14px 0;color:#000;background:none!important}
+ header.hero h1{color:#000;font-size:16pt}
+ header.hero .badges{display:none}
+ .stickynav,.toc{display:none}
+ h2{background:none!important;color:#000;border-left:4px solid #999}
+ h2 .no{background:#999;color:#fff}
+ h3{page-break-after:avoid}
+ table{page-break-inside:auto}
+ tr,td,th{page-break-inside:avoid}
+ .box,.key,.note,.display-math{page-break-inside:avoid}
+ a{color:#000;text-decoration:none}
+}
+@media (max-width:640px){
+ main{margin:0;padding:34px 18px 60px;border-radius:0;min-height:auto}
+ header.hero{margin:-34px -18px 24px;padding:30px 20px 24px}
+ .stickynav{margin:0 -18px;padding:8px 18px}
+ table{font-size:.85rem}
+ th,td{padding:6px 7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <h1>线代公式精华版</h1>
+ <div class="sub">考研数学三 · 做题翻性质 · 考前背公式 · 二级公式关系总表</div>
+ <div class="badges"><span class="badge">手机单列</span><span class="badge">打印即 PDF</span><span class="badge">327 条公式</span><span class="badge">配套满分手册</span></div>
+</header>
+
+<nav class="stickynav">
+ <a href="#s0">符号</a><a href="#s1">方程组与空间</a><a href="#s2">矩阵运算·逆·秩</a>
+ <a href="#s3">行列式·特征·相似</a><a href="#s4">二次型正定</a>
+ <a href="#s5">关系总表</a><a href="#s6">易错点</a>
+</nav>
+
+<h2 id="s0"><span class="no">00</span>符号速查</h2>
+<p style="color:var(--muted);font-size:.9rem;margin-top:-6px">先扫一遍符号，后面所有表格都能看懂。</p>
+<table>
+<tr><th>符号</th><th>读法 / 含义</th></tr>
+<tr><td>\(A^T\)</td><td>转置：行列互换。\((1,0)^T\) 表示把横排的数竖过来写成列向量</td></tr>
+<tr><td>\(\det A\) 或 \(|A|\)</td><td>行列式，一个数；方阵才有</td></tr>
+<tr><td>\(A^{-1}\)</td><td>逆矩阵，满足 \(AA^{-1}=A^{-1}A=I\)</td></tr>
+<tr><td>\(A^*\)</td><td>伴随矩阵：第 \((i,j)\) 元 = 第 \((j,i)\) 位代数余子式</td></tr>
+<tr><td>\(r(A)\)</td><td>秩：最高阶非零子式的阶数 = 行秩 = 列秩</td></tr>
+<tr><td>\(\dim V\)</td><td>维数：空间里最多能取几个线性无关向量</td></tr>
+<tr><td>\(C(A)\)</td><td>列空间 \(\{Ax:x\in\mathbb R^n\}\)：\(A\) 所有可能的输出</td></tr>
+<tr><td>\(N(A)\)</td><td>零空间 \(\{x:Ax=0\}\)：被压到原点的输入方向</td></tr>
+<tr><td>\(\operatorname{span}\{v_1,\ldots\}\)</td><td>张成：这些向量的所有线性组合构成的集合</td></tr>
+<tr><td>\(\operatorname{tr}(A)\)</td><td>迹：对角线元素之和 \(a_{11}+\cdots+a_{nn}\)</td></tr>
+<tr><td>\(\operatorname{diag}(a_1,\ldots,a_n)\)</td><td>以括号内数字为对角元的对角矩阵</td></tr>
+<tr><td>\(\Lambda\)</td><td>对角矩阵（对角化时装特征值）</td></tr>
+<tr><td>\(\|v\|\)</td><td>向量长度 \(\sqrt{v^Tv}\)；单位化 = 除以长度</td></tr>
+<tr><td>\(x^Ty\)</td><td>内积；\(x^Ty=0\) 称两向量正交</td></tr>
+<tr><td>\(f(x)=x^TAx\)</td><td>二次型，\(A\) 取对称矩阵</td></tr>
+<tr><td>\(\in\)</td><td>属于；\(\mathbb R^n\) = 所有 \(n\) 维实数组成的列向量集合</td></tr>
+<tr><td>\(E_{ij}\)</td><td>仅 \((i,j)\) 位为 1、其余全 0 的矩阵</td></tr>
+<tr><td>\(I\)</td><td>单位矩阵（有时写 \(E\)）；\(O\) 零矩阵</td></tr>
+</table>
+<h2 id="s1"><span class="no">01</span>方程组与空间
+</h2>
+<p class="spine">一句话：方程组只问三件事——有没有解（\(b\) 在不在 \(C(A)\)）、唯一吗（\(N(A)\) 是不是只有零）、无穷多解长什么样（\(x_0+N(A)\)）。下面的公式按这三问的顺序排。</p>
+<h3>1.1 解的判定（最常考）
+</h3>
+<p>非齐次 \(Ax=b\)：比较 \(r(A)\) 与 \(r(A,b)\)（增广矩阵）。</p>
+<table>
+<tr><th>条件</th><th>结论</th></tr>
+<tr><td>\(r(A)=r(A,b)=n\)</td><td>唯一解</td></tr>
+<tr><td>\(r(A)=r(A,b)\lt n\)</td><td>无穷多解：\(n-r(A)\) 个自由参数</td></tr>
+<tr><td>\(r(A)\lt r(A,b)\)</td><td>无解（\(b\) 不在列空间）</td></tr>
+<tr><td>齐次 \(Ax=0\)</td><td>\(r(A)=n\Rightarrow\) 只有零解；\(r(A)\lt n\Rightarrow\) 有非零解</td></tr>
+</table>
+<h3>1.2 秩的定义（三种说法等价）
+</h3>
+<table>
+<tr><th>说法</th><th>内容</th></tr>
+<tr><td>子式</td><td>最高阶非零子式的阶数</td></tr>
+<tr><td>行秩</td><td>行向量组的极大无关组所含向量个数</td></tr>
+<tr><td>列秩</td><td>列向量组的极大无关组所含向量个数</td></tr>
+</table>
+<p>行秩 = 列秩 = \(r(A)\)。</p>
+<h3>1.3 秩的性质（二级重点）
+</h3>
+<table>
+<tr><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>\(0\le r(A)\le\min(m,n)\)</td><td>\(A\) 为 \(m\times n\)</td></tr>
+<tr><td>\(r(A)=r(A^T)\)</td><td></td></tr>
+<tr><td>\(r(AB)\le\min\{r(A),r(B)\}\)</td><td>乘积秩不超过任一因子</td></tr>
+<tr><td>\(r(A+B)\le r(A)+r(B)\)</td><td></td></tr>
+<tr><td>\(r(A)+r(B)-n\le r(AB)\)</td><td>西尔维斯特不等式（方阵情形）</td></tr>
+<tr><td>\(r(PA)=r(AQ)=r(A)\)</td><td>\(P,Q\) 可逆（初等变换保秩）</td></tr>
+<tr><td>\(r(A^*)=\begin{cases}n&r(A)=n\\1&r(A)=n-1\\0&r(A)\lt n-1\end{cases}\)</td><td>伴随矩阵秩的降级规律</td></tr>
+<tr><td>\(r(\lambda A)=r(A)\)</td><td>\(\lambda\ne0\)；\(\lambda=0\) 时为零矩阵秩 0</td></tr>
+</table>
+<h3>1.4 秩与其他量的关系
+</h3>
+<table>
+<tr><th>关系</th><th>公式</th></tr>
+<tr><td>秩—零度定理</td><td>\(r(A)+\dim N(A)=n\)（\(A\) 为 \(m\times n\)）</td></tr>
+<tr><td>秩与列空间维数</td><td>\(r(A)=\dim C(A)\)</td></tr>
+<tr><td>秩与行列式</td><td>方阵：\(|A|\ne0\Leftrightarrow r(A)=n\)</td></tr>
+</table>
+<h3>1.5 通解结构
+</h3>
+<div class="box">
+<p>非齐次通解 = <b>一个特解</b> \(\eta^*\) + <b>齐次通解</b>（基础解系的线性组合）：</p>
+\[x=\eta^*+k_1\eta_1+\cdots+k_{n-r}\eta_{n-r}\]
+<p>基础解系 = 零空间的一组基，个数 = \(n-r(A)\)。求法：化行最简形 → 主元列定 \(x_{主}\)，自由列给 \(x_{自}\) → 令一个自由变量取 1、其余取 0，回代得一个 \(\eta_i\)。</p>
+</div>
+<h3>1.6 向量组线性相关
+</h3>
+<table>
+<tr><th>判定</th><th>等价说法</th></tr>
+<tr><td>定义</td><td>存在不全为 0 的 \(k_i\) 使 \(\sum k_i\alpha_i=0\)</td></tr>
+<tr><td>齐次方程组</td><td>\(Ac=0\) 有非零解（\(A\) 以向量为列）</td></tr>
+<tr><td>秩</td><td>\(r(A)\lt m\)（\(m\) 个向量）</td></tr>
+<tr><td>几何</td><td>某向量能被其余向量线性表示 / 向量组张成的空间维数 &lt; \(m\)</td></tr>
+</table>
+<h3>1.7 极大无关组与秩
+</h3>
+<div class="box">
+<p>向量组的秩 = 极大无关组所含向量个数。性质：① 极大无关组内向量无关；② 组内每个向量都能被极大无关组线性表示；③ 极大无关组不是唯一的，但<b>个数（秩）唯一</b>。</p>
+<p>线性表示 \(b=\sum c_i\alpha_i\)：列向量观点 = 解 \(Ax=b\)；矩阵分解 \(A=GH\)：\(G\) 是极大无关组，\(H\) 的每列是对应 \(\alpha_j\) 的系数。</p>
+</div>
+<h3>1.8 线性变换与矩阵
+</h3>
+<table>
+<tr><th>概念</th><th>要点</th></tr>
+<tr><td>线性变换</td><td>\(T(\alpha+\beta)=T\alpha+T\beta,\ T(k\alpha)=kT\alpha\)</td></tr>
+<tr><td>矩阵表示</td><td>取一组基，变换的矩阵 = 各基向量的像按列排成</td></tr>
+<tr><td>像空间 / 列空间</td><td>\(C(A)\)：所有输出的集合；\(\dim C(A)=r(A)\)</td></tr>
+<tr><td>零空间 / 核</td><td>\(N(A)\)：被压到 0 的输入；\(\dim N(A)=n-r(A)\)</td></tr>
+<tr><td>矩阵的秩</td><td>像空间维数 = 行秩 = 列秩</td></tr>
+</table>
+<h2 id="s2"><span class="no">02</span>矩阵及其运算、逆、伴随、初等变换
+</h2>
+<p class="spine">一句话：矩阵是一次操作的记账单——怎么记（元素与乘法）、怎么连着做（复合）、怎么撤回（逆与伴随）、还剩多少信息（秩）。</p>
+<h3>2.1 运算律（重点：矩阵乘法不满足交换律）
+</h3>
+<table>
+<tr><th>运算</th><th>公式 / 规则</th></tr>
+<tr><td>乘法结合律</td><td>\((AB)C=A(BC)\) ✓</td></tr>
+<tr><td>乘法交换律</td><td>\(AB\ne BA\) 一般不成立；但 \(|AB|=|BA|\)、\(\operatorname{tr}(AB)=\operatorname{tr}(BA)\) ✓</td></tr>
+<tr><td>分配律</td><td>\(A(B+C)=AB+AC\) ✓</td></tr>
+<tr><td>转置</td><td>\((AB)^T=B^TA^T\)（<b>顺序颠倒</b>）；\((A^T)^T=A\)</td></tr>
+<tr><td>逆</td><td>\((AB)^{-1}=B^{-1}A^{-1}\)（<b>顺序颠倒</b>）；\((A^T)^{-1}=(A^{-1})^T\)</td></tr>
+<tr><td>幂</td><td>\(A^mA^n=A^{m+n}\)；\(A^0=I\)；<b>\(A^mA^n=A^{m+n}\) 但 \((AB)^m\ne A^mB^m\)</b></td></tr>
+</table>
+<h3>2.2 逆矩阵
+</h3>
+<table>
+<tr><th>判定（等价链，见 §5）</th><th>求法</th></tr>
+<tr><td>\(A\) 可逆 \(\Leftrightarrow |A|\ne0\Leftrightarrow r(A)=n\Leftrightarrow Ax=0\) 只有零解</td><td>① 伴随矩阵：\(A^{-1}=\dfrac{A^*}{|A|}\)</td></tr>
+<tr><td></td><td>② 初等变换：\([A\,|\,I]\to[I\,|\,A^{-1}]\)（左乘初等矩阵做消元）</td></tr>
+</table>
+<h3>2.3 伴随矩阵 \(A^*\)
+</h3>
+<div class="box">
+<p><b>构造：</b>\(A^*\) 的第 \((i,j)\) 元 = \(A\) 的第 \((j,i)\) 位代数余子式（<b>行列互换 + 去位置取余子式</b>）。例：\(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\Rightarrow A^*=\begin{pmatrix}d&-c\\-b&a\end{pmatrix}\)。</p>
+<p><b>核心恒等式：</b>\(AA^*=A^*A=|A|\,I\)；故 \(|A|\ne0\Rightarrow A^{-1}=A^*/|A|\)。</p>
+<p><b>秩的降级：</b>\(r(A^*)=\begin{cases}n&r(A)=n\\1&r(A)=n-1\\0&r(A)\lt n-1\end{cases}\)</p>
+</div>
+<h3>2.4 初等矩阵与初等变换
+</h3>
+<table>
+<tr><th>类型</th><th>记号</th><th>对应变换</th></tr>
+<tr><td>互换</td><td>\(E(i,j)\)</td><td>交换第 \(i,j\) 行（列）</td></tr>
+<tr><td>倍加</td><td>\(E(i,j;k)\)</td><td>第 \(i\) 行（列）的 \(k\) 倍加到第 \(j\) 行（列）</td></tr>
+<tr><td>倍乘</td><td>\(E(i;k)\)</td><td>第 \(i\) 行（列）乘 \(k\ne0\)</td></tr>
+</table>
+<div class="box">
+<p><b>性质：</b>初等矩阵都可逆；左乘初等矩阵 = 对 \(A\) 做行变换，右乘 = 列变换。</p>
+<p><b>等价：</b>\(B=P^{-1}AQ\)（\(P,Q\) 可逆）称 \(A,B\) 等价——只差一串可逆行列变换，<b>保秩</b>，不保行列式（差一个非零因子）。</p>
+</div>
+<h3>2.5 特殊矩阵速查
+</h3>
+<table>
+<tr><th>类型</th><th>定义</th><th>关键性质</th></tr>
+<tr><td>对称</td><td>\(A^T=A\)</td><td>可正交对角化；特征值全实</td></tr>
+<tr><td>正交</td><td>\(Q^TQ=I\)（列为标准正交基）</td><td>\(Q^{-1}=Q^T\)；保持内积、长度、角度</td></tr>
+<tr><td>幂等</td><td>\(P^2=P\)</td><td>特征值只有 0、1；是投影</td></tr>
+<tr><td>对合</td><td>\(S^2=I\)</td><td>\(S^{-1}=S\)</td></tr>
+<tr><td>三角</td><td>对角线一侧全 0</td><td>特征值 = 对角元；行列式 = 对角元积</td></tr>
+<tr><td>秩一</td><td>\(A=\alpha\beta^T\)</td><td>信息压缩到一条直线；\(r=1\)</td></tr>
+</table>
+<h2 id="s3"><span class="no">03</span>不变量与结构分解
+</h2>
+<p class="spine">一句话：换一套坐标，什么变了、什么没变。行列式量“有没有被压扁”，特征值给“不变方向上的倍数”，相似与对角化把操作排成对角。</p>
+<h3>3.1 行列式的性质（计算依据）
+</h3>
+<table>
+<tr><th>#</th><th>性质</th></tr>
+<tr><td>1</td><td>\(|A^T|=|A|\)（行列互换值不变）</td></tr>
+<tr><td>2</td><td>交换两行（列），行列式变号</td></tr>
+<tr><td>3</td><td>某行（列）有公因子 \(k\)，可提到行列式外</td></tr>
+<tr><td>4</td><td>某行（列）元素是两数之和，行列式拆成两项之和</td></tr>
+<tr><td>5</td><td>某行（列）的 \(k\) 倍加到另一行（列），值不变（消元依据）</td></tr>
+<tr><td>6</td><td>某行（列）全 0、两行（列）相同或成比例 \(\Rightarrow |A|=0\)</td></tr>
+</table>
+<h3>3.2 余子式与展开
+</h3>
+<table>
+<tr><th>概念</th><th>定义</th></tr>
+<tr><td>余子式 \(M_{ij}\)</td><td>去掉第 \(i\) 行第 \(j\) 列剩下的 \((n-1)\) 阶行列式</td></tr>
+<tr><td>代数余子式 \(A_{ij}\)</td><td>\(A_{ij}=(-1)^{i+j}M_{ij}\)（符号看 \(i+j\) 奇偶）</td></tr>
+</table>
+<div class="box">
+<p><b>按行展开：</b>\(|A|=\sum_j a_{ij}A_{ij}\)（第 \(i\) 行）；<b>按列展开</b>同理。</p>
+<p><b>展开推论：</b>某行元素 × <i>另一行</i>的代数余子式之和 = 0。用处：求逆矩阵时凑出 \(AA^*=|A|I\)。</p>
+<p><b>注意：</b>\(A_{ij}\) 只与位置有关，与 \(a_{ij}\) 的值无关。</p>
+</div>
+<h3>3.3 必背特殊行列式
+</h3>
+<table>
+<tr><th>类型</th><th>值</th></tr>
+<tr><td>上/下三角、对角</td><td>对角元乘积 \(a_{11}a_{22}\cdots a_{nn}\)</td></tr>
+<tr><td>副对角（反对角）型</td><td>\((-1)^{n(n-1)/2}\prod \lambda_i\)</td></tr>
+<tr><td>分块 \(\begin{pmatrix}A&O\\ C&B\end{pmatrix}\)</td><td>\(|A||B|\)（三角块都行）</td></tr>
+<tr><td>分块 \(\begin{pmatrix}O&A\\ B&O\end{pmatrix}\)</td><td>\((-1)^{mn}|A||B|\)（\(A,B\) 分别为 \(m,n\) 阶）</td></tr>
+<tr><td>范德蒙</td><td>\(\prod_{i\gt j}(x_i-x_j)\)</td></tr>
+</table>
+<h3>3.4 抽象行列式公式（二级重点）
+</h3>
+<table>
+<tr><th>公式</th><th>备注</th></tr>
+<tr><td>\(|\lambda A|=\lambda^n|A|\)</td><td>\(n\) 阶方阵，\(\lambda\) 提出来是 \(n\) 次幂</td></tr>
+<tr><td>\(|AB|=|A||B|=|BA|\)</td><td>乘积行列式可交换</td></tr>
+<tr><td>\(|A^{-1}|=1/|A|\)</td><td>仅当 \(A\) 可逆</td></tr>
+<tr><td>\(|A^*|=|A|^{n-1}\)</td><td>\(n\ge2\)</td></tr>
+<tr><td>\(|A|=\lambda_1\lambda_2\cdots\lambda_n\)</td><td>特征值之积（含重根、复根）</td></tr>
+<tr><td>\(|A+B|\ne|A|+|B|\)</td><td>一般不成立，别乱拆</td></tr>
+</table>
+<h3>3.5 克拉默法则
+</h3>
+<div class="box">
+<p>\(n\) 元非齐次方程组，系数行列式 \(D\ne0\Rightarrow\) 唯一解 \(x_j=D_j/D\)，\(D_j\) = 把 \(D\) 第 \(j\) 列换成常数项列。</p>
+<p>齐次方程组 \(D\ne0\Rightarrow\) 只有零解。</p>
+</div>
+<h3>3.6 特征值的定义与方程
+</h3>
+<div class="box">
+<p>\(A\) 作用在 \(x\) 上只拉长/压短、不拐弯的方向叫特征方向：\(Ax=\lambda x\)，\(x\ne0\)。</p>
+<p><b>特征方程：</b>\(\det(\lambda I-A)=0\)，左端是 \(\lambda\) 的 \(n\) 次多项式 = <b>特征多项式</b>。解出 \(\lambda\)，再解 \((\lambda I-A)x=0\) 得特征向量。</p>
+</div>
+<h3>3.7 计算三步（固定流程）
+</h3>
+<ol>
+<li>写 \(\det(\lambda I-A)=0\) 求特征值（重根要数清重数 = <b>代数重数</b>）；</li>
+<li>逐个 \(\lambda\) 解 \((\lambda I-A)x=0\)，基础解系的向量就是该特征值的特征向量；</li>
+<li>不同特征值的特征向量自动线性无关（<b>不用验证</b>）；同特征值的要验证/正交化。</li>
+</ol>
+<h3>3.8 特征值的性质（二级重点）
+</h3>
+<table>
+<tr><th>性质</th><th>公式</th></tr>
+<tr><td>迹 = 特征值之和</td><td>\(\operatorname{tr}(A)=\lambda_1+\cdots+\lambda_n\)</td></tr>
+<tr><td>行列式 = 特征值之积</td><td>\(|A|=\lambda_1\cdots\lambda_n\)</td></tr>
+<tr><td>\(A^k\) 的特征值</td><td>\(\lambda_i^k\)，特征向量相同</td></tr>
+<tr><td>\(f(A)\) 的特征值</td><td>\(f(\lambda_i)\)（矩阵多项式）</td></tr>
+<tr><td>\(A^{-1}\) 的特征值</td><td>\(1/\lambda_i\)（\(A\) 可逆时）</td></tr>
+<tr><td>\(A^*\) 的特征值</td><td>\(|A|/\lambda_i\)（\(A\) 可逆时）</td></tr>
+<tr><td>相似不变量</td><td>特征值、特征多项式、迹、行列式、秩都不变</td></tr>
+<tr><td>实对称矩阵</td><td>特征值全为实数；不同特征值特征向量正交</td></tr>
+</table>
+<h3>3.9 重数
+</h3>
+<table>
+<tr><th>术语</th><th>定义</th></tr>
+<tr><td>代数重数</td><td>特征值在特征多项式中的重数（重根重复计数）</td></tr>
+<tr><td>几何重数</td><td>\((\lambda I-A)x=0\) 的基础解系个数 = 最多能取几个线性无关特征向量 = \(\dim\) 特征空间</td></tr>
+<tr><td>关系</td><td>几何重数 ≤ 代数重数，恒成立</td></tr>
+</table>
+<h3>3.10 相似
+</h3>
+<div class="box">
+<p>\(B=P^{-1}AP\)（\(P\) 可逆）称 \(A,B\) 相似——同一个线性操作换坐标。<b>相似不变量：</b>特征值、特征多项式、迹、行列式、秩。</p>
+<p>为什么特征值不变？若 \(Av=\lambda v\)，则 \(B(P^{-1}v)=P^{-1}Av=\lambda(P^{-1}v)\)——特征值原样保留，特征向量只是换了坐标写法。</p>
+<p>相似 ≠ 初等变换（初等变换是 \(PAQ\)，保秩；相似是 \(P^{-1}AP\)，保特征结构）。</p>
+</div>
+<h3>3.11 对角化
+</h3>
+<table>
+<tr><th>判定</th><th>条件</th></tr>
+<tr><td>充要</td><td>\(A\) 有 \(n\) 个线性无关特征向量</td></tr>
+<tr><td>等价说法</td><td>每个特征值的几何重数 = 代数重数</td></tr>
+<tr><td>充分条件</td><td>特征值全互异（自动满足）；实对称矩阵（必可）</td></tr>
+<tr><td>反例</td><td>Jordan 块 \(J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}\)：二重特征值只有一条特征方向，不可对角化</td></tr>
+</table>
+<h3>3.12 对角化公式与应用
+</h3>
+<div class="box">
+<p>设 \(P=(v_1,\ldots,v_n)\) 的列是特征向量，则</p>
+\[A=P\Lambda P^{-1},\qquad \Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\]
+<p><b>高次幂：</b>\(A^k=P\Lambda^kP^{-1}=P\,\operatorname{diag}(\lambda_1^k,\ldots,\lambda_n^k)\,P^{-1}\)（中间 \(P^{-1}P\) 消掉）。</p>
+<p><b>矩阵多项式：</b>若 \(f(A)=a_mA^m+\cdots+a_0I\)，则 \(f(A)=P\,f(\Lambda)\,P^{-1}\)，特征值为 \(f(\lambda_i)\)。常用：已知 \(A\) 满足某多项式方程（如 \(A^2-3A+2I=O\)），则特征值必在根集合里。</p>
+<p><b>求逆：</b>\(A^{-1}=P\Lambda^{-1}P^{-1}\)（特征值取倒数）。</p>
+</div>
+<h2 id="s4"><span class="no">04</span>二次型、正交与正定
+</h2>
+<p class="spine">一句话：不同方向上的平方量怎么变化，以及这个量是不是始终为正。三档力度（配方／正交／规范形）越往下越粗，越粗越不变。</p>
+<h3>4.1 二次型的基本概念
+</h3>
+<table>
+<tr><th>概念</th><th>要点</th></tr>
+<tr><td>二次型</td><td>\(f(x)=x^TAx\)，\(A\) 取对称矩阵；交叉项系数拆一半放到 \(a_{ij},a_{ji}\)</td></tr>
+<tr><td>矩阵表示</td><td>\(f=x_1^2a_{11}+\cdots+2x_ix_ja_{ij}+\cdots\)</td></tr>
+<tr><td>合同</td><td>\(B=P^TAP\)（\(P\) 可逆）——变量替换 \(x=Py\) 下的矩阵变化，<b>保惯性指数</b></td></tr>
+<tr><td>正交变换</td><td>\(x=Qy\)（\(Q\) 正交）：保长度和角度，是合同的特例</td></tr>
+<tr><td>标准形</td><td>只剩平方项：\(f=\sum d_i y_i^2\)</td></tr>
+<tr><td>规范形</td><td>系数只取 \(\pm1,0\)：\(f=y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2\)</td></tr>
+<tr><td>惯性指数</td><td>\(p\)=正平方项个数，\(q\)=负平方项个数；\(p,q\) 在合同下不变（惯性定理）</td></tr>
+</table>
+<h3>4.2 化标准形的三条路（同一件事的三档力度）
+</h3>
+<table>
+<tr><th>方法</th><th>适用 / 步骤</th></tr>
+<tr><td>配方法（最省力）</td><td>任意二次型；逐项凑完全平方，首项无平方项时先换元造出平方项。得到 \(f=\sum d_iy_i^2\)</td></tr>
+<tr><td>正交变换（保长度）</td><td>实对称矩阵必可；求特征值 → 解特征向量 → Gram–Schmidt 正交化+单位化 → \(Q^TAQ=\Lambda\)，标准形系数 = 特征值</td></tr>
+<tr><td>合同到规范形（只留符号）</td><td>标准形系数再缩放成 \(\pm1,0\)：\(y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2\)，\(p,q\) 是合同不变量</td></tr>
+</table>
+<p><b>三档的关系：</b>配方法给出一组 \(d_i\)（不唯一）；正交变换给出的 \(d_i\) 就是特征值（唯一到排列）；规范形把 \(d_i\) 的正负号留下、大小抹掉。越往下越粗，但越粗越不变。</p>
+<div class="box">
+<p><b>Gram–Schmidt（二维示范）：</b>给 \(\alpha_1=(1,1)^T,\alpha_2=(1,0)^T\)。</p>
+<p>\(e_1=\alpha_1/\|\alpha_1\|=\frac1{\sqrt2}(1,1)^T\)；</p>
+<p>\(\beta_2=\alpha_2-(\alpha_2^Te_1)e_1=(\frac12,-\frac12)^T\)；</p>
+<p>\(e_2=\beta_2/\|\beta_2\|=\frac1{\sqrt2}(1,-1)^T\)。检验 \(e_1^Te_2=0\)。</p>
+<p><b>单位化提醒：</b>特征向量必须除以长度 \(\|v\|=\sqrt{v^Tv}\) 才能进 \(Q\)，否则 \(Q^TQ\ne I\)。</p>
+</div>
+<h3>4.3 正定判定：一条链，不是四条并列结论
+</h3>
+<table>
+<tr><th>判据</th><th>条件</th></tr>
+<tr><td>定义</td><td>对一切 \(x\ne0\)，\(x^TAx\gt 0\)（所有非零方向平方量为正）</td></tr>
+<tr><td>特征值</td><td>全部特征值 \(\lambda_i\gt 0\)</td></tr>
+<tr><td>配方法系数</td><td>配方得到的 \(d_k\gt 0\)（\(k=1,\ldots,n\)）</td></tr>
+<tr><td>顺序主子式</td><td>\(\Delta_k\gt 0,\ k=1,2,\ldots,n\)（<b>必须从 \(\Delta_1\) 开始顺序判，不能只看 \(\Delta_n\)</b>）</td></tr>
+</table>
+<div class="key">
+\[\boxed{\begin{aligned}x^TAx\gt 0\ (\forall x\ne0)&\Longleftrightarrow \lambda_i\gt 0\ \forall i\\&\Longleftrightarrow d_k\gt 0\ \forall k \Longleftrightarrow \Delta_k\gt 0\ \forall k\end{aligned}}\]
+</div>
+<p><b>四者之间的桥（LDLᵀ）：</b>配方每消一个变量，剩下的矩阵行列式就缩小一次，于是</p>
+\[\Delta_1=d_1,\qquad \Delta_k=d_k\,\Delta_{k-1}\ (k\ge2)\quad\Longrightarrow\quad d_k=\frac{\Delta_k}{\Delta_{k-1}}\]
+<p>所以“配方全正”与“顺序主子式全正”是同一件事的两种写法，不是两条独立定理。</p>
+<p><b>合同 ≠ 相似：</b>\(B=P^TAP\) 保惯性指数（正负项个数），\(B=P^{-1}AP\) 保特征值。正交矩阵满足 \(Q^{-1}=Q^T\)，所以正交对角化同时是合同与相似——两条线在这里重合。</p>
+<h3>4.4 半正定 / 不定
+</h3>
+<table>
+<tr><th>类型</th><th>特征值</th><th>等高线形状</th></tr>
+<tr><td>正定</td><td>全 &gt; 0</td><td>椭圆（闭曲线）</td></tr>
+<tr><td>不定</td><td>有正有负</td><td>双曲线（两支）</td></tr>
+<tr><td>半正定</td><td>全 ≥ 0 且有 = 0</td><td>退化：压扁成直线/平面</td></tr>
+</table>
+<h3>4.5 Rayleigh 商与最值
+</h3>
+<div class="box">
+\[\min_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_{\min},\qquad \max_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_{\max}\]
+<p>二次型在单位球面上的最值 = 最小/最大特征值。真题常把不等式证明转化成这个最值问题。</p>
+</div>
+<h2 id="s5"><span class="no">05</span>关系总表（核心中的核心）
+</h2>
+<p class="spine">一句话：把四段的链并排放。考场上先看题问什么，再取对应的那一条，别从头背。</p>
+<h3>5.1 可逆性大等价链（方阵 \(A\) 为 \(n\) 阶）
+</h3>
+<div class="key">
+\[\boxed{\begin{aligned}|A|\ne0\ &\Longleftrightarrow\ r(A)=n\\&\Longleftrightarrow\ Ax=0\text{ 只有零解}\\&\Longleftrightarrow\ A\text{ 的列（行）向量组线性无关}\\&\Longleftrightarrow\ A\text{ 可逆，存在 }A^{-1}\\&\Longleftrightarrow\ \lambda_i\ne0\text{ 全部成立}\end{aligned}}\]
+</div>
+<h3>5.2 解方程组判定链
+</h3>
+<div class="key">
+\[\boxed{\begin{aligned}r(A)=r(A,b)=n&\Rightarrow\text{唯一解}\\r(A)=r(A,b)\lt n\Rightarrow\text{无穷多解（}n-r\text{ 个参数）}\\r(A)\lt r(A,b)\Rightarrow\text{无解（}b\notin C(A)\text{）}\end{aligned}}\]
+</div>
+<h3>5.3 向量组 / 秩 / 零空间链
+</h3>
+<div class="key">
+\[\boxed{\begin{aligned}\text{向量组线性无关}&\Longleftrightarrow r(A)=m\\\text{秩—零度}&:\ r(A)+\dim N(A)=n\\\dim C(A)&=r(A),\qquad \dim N(A)=n-r(A)\end{aligned}}\]
+</div>
+<h3>5.4 特征值链
+</h3>
+<div class="key">
+\[\boxed{\begin{aligned}\operatorname{tr}A&=\sum\lambda_i,\qquad |A|=\prod\lambda_i\\A\text{ 可对角化}&\Longleftrightarrow n\text{ 个无关特征向量}\\&\Longleftrightarrow\text{几何重数}=\text{代数重数（每个）}\\A=P\Lambda P^{-1}&\Rightarrow A^k=P\Lambda^kP^{-1}\end{aligned}}\]
+</div>
+<h3>5.5 二次型链
+</h3>
+<div class="key">
+\[\boxed{\begin{aligned}f=x^TAx\ (A^T=A)&\xrightarrow{\text{正交变换 }x=Qy}y^T\Lambda y=\sum\lambda_i y_i^2\\&\xrightarrow{\text{配方法}}\text{标准形}\xrightarrow{\text{惯性定理}}\text{规范形}\\A\text{ 正定}&\Longleftrightarrow\lambda_i\gt 0\ \forall i\\&\Longleftrightarrow\Delta_k\gt 0\ \forall k\\&\Longleftrightarrow x^TAx\gt 0\ \forall x\ne0\end{aligned}}\]
+</div>
+<h3>5.6 矩阵世界包含关系
+</h3>
+<div class="box">
+<p>正定 \(\subset\) 半正定 \(\subset\) 实对称 \(\subset\) 可正交对角化 \(\subset\) 可对角化 \(\subset\) 可逆。正交矩阵、幂等矩阵是可逆层内的独立分支；\(I\) 和 \(O\) 是两个极端。</p>
+<p>变换三件套别混：<b>初等变换</b> \(PAQ\) 保秩；<b>相似</b> \(P^{-1}AP\) 保特征结构；<b>合同</b> \(P^TAP\) 保惯性指数。</p>
+</div>
+<h2 id="s6"><span class="no">06</span>易错点速查
+</h2>
+<p class="spine">一句话：会做却做错，多半是下面这几行。考前只看这张表也够。</p>
+<table>
+<tr><th>易错点</th><th>正确说法</th></tr>
+<tr><td>\(AB=BA\)</td><td>一般不成立；但 \(|AB|=|BA|\)、\(\operatorname{tr}(AB)=\operatorname{tr}(BA)\) 成立</td></tr>
+<tr><td>\((AB)^{-1}=A^{-1}B^{-1}\)</td><td>错，正确是 \(B^{-1}A^{-1}\)（撤回逆序）</td></tr>
+<tr><td>\((AB)^T=A^TB^T\)</td><td>错，正确是 \(B^TA^T\)</td></tr>
+<tr><td>\(|A+B|=|A|+|B|\)</td><td>一般不成立</td></tr><tr><td>\(r(A)=r(A,b)\) 就是唯一解</td><td>错。相等只说明<b>有解</b>；还要 \(r(A)=r(A,b)=n\) 才唯一，小于 \(n\) 是无穷多解</td></tr><tr><td>\(PAQ\) 反解时照抄原顺序</td><td>错。左乘管行、右乘管列，撤销时倒着来：先 (\(P^T)^{-1}\) 拆行，再 \(Q^{-1}\) 拆列</td></tr><tr><td>\(|A|=0\) 就能推出幂零、或 \(A^k=O\) 与 \(|A|=0\) 等价</td><td>方向反了。幂零必然 \(|A|=0\)；\(|A|=0\) 只说明有零特征值，不保证某个幂是零矩阵</td></tr>
+<tr><td>对角元全正 \(\Rightarrow\) 正定</td><td>不够！需顺序主子式全正或特征值全正（\(\begin{pmatrix}1&2\\2&1\end{pmatrix}\) 对角元正但不定）</td></tr>
+<tr><td>秩 = 非零行数</td><td>初等变换后才行；原矩阵要看子式/阶梯形</td></tr>
+<tr><td>只查 \(\Delta_n\gt 0\) 就判正定</td><td>错，必须 \(\Delta_1,\ldots,\Delta_n\) 全正；\(\operatorname{diag}(-1,-1)\) 的 \(\Delta_2=1\gt 0\) 却不定</td></tr>
+<tr><td>合同 = 相似</td><td>错。\(P^TAP\) 保惯性指数，\(P^{-1}AP\) 保特征值；正交变换是唯一同时做到两者的情形</td></tr>
+<tr><td>特征向量不用单位化</td><td>拼正交矩阵 \(Q\) 时必须单位化，否则 \(Q^TQ\ne I\)</td></tr>
+<tr><td>相似 = 初等变换</td><td>相似是 \(P^{-1}AP\)，初等变换是 \(PAQ\)，保的东西不同</td></tr>
+<tr><td>\(Ax=0\) 基础解系 = 通解</td><td>非齐次通解要加一个特解</td></tr>
+<tr><td>\(|\lambda A|=\lambda|A|\)</td><td>错，是 \(\lambda^n|A|\)（\(n\) 阶）</td></tr>
+<tr><td>不同特征值特征向量不一定无关</td><td>一定无关（实对称矩阵里还自动正交）</td></tr>
+<tr><td>半正定 = 正定</td><td>半正定允许取 0（如 \(f=x_1^2\) 在轴上为 0）</td></tr>
+</table>
+<footer style="margin-top:40px;color:var(--sub);font-size:.82rem;border-top:1px solid var(--line);padding-top:10px">
+线代公式精华版 · 配套《线性代数满分手册》四主题版使用 · 公式以手册正文为准
+</footer>
+</main>
+<script>window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','button'],strict:false});});</script>
+</body>
+</html>

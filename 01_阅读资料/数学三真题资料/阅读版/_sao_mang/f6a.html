@@ -1,0 +1,200 @@
+<!-- ============ 线性代数 ============ -->
+<section class="chapter" id="c-det" data-sub="xiandai" data-ch="行列式">
+<h2><span class="no">八</span>行列式<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">行列式是"n 个向量张成的体积"——几何直观是体积，代数上是排列求和。本章 4 条。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="xd-det-concept" data-sub="xiandai" data-ch="行列式" data-star="3">
+<div class="ftitle"><span class="idx">63</span>行列式的概念与性质<span class="en">Determinant</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题 · 公式族第 7 名（16 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>行列式是"n 个向量张成的 n 维体积"——两行成比例则体积为零（退化）。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$|A|=\sum(-1)^{\tau}\prod a_{i,\sigma(i)}$（排列求和）。性质：转置不变、互换变号、倍乘提取、倍加不变。两行相同或成比例则 $|A|=0$。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"行列式"译自 determinant（决定因素），1639 年笛卡尔在《几何》中首次使用，莱布尼茨 1684 年独立提出现代记号。它最初是"解线性方程组的工具"，后来才发现是"体积"的概念。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 两行成比例则 $|A|=0$；② 倍加变换不改变行列式值；③ $|A^T|=|A|$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">利用性质造零、判断行列式为零——2016-13、2018-13、2019-6、2020-13、2021-15、2022-6、2023-5、2024-5、2025-15、2026-6 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：行列式是"线性变换的体积膨胀率"——$|A|$ 就是变换前后的体积比。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-det-expand">行列式展开</a><a href="#xd-matrix-rank">矩阵的秩</a></div></div>
+</article>
+
+<article class="fcard" id="xd-det-expand" data-sub="xiandai" data-ch="行列式" data-star="3">
+<div class="ftitle"><span class="idx">64</span>行列式按行（列）展开<span class="en">Laplace Expansion</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题</span></div>
+<div class="intu"><b>一句话直觉：</b>行列式可以"沿一行展开"成余子式的线性组合——把 n 阶行列式降成 n-1 阶。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">余子式 $M_{ij}$：去掉第 $i$ 行第 $j$ 列的行列式。代数余子式 $A_{ij}=(-1)^{i+j}M_{ij}$。展开定理：$|A|=\sum_j a_{ij}A_{ij}$。性质：$\sum_j a_{ij}A_{kj}=\delta_{ik}|A|$（同行不同列展开为零）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 代数余子式的符号 $(-1)^{i+j}$ 别漏；② 余子式线性组合等于"替行行列式"；③ 展开时选非零元最少的行/列。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">按非零元最少的行展开、求某次项系数、余子式组合——2016-13、2018-13、2019-6、2020-13、2021-15、2022-6、2023-5、2024-5、2025-15、2026-6 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：展开定理是"行列式计算"的核心工具，也是伴随矩阵的定义基础。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-det-concept">行列式概念</a><a href="#xd-matrix-adj">伴随矩阵</a></div></div>
+</article>
+
+<article class="fcard" id="xd-det-compute" data-sub="xiandai" data-ch="行列式" data-star="3">
+<div class="ftitle"><span class="idx">65</span>行列式的计算<span class="en">Determinant Computation</span><span class="stars st3">★★★</span><span class="chip-pos">整合 10 题 · 公式族第 7 名（16 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>行列式计算是"化简求值"——用行列变换造零，或用特殊公式（范德蒙德）直接写。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">常用方法：行列变换（倍加、倍乘、互换）化简；按行展开降阶；范德蒙德行列式 $V=\prod_{i&lt;j}(x_j-x_i)$；行和相等时各行加到第一行。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 行列变换时记住"倍加不变值、互换变号、倍乘提取"；② 范德蒙德行列式 $V=\prod(x_j-x_i)$，别写反；③ 含参行列式要讨论参数取值。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">计算 n 阶/含参行列式、由行列式定参数——2016-13、2018-13、2019-6、2020-13、2021-15、2022-6、2023-5、2024-5、2025-15、2026-6 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：行列式计算是"线性代数"的基本功，也是特征值、二次型的基础。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-det-expand">行列式展开</a><a href="#xd-cramer">克拉默法则</a></div></div>
+</article>
+
+<article class="fcard" id="xd-cramer" data-sub="xiandai" data-ch="行列式" data-star="2">
+<div class="ftitle"><span class="idx">66</span>克拉默法则<span class="en">Cramer's Rule</span><span class="stars st2">★★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>方程组 $Ax=b$ 的解可以写成行列式之比——$x_i=\frac{|A_i|}{|A|}$，像"分子分母各替一列"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">前提：$|A|\ne0$（方程组有唯一解）。公式：$x_i=\frac{|A_i|}{|A|}$，$A_i$ 是把 $A$ 的第 $i$ 列换成 $b$ 的行列式。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 只能用于方程个数=未知量个数且 $|A|\ne0$；② $|A|=0$ 时方程组可能无解或无穷多解；③ 克拉默法则计算量大，实际求解用初等变换更快。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断唯一解、解特殊方程组——2018-20 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：克拉默法则是"行列式"的应用，也是"解的存在唯一性"的判据。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-eq-nonhom">非齐次线性方程组</a><a href="#xd-det-compute">行列式计算</a></div></div>
+</article>
+
+</div>
+</section>
+
+<section class="chapter" id="c-matrix" data-sub="xiandai" data-ch="矩阵">
+<h2><span class="no">九</span>矩阵<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">矩阵是"线性变换的代数表示"——向量乘矩阵就是变换。本章 6 条，线代的核心。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="xd-matrix-op" data-sub="xiandai" data-ch="矩阵" data-star="3">
+<div class="ftitle"><span class="idx">67</span>矩阵的运算<span class="en">Matrix Operations</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 2016/2024/2026</span></div>
+<div class="intu"><b>一句话直觉：</b>矩阵乘法是"变换的复合"——$AB$ 表示"先做 $B$ 再做 $A$"，所以 $AB\ne BA$ 一般不成立。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心运算：线性运算（加减数乘）、乘法 $AB$（$A$ 的行乘 $B$ 的列）、转置 $A^T$、方阵的幂 $A^n$。性质：$|AB|=|A||B|$、$(AB)^T=B^TA^T$、$(AB)^{-1}=B^{-1}A^{-1}$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $AB\ne BA$ 一般不成立；② $(A+B)^2\ne A^2+2AB+B^2$（少了 $BA$）；③ 矩阵乘法不满足消去律。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">矩阵乘法、矩阵幂、由映射读矩阵——2016-11、2017-2、2018-18、2019-16、2020-10、2021-11、2022-13、2023-22、2024-18、2025-13、2026-17、2026-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：矩阵乘法是"线性变换的复合"——图像处理、经济模型（投入产出模型）、量子力学。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-matrix-inv">逆矩阵与伴随矩阵</a><a href="#xd-matrix-rank">矩阵的秩</a></div></div>
+</article>
+
+<article class="fcard" id="xd-matrix-inv" data-sub="xiandai" data-ch="矩阵" data-star="3">
+<div class="ftitle"><span class="idx">68</span>逆矩阵与伴随矩阵<span class="en">Inverse &amp; Adjugate</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题 · 整合 4 题</span></div>
+<div class="intu"><b>一句话直觉：</b>逆矩阵是"变换的逆过程"——$A^{-1}$ 把 $A$ 的变换倒回去；伴随矩阵是"余子式矩阵的转置"，是求逆的工具。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">可逆充要条件：$|A|\ne0$ 或 $r(A)=n$。公式：$A^{-1}=\frac{1}{|A|}A^*$（$A^*$ 是伴随矩阵）。性质：$AA^*=A^*A=|A|E$、$|A^*|=|A|^{n-1}$、$r(A)=n-1$ 时 $r(A^*)=1$。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"伴随矩阵"译自 adjugate（伴随的），不是"adjoint"（共轭转置）的意思——中文译名容易引起误解。它是"余子式矩阵的转置"，与共轭转置 $A^H$ 是不同概念。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $(AB)^{-1}=B^{-1}A^{-1}$（顺序反）；② $(A+B)^{-1}$ 无一般公式；③ $A^*$ 是伴随矩阵不是共轭转置。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求逆、伴随矩阵相关问题、由 $AA^*=|A|E$ 建立等式——2016-5、2017-21、2018-21、2019-13、2020-5、2021-7、2023-15、2025-21、2025-5、2026-15、2026-5 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：逆矩阵是"反问题"——已知输出反推输入（如已知图片变换后反推原图）。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-det-expand">行列式展开</a><a href="#xd-matrix-rank">矩阵的秩</a></div></div>
+</article>
+
+<article class="fcard" id="xd-elementary" data-sub="xiandai" data-ch="矩阵" data-star="3">
+<div class="ftitle"><span class="idx">69</span>初等变换与初等矩阵<span class="en">Elementary Operations</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题 · 整合 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>初等变换是"不改变本质的矩阵手术"——换行、倍乘、倍加，左乘对应行变换，右乘对应列变换。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">三种初等行变换：交换两行、某行乘非零数、某行加另一行的倍数。左乘初等矩阵实现行变换，右乘实现列变换。初等变换不改变矩阵的秩，但会改变行列式（互换变号、倍乘提取、倍加不变）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 初等变换保秩但通常改变行列式；② 初等行变换不保特征值；③ 左乘=行变换，右乘=列变换，别搞反。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">用初等变换求逆/秩、把矩阵化为标准形、$AP=B$ 型问题——2016-5、2017-21、2018-21、2019-13、2020-5、2021-7、2023-15、2025-21、2025-5、2026-15、2026-5 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：初等变换是"矩阵化简"的标准工具，也是"等价关系"的定义基础。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-matrix-rank">矩阵的秩</a><a href="#xd-matrix-inv">逆矩阵</a></div></div>
+</article>
+
+<article class="fcard" id="xd-matrix-rank" data-sub="xiandai" data-ch="矩阵" data-star="3">
+<div class="ftitle"><span class="idx">70</span>矩阵的秩<span class="en">Rank</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 7 题 · 整合 14 题 · 公式族第 12 名（12 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>矩阵的秩是"真正独立的信息量"——行秩=列秩=非零子式的最高阶数，初等变换不改变它。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$r(A)$ 为非零子式的最高阶数（行秩=列秩）。性质：$r(AB)\le\min\{r(A),r(B)\}$、$r(A,AB)=r(A)$、$r(A^TA)=r(A)$、行满秩则对任意 $\beta$ 有解。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"秩"译自 rank，本义是"军衔/等级"——引申为"矩阵的等级/独立程度"。它是"线性相关性"的度量：秩越高，向量越独立。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 初等变换不改变秩；② $r(A+B)\le r(A)+r(B)$；③ $r(AB)\le\min\{r(A),r(B)\}$ 但 $r(A+B)$ 无此界。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求秩、秩的不等式、由秩定参数——2017-21、2018-21、2019-13、2019-21、2019-5、2020-5、2021-7、2023-15、2025-21、2025-5、2026-15、2026-5 均考，是线代出现频次最高的考点。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：秩是"系统的自由度"——控制理论中秩决定可控性，数据科学中秩决定矩阵的有效维度。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-elementary">初等变换</a><a href="#xd-vector-rank">向量组的秩</a></div></div>
+</article>
+
+<article class="fcard" id="xd-block" data-sub="xiandai" data-ch="矩阵" data-star="2">
+<div class="ftitle"><span class="idx">71</span>分块矩阵<span class="en">Block Matrix</span><span class="stars st2">★★</span><span class="chip-pos">整合 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>分块矩阵是"把大矩阵切成小块"——运算时小块像数一样运算，简化计算。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">分块矩阵的运算规则：加减、数乘按块进行；乘法按"行块×列块"展开。分块对角矩阵、分块上三角矩阵有特殊公式（逆、行列式、秩）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 分块矩阵的乘法不是简单的"块对块相乘"，要按行列展开；② 分块对角矩阵的逆是对角块的逆；③ 分块上三角的行列式=对角块行列式之积。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">分块矩阵求逆、求伴随、求秩——2016-11、2017-2、2018-18、2019-16、2020-10、2021-11、2022-13、2023-22、2024-18、2025-13、2026-17、2026-3 均涉及。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：分块矩阵是"大矩阵的分治"——把复杂问题拆成小块。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-matrix-op">矩阵运算</a><a href="#xd-matrix-rank">矩阵的秩</a></div></div>
+</article>
+
+<article class="fcard" id="xd-matrix-eq" data-sub="xiandai" data-ch="矩阵" data-star="2">
+<div class="ftitle"><span class="idx">72</span>矩阵方程<span class="en">Matrix Equation</span><span class="stars st2">★★</span><span class="chip-pos">主考点 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>矩阵方程 $AX=B$ 是"矩阵版的线性方程组"——解的存在性由秩条件判定。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">三种类型：$AX=B$（左乘）、$XA=B$（右乘）、$AXB=C$（双边）。解的存在性：$AX=B$ 有解 iff $r(A)=r(A,B)$；按列拆成多个线性方程组求解。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $AX=B$ 和 $XA=B$ 解法不同（左乘 vs 右乘）；② 解不唯一时通解=特解+齐次通解；③ $AXB=C$ 要先判断 $A$、$B$ 是否可逆。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">解矩阵方程、判断可解性——2016-20、2018-20、2019-5、2022-10 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：矩阵方程是"线性方程组"的矩阵推广。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-eq-nonhom">非齐次线性方程组</a><a href="#xd-matrix-inv">逆矩阵</a></div></div>
+</article>
+
+</div>
+</section>
+
+<section class="chapter" id="c-vector" data-sub="xiandai" data-ch="向量">
+<h2><span class="no">十</span>向量<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">向量是"带方向的量"——线性组合是"用一组向量拼出另一个向量"。本章 7 条，线代的几何直观。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="xd-vector-concept" data-sub="xiandai" data-ch="向量" data-star="1">
+<div class="ftitle"><span class="idx">73</span>向量的概念与线性组合<span class="en">Vector &amp; Linear Combination</span><span class="stars st1">★</span><span class="chip-pos">基础概念</span></div>
+<div class="intu"><b>一句话直觉：</b>向量是"既有大小又有方向的量"——线性组合 $k_1\alpha_1+...+k_n\alpha_n$ 是"用系数拼出新向量"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">向量运算：加法（平行四边形法则）、数乘（伸缩）。线性组合：$\beta=k_1\alpha_1+...+k_n\alpha_n$，系数 $k_i$ 称为组合系数。向量组的线性组合即矩阵乘向量 $A\mathbf{x}$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 零向量总可由任意向量组线性表示（系数全取 0）；② 线性组合的系数可以是任意实数；③ 向量组的秩=极大无关组的向量个数。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">向量运算、线性组合表示——不单独大题，作为基础概念。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：向量是"多维数据"——经济模型中的产量向量、物理中的力向量。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-vector-repr">线性表示</a><a href="#xd-vector-dep">线性相关与无关</a></div></div>
+</article>
+
+<article class="fcard" id="xd-vector-repr" data-sub="xiandai" data-ch="向量" data-star="3">
+<div class="ftitle"><span class="idx">74</span>线性表示<span class="en">Linear Representation</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题 · 整合 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>线性表示是"能否用一组向量拼出目标向量"——$\beta$ 可由 $\alpha_1,...,\alpha_s$ 线性表示 iff 方程组 $A\mathbf{x}=\beta$ 有解。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">判定：$\beta$ 可由向量组线性表示 iff $r(\alpha_1,...,\alpha_s)=r(\alpha_1,...,\alpha_s,\beta)$。表示系数即方程组的解，可能不唯一。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 表示系数不唯一（齐次解可加任意常数）；② 向量个数&lt;维数时不一定能表示；③ 用极大无关组表示其余向量是标准方法。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">证明可表示、求表示系数、写出组合矩阵 $H$——2016-20、2017-2、2018-18、2019-16、2020-10、2021-11、2022-13、2023-22、2024-18、2025-13、2026-17、2026-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：线性表示是"向量空间"的基本概念，也是"基"的定义基础。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-vector-dep">线性相关与无关</a><a href="#xd-vector-max">极大线性无关组</a></div></div>
+</article>
+
+<article class="fcard" id="xd-vector-dep" data-sub="xiandai" data-ch="向量" data-star="3">
+<div class="ftitle"><span class="idx">75</span>线性相关与线性无关<span class="en">Linear Dependence</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 1 题 · 整合 5 题</span></div>
+<div class="intu"><b>一句话直觉：</b>线性相关是"能找到不全为零的系数使组合为零向量"——向量间有"冗余"；线性无关是"谁也不能被其他人拼出来"——向量间"独立"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$k_1\alpha_1+...+k_n\alpha_n=0$ 有非零解则相关，无非零解则无关。性质：含零向量必相关；向量个数&gt;维数必相关；部分相关则整体相关。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 证明线性无关常用反证法或定义法；② 向量个数&gt;维数必相关；③ 两个向量相关 iff 成比例。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">证明线性无关、由相关性定参数——2016-20、2017-2、2018-18、2019-16、2020-10、2021-11、2022-13、2023-22、2024-18、2025-13、2026-17、2026-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：线性相关性是"秩"的几何意义，也是"基"的定义基础。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-vector-repr">线性表示</a><a href="#xd-vector-max">极大线性无关组</a></div></div>
+</article>
+
+<article class="fcard" id="xd-vector-max" data-sub="xiandai" data-ch="向量" data-star="3">
+<div class="ftitle"><span class="idx">76</span>极大线性无关组与向量组的秩<span class="en">Maximal Independent Set</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>极大线性无关组是"向量组中最大的独立子集"——它的大小就是向量组的秩。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：向量组中极大线性无关组的向量个数=向量组的秩 $r$。性质：极大无关组可线性表示其余所有向量；初等行变换不改变列向量间的线性关系。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 极大无关组不唯一，但个数唯一（=秩）；② 极大无关组可线性表示其余向量；③ 用初等行变换求极大无关组是标准方法。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求极大无关组、用极大无关组表示其余向量——2016-20、2018-20、2019-5、2022-10 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：极大无关组是"向量空间的基"的构造方法。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-vector-dep">线性相关与无关</a><a href="#xd-matrix-rank">矩阵的秩</a></div></div>
+</article>
+
+<article class="fcard" id="xd-vector-equiv" data-sub="xiandai" data-ch="向量" data-star="2">
+<div class="ftitle"><span class="idx">77</span>向量组的等价<span class="en">Equivalent Vector Sets</span><span class="stars st2">★★</span><span class="chip-pos">主考点 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>两组向量等价是"互相能线性表示"——它们张成同一个向量空间。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：两组向量等价 iff 每个向量都可由另一组线性表示。判定：等价 iff 秩相等且可互相表示；三秩相等判等价。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 等价要求"互相表示"，不只是秩相等；② 向量个数可不同（如 3 个向量等价于 2 个向量若秩=2）；③ 用极大无关组判等价是标准方法。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断向量组等价、由等价定参数——2016-20、2018-20、2019-5、2022-10 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：等价是"向量空间同构"的判据。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-vector-repr">线性表示</a><a href="#xd-vector-max">极大线性无关组</a></div></div>
+</article>
+
+<article class="fcard" id="xd-vector-inner" data-sub="xiandai" data-ch="向量" data-star="2">
+<div class="ftitle"><span class="idx">78</span>向量的内积与正交<span class="en">Inner Product &amp; Orthogonality</span><span class="stars st2">★★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>内积是"两个向量的夹角余弦×长度积"——正交是"内积为零"（垂直）。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">内积：$(\alpha,\beta)=\alpha^T\beta=\sum a_ib_i$。正交：$(\alpha,\beta)=0$。正交矩阵的列向量标准正交：$\alpha_i^T\alpha_j=\delta_{ij}$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 内积是数量不是向量；② 正交矩阵满足 $Q^TQ=I$ 且 $Q^{-1}=Q^T$；③ 标准正交要求"单位长度+两两正交"。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">利用正交性求特解、判断正交——2018-20、2022-10 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：内积是"相似度"——推荐系统、图像处理中的向量相似度。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-schmidt">施密特正交化</a><a href="#xd-eigen-orth">实对称矩阵</a></div></div>
+</article>
+
+<article class="fcard" id="xd-schmidt" data-sub="xiandai" data-ch="向量" data-star="2">
+<div class="ftitle"><span class="idx">79</span>施密特正交化<span class="en">Gram-Schmidt</span><span class="stars st2">★★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>施密特正交化是"把一组线性无关向量变成正交向量组"——像把一堆杂乱的向量"站队"成互相垂直。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">步骤：$\beta_1=\alpha_1$；$\beta_k=\alpha_k-\sum_{i=1}^{k-1}\frac{(\alpha_k,\beta_i)}{(\beta_i,\beta_i)}\beta_i$；再单位化 $\gamma_k=\beta_k/\|\beta_k\|$。不同特征值的特征向量自动正交，只需单位化。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">施密特（Schmidt）是德国数学家，1908 年提出。Gram-Schmidt 正交化是"线性代数"中把任意基变成正交基的标准方法。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 施密特正交化要求向量组线性无关；② 不同特征值的特征向量自动正交（实对称矩阵）；③ 单位化是"除以长度"。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">构造正交矩阵、正交规范化——2018-20、2022-10 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：施密特正交化是"QR 分解"的基础——数值线性代数中最常用的正交化方法。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-vector-inner">向量的内积</a><a href="#xd-eigen-orth">实对称矩阵</a></div></div>
+</article>
+
+</div>
+</section>
+
+<!-- @@NEXT6@@ -->

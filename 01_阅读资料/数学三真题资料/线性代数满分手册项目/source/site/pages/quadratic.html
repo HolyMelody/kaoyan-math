@@ -1,0 +1,127 @@
+<h1>主题四　二次型、正交与正定</h1>
+
+<p class="lead">二次型回答的是"沿不同方向走一步，平方量有多大"。它把实对称矩阵、特征值、正交变换与极值问题连在一起，也是数学三线性代数解答题最常见的压轴形态。</p>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>本主题的问题链与地图</h2>
+<figure class="figure">
+<svg viewBox="0 0 680 180" role="img" aria-label="主题四知识地图">
+<defs><marker id="q-ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0b7d78"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#103452" text-anchor="middle">
+<rect x="14" y="26" width="118" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="73" y="54">内积与长度</text>
+<rect x="152" y="26" width="118" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="211" y="54">正交矩阵</text>
+<rect x="290" y="26" width="118" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="349" y="54">实对称矩阵</text>
+<rect x="428" y="26" width="118" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="487" y="54">二次型标准形</text>
+<rect x="566" y="26" width="100" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="616" y="54">正定判定</text>
+<rect x="152" y="116" width="256" height="46" rx="8" fill="#fff" stroke="#b9cede"/><text x="280" y="144">合同 CᵀAC：替换变量而非换坐标</text>
+<rect x="428" y="116" width="238" height="46" rx="8" fill="#fff" stroke="#b9cede"/><text x="547" y="144">惯性指数：正、负平方项个数</text>
+</g>
+<path d="M132,49 H150 M270,49 H288 M408,49 H426 M546,49 H564" stroke="#0b7d78" stroke-width="2" marker-end="url(#q-ar)"/>
+<path d="M349,72 V114 M487,72 V114" stroke="#b9cede" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#q-ar)"/>
+</svg>
+<figcaption>图 4-1　主题四主链。正交保证长度不变，因此正交变换得到的标准形系数就是特征值。</figcaption>
+</figure>
+<p><b>前置：</b>主题三的特征值、相似与对角化；主题一的齐次方程组。<b>产出：</b>标准形/规范形、惯性指数、正定判定与最值问题。<b>通往：</b>全书综合题。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>1　二次型是方向上的平方量</h2>
+<p>含 \(n\) 个变量的二次齐次多项式 \(f(x_1,\ldots,x_n)=\sum_{i,j}a_{ij}x_ix_j\) 称为二次型。取对称矩阵 \(A=(a_{ij})\) 后可写成</p>
+\[
+f=x^{\mathrm T}Ax,\qquad A^{\mathrm T}=A.
+\]
+<p>交叉项 \(x_ix_j\ (i\ne j)\) 的系数平分到 \(a_{ij}\) 与 \(a_{ji}\)，这是写出二次型矩阵时最容易出错的一步。若固定 \(x^{\mathrm T}x=1\)，则 \(x^{\mathrm T}Ax\) 衡量沿方向 \(x\) 的"平方量"；其等高线在二维情形下是椭圆、双曲线或退化的直线。</p>
+<div class="lab" data-lab="quad" data-title="实验 4-1　二次型图形：椭圆、双曲与退化"></div>
+<p><b>为什么总能取对称矩阵：</b>对任意方阵 \(B\)，\(x^{\mathrm T}Bx=x^{\mathrm T}\!\left(\frac{B+B^{\mathrm T}}{2}\right)\!x\)，反对称部分贡献为零。因此二次型与实对称矩阵一一对应，后续所有特征值结论都可用。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>2　正交矩阵：不改变长度和角度</h2>
+<p>内积 \(x^{\mathrm T}y=\sum x_iy_i\)，长度 \(\|x\|=\sqrt{x^{\mathrm T}x}\)。若方阵 \(Q\) 满足</p>
+\[
+Q^{\mathrm T}Q=I\quad\Longleftrightarrow\quad Q^{-1}=Q^{\mathrm T}\quad\Longleftrightarrow\quad Q\ \text{的列是标准正交基},
+\]
+<p>则称 \(Q\) 为正交矩阵。它保持内积、长度与夹角：\((Qx)^{\mathrm T}(Qy)=x^{\mathrm T}y\)，\(\|Qx\|=\|x\|\)，且 \(|Q|=\pm1\)（旋转为 \(+1\)，反射为 \(-1\)）。</p>
+<p><b>实对称矩阵的关键定理：</b>实对称矩阵的特征值全为实数，不同特征值对应的特征向量彼此正交，且必存在正交矩阵 \(Q\) 使</p>
+\[
+Q^{\mathrm T}AQ=Q^{-1}AQ=\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+\]
+<p>求 \(Q\) 的步骤：求特征值 → 对每个 \(\lambda\) 解 \((\lambda I-A)x=0\) 得特征向量 → 同一重根内部正交化 → 全部单位化 → 按列拼成 \(Q\)。列顺序须与 \(\Lambda\) 的对角元顺序一致。</p>
+<div class="lab" data-lab="projection" data-title="实验 4-2　正交投影与正交化"></div>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>3　合同变换与相似变换的分工</h2>
+<p>作变量替换 \(x=Cy\)（\(C\) 可逆），二次型变为</p>
+\[
+x^{\mathrm T}Ax=(Cy)^{\mathrm T}A(Cy)=y^{\mathrm T}(C^{\mathrm T}AC)y.
+\]
+<p>因此二次型关注的是合同 \(C^{\mathrm T}AC\)，而相似是 \(P^{-1}AP\)。二者只在 \(C\) 为正交矩阵时重合，此时 \(C^{\mathrm T}=C^{-1}\)，标准形系数就是特征值。</p>
+<div class="table-scroll"><table><thead><tr><th></th><th>相似</th><th>合同</th></tr></thead><tbody>
+<tr><td>形式</td><td>\(P^{-1}AP\)</td><td>\(C^{\mathrm T}AC\)</td></tr>
+<tr><td>动机</td><td>换坐标系描述同一操作</td><td>替换二次型中的变量</td></tr>
+<tr><td>不变量</td><td>特征值、迹、行列式、特征多项式</td><td>秩、正负惯性指数、对称性</td></tr>
+<tr><td>化为对角阵时</td><td>对角元为特征值</td><td>对角元一般不是特征值（正交变换时是）</td></tr>
+</tbody></table></div>
+<p><b>惯性定理：</b>任意可逆合同变换不改变正、负平方项的个数。正惯性指数 \(p\)、负惯性指数 \(q\) 满足 \(p+q=r(A)\)，规范形为</p>
+\[
+y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_{p+q}^2.
+\]
+<div class="pitfall"><b>易错：</b>合同只保证惯性指数不变，不保证特征值不变；配方法得到的标准形系数一般不是特征值，只有正交变换法得到的才是。题目若问"正交变换 \(x=Qy\)"，必须用特征值，不能用配方。</div>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>4　化标准形的两条路径</h2>
+<p><b>正交变换法：</b>写 \(A\) → 求特征值 → 求并单位化特征向量拼 \(Q\) → 得 \(\lambda_1y_1^2+\cdots+\lambda_ny_n^2\)。优点是保持长度与角度，可直接处理 \(x^{\mathrm T}x=1\) 下的最值。</p>
+<p><b>配方法：</b>逐个把含某变量的项配成完全平方，变量替换要可逆（记录替换矩阵），最后得到标准形与规范形。优点是计算快，适合只问标准形或惯性指数的题目。</p>
+<p><b>最值结论：</b>在 \(\|x\|=1\) 上，\(x^{\mathrm T}Ax\) 的最大值等于最大特征值，最小值等于最小特征值，取等方向是对应特征向量。这一条把二次型与极值题直接打通。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>5　正定及其判定</h2>
+<p><b>定义：</b>实对称矩阵 \(A\) 称为正定，若对任意 \(x\ne0\) 有 \(x^{\mathrm T}Ax&gt;0\)。等价判定：</p>
+\[
+\text{全部特征值}&gt;0
+\ \Longleftrightarrow\ \text{全部顺序主子式}&gt;0
+\ \Longleftrightarrow\ \text{正惯性指数}=n
+\ \Longleftrightarrow\ \exists\ \text{可逆 }C,\ A=C^{\mathrm T}C.
+\]
+<p>负定要求特征值全负，顺序主子式正负交替；半正定允许特征值含 0；不定则正负特征值兼有。</p>
+<div class="pitfall"><b>易错：</b>顺序主子式必须"从左上角起依次"取，不能只检查所有主子式；正定判定的前提是 \(A\) 实对称，非对称矩阵不能直接用该方法。</div>
+</section>
+
+<section class="kb" data-level="A" data-star="4">
+<h2>6　真题案例</h2>
+<div class="exam-card" data-year="2022"><span class="tag">2022 · 数学三 · 第 21 题（解答）</span><b>考点：</b>标准形与规范形；综合实对称矩阵、特征值、二次型矩阵表示。<p><b>主链（本地已核对）：</b>第一问写二次型矩阵，特征多项式为 \((\lambda-4)^2(\lambda-2)\)，重根内已有正交特征向量，单位化拼 \(Q\)，得标准形 \(4y_1^2+4y_2^2+2y_3^2\)。第二问用正交变换保长度，商 \(\dfrac{x^{\mathrm T}Ax}{x^{\mathrm T}x}\ge\lambda_{\min}=2\)，取对应特征向量时取等。</p><p><b>方法迁移：</b>凡出现"求最小值/最大值 + 二次型"，先算特征值，再用 Rayleigh 商，不必展开成多元函数求偏导。</p></div>
+<div class="exam-card" data-year="2020"><span class="tag">2020 · 数学三 · 第 20 题（解答）</span><b>考点：</b>正交变换保迹与行列式。<p><b>主链：</b>由标准形系数联立 \(a+b=5\)、\(ab=4\) 定出 \(a=4,b=1\)，再构造换元或求特征向量拼 \(Q\)。</p></div>
+<div class="exam-card" data-year="2025"><span class="tag">2025 · 数学三 · 第 7 题（选择）</span><b>考点：</b>正定二次型。<p><b>主链：</b>展开 \(|xA+yB|\) 写出二次型矩阵，由顺序主子式全正解不等式 \(a^2-4a+1&lt;0\)，选 B。</p></div>
+<div class="exam-card" data-year="2024"><span class="tag">2024 · 数学三 · 第 5 题（选择）</span><b>考点：</b>正交变换不改变特征值。<p><b>主链：</b>由标准形读出 \(1,-2,3\)，行列式为特征值之积、迹为特征值之和，选 C。</p></div>
+<div class="exam-card" data-year="2023"><span class="tag">2023 · 数学三 · 第 6 题（选择）</span><b>考点：</b>惯性指数与规范形。<p><b>主链：</b>由 \(|A|=0\)、迹与二阶主子式解出特征值 \(3,-7,0\)，正负惯性指数各 1，规范形为 \(y_1^2-y_2^2\)。</p></div>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>7　易错边界与自测</h2>
+<ul>
+<li>写二次型矩阵时忘记把交叉项系数平分；</li>
+<li>把配方法得到的系数当作特征值；</li>
+<li>混淆相似、合同与正交相似；</li>
+<li>正定判定漏掉"实对称"前提，或把"所有主子式为正"当成顺序主子式；</li>
+<li>构造 \(Q\) 时列顺序与 \(\Lambda\) 不一致，或忘记单位化；</li>
+<li>求 \(\|x\|=1\) 下二次型最值时改用拉格朗日乘数做多元微分，舍近求远。</li>
+</ul>
+<details class="selftest"><summary>自测（点击展开）</summary><p>设二次型 \(f=2x_1^2+2x_2^2+2x_3^2+2x_1x_2\)。写出矩阵 \(A=\begin{pmatrix}2&1&0\\1&2&0\\0&0&2\end{pmatrix}\)，特征值为 \(3,1,2\)，故正定；在 \(\|x\|=1\) 上最大值为 3，最小值为 1。</p></details>
+</section>
+
+<section class="kb" data-level="B" data-star="4">
+<h2>8　全书回收：三种变换与四条主线</h2>
+<p>把四条主线合起来看，数学三线性代数的工具其实只有三类变换：</p>
+<div class="table-scroll"><table><thead><tr><th>变换</th><th>形式</th><th>保持</th><th>典型用途</th></tr></thead><tbody>
+<tr><td>初等变换（等价）</td><td>\(PAQ\)</td><td>秩</td><td>解方程组、求逆、求秩、矩阵方程</td></tr>
+<tr><td>相似</td><td>\(P^{-1}AP\)</td><td>特征值、迹、行列式</td><td>对角化、高次幂、判断可对角化</td></tr>
+<tr><td>合同</td><td>\(C^{\mathrm T}AC\)</td><td>惯性指数、对称性、秩</td><td>二次型标准形与正定性</td></tr>
+</tbody></table></div>
+<p>做综合题时先判断题目要保的是什么：保"解的结构"用秩；保"操作本身"用相似；保"平方量的符号结构"用合同。判断对了，后面就只是计算。</p>
+<p><a href="review.html">进入真题与自测 →</a>　·　<a href="labs.html">打开交互实验室 →</a>　·　<a href="index.html">回到全局导读</a></p>
+</section>
+
+<section class="proof-ladder"><h2>证明阶梯：从二次型到正定性</h2><div class="proof-card"><h3>基础：为什么二次型只看对称部分</h3><p>把 \(A\) 分解成对称部分和反对称部分：</p><div class="display-math">\[A=\frac{A+A^T}{2}+\frac{A-A^T}{2}.\]</div><p>设 \(K^T=-K\)，则 \(x^TKx\) 既等于它的转置，又等于它的相反数，只能是 0。于是：</p><div class="display-math">\[x^TAx=x^T\frac{A+A^T}{2}x.\]</div></div><div class="proof-card"><h3>进阶：正定为何等价于全部特征值为正</h3><p>实对称矩阵可以正交对角化 \(A=Q\Lambda Q^T\)。令 \(x=Qy\)，则：</p><div class="display-math">\[x^TAx=y^T\Lambda y=\sum_i\lambda_i y_i^2.\]</div><p>若所有 \(\lambda_i&gt;0\)，非零 \(y\) 必使上式为正。若某个 \(\lambda_j\le0\)，取 \(y=e_j\) 立刻得到非正值——矩阵不正定。</p></div><div class="proof-card"><h3>分层例题</h3><p><b>基础：</b>用顺序主子式判断 2×2 对称矩阵 正定。<br><b>进阶：</b>含参数时先写 \(Delta_1&gt;0,Delta_2&gt;0\)，再求参数区间。<br><b>综合：</b>若题目给出正交标准形，直接从特征值读取正定性、惯性指数和最小特征值。</p></div></section><section class="proof-ladder"><h2>含参三元二次型的配方法工作例题</h2><div class="proof-card"><h3>例题：先配平方，再处理无平方项</h3><p>考虑</p><div class="display-math">\[f=x_1^2+2x_1x_2+2x_1x_3+2x_2^2+4x_2x_3+2x_3^2.\]</div><p>先处理含 \(x_1\) 的部分：</p><div class="display-math">\[f=(x_1+x_2+x_3)^2+x_2^2+2x_2x_3+x_3^2.\]</div><p>剩余部分继续配方：</p><div class="display-math">\[x_2^2+2x_2x_3+x_3^2=(x_2+x_3)^2.\]</div><p>令 \(y_1=x_1+x_2+x_3\)，\(y_2=x_2+x_3\)，此时 \(f=y_1^2+y_2^2\)，第三个方向没有平方项。再令 \(y_3=x_3\)，把第三个自由方向也写出来，标准形是 \(y_1^2+y_2^2+0y_3^2\)。所以正惯性指数 2，负惯性指数 0，零惯性指数 1。</p></div><div class="proof-card"><h3>含参数时的识别顺序</h3><p>先看能不能对某个变量配方。剩余部分没有平方项时，先换元把交叉项变成平方，再读惯性指数。参数让某个平方系数变成零时，要单独分情形，不能再用除以该参数的配方。</p></div></section>

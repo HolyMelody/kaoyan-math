@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三 · 经济学应用专题手册（本质版）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --paper:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --red:#c1121f; --red-soft:#fdecec; --navy:#15324f; --navy-soft:#e8eff6;
+    --amber:#a8600a; --amber-soft:#fdf1e0; --green:#0f7355; --green-soft:#e5f4ee;
+    --purple:#6b3fa0; --purple-soft:#f0e9f8;
+    --line:#e2e6ea; --shadow:0 2px 12px rgba(20,40,70,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .katex{font-size:1.02em;position:relative}
+  .banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 45%,#6b3fa0 100%);
+    color:#fff;padding:36px 20px 32px;position:relative;overflow:hidden}
+  .banner .in{max-width:1000px;margin:auto;position:relative;z-index:1}
+  .banner h1{margin:0 0 6px;font-size:28px;letter-spacing:1px;font-weight:800}
+  .banner .sub{font-size:14.5px;opacity:.9}
+  .banner .metaline{margin-top:12px;font-size:13px;opacity:.88}
+  .banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{max-width:1000px;margin:auto;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+  .nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:7px;white-space:nowrap;font-weight:600}
+  .nav a:hover{background:var(--navy-soft)}
+  .nav .spacer{flex:1}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 70px}
+  h2{font-size:22px;margin:44px 0 4px;padding-bottom:9px;border-bottom:3px solid var(--purple);
+    color:var(--navy);font-weight:800;scroll-margin-top:60px}
+  h2 .no{color:var(--purple);margin-right:9px}
+  h2 .star{font-size:14px;color:var(--amber);margin-left:8px;letter-spacing:2px}
+  h3{font-size:16.5px;margin:26px 0 10px;color:var(--navy);padding-left:11px;
+    border-left:4px solid var(--amber);scroll-margin-top:60px}
+  h4{font-size:15px;margin:20px 0 8px;color:var(--navy)}
+  .lead{color:var(--sub);font-size:13.5px;margin:4px 0 14px}
+  .fml{background:#fbfaf7;border:1px dashed #d3ccbc;border-radius:9px;
+    padding:9px 14px;margin:10px 0;overflow-x:auto;text-align:center}
+  .fml .katex{font-size:1.06em}
+  .steps ol{margin:6px 0;padding-left:24px}
+  .steps li{margin:6px 0;font-size:14px}
+  .note{border-left:4px solid var(--navy);background:var(--navy-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .tip{border-left:4px solid var(--green);background:var(--green-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-weight:700;white-space:nowrap}
+  td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#f7f9fb}
+  .tblwrap{overflow-x:auto;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper);margin:12px 0}
+  td.ctr{text-align:center}
+  td.stars{color:var(--amber);letter-spacing:1px;white-space:nowrap}
+  td.sno{font-weight:800;color:var(--navy);white-space:nowrap}
+  td.kpn{font-weight:700;color:var(--navy)}
+  .kstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px;
+    padding:6px 10px;background:#f2f6fb;border:1px solid #dde6ef;border-radius:8px;font-size:12px}
+  .kstat .klabel{font-weight:800;color:var(--navy);letter-spacing:1px}
+  .kb{background:#fff;border:1px solid #d5dde5;border-radius:5px;padding:1px 7px;color:#3c4956;font-weight:600}
+  .kb-hot{background:var(--red-soft);border-color:#eec6c9;color:var(--red)}
+  .kb-press{background:var(--purple-soft);border-color:#dcc8ef;color:var(--purple)}
+  .kx{color:var(--sub)}
+  .qbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+  .qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .qt{background:#eef2f6;border:1px solid #d9e1e8;border-radius:5px;padding:1px 8px;font-size:12px;font-weight:700;color:#3c4956}
+  .qt-y{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .qt-press{background:var(--purple-soft);border-color:#dcc8ef;color:var(--purple)}
+  .qt-kp{background:var(--red-soft);border-color:#eec6c9;color:var(--red)}
+  .qt-x{background:var(--amber-soft);border-color:#ecd3ae;color:var(--amber)}
+  .qcross{border-left:4px solid var(--amber);background:var(--amber-soft);
+    padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0;font-size:13px}
+  .qstem{background:#fbfaf7;border:1px solid #e6e2d8;border-radius:9px;padding:10px 14px;font-size:14.5px}
+  .qstem .opt{margin-top:5px}
+  .qrow{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;margin-top:9px;font-size:13.8px}
+  .qk{font-weight:800;color:var(--navy);white-space:nowrap}
+  .qk-sol{color:var(--green)}
+  .qv{color:#33404f}
+  .qans{margin-top:9px;background:var(--green-soft);border:1px solid #cfe6dc;border-radius:8px;padding:7px 12px;font-size:13.8px}
+  .qrow-pit .qv{color:#8a3324}
+  .lmap{border-left:4px solid var(--purple);background:var(--purple-soft);padding:8px 13px;border-radius:0 8px 8px 0;margin:4px 0 10px;font-size:13px;color:#4a2d70}
+  .flowmap{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;margin:14px 0}
+  .fl-title{font-weight:800;color:var(--navy);font-size:14px;margin:4px 0 10px}
+  .fl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fl-node{background:var(--navy-soft);border:1px solid #c7d6e5;border-radius:9px;padding:6px 12px;font-size:12.8px;font-weight:700;color:var(--navy);text-align:center;line-height:1.5}
+  .fl-node i{font-weight:400;color:var(--sub);font-style:normal;font-size:11.5px}
+  .fl-arrow{color:var(--purple);font-weight:800;font-size:16px}
+  .fl-tag{margin-top:8px;font-size:12.5px;color:var(--sub)}
+  .fl-tag a{color:var(--purple);text-decoration:none;font-weight:700;margin-right:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){
+    body{font-size:14.5px}
+    .banner h1{font-size:23px}
+    .grid2{grid-template-columns:1fr}
+    .nav .in{padding:8px 12px}
+    .qrow{grid-template-columns:1fr;gap:2px}
+    .wrap{padding:0 12px 60px}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner"><div class="in">
+  <h1>数学三 · 经济学应用专题手册（本质版）</h1>
+  <div class="sub">数三特有考点 —— 经济题不是新知识：把文字翻译成函数，再用求导和积分</div>
+  <div class="metaline">
+    <span>40 年 32 题 · 几乎每年一道</span><span>导数经济主考 18 次</span>
+    <span>2023、2026 连续考积分经济应用</span><span>每题：本质 + 精解 + 答案 + 易错</span>
+  </div>
+</div></div>
+
+<div class="nav"><div class="in">
+  <a href="#top">首页</a><a href="#s1">主线</a><a href="#s2">公式大全</a><a href="#s3">规律考点</a>
+  <a href="#s4">翻译词典</a><a href="#s5">弹性</a><a href="#s6">最值定价</a><a href="#s7">积分增长</a>
+  <a href="#s8">全部真题</a><a href="#s9">结论</a><a href="#s10">考前</a>
+  <span class="spacer"></span>
+  <a href="数学三求极限与连续性专题手册.html">求极限专题</a>
+</div></div>
+
+<div class="wrap" id="top">
+
+
+<h2 id="s1"><span class="no">一</span>全章只有一条主线</h2>
+<p class="lead">经济应用题看起来题干很长、名词很多，但剥掉外壳只剩一句话：<b>给你函数关系（或让你先建出来），然后考你会不会求导、会不会积分</b>。数学上没有任何超出考纲的新东西。</p>
+
+<div class="flowmap">
+<div class="fl-title">① 经济题的三层结构</div>
+<div class="fl-row"><span class="fl-node">翻译<br><i>文字 → 函数</i></span><span class="fl-arrow">→</span><span class="fl-node">工具<br><i>求导 / 积分</i></span><span class="fl-arrow">→</span><span class="fl-node">解释<br><i>最值 / 弹性 / 现值</i></span></div>
+<div class="fl-title" style="margin-top:14px">② 四个经济量的对应</div>
+<div class="fl-row"><span class="fl-node">成本 C(Q)<br><i>固定 + 可变</i></span><span class="fl-node">收益 R=pQ<br><i>价格 × 销量</i></span><span class="fl-node">利润 L=R−C<br><i>最大时 MR=MC</i></span><span class="fl-node">需求 Q(p)<br><i>通常单调减</i></span></div>
+<div class="fl-title" style="margin-top:14px">③ 五个高频场景（32 题全在这里）</div>
+<div class="fl-row"><span class="fl-node">弹性反求<br><i>解微分方程</i></span><span class="fl-node">利润定价<br><i>驻点 + 二阶</i></span><span class="fl-node">平均成本<br><i>C̄=C/Q</i></span><span class="fl-node">多市场多要素<br><i>拉格朗日</i></span><span class="fl-node">积分与增长<br><i>复利 / 现值</i></span></div>
+</div>
+
+<div class="note"><b>先立住这个信念：</b>遇到经济题不要慌。先问三句话——<b>谁是自变量（Q 还是 p）？要求的是什么量（边际/平均/弹性/最值）？能不能写成 $L=R-C$ 或 $R=pQ$？</b> 三问之后，题就变回普通的高数题了。</div>
+
+
+<h2 id="s2"><span class="no">二</span>公式大全：全部公式一次列全 <span class="star">★★★★★</span></h2>
+<p class="lead">按你的要求，公式按"<b>考纲 + 真题用过 + 常见补充</b>"三层列全，并标明哪些真题考过。每条附一句最简推理——经济公式几乎都能从 $R=pQ$、$L=R-C$ 和"边际=导数、弹性=百分比之比"三句话推导，不必死记。</p>
+
+<h3>2.1 四个基本函数（一切的地基）</h3>
+<div class="tblwrap"><table>
+<tr><th>公式</th><th>最简推理</th><th>真题</th></tr>
+<tr><td>总成本 $C(Q)=C_0+C_v(Q)$</td><td>固定成本 $C_0=C(0)$ 与产量无关；可变成本随 $Q$ 变</td><td>1993、2012、2013</td></tr>
+<tr><td>平均成本 $\bar C(Q)=\dfrac{C(Q)}{Q}$</td><td>总量摊到每件上</td><td>2017、2018</td></tr>
+<tr><td>收益 $R(Q)=p(Q)\cdot Q$</td><td>单价 × 销量；$p$ 常是 $Q$ 的函数，不是常数</td><td>1989、1996、2014</td></tr>
+<tr><td>利润 $L(Q)=R(Q)-C(Q)$</td><td>收入减成本；这是绝大多数最值题的起点</td><td>1991、1993、2000、2020、2024</td></tr>
+<tr><td>需求函数 $Q=Q(p)$；反函数 $p=p(Q)$</td><td>同一关系的两种写法；求导时看清对谁求</td><td>2004、2016、2020</td></tr>
+<tr><td>生产函数 $Q=A L^{\alpha}K^{\beta}$</td><td>劳动 $L$、资本 $K$ 的产出；$\alpha+\beta=1$ 时规模报酬不变</td><td>1999、2001、2022</td></tr>
+</table></div>
+
+<h3>2.2 边际与平均（全是导数）</h3>
+<div class="tblwrap"><table>
+<tr><th>公式</th><th>最简推理</th><th>真题</th></tr>
+<tr><td>边际成本 $MC=C'(Q)$</td><td>"边际"=多生产一件带来的变化 = 导数</td><td>2012、2013、2017</td></tr>
+<tr><td>边际收益 $MR=\dfrac{dR}{dQ}$</td><td>同上；注意是对 $Q$ 求导，不是对 $p$</td><td>1989、2014、2015、2016</td></tr>
+<tr><td>边际利润 $L'(Q)=MR-MC$</td><td>$L=R-C$ 两边求导</td><td>2013</td></tr>
+<tr><td>平均成本最低 $\iff C'(Q_0)=\bar C(Q_0)$</td><td>$\bar C'=\dfrac{Q C'-C}{Q^2}=0\Rightarrow C'=\dfrac CQ=\bar C$</td><td>2018</td></tr>
+<tr><td>由平均成本求边际：$C=Q\bar C$，$C'=\bar C+Q\bar C'$</td><td>乘积求导；别把 $\bar C$ 直接当 $C'$</td><td>2017</td></tr>
+<tr><td>利润最大：$MR=MC$ 且 $R''\lt C''$</td><td>$L'=0$ 且 $L''\lt0$；唯一驻点时可由实际意义代替二阶验证</td><td>2015、2020、2024</td></tr>
+<tr><td>收益对价格的边际 $\dfrac{dR}{dp}=Q+p\dfrac{dQ}{dp}$</td><td>$R=pQ$ 对 $p$ 求导，乘积法则</td><td>1995</td></tr>
+</table></div>
+
+<h3>2.3 弹性（数三的重中之重）</h3>
+<div class="tblwrap"><table>
+<tr><th>公式</th><th>最简推理</th><th>真题</th></tr>
+<tr><td>需求弹性 $\eta=-\dfrac{p}{Q}\cdot\dfrac{dQ}{dp}$（取正）；或 $\varepsilon=\dfrac{p}{Q}Q'(p)$（带负号）</td><td>价格变动 1% 引起需求量变动的百分数；符号看题干约定</td><td>1987、1992、1995、2004、2009、2016、2019</td></tr>
+<tr><td>由弹性反求需求：$\dfrac{dQ}{Q}=-\eta\,\dfrac{dp}{p}$</td><td>把定义改写为可分离变量的微分方程，积分后用最大需求量定常数</td><td>1987、2016</td></tr>
+<tr><td>$MR=p\left(1-\dfrac1\eta\right)$</td><td>$MR=\dfrac{d(pQ)}{dQ}=p+Q\dfrac{dp}{dQ}$，再用 $\eta=-\frac pQ\frac{dQ}{dp}$ 代入</td><td>2004、2015</td></tr>
+<tr><td>定价模型 $p=\dfrac{MC}{1-1/\eta}$</td><td>利润最大 $MR=MC$，代入上式解出 $p$</td><td>2015</td></tr>
+<tr><td>$|\eta|\gt1$（富有弹性）时降价增收</td><td>$\dfrac{dR}{dp}=Q(1-E_d)\lt0$，故 $dp\lt0\Rightarrow dR\gt0$</td><td>1992、2004、2007、2009</td></tr>
+<tr><td>收益弹性 $\dfrac{p}{R}\cdot\dfrac{dR}{dp}$；交叉弹性 $\dfrac{P_B}{Q_A}\cdot\dfrac{\partial Q_A}{\partial P_B}$</td><td>同一个"百分比之比"的定义，把 $Q$ 换成 $R$ 或换元</td><td>2010、2019</td></tr>
+</table></div>
+
+<h3>2.4 积分与增长（2023、2026 新趋势）</h3>
+<div class="tblwrap"><table>
+<tr><th>公式</th><th>最简推理</th><th>真题</th></tr>
+<tr><td>由边际求总量：$C(Q)=\int_0^Q MC(t)\,dt+C(0)$</td><td>积分是求导的逆运算；常数由固定成本定</td><td>2012（二元版）</td></tr>
+<tr><td>连续复利：$t$ 年后 $A(t)=A_0e^{rt}$；现值 $=R(t)e^{-rt}$</td><td>增长率 $\propto$ 现有量 $\Rightarrow A'=rA$</td><td>1998</td></tr>
+<tr><td>年复利：第 $n$ 年提款现值 $=\dfrac{a_n}{(1+r)^n}$</td><td>逐年折现再相加，常化为等比级数求和</td><td>2008</td></tr>
+<tr><td>平均量 $\bar f=\dfrac1{b-a}\int_a^b f(x)\,dx$</td><td>积分的平均值定义；<b>按数量加权，不按时间加权</b></td><td>2023、2026</td></tr>
+<tr><td>平均购入价 $=\dfrac{\int_0^T p(t)q'(t)\,dt}{q(T)-q(0)}$</td><td>花费 $\int p\,dq$ 除以购得份额；分母是 $q$ 的增量不是 $T$</td><td>2026</td></tr>
+<tr><td>消费者剩余 $=\int_0^{Q_0}p(Q)\,dQ-p_0Q_0$（补充）</td><td>愿意支付的总额减去实际支付</td><td>未考，了解</td></tr>
+<tr><td>永续年金现值 $=\sum\limits_{n=1}^{\infty}\dfrac{a_n}{(1+r)^n}$（补充）</td><td>无限期折现求和；收敛靠等比级数</td><td>2008 同型</td></tr>
+</table></div>
+
+<h3>2.5 多元与约束（拉格朗日）</h3>
+<div class="tblwrap"><table>
+<tr><th>公式</th><th>最简推理</th><th>真题</th></tr>
+<tr><td>无条件极值：$f_x=f_y=0$，$AC-B^2\gt0$ 且 $A\gt0$ 极小</td><td>二元极值判别法；实际问题的唯一驻点往往就是最值点</td><td>1990、1991</td></tr>
+<tr><td>条件极值：$F=f+\lambda g$，$F_x=F_y=F_\lambda=0$</td><td>约束 $g=0$ 上找驻点；$\lambda$ 是新增未知量</td><td>1999、2000、2012</td></tr>
+<tr><td>两市场差别定价：$MR_1=MR_2=MC$</td><td>总量固定时，边际收益相等才最优；否则可转移销量增收</td><td>1991、2000</td></tr>
+<tr><td>$Q=A L^\alpha K^\beta$ 下成本最小：$\dfrac{p_L}{p_K}=\dfrac{MP_L}{MP_K}=\dfrac{\alpha K}{\beta L}$</td><td>由拉格朗日一阶条件两式相除得到</td><td>1999</td></tr>
+</table></div>
+
+<div class="tip"><b>公式记忆的最小集合：</b>真要只背几个，背 $R=pQ$、$L=R-C$、$\eta=-\frac pQ Q'$、$MC=C'$、$\bar C=C/Q$ 五条，其余全部现场推。这张表的作用是<b>查漏</b>，不是让你背。</div>
+
+
+<h2 id="s3"><span class="no">三</span>规律考点：40 年只考这五类 <span class="star">★★★★★</span></h2>
+<p class="lead">32 道题按套路分成五类，每类有固定的识别信号和动作。做题时先归类，再套流程，不要从零想。</p>
+
+<h3>3.1 考情频次</h3>
+<div class="tblwrap"><table>
+<tr><th>考点</th><th>40 年频次</th><th>近 11 年</th><th>难度</th><th>说明</th></tr>
+<tr><td>导数在经济分析中的应用</td><td>主考 18 次，涉及 29 年</td><td>7 题</td><td>48.1</td><td>绝对核心：边际、弹性、最值</td></tr>
+<tr><td>定积分的经济应用</td><td>主考 1 次，涉及 2 年</td><td>2 题</td><td>43.5</td><td><b>2023、2026 连续出现，新趋势</b></td></tr>
+<tr><td>微分方程的经济应用</td><td>主考 1 次，涉及 2 年</td><td>1 题</td><td>61.0</td><td>1988、2016；难度最高，弹性反求即其一</td></tr>
+</table></div>
+
+<h3>3.2 五类套路与识别信号</h3>
+<div class="tblwrap"><table>
+<tr><th>类型</th><th>识别信号</th><th>固定动作</th><th>真题</th></tr>
+<tr><td>① 弹性与反求</td><td>给出 $\eta$ 或弹性值；要求需求函数、收益变化</td><td>写出 $\eta=-\frac pQ Q'$ → 分离变量积分 → 用最大需求量定常数</td><td>1987、1992、1995、2001、2004、2007、2009、2010、2015、2016、2019</td></tr>
+<tr><td>② 利润定价</td><td>"利润最大""定价""产量多少"</td><td>$L=R-C$ → $L'=0$ → 二阶/唯一驻点 → 回代求 $p$</td><td>1989、1991、1993、1996、1997、2013、2014、2020、2024</td></tr>
+<tr><td>③ 平均成本</td><td>平均成本最小、由平均成本求边际</td><td>$\bar C=C/Q$；最小处 $C'=\bar C$；求边际先还原 $C=Q\bar C$</td><td>2017、2018</td></tr>
+<tr><td>④ 多市场 / 多要素</td><td>两个市场、两种要素、两种产品</td><td>设多元利润/成本函数 → 偏导为零或拉格朗日乘数</td><td>1990、1991、1999、2000、2012、2022</td></tr>
+<tr><td>⑤ 积分与增长</td><td>平均资产、复利、现值、持续购入</td><td>写积分式 → 变限求导化 ODE，或折现后级数求和</td><td>1998、2008、2023、2026</td></tr>
+</table></div>
+
+<div class="note"><b>命题规律：</b>① 题型以填空为主（约半数），解答题必考"经济意义"的解释；② 早期爱考弹性反求，近十年转向"分段定价""平均量"；③ 2023、2026 连续考积分经济应用，这个空档二十多年，现在是<b>明确的新考点</b>，不能按老经验跳过。</div>
+
+
+<h2 id="s4"><span class="no">四</span>翻译词典：把题干变成数学 <span class="star">★★★★</span></h2>
+<p class="lead">经济题唯一的难点是"读不懂"。这张词典把高频名词逐一翻译成数学动作，读题时对照即可。</p>
+<div class="tblwrap"><table>
+<tr><th>题干说法</th><th>数学翻译</th><th>注意</th></tr>
+<tr><td>边际成本 / 边际收益 / 边际利润</td><td>$C'(Q)$ / $R'(Q)$ / $L'(Q)$</td><td>对 $Q$ 求导；$Q$ 是产量或销量</td></tr>
+<tr><td>平均成本</td><td>$\bar C=C/Q$</td><td>不是 $C'$</td></tr>
+<tr><td>需求弹性（对价格）</td><td>$\eta=-\frac pQ\frac{dQ}{dp}$</td><td>题干给正还是带负号，先看约定</td></tr>
+<tr><td>收益 / 销售额 / 销售收入</td><td>$R=pQ$</td><td> synonyms；$p$ 常随 $Q$ 变化</td></tr>
+<tr><td>利润最大</td><td>$L'=0$，$MR=MC$</td><td>唯一驻点可由实际意义保证最值</td></tr>
+<tr><td>平均成本最小</td><td>$C'=\bar C$</td><td>$\bar C'=0$ 推出来的，不用单独背</td></tr>
+<tr><td>最大需求量 / 最大产量</td><td>价格 $p=0$ 时的需求量</td><td>用来定积分常数</td></tr>
+<tr><td>固定成本</td><td>$C(0)$</td><td>积分常数</td></tr>
+<tr><td>产销平衡</td><td>产量 = 销量 = $Q$</td><td>题目常用一句话带过</td></tr>
+<tr><td>连续复利 / 年复利</td><td>$e^{rt}$ / $(1+r)^n$</td><td>现值要乘折现因子 $e^{-rt}$ 或 $(1+r)^{-n}$</td></tr>
+<tr><td>平均资产 / 平均价格</td><td>$\frac1T\int_0^T f\,dt$ / $\frac1{\Delta q}\int p\,dq$</td><td>分母是"平均的对象"，不是想当然的 $T$</td></tr>
+<tr><td>经济意义</td><td>"在此基础上多生产/销售 1 单位，某量约变化多少"</td><td>带上单位和"约"字</td></tr>
+</table></div>
+<div class="tip">题干里出现"经济增长率""弹性""边际"时，本质是<b>相对变化率</b>，一律写成 $\dfrac{x'}{x}$ 或 $\dfrac{p}{x}x'$，再移项变成可分离变量的微分方程。</div>
+
+
+<h2 id="s5"><span class="no">五</span>弹性专题：11 道题的一条线 <span class="star">★★★★</span></h2>
+<p class="lead">弹性是经济题里最像"新知识点"的东西，但拆开只是"百分比之比"。这一章把 11 道弹性题一次讲透。</p>
+
+<h3>5.1 三步流程</h3>
+<div class="steps"><ol>
+<li><b>定符号</b>：题目给 $\eta\gt0$ 还是带负号的 $\varepsilon$？取正的用 $\eta=-\frac pQ Q'$，带符号的用 $\varepsilon=\frac pQ Q'$。为了避免错，先算出 $\frac pQ Q'$ 的符号（需求函数单调减 ⇒ 为负），再按题干调整。</li>
+<li><b>反求需求</b>：由 $\eta=-\frac pQ\frac{dQ}{dp}$ 移项得 $\frac{dQ}{Q}=-\eta\,dp/p$，积分得 $\ln Q=-\int\eta\,\frac{dp}{p}+C$，最后用"最大需求量"（$p=0$ 时）定常数。这就是一道可分离变量微分方程（1987、2016）。</li>
+<li><b>算收益变化</b>：$R=pQ$，对 $p$ 求导得 $\frac{dR}{dp}=Q(1-E_d)$；$E_d\gt1$ 时 $\frac{dR}{dp}\lt0$，降价增收。定价模型 $p=\frac{MC}{1-1/\eta}$ 由 $MR=MC$ 推出（2015）。</li>
+</ol></div>
+
+<h3>5.2 最高频的坑</h3>
+<div class="tblwrap"><table>
+<tr><th>坑</th><th>正确做法</th></tr>
+<tr><td>弹性符号搞反</td><td>先算 $Q'(p)$ 的符号；需求函数 $Q'\lt0$，取正弹性要加负号</td></tr>
+<tr><td>把弹性当常数乱代</td><td>$\eta$ 常是 $p$ 的函数，反求需求必须积分（1987 的 $\eta=-3p^3$）</td></tr>
+<tr><td>$Q$ 与 $p$ 的自变量混淆</td><td>$MR$ 是对 $Q$ 求导；$\frac{dR}{dp}$ 是对 $p$ 求导，两者差一个因子</td></tr>
+<tr><td>多商品弹性只看自身价格</td><td>2019 要先固定另一商品价格，再对自身价格求偏导</td></tr>
+</table></div>
+
+
+<h2 id="s6"><span class="no">六</span>最值与定价：利润、成本、分段价格 <span class="star">★★★★</span></h2>
+<p class="lead">这类题的流程完全固定：$L=R-C$（或先由边际积分求 $C$）→ 求导找驻点 → 判断最值 → 回代求价格或产量。分段价格要分段求再比较。</p>
+<div class="tblwrap"><table>
+<tr><th>场景</th><th>做法</th><th>真题</th></tr>
+<tr><td>一般利润最大</td><td>$L=R-C$，$L'=0$，唯一驻点 + 实际意义；或 $L''\lt0$</td><td>1989、1993、1996、2020、2024</td></tr>
+<tr><td>由边际成本还原总成本</td><td>$C=\int MC\,dQ+C(0)$，固定成本定常数；二元时先对 $x$ 积分得含 $y$ 的"常数"再定</td><td>2012、2013</td></tr>
+<tr><td>平均成本最小</td><td>$C=Q\bar C$，$C'=\bar C+Q\bar C'$；最小处 $C'=\bar C$</td><td>2017、2018</td></tr>
+<tr><td>征税 / 多产品分配</td><td>把税或另一产品写进利润函数再求偏导</td><td>1990、1997</td></tr>
+<tr><td>分段价格</td><td>分 $Q\le Q_0$、$Q\gt Q_0$ 两段各写 $L$，分别求最值，最后比较；分段点要检查</td><td>2024</td></tr>
+<tr><td>两市场 / 两要素</td><td>多元函数求偏导，或拉格朗日乘数；差别定价时 $MR_1=MR_2=MC$</td><td>1990、1991、1999、2000、2022</td></tr>
+</table></div>
+<div class="tip"><b>"经济意义"怎么答：</b>套句式——"当产量（价格）为 $x_0$ 时，产量每增加 1 个单位，总成本（利润、收益）约增加 $f'(x_0)$ 个单位"。必须带上当前状态和单位。</div>
+
+
+<h2 id="s7"><span class="no">七</span>积分与增长：由边际求总量、复利与平均 <span class="star">★★★★</span></h2>
+<p class="lead">2023、2026 连续两年考积分经济应用，此前二十多年几乎空白，属于明确的新增命题点。核心动作只有两个：<b>写积分式</b>、<b>变限积分求导化微分方程</b>。</p>
+<div class="tblwrap"><table>
+<tr><th>模型</th><th>建立方式</th><th>真题</th></tr>
+<tr><td>由边际求总量</td><td>边际是导数，总量是积分：$\int MC\,dQ+C_0$</td><td>2012</td></tr>
+<tr><td>连续复利与现值</td><td>$A'=rA\Rightarrow A=A_0e^{rt}$；未来收入折现 $R(t)e^{-rt}$，求现值最大</td><td>1998</td></tr>
+<tr><td>年复利与永续提款</td><td>第 $n$ 年提款现值 $\frac{a_n}{(1+r)^n}$，求和 $\sum nx^n=\frac{x}{(1-x)^2}$</td><td>2008</td></tr>
+<tr><td>平均资产 → 微分方程</td><td>$\frac1t\int_0^t f(s)ds=\frac{f(t)}t-t$ → 乘 $t$ → 两边求导 → $f'-f=2t$，解一阶线性方程</td><td>2023</td></tr>
+<tr><td>平均购入价格</td><td>总支出 $\int_0^T p(t)q'(t)dt$，总份额 $q(T)-q(0)$，相除</td><td>2026</td></tr>
+<tr><td>价格随供需调整</td><td>$\frac{dp}{dt}=k[D(p)-S(p)]$，分离变量求 $p(t)$，再取 $t\to\infty$ 的极限得均衡价格</td><td>1988</td></tr>
+</table></div>
+<div class="tip"><b>变限积分求导是这一章的钥匙：</b>看到"从 0 到 $t$ 的平均"，先写成 $\frac1t\int_0^t f$，两边乘 $t$ 再求导，积分方程立刻变成微分方程。</div>
+
+
+<h2 id="s8"><span class="no">八</span>全部真题精讲（32 题）</h2>
+<p class="lead">按五类套路分组。每题有一句话本质、完整精解、答案和易错点。</p>
+
+<h3>真题精讲 · 弹性与反求（11 题）</h3>
+<div class="qbox" id="q1987-18">
+<div class="qmeta"><span class="qt qt-y">1987 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">已知某商品的需求量 $x$ 对价格 $p$ 的弹性 $\eta = -3p^3$，而市场对该商品的最大需求量为 $1$（万件），求需求函数．</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">由弹性反求需求：$\frac{dx}{x}=-3p^2dp$，积分后用 $p=0$ 时 $x=1$ 定常数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由弹性的定义，$\eta = \dfrac{p}{x} \dfrac{dx}{dp} = -3p^3$，即 $\dfrac{dx}{x} = -3p^2\,dp$。两边积分得 $\ln x = -p^3 + C_0$，即 $x = c\,e^{-p^3}$（$c$ 为待定常数）。由题意，$p = 0$ 时需求量取最大值 $x = 1$，代入得 $c = 1$，故需求函数为 $x = e^{-p^3}$。</span></div>
+<div class="qans"><b>答案</b>　需求函数为 $x = e^{-p^3}$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">弹性是 $p$ 的函数时不能当常数代，必须积分。</span></div>
+</div>
+
+<div class="qbox" id="q1992-1">
+<div class="qmeta"><span class="qt qt-y">1992 · 填1</span><span class="qt">填空题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">设商品的需求函数为 $Q=100-5p$，其中 $Q$、$p$ 分别表示需求量和价格，如果商品需求弹性的绝对值大于 $1$，则商品价格的取值范围是______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">弹性绝对值 $\frac{5p}{100-5p}>1$，解得 $p>10$；再由 $Q\ge0$ 得 $p\le20$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $Q(p)=100-5p\geq 0$ 得价格 $p\leq 20$；又由 $Q=100-5p$ 得 $Q'(p)=-5$，按照经济学需求弹性的定义，有 $\varepsilon=p\cdot\frac{Q'(p)}{Q(p)}=-\frac{5p}{100-5p}$。令 $|\varepsilon|=\left|\frac{5p}{100-5p}\right|=\frac{5p}{100-5p}\gt 1$，解得 $p\gt 10$。所以商品价格的取值范围是 $(10,20]$。</span></div>
+<div class="qans"><b>答案</b>　$(10,20]$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">别忘需求量非负给出的上界 $20$。</span></div>
+</div>
+
+<div class="qbox" id="q1995-15">
+<div class="qmeta"><span class="qt qt-y">1995 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">设某产品的需求函数为 $Q=Q(P)$，收益函数为 $R=PQ$，其中 $P$ 为产品价格，$Q$ 为需求量（产品的产量），$Q(P)$ 是单调减函数。如果当价格为 $P_{0}$，对应产量为 $Q_{0}$ 时，边际收益 $\left.\dfrac{dR}{dQ}\right|_{Q=Q_{0}}=a\gt0$，收益对价格的边际效应 $\left.\dfrac{dR}{dP}\right|_{P=P_{0}}=c\lt0$，需求对价格的弹性为 $E_{p}=b\gt1$，求 $P_{0}$ 和 $Q_{0}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$R=PQ$ 分别对 $P$、$Q$ 求导，再用 $\frac{dP}{dQ}=1/\frac{dQ}{dP}$ 和弹性联立。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">本题的关键在于 $P$ 和 $Q$ 之间存在函数关系，因此 $R=PQ$ 既可看作 $P$ 的函数，也可看作 $Q$ 的函数，由此分别求出 $\dfrac{dR}{dP}$ 及 $\dfrac{dR}{dQ}$，并将它们与弹性 $E_{p}=\dfrac{P}{Q}\dfrac{dQ}{dP}$ 联系起来。由 $Q=Q(P)$ 是单调减函数知 $\dfrac{dQ}{dP}\lt0$，从而需求对价格的弹性 $E_{p}=\dfrac{P}{Q}\dfrac{dQ}{dP}\lt0$，这表明题设 $E_{p}=b\gt1$ 应理解为 $\left|E_{p}\right|=-E_{p}=b\gt1$。又由 $Q=Q(P)$ 单调递减知存在反函数 $P=P(Q)$，且 $\dfrac{dP}{dQ}=\dfrac{1}{\frac{dQ}{dP}}$。由收益 $R=PQ$ 对 $Q$ 求导，有 $\dfrac{dR}{dQ}=P+Q\dfrac{dP}{dQ}=P+\dfrac{P}{\frac{P}{Q}\dfrac{dQ}{dP}}=P\left(1+\dfrac{1}{E_{p}}\right)$，从而 $\left.\dfrac{dR}{dQ}\right|_{Q=Q_{0}}=P_{0}\left(1-\dfrac{1}{b}\right)=a$，得 $P_{0}=\dfrac{ab}{b-1}$。由收益 $R=PQ$ 对 $P$ 求导，有 $\dfrac{dR}{dP}=Q+P\dfrac{dQ}{dP}=Q\left(1+\dfrac{P}{Q}\dfrac{dQ}{dP}\right)=Q\left(1+E_{p}\right)$，从而 $\left.\dfrac{dR}{dP}\right|_{P=P_{0}}=Q_{0}(1-b)=c$，于是 $Q_{0}=\dfrac{c}{1-b}$。</span></div>
+<div class="qans"><b>答案</b>　$P_{0}=\dfrac{ab}{b-1}$，$Q_{0}=\dfrac{c}{1-b}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">收益有两种自变量写法，不要混用导数。</span></div>
+</div>
+
+<div class="qbox" id="q2001-1">
+<div class="qmeta"><span class="qt qt-y">2001 · 填1</span><span class="qt">填空题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">设生产函数为 $Q=AL^{\alpha}K^{\beta}$，其中 $Q$ 是产出量，$L$ 是劳动投入量，$K$ 是资本投入量，而 $A,\alpha,\beta$ 均为大于零的参数，则当 $Q=1$ 时 $K$ 关于 $L$ 的弹性为______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">由 $Q=1$ 解出 $K$ 关于 $L$ 的幂函数，弹性 $=\frac{L}{K}K'=-\alpha/\beta$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $Q=1$ 得 $AL^{\alpha}K^{\beta}=1$，故 $K=A^{-\frac{1}{\beta}}L^{-\frac{\alpha}{\beta}}$。按弹性定义，$K$ 关于 $L$ 的弹性为 $\dfrac{EK}{EL}=\dfrac{L}{K}K'=\dfrac{L}{A^{-\frac{1}{\beta}}L^{-\frac{\alpha}{\beta}}}\cdot\dfrac{d}{dL}\left(A^{-\frac{1}{\beta}}L^{-\frac{\alpha}{\beta}}\right)=L\cdot\left(-\dfrac{\alpha}{\beta}\right)A^{-\frac{1}{\beta}}L^{-\frac{\alpha}{\beta}-1}\Big/\left(A^{-\frac{1}{\beta}}L^{-\frac{\alpha}{\beta}}\right)=-\dfrac{\alpha}{\beta}$。</span></div>
+<div class="qans"><b>答案</b>　$-\dfrac{\alpha}{\beta}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">别把产出弹性与要素间的弹性混为一谈。</span></div>
+</div>
+
+<div class="qbox" id="q2004-18">
+<div class="qmeta"><span class="qt qt-y">2004 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">设某商品的需求函数为 $Q=100-5P$，其中价格 $P\in(0,20)$，$Q$ 为需求量。（Ⅰ）求需求量对价格的弹性 $E_{d}\ (E_{d}\gt 0)$；（Ⅱ）推导 $\dfrac{dR}{dP}=Q(1-E_{d})$（其中 $R$ 为收益），并用弹性 $E_{d}$ 说明价格在何范围内变化时，降低价格反而使收益增加。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">弹性 $E_d=\frac{P}{20-P}$；由 $\frac{dR}{dP}=Q(1-E_d)<0$ 知 $E_d>1$（$10<P<20$）时降价增收。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）$E_{d}=\left|\dfrac{P}{Q}\cdot\dfrac{dQ}{dP}\right|=\left|\dfrac{P}{100-5P}\cdot(-5)\right|=\dfrac{P}{20-P}$。（Ⅱ）收益 $R=PQ$，故 $\dfrac{dR}{dP}=Q+P\dfrac{dQ}{dP}=Q\left(1+\dfrac{P}{Q}\dfrac{dQ}{dP}\right)=Q(1-E_{d})$。令 $E_{d}=\dfrac{P}{20-P}=1$ 得 $P=10$；当 $10\lt P\lt20$ 时 $E_{d}\gt1$，于是 $\dfrac{dR}{dP}\lt0$，此时降价（$dP\lt0$）使 $dR\gt0$，收益增加。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$E_{d}=\dfrac{P}{20-P}$；（Ⅱ）$10\lt P\lt20$ 时降低价格使收益增加。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">降价增收对应 $\frac{dR}{dP}<0$，别把不等号方向弄反。</span></div>
+</div>
+
+<div class="qbox" id="q2007-5">
+<div class="qmeta"><span class="qt qt-y">2007 · 选5</span><span class="qt">选择题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">设某商品的需求函数为 $Q=160-2p$，其中 $Q,p$ 分别表示需求量和价格，如果该商品需求弹性的绝对值等于 $1$，则商品的价格是（ ）<div class="opt">A. 10　B. 20　C. 30　D. 40</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\left|\frac{-2p}{160-2p}\right|=1\Rightarrow p=40$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">需求价格弹性 $\left|\frac{Q'(p)}{Q(p)}\cdot p\right|=\left|\frac{-2}{160-2p}\cdot p\right|=\left|\frac{p}{80-p}\right|=1$。若 $\frac{p}{p-80}=1$ 得 $p=p-80$，无意义；若 $\frac{p}{80-p}=1$ 得 $p=40$。故选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">弹性的绝对值要分段去绝对值，舍去无意义解。</span></div>
+</div>
+
+<div class="qbox" id="q2009-12">
+<div class="qmeta"><span class="qt qt-y">2009 · 填12</span><span class="qt">填空题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">设某产品的需求函数为 $Q=Q(p)$，其对价格 $p$ 的弹性 $\varepsilon_p=0.2$，则当需求量为 10 000 件时，价格增加 1 元会使产品收益增加________元。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\frac{dR}{dp}=Q+pQ'$，由弹性 $\varepsilon=-0.2$ 得 $pQ'=-0.2Q$，故 $\frac{dR}{dp}=0.8Q=8000$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">收益 $R=pQ$，故 $\dfrac{dR}{dp}=Q+p\dfrac{dQ}{dp}$。需求价格弹性（需求与价格反向变动）给出 $\varepsilon_p=\dfrac{p}{Q}\dfrac{dQ}{dp}=-0.2$，即 $p\dfrac{dQ}{dp}=-0.2Q$。于是 $\dfrac{dR}{dp}=-0.2Q+Q=0.8Q$。当 $Q=10000$ 时 $\dfrac{dR}{dp}=8000$（元/元），即价格增加 1 元收益约增加 8000 元。</span></div>
+<div class="qans"><b>答案</b>　8000</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">题干给弹性正值 0.2，代入时需求弹性应取 $-0.2$。</span></div>
+</div>
+
+<div class="qbox" id="q2010-11">
+<div class="qmeta"><span class="qt qt-y">2010 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">设某商品的收益函数为 $R(p)$，收益弹性为 $1+p^{3}$，其中 $p$ 为价格，且 $R(1)=1$，则 $R(p)=$ ______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">收益弹性给 $\frac{dR}{R}=(1+p^3)\frac{dp}{p}=(\frac1p+p^2)dp$，积分后用 $R(1)=1$ 定常数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由弹性的定义，得 $\frac{\mathrm{d}R}{\mathrm{d}p}\cdot\frac{p}{R}=1+p^{3}$，所以 $\frac{\mathrm{d}R}{R}=\left(\frac{1}{p}+p^{2}\right)\mathrm{d}p$，即 $\ln R=\ln p+\frac{1}{3}p^{3}+C$。又 $R(1)=1$，所以 $C=-\frac{1}{3}$，故 $\ln R=\ln p+\frac{1}{3}p^{3}-\frac{1}{3}$，因此 $R=p\cdot e^{\frac{1}{3}(p^{3}-1)}$。</span></div>
+<div class="qans"><b>答案</b>　$p\cdot e^{\frac{1}{3}(p^{3}-1)}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">收益弹性也是百分比之比，只是把 $Q$ 换成 $R$。</span></div>
+</div>
+
+<div class="qbox" id="q2015-17">
+<div class="qmeta"><span class="qt qt-y">2015 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">为了实现利润最大化，厂商需要对某商品确定其定价模型。设 $Q$ 为该商品的需求量，$p$ 为价格，$MC$ 为边际成本，$\eta$ 为需求弹性（$\eta\gt 0$）。（Ⅰ）证明定价模型为 $p=\frac{MC}{1-\frac{1}{\eta}}$；（Ⅱ）若该商品的成本函数为 $C(Q)=1600+Q^2$，需求函数为 $Q=40-p$，试由（Ⅰ）中的定价模型确定此商品的价格.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">由 $MR=p(1-1/\eta)$ 与 $MR=MC$ 得定价模型；代入 $MC=2Q$、$\eta=\frac{p}{40-p}$ 解出 $p=30$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）由收益 $R=pQ$，得边际收益 $MR=\frac{\mathrm{d}R}{\mathrm{d}Q}=p+Q\frac{\mathrm{d}p}{\mathrm{d}Q}$。由需求弹性定义 $\eta=-\frac{p}{Q}\cdot\frac{\mathrm{d}Q}{\mathrm{d}p}$ 得 $Q\frac{\mathrm{d}p}{\mathrm{d}Q}=-\frac{p}{\eta}$，于是 $MR=p\left(1-\frac{1}{\eta}\right)$。欲使利润最大，应有 $MR=MC$，即 $p\left(1-\frac{1}{\eta}\right)=MC$，所以定价模型为 $p=\frac{MC}{1-\frac{1}{\eta}}$。（Ⅱ）由题设知 $MC=\frac{\mathrm{d}C}{\mathrm{d}Q}=2Q$；由 $Q=40-p$ 得 $\eta=-\frac{p}{Q}\cdot\frac{\mathrm{d}Q}{\mathrm{d}p}=\frac{p}{40-p}$。由（Ⅰ）有 $p=\frac{2(40-p)}{1-\frac{40-p}{p}}$，解得 $p=30$，所以此商品的价格为 $p=30$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）证明见解析；（Ⅱ）此商品的价格为 $p=30$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">需求弹性取正，定价模型里的 $\eta>1$ 才有正价格。</span></div>
+</div>
+
+<div class="qbox" id="q2016-16">
+<div class="qmeta"><span class="qt qt-y">2016 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">设某商品的最大需求量为 $1200$ 件，该商品的需求函数 $Q=Q(p)$，需求弹性 $\eta=\frac{p}{120-p}$（$\eta\gt 0$），$p$ 为单价（万元）。（Ⅰ）求需求函数的表达式；（Ⅱ）求 $p=100$ 万元时的边际收益，并说明其经济意义。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">由 $\eta=\frac{p}{120-p}$ 积分得 $Q=C(120-p)$，最大需求量定 $C=10$；再算边际收益的经济意义。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）由需求弹性的定义 $\eta=-\frac{p}{Q}\cdot\frac{dQ}{dp}=\frac{p}{120-p}\gt 0$，得 $\frac{dQ}{Q}=-\frac{dp}{120-p}$，积分得 $\ln Q=\ln(120-p)+\ln C$，即 $Q=C(120-p)$。又最大需求量为 $1200$，即 $p=0$ 时 $Q=1200$，故 $C=10$，需求函数为 $Q=1200-10p$。（Ⅱ）由（Ⅰ）知 $p=120-\frac{Q}{10}$，收益 $R=pQ=120Q-\frac{1}{10}Q^2$，边际收益 $R'(Q)=120-\frac{1}{5}Q$。当 $p=100$ 时 $Q=200$，故 $R'(200)=120-40=80$，其经济意义为：在价格为 $100$ 万元（销量 $200$ 件）的水平上，再多销售 $1$ 件商品（即销售第 $201$ 件）所增加的收益为 $80$ 万元。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$Q=1200-10p$；（Ⅱ）$R'(200)=80$，即销售第 $201$ 件商品所得的收益为 $80$ 万元。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">边际收益 $R'(Q)$ 对 $Q$ 求，别对 $p$ 求。</span></div>
+</div>
+
+<div class="qbox" id="q2019-12">
+<div class="qmeta"><span class="qt qt-y">2019 · 填12</span><span class="qt">填空题</span><span class="qt qt-kp">弹性与反求</span></div>
+<div class="qstem">设 $P_A,P_B$ 分别表示 $A,B$ 两个商品的价格，设商品 $A$ 的需求函数 $Q_A=500-P_A^2-P_AP_B+2P_B^2$，则当 $P_A=10$，$P_B=20$ 时，商品 $A$ 的需求量对自身价格的弹性 $\eta_{AA}\ (\eta_{AA}\gt0)=$ ____</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">固定 $P_B=20$ 后 $Q_A=1300-20P_A-P_A^2$，$\eta=-\frac{P_A}{Q_A}\frac{dQ_A}{dP_A}=0.4$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $P_B=20$ 时 $Q_A=500-P_A^2-20P_A+800=1300-20P_A-P_A^2$，$\frac{dQ_A}{dP_A}=-20-2P_A$。由弹性定义 $\eta_{AA}=-\frac{P_A}{Q_A}\cdot\frac{dQ_A}{dP_A}=\frac{P_A(20+2P_A)}{1300-20P_A-P_A^2}$，代入 $P_A=10$ 得 $Q_A=1000$，$\eta_{AA}=\frac{10\times40}{1000}=0.4$。</span></div>
+<div class="qans"><b>答案</b>　$0.4$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">多商品需求要固定其他商品价格再对自身求偏导。</span></div>
+</div>
+
+<h3>真题精讲 · 利润定价与平均成本（10 题）</h3>
+<div class="qbox" id="q1989-14">
+<div class="qmeta"><span class="qt qt-y">1989 · 解14</span><span class="qt">解答题</span><span class="qt qt-kp">利润定价·平均成本</span></div>
+<div class="qstem">设某厂家打算生产一批商品投放市场。已知该商品的需求函数为 $p=p(x)=10e^{-\frac{x}{2}}$，且最大需求量为 $6$，其中 $x$ 表示需求量，$p$ 表示价格。（1）求该商品的收益函数和边际收益函数（2 分）；（2）求使收益最大时的产量、最大收益和相应的价格（4 分）；（3）画出收益函数的图形（3 分）。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$R=10xe^{-x/2}$，令 $R'=0$ 得 $x=2$，二阶导为负故最大。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）收益函数 $R(x)=px=10xe^{-\frac{x}{2}}$，$0\le x\le6$；边际收益函数 $MR=\frac{\mathrm{d}R}{\mathrm{d}x}=5(2-x)e^{-\frac{x}{2}}$。（2）令 $R'(x)=5(2-x)e^{-\frac{x}{2}}=0$，得驻点 $x_0=2$。又 $R''(x)=\frac{5}{2}(x-4)e^{-\frac{x}{2}}$，$R''\big|_{x=2}=-5e^{-1}\lt0$，故 $R(x)$ 在 $x=2$ 处取得极大值，亦即最大值 $R(2)=20e^{-1}$，相应的价格为 $p=10e^{-1}$。（3）列表讨论：在 $[0,2]$ 上 $R'\gt0$、$R''\lt0$，$R$ 单增且凸；$x=2$ 处取极大值 $\frac{20}{e}$；在 $[2,4]$ 上 $R'\lt0$、$R''\lt0$，$R$ 单减且凸；$x=4$ 处 $R''=0$，曲线有拐点 $\left(4,\frac{40}{e^2}\right)$；在 $[4,6]$ 上 $R'\lt0$、$R''\gt0$，$R$ 单减且凹。收益函数的图形为：从原点 $(0,0)$ 出发上升，在 $x=2$ 达最高点 $\left(2,20e^{-1}\right)$，随后下降，过拐点 $\left(4,40e^{-2}\right)$ 后下降趋缓，至端点 $x=6$ 处 $R(6)=60e^{-3}$。</span></div>
+<div class="qans"><b>答案</b>　（1）收益函数 $R(x)=10xe^{-\frac{x}{2}}$（$0\le x\le6$），边际收益函数 $R'(x)=5(2-x)e^{-\frac{x}{2}}$；（2）产量 $x=2$ 时收益最大，最大收益 $R(2)=20e^{-1}$，相应价格 $p=10e^{-1}$；（3）图形为从原点上升到 $(2,20e^{-1})$ 再下降、在 $(4,40e^{-2})$ 处有拐点的单峰曲线（作图分析见解析）。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">产量受最大需求量 $6$ 限制，驻点要在区间内。</span></div>
+</div>
+
+<div class="qbox" id="q1993-13">
+<div class="qmeta"><span class="qt qt-y">1993 · 解13</span><span class="qt">解答题</span><span class="qt qt-kp">利润定价·平均成本</span></div>
+<div class="qstem">设某产品的成本函数为 $C=aq^{2}+bq+c$，需求函数为 $q=\dfrac{1}{e}(d-p)$，其中 $C$ 为成本，$q$ 为需求量（即产量），$p$ 为单价，$a,b,c,d,e$ 都是正的常数，且 $d\gt b$。求：（1）利润最大时的产量及最大利润；（2）需求对价格的弹性；（3）需求对价格弹性的绝对值为 1 时的产量。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">反解 $p=d-eq$，写 $L=pq-C$ 为 $q$ 的二次函数求最值；弹性由 $q'(p)$ 算。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）由需求函数反解 $p=d-eq$，利润函数 $L=pq-C=(d-eq)q-(aq^{2}+bq+c)=(d-b)q-(e+a)q^{2}-c$。对 $q$ 求导并令 $\dfrac{\mathrm{d}L}{\mathrm{d}q}=(d-b)-2(e+a)q=0$，得 $q=\dfrac{d-b}{2(e+a)}$。因为 $\dfrac{\mathrm{d}^{2}L}{\mathrm{d}q^{2}}=-2(e+a)\lt 0$，该点为极大值点，由题意也是最大值点，故 $L_{\max}=(d-b)\cdot\dfrac{d-b}{2(e+a)}-(e+a)\cdot\dfrac{(d-b)^{2}}{4(e+a)^{2}}-c=\dfrac{(d-b)^{2}}{4(e+a)}-c$。（2）$q(p)=\dfrac{1}{e}(d-p)$，$q'(p)=-\dfrac{1}{e}$，需求对价格的弹性 $\eta=\dfrac{p}{q}q'=\dfrac{p\cdot(-\frac{1}{e})}{\frac{1}{e}(d-p)}=-\dfrac{p}{d-p}=\dfrac{eq-d}{eq}$。（3）令 $|\eta|=1$，因 $0\lt p\lt d$ 时 $\eta=-\frac{p}{d-p}$，即 $\dfrac{p}{d-p}=1$，解得 $p=\dfrac{d}{2}$，此时 $q=\dfrac{1}{e}\left(d-\dfrac{d}{2}\right)=\dfrac{d}{2e}$。</span></div>
+<div class="qans"><b>答案</b>　（1）产量 $q=\dfrac{d-b}{2(e+a)}$，最大利润 $L_{\max}=\dfrac{(d-b)^{2}}{4(e+a)}-c$；（2）$\eta=\dfrac{eq-d}{eq}$（即 $-\dfrac{p}{d-p}$）；（3）$q=\dfrac{d}{2e}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">成本函数是 $q$ 的函数，定价前先统一自变量。</span></div>
+</div>
+
+<div class="qbox" id="q1996-15">
+<div class="qmeta"><span class="qt qt-y">1996 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">利润定价·平均成本</span></div>
+<div class="qstem">设某种商品的单价为 $p$ 时，售出的商品数量 $Q$ 可以表示成 $Q=\frac{a}{p+b}-c$，其中 $a,b,c$ 均为正数，且 $a\gt bc$。（1）求 $p$ 在何范围变化时，使相应销售额增加或减少；（2）要使销售额最大，商品单价 $p$ 应取何值？最大销售额是多少？（本题满分 6 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">销售额 $R=p(\frac a{p+b}-c)$，求导找驻点并由符号变化判断增减。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">设售出商品的销售额为 $R$，则 $R=pQ=p\left(\frac{a}{p+b}-c\right)$，求导得 $R'(p)=\frac{ab-c(p+b)^2}{(p+b)^2}$。令 $R'=0$ 得 $p_0=\sqrt{\frac{ab}{c}}-b=\sqrt{\frac{b}{c}}\left(\sqrt{a}-\sqrt{bc}\right)\gt 0$（由 $a\gt bc$ 保证）。当 $0\lt p\lt p_0$ 时 $R'\gt 0$，所以随单价 $p$ 的增加，相应销售额 $R$ 也将增加；当 $p\gt p_0$ 时 $R'\lt 0$，所以随单价 $p$ 的增加，相应销售额 $R$ 将减少。由（1）可知，当 $p=p_0$ 时销售额 $R$ 取得最大值，最大销售额为 $R_{\max}=\left(\sqrt{\frac{ab}{c}}-b\right)\left(\frac{a}{\sqrt{ab/c}}-c\right)=\left(\sqrt{a}-\sqrt{bc}\right)^2$。</span></div>
+<div class="qans"><b>答案</b>　（1）当 $0\lt p\lt\sqrt{\frac{b}{c}}\left(\sqrt{a}-\sqrt{bc}\right)$ 时，随单价 $p$ 的增加相应销售额增加；当 $p\gt\sqrt{\frac{b}{c}}\left(\sqrt{a}-\sqrt{bc}\right)$ 时，随单价 $p$ 的增加相应销售额减少。（2）当 $p=\sqrt{\frac{ab}{c}}-b=\sqrt{\frac{b}{c}}\left(\sqrt{a}-\sqrt{bc}\right)$ 时销售额最大，最大销售额 $R_{\max}=\left(\sqrt{a}-\sqrt{bc}\right)^2$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">定义域要求 $Q>0$，即 $p$ 有上界。</span></div>
+</div>
+
+<div class="qbox" id="q1997-13">
+<div class="qmeta"><span class="qt qt-y">1997 · 解13</span><span class="qt">解答题</span><span class="qt qt-kp">利润定价·平均成本</span></div>
+<div class="qstem">一商家销售某种商品的价格满足关系 $p=7-0.2x$（万元/吨），$x$ 为销售量（单位：吨），商品的成本函数是 $C=3x+1$（万元）。(1) 若每销售一吨商品，政府要征税 $t$（万元），求该商家获最大利润时的销售量；(2) $t$ 为何值时，政府税收总额最大。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">利润 $\pi=R-C-tx$ 对 $x$ 求最大，再把 $x(t)$ 代入税收 $T=tx$ 对 $t$ 求最大。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">(1) 记政府总税收 $T=tx$，商品销售收入 $R=px=(7-0.2x)x=7x-0.2x^2$，利润 $\pi=R-C-T=-0.2x^2+(4-t)x-1$。令 $\pi'(x)=-0.4x+4-t=0$，得 $x=\frac{4-t}{0.4}=\frac{5}{2}(4-t)$；又 $\pi''(x)=-0.4\lt0$，故此时利润最大。(2) 政府税收总额 $T(t)=tx=\frac{5}{2}t(4-t)=10t-\frac{5}{2}t^2$。令 $T'(t)=10-5t=0$ 得唯一驻点 $t=2$，且 $T''(t)=-5\lt0$，故 $t=2$ 时 $T$ 取极大值亦即最大值，政府税收总额最大。</span></div>
+<div class="qans"><b>答案</b>　(1) $x=\frac{5}{2}(4-t)$；(2) $t=2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">两层最值，别把 $t$ 当常数一次性求完。</span></div>
+</div>
+
+<div class="qbox" id="q2013-18">
+<div class="qmeta"><span class="qt qt-y">2013 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">利润定价·平均成本</span></div>
+<div class="qstem">设生产某商品的固定成本为 $60000$ 元，可变成本为 $20$ 元/件，价格函数为 $p = 60 - \frac{Q}{1000}$（$p$ 是单价，单位：元；$Q$ 是销量，单位：件）。已知产销平衡，求：（Ⅰ）该商品的边际利润；（Ⅱ）当 $p = 50$ 时的边际利润，并解释其经济意义；（Ⅲ）使得利润最大的定价 $p$。（本题满分 10 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">先写 $L=pQ-C$ 求边际利润；$p=50$ 时换算出 $Q=10000$ 再代入。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】（Ⅰ）设利润为 $L$，收入 $R = pQ = \left(60 - \frac{Q}{1000}\right)Q$，总成本 $C = 20Q + 60000$，则 $L = R - C = 40Q - \frac{Q^2}{1000} - 60000$，边际利润 $L'(Q) = 40 - \frac{Q}{500}$。（Ⅱ）当 $p = 50$ 时，$50 = 60 - \frac{Q}{1000}$ 得 $Q = 10000$，此时边际利润 $L'(10000) = 40 - \frac{10000}{500} = 20$，其经济意义为：当价格为 50 元时，销量每增加 1 件，利润增加 20 元。（Ⅲ）令 $L'(Q) = 0$ 得 $Q = 20000$（$L''(Q) = -\frac{1}{500} \lt 0$，为极大值即最大值），此时 $p = 60 - \frac{20000}{1000} = 40$，即使得利润最大的定价为 $p = 40$ 元。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）边际利润 $L'(Q) = 40 - \frac{Q}{500}$；（Ⅱ）当 $p = 50$ 时边际利润为 $20$ 元，经济意义：价格定为 50 元时，销量每增加 1 件，利润增加约 20 元；（Ⅲ）使得利润最大的定价 $p = 40$ 元</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">边际利润是对 $Q$ 求导，给定 $p$ 要先换成 $Q$。</span></div>
+</div>
+
+<div class="qbox" id="q2014-9">
+<div class="qmeta"><span class="qt qt-y">2014 · 填9</span><span class="qt">填空题</span><span class="qt qt-kp">利润定价·平均成本</span></div>
+<div class="qstem">设某商品的需求函数为 $Q = 40 - 2P$（$P$ 为商品的价格），则该商品的边际收益为 ______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">反解 $P=20-Q/2$，$R=20Q-Q^2/2$，$MR=20-Q$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $Q = 40 - 2P$ 得 $P = 20 - \frac{Q}{2}$，收益函数 $R(Q) = PQ = 20Q - \frac{1}{2}Q^2$，所以边际收益为 $R'(Q) = 20 - Q$。</span></div>
+<div class="qans"><b>答案</b>　$20 - Q$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">题目给的是需求函数 $Q(P)$，求边际收益要先反解出 $P(Q)$。</span></div>
+</div>
+
+<div class="qbox" id="q2017-11">
+<div class="qmeta"><span class="qt qt-y">2017 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">利润定价·平均成本</span></div>
+<div class="qstem">设生产某产品的平均成本为 $\bar{C}(Q)=1+e^{-Q}$，其中产量为 $Q$，则边际成本为 ______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$C=Q\bar C=Q+Qe^{-Q}$，再求导得 $MC=1+(1-Q)e^{-Q}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">总成本 $C(Q)=Q\bar{C}(Q)=Q+Qe^{-Q}$，边际成本为 $C'(Q)=1+e^{-Q}-Qe^{-Q}=1+(1-Q)e^{-Q}$。</span></div>
+<div class="qans"><b>答案</b>　$1+(1-Q)e^{-Q}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">平均成本不是边际成本，先乘 $Q$ 还原总成本。</span></div>
+</div>
+
+<div class="qbox" id="q2018-4">
+<div class="qmeta"><span class="qt qt-y">2018 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">利润定价·平均成本</span></div>
+<div class="qstem">设某产品的成本函数 $C(Q)$ 可导，其中 $Q$ 为产量。若产量为 $Q_0$ 时平均成本最小，则（ ）<div class="opt">A. $C'(Q_0)=0$　B. $C'(Q_0)=C(Q_0)$　C. $C'(Q_0)=Q_0C(Q_0)$　D. $Q_0C'(Q_0)=C(Q_0)$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\bar C'=0\Rightarrow \frac{QC'-C}{Q^2}=0\Rightarrow Q_0C'(Q_0)=C(Q_0)$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">平均成本为 $\bar C(Q)=\frac{C(Q)}{Q}$，它在 $Q=Q_0$ 处取最小值，由极值必要条件 $\bar C'(Q_0)=0$，即 $\frac{C'(Q_0)Q_0-C(Q_0)}{Q_0^2}=0$，得 $Q_0C'(Q_0)=C(Q_0)$。其经济含义是：平均成本最低时，边际成本等于平均成本。故选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">别误选 $C'(Q_0)=0$；平均成本最小处边际成本等于平均成本。</span></div>
+</div>
+
+<div class="qbox" id="q2020-11">
+<div class="qmeta"><span class="qt qt-y">2020 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">利润定价·平均成本</span></div>
+<div class="qstem">设某厂家某产品的产量为 $Q$，成本 $C(Q)=100+13Q$，设产品的单价为 $P$，需求量 $Q(P)=\frac{800}{P+3}-2$，则该厂家获得最大利润时的产量为 ______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">反解 $P=\frac{800}{Q+2}-3$，$L=PQ-C$，令 $L'=0$ 得 $Q=8$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $Q=\frac{800}{P+3}-2$ 反解得 $P=\frac{800}{Q+2}-3$。利润 $L(Q)=PQ-C(Q)=\left(\frac{800}{Q+2}-3\right)Q-(100+13Q)=-\frac{1600}{Q+2}-16Q+700$。$L'(Q)=\frac{1600}{(Q+2)^2}-16=0$ 得 $(Q+2)^2=100$，取 $Q=8$；又 $L''(Q)=-\frac{3200}{(Q+2)^3}\lt0$，故 $Q=8$ 时利润最大。</span></div>
+<div class="qans"><b>答案</b>　$Q=8$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">利润函数对 $Q$ 求，先反解价格。</span></div>
+</div>
+
+<div class="qbox" id="q2024-14">
+<div class="qmeta"><span class="qt qt-y">2024 · 填14</span><span class="qt">填空题</span><span class="qt qt-kp">利润定价·平均成本</span></div>
+<div class="qstem">设某商品价格 $P=\begin{cases}25-0.25Q,&Q\le20,\\ 35-0.75Q,&Q\gt20,\end{cases}$ 其中 $Q$ 为产量，总成本函数 $C=150+5Q+0.25Q^{2}$，求利润的最大值为____万元。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">两段分别写 $L(Q)$，各求最值后比较，最大值 $50$ 在分段点 $Q=20$ 处取得。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">利润 $L=PQ-C$。当 $Q\le20$ 时 $L=(25-0.25Q)Q-(150+5Q+0.25Q^{2})=-0.5(Q-20)^{2}+50$，在 $Q\le20$ 上单调递增，$Q=20$ 时 $L=50$；当 $Q\gt20$ 时 $L=(35-0.75Q)Q-(150+5Q+0.25Q^{2})=-(Q-15)^{2}+75$，在 $Q\gt20$ 上单调递减，$L\lt50$。故利润最大值为 $50$ 万元（在 $Q=20$ 处取得）。</span></div>
+<div class="qans"><b>答案</b>　50</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">分段点恰是最值点时，不能只算内部的驻点。</span></div>
+</div>
+
+<h3>真题精讲 · 多市场与多要素（6 题）</h3>
+<div class="qbox" id="q1990-15">
+<div class="qmeta"><span class="qt qt-y">1990 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">多市场·多要素</span></div>
+<div class="qstem">某公司可通过电台及报纸两种方式做销售某种商品的广告，根据统计资料，销售收入 $R$（万元）与电台广告费用 $x_{1}$（万元）及报纸广告费用 $x_{2}$（万元）之间的关系有如下经验公式：$R=15+14x_{1}+32x_{2}-8x_{1}x_{2}-2x_{1}^{2}-10x_{2}^{2}$。（1）在广告费用不限的情况下，求最优广告策略；（2）若提供的广告费用为 1.5 万元，求相应的最优广告策略.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">利润 $\pi=R-(x_1+x_2)$，无约束时解 $\pi_{x_1}=\pi_{x_2}=0$；有预算约束时用拉格朗日。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）利润为销售收入减去成本（广告费），所以利润函数为 $\pi=15+14x_{1}+32x_{2}-8x_{1}x_{2}-2x_{1}^{2}-10x_{2}^{2}-(x_{1}+x_{2})=15+13x_{1}+31x_{2}-8x_{1}x_{2}-2x_{1}^{2}-10x_{2}^{2}$。由多元函数极值点的必要条件，有 $\dfrac{\partial\pi}{\partial x_{1}}=-4x_{1}-8x_{2}+13=0$，$\dfrac{\partial\pi}{\partial x_{2}}=-8x_{1}-20x_{2}+31=0$，解得 $x_{1}=0.75$，$x_{2}=1.25$。因驻点唯一，且实际问题必有最大值，故投入电台广告费用 0.75 万元、报纸广告费用 1.25 万元可获最大利润。（2）若广告费用为 1.5 万元，则应当求利润函数（与(1)中解析式相同）在 $x_{1}+x_{2}=1.5$ 时的条件最大值。拉格朗日函数为 $L(x_{1},x_{2},\lambda)=15+13x_{1}+31x_{2}-8x_{1}x_{2}-2x_{1}^{2}-10x_{2}^{2}+\lambda(x_{1}+x_{2}-1.5)$。由 $\dfrac{\partial L}{\partial x_{1}}=-4x_{1}-8x_{2}+13+\lambda=0$，$\dfrac{\partial L}{\partial x_{2}}=-8x_{1}-20x_{2}+31+\lambda=0$，$\dfrac{\partial L}{\partial\lambda}=x_{1}+x_{2}-1.5=0$，解得 $x_{1}=0$，$x_{2}=1.5$。因驻点唯一，且实际问题必有最大值，故应将广告费 1.5 万元全部用于报纸广告，可使利润最大。</span></div>
+<div class="qans"><b>答案</b>　（1）最优广告策略为电台广告费用 $x_{1}=0.75$ 万元、报纸广告费用 $x_{2}=1.25$ 万元；（2）应将 1.5 万元广告费全部投入报纸广告，即 $x_{1}=0$，$x_{2}=1.5$ 万元</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">销售收入要减去广告费才是利润。</span></div>
+</div>
+
+<div class="qbox" id="q1991-15">
+<div class="qmeta"><span class="qt qt-y">1991 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">多市场·多要素</span></div>
+<div class="qstem">某厂家生产的一种产品同时在两个市场销售，售价分别为 $p_{1}$ 和 $p_{2}$，销售量分别为 $q_{1}$ 和 $q_{2}$，需求函数分别为 $q_{1}=24-0.2p_{1}$ 和 $q_{2}=10-0.05p_{2}$，总成本函数为 $C=35+40(q_{1}+q_{2})$。试问：厂家如何确定两个市场的售价，能使其获得的总利润最大？最大总利润为多少？</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">写总收入 $R=p_1q_1+p_2q_2$，利润对 $p_1,p_2$ 求偏导，驻点唯一即为最值。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】方法一：总收入函数为 $R=p_{1}q_{1}+p_{2}q_{2}=24p_{1}-0.2p_{1}^{2}+10p_{2}-0.05p_{2}^{2}$；总利润函数为 $L=R-C=(p_{1}q_{1}+p_{2}q_{2})-\left[35+40(q_{1}+q_{2})\right]=32p_{1}-0.2p_{1}^{2}+12p_{2}-0.05p_{2}^{2}-1395$。由极值的必要条件，得方程组 $\begin{cases}\frac{\partial L}{\partial p_{1}}=32-0.4p_{1}=0,\\ \frac{\partial L}{\partial p_{2}}=12-0.1p_{2}=0,\end{cases}$ 即 $p_{1}=80$，$p_{2}=120$。因驻点唯一，且由问题的实际含义可知必有最大利润，故当 $p_{1}=80$，$p_{2}=120$ 时厂家所获得的总利润最大，其最大总利润为 $L\big|_{p_{1}=80,p_{2}=120}=\left(32p_{1}-0.2p_{1}^{2}+12p_{2}-0.05p_{2}^{2}-1395\right)\big|_{p_{1}=80,p_{2}=120}=605$。方法二：两个市场的价格函数分别为 $p_{1}=120-5q_{1}$，$p_{2}=200-20q_{2}$，总收入函数 $R=(120-5q_{1})q_{1}+(200-20q_{2})q_{2}$，总利润函数 $L=80q_{1}-5q_{1}^{2}+160q_{2}-20q_{2}^{2}-35$，由 $\frac{\partial L}{\partial q_{1}}=80-10q_{1}=0$，$\frac{\partial L}{\partial q_{2}}=160-40q_{2}=0$ 得 $q_{1}=8$，$q_{2}=4$，即 $p_{1}=80$，$p_{2}=120$，最大总利润为 $605$。</span></div>
+<div class="qans"><b>答案</b>　当 $p_{1}=80$，$p_{2}=120$ 时总利润最大，最大总利润为 $605$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">两市场售价是自变量，成本里的量是 $q_1+q_2$。</span></div>
+</div>
+
+<div class="qbox" id="q1999-13">
+<div class="qmeta"><span class="qt qt-y">1999 · 解13</span><span class="qt">解答题</span><span class="qt qt-kp">多市场·多要素</span></div>
+<div class="qstem">设生产某种产品必须投入两种要素，$x_1$ 和 $x_2$ 分别为两要素的投入量，$Q$ 为产出量；若生产函数为 $Q=2x_1^{\alpha}x_2^{\beta}$，其中 $\alpha,\beta$ 为正常数，且 $\alpha+\beta=1$。假设两种要素的价格分别为 $p_1$ 和 $p_2$，试问：当产出量为 12 时，两要素各投入多少可以使得投入总费用最小？</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">拉格朗日函数 $F=p_1x_1+p_2x_2+\lambda(2x_1^\alpha x_2^\beta-12)$，一阶条件两式相除得投入比例。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">设总费用 $P=p_1x_1+p_2x_2$，约束条件为 $2x_1^{\alpha}x_2^{\beta}=12$。作拉格朗日函数 $F(x_1,x_2,\lambda)=p_1x_1+p_2x_2+\lambda(2x_1^{\alpha}x_2^{\beta}-12)$。令偏导为零：$\frac{\partial F}{\partial x_1}=p_1+2\lambda\alpha x_1^{\alpha-1}x_2^{\beta}=0$，$\frac{\partial F}{\partial x_2}=p_2+2\lambda\beta x_1^{\alpha}x_2^{\beta-1}=0$，$\frac{\partial F}{\partial\lambda}=2x_1^{\alpha}x_2^{\beta}-12=0$。前两式相除得 $\frac{p_1}{p_2}=\frac{\alpha x_2}{\beta x_1}$，即 $x_2=\frac{\beta p_1}{\alpha p_2}x_1$。代入约束并利用 $\alpha+\beta=1$ 得 $x_1=6\left(\frac{\alpha p_2}{\beta p_1}\right)^{\beta}$，$x_2=6\left(\frac{\beta p_1}{\alpha p_2}\right)^{\alpha}$。因驻点唯一，且实际问题在 $x_1\gt0,x_2\gt0$ 内存在最小值，故该点即为所求。</span></div>
+<div class="qans"><b>答案</b>　当 $x_1=6\left(\frac{\alpha p_2}{\beta p_1}\right)^{\beta}$，$x_2=6\left(\frac{\beta p_1}{\alpha p_2}\right)^{\alpha}$ 时，投入总费用最小。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">约束是产出量固定，不是成本固定。</span></div>
+</div>
+
+<div class="qbox" id="q2000-13">
+<div class="qmeta"><span class="qt qt-y">2000 · 解13</span><span class="qt">解答题</span><span class="qt qt-kp">多市场·多要素</span></div>
+<div class="qstem">假设某企业在两个相互分割的市场上出售同一种产品，两个市场的需求函数分别是 $p_1=18-2Q_1$，$p_2=12-Q_2$，其中 $p_1,p_2$ 分别表示该产品在两个市场的价格（单位：万元/吨），$Q_1,Q_2$ 分别表示该产品在两个市场的销售量（即需求量，单位：吨），并且该企业生产这种产品的总成本函数是 $C=2Q+5$，其中 $Q$ 表示该产品在两个市场的销售总量，即 $Q=Q_1+Q_2$。（1）如果该企业实行价格差别策略，试确定两个市场上该产品的销售量和价格，使该企业获得最大利润；（2）如果该企业实行价格无差别策略，试确定两个市场上该产品的销售量及其统一的价格，使该企业的总利润最大化；并比较两种价格策略下的总利润大小。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">差别定价：$L$ 对 $Q_1,Q_2$ 求偏导；统一价格：加约束 $18-2Q_1=12-Q_2$ 用拉格朗日。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">总利润 $L=R-C=p_1Q_1+p_2Q_2-[2(Q_1+Q_2)+5]=-2Q_1^2-Q_2^2+16Q_1+10Q_2-5$。（1）令 $\frac{\partial L}{\partial Q_1}=-4Q_1+16=0,\ \frac{\partial L}{\partial Q_2}=-2Q_2+10=0$，得 $Q_1=4,Q_2=5$，$p_1=18-8=10,p_2=12-5=7$，$\max L=52$（万元）。（2）价格无差别时 $18-2Q_1=12-Q_2$，即 $2Q_1-Q_2=6$。用拉格朗日乘数法：设 $F=-2Q_1^2-Q_2^2+16Q_1+10Q_2-5+\lambda(2Q_1-Q_2-6)$，解 $\nabla F=0$ 得 $Q_1=5,Q_2=4$，统一价格 $p=8$，$\max L=49$（万元）。也可直接代入 $Q_2=2Q_1-6$ 得 $L=-6Q_1^2+60Q_1-101$，在 $Q_1=5$ 处取最大值 $49$。故差别定价策略利润更高。</span></div>
+<div class="qans"><b>答案</b>　（1）$Q_1=4,Q_2=5$，$p_1=10,p_2=7$，最大利润 $52$ 万元；（2）$Q_1=5,Q_2=4$，统一价格 $p=8$，最大利润 $49$ 万元。差别定价利润更大。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">统一价格是多一个约束，不是简单令 $p_1=p_2$ 后消去。</span></div>
+</div>
+
+<div class="qbox" id="q2012-17">
+<div class="qmeta"><span class="qt qt-y">2012 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">多市场·多要素</span></div>
+<div class="qstem">（本题满分 10 分）某企业为生产甲、乙两种型号的产品投入的固定成本为 10000（万元）。设该企业生产甲、乙两种产品的产量分别为 $x$（件）和 $y$（件），且这两种产品的边际成本分别为 $20+\frac{x}{2}$（万元/件）与 $6+y$（万元/件）。（Ⅰ）求生产甲、乙两种产品的总成本函数 $C(x,y)$（万元）；（Ⅱ）当总产量为 50 件时，甲、乙两种产品的产量各为多少时可使总成本最小？求最小总成本；（Ⅲ）求总产量为 50 件且总成本最小时甲产品的边际成本，并解释其经济意义。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">由两个边际成本分别积分得 $C(x,y)$，二元积分常数用另一变量的导数确定；再用 $x+y=50$ 化一元求最值。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）由题意 $C_x'(x,y)=20+\frac{x}{2}$，对 $x$ 积分得 $C(x,y)=20x+\frac{x^2}{4}+D(y)$；再对 $y$ 求导，$C_y'(x,y)=D'(y)=6+y$，故 $D(y)=6y+\frac{y^2}{2}+c$。于是 $C(x,y)=20x+\frac{x^2}{4}+6y+\frac{y^2}{2}+c$，由固定成本 $C(0,0)=10000$ 得 $c=10000$。（Ⅱ）约束 $x+y=50$，即 $y=50-x$（$0\le x\le 50$），代入：$C(x)=20x+\frac{x^2}{4}+6(50-x)+\frac{(50-x)^2}{2}+10000=\frac{3}{4}x^2-36x+11550$。令 $C'(x)=\frac{3}{2}x-36=0$ 得 $x=24$，且 $C''(x)=\frac{3}{2}\gt 0$，为最小值点，此时 $y=26$，最小总成本 $C(24,26)=11118$ 万元。（Ⅲ）此时甲产品边际成本 $C_x'(24,26)=20+\frac{24}{2}=32$（万元/件），经济意义：在总产量 50 件且总成本最小的方案下，甲产品产量每增加（减少）1 件，总成本约增加（减少）32 万元。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$C(x,y)=20x+\frac{x^2}{4}+6y+\frac{y^2}{2}+10000$；（Ⅱ）甲产品 24 件、乙产品 26 件时总成本最小，最小总成本 $C(24,26)=11118$ 万元；（Ⅲ）此时甲产品的边际成本为 32 万元/件，表示在总产量 50 件且总成本最小的生产状态下，甲产品产量每改变 1 件，总成本约改变 32 万元。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">由 $C_x$ 积分出的"常数"是关于 $y$ 的函数。</span></div>
+</div>
+
+<div class="qbox" id="q2022-18">
+<div class="qmeta"><span class="qt qt-y">2022 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">多市场·多要素</span></div>
+<div class="qstem">设某产品的产量 $Q$ 由资本投入量 $x$ 和劳动投入量 $y$ 决定，生产函数 $Q=12x^{\frac12}y^{\frac16}$，该产品的销售单价 $P$ 与产量 $Q$ 的关系为 $P=1160-1.5Q$。若单位资本投入和单位劳动投入的价格分别为 6 和 8，求利润最大时的产量。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">把 $Q=12x^{1/2}y^{1/6}$ 代入 $L=PQ-6x-8y$，偏导两式相除得 $x=4y$，再化简求 $y$ 与 $Q$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">利润 $L=PQ-6x-8y=(1160-1.5Q)Q-6x-8y=13920x^{1/2}y^{1/6}-216xy^{1/3}-6x-8y$。$L_x=6960x^{-1/2}y^{1/6}-216y^{1/3}-6=0$，$L_y=2320x^{1/2}y^{-5/6}-72xy^{-2/3}-8=0$。由 $L_x=0$ 得 $2320x^{-1/2}y^{1/6}-72y^{1/3}=2$；又 $L_y=0$ 左边可写成 $\frac{x}{y}\left(2320x^{-1/2}y^{1/6}-72y^{1/3}\right)=8$，故 $\frac{x}{y}=\frac82=4$，即 $x=4y$。代入得 $2320(4y)^{1/2}y^{-5/6}-72\cdot4y\cdot y^{-2/3}=8$，即 $4640y^{-1/3}-288y^{1/3}=8$，化简为 $580y^{-1/3}-36y^{1/3}=1$。令 $z=y^{1/3}$，得 $36z^2+z-580=0$，$z=\frac{-1+\sqrt{1+4\times36\times580}}{72}=4$（负根舍去），故 $y=64$，$x=4y=256$，唯一驻点为 $(256,64)$。由实际问题最大利润必存在，故在唯一驻点取得，此时 $Q=12\times\sqrt{256}\times64^{1/6}=12\times16\times2=384$。</span></div>
+<div class="qans"><b>答案</b>　$Q=384$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">偏导方程组次数高，靠相除找比例是捷径。</span></div>
+</div>
+
+<h3>真题精讲 · 积分、复利与增长（5 题）</h3>
+<div class="qbox" id="q1988-16">
+<div class="qmeta"><span class="qt qt-y">1988 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">积分·复利·增长</span></div>
+<div class="qstem">已知某商品的需求量 $D$ 和供给量 $S$ 都是价格 $p$ 的函数：$D=D(p)=\frac{a}{p^{2}}$，$S=S(p)=bp$，其中 $a\gt0$ 和 $b\gt0$ 为常数；价格 $p$ 是时间 $t$ 的函数且满足方程 $\frac{dp}{dt}=k[D(p)-S(p)]$（$k$ 为正的常数）。假设当 $t=0$ 时价格为 1，试求：(1) 需求量等于供给量时的均衡价格 $p_{e}$；(2) 价格函数 $p(t)$；(3) 极限 $\lim_{t\to+\infty}p(t)$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">供需均衡令 $D=S$；价格方程 $\frac{dp}{dt}=k(D-S)$ 分离变量求 $p(t)$，$t\to\infty$ 得均衡价。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">(1) 均衡价格满足 $D(p)=S(p)$：$\frac{a}{p^{2}}=bp$，即 $p^{3}=\frac{a}{b}$，故 $p_{e}=\left(\frac{a}{b}\right)^{1/3}$。(2) 将 $D$、$S$ 代入价格方程并配方：$\frac{dp}{dt}=k\left(\frac{a}{p^{2}}-bp\right)=\frac{kb}{p^{2}}\left(\frac{a}{b}-p^{3}\right)=\frac{kb}{p^{2}}(p_{e}^{3}-p^{3})$。分离变量：$\frac{p^{2}dp}{p^{3}-p_{e}^{3}}=-kb\,dt$，两边积分得 $\frac{1}{3}\ln\left|p^{3}-p_{e}^{3}\right|=-kbt+C_{1}$，即 $p^{3}=p_{e}^{3}+Ce^{-3kbt}$。由初始条件 $p(0)=1$ 得 $C=1-p_{e}^{3}$，故价格函数为 $p(t)=\left[p_{e}^{3}+(1-p_{e}^{3})e^{-3kbt}\right]^{1/3}$。(3) 因 $k\gt0$，$b\gt0$，当 $t\to+\infty$ 时 $e^{-3kbt}\to0$，故 $\lim_{t\to+\infty}p(t)=\left(p_{e}^{3}\right)^{1/3}=p_{e}$，即价格随时间趋于均衡价格。</span></div>
+<div class="qans"><b>答案</b>　(1) $p_{e}=\left(\frac{a}{b}\right)^{1/3}$；(2) $p(t)=\left[p_{e}^{3}+(1-p_{e}^{3})e^{-3kbt}\right]^{1/3}$；(3) $\lim_{t\to+\infty}p(t)=p_{e}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\frac{a}{p^2}-bp$ 要提取 $p_e^3$ 才能分离变量。</span></div>
+</div>
+
+<div class="qbox" id="q1998-13">
+<div class="qmeta"><span class="qt qt-y">1998 · 解13</span><span class="qt">解答题</span><span class="qt qt-kp">积分·复利·增长</span></div>
+<div class="qstem">某酒厂有一批新酿的好酒，如果现在（假定 $t=0$）就售出，总收入为 $R_0$（元）。如果窖藏起来待来日按陈酒价格出售，$t$ 年末总收入为 $R=R_0e^{\frac{2}{5}\sqrt{t}}$。假定银行的年利率为 $r$，并以连续复利计息，试求窖藏多少年售出可使总收入的现值最大。并求 $r=0.06$ 时的 $t$ 值。（本题满分 6 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">连续复利下现值 $A=Re^{-rt}=R_0e^{\frac25\sqrt t-rt}$，求导找驻点 $t=\frac1{25r^2}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">按连续复利，$t$ 年末总收入 $R=R_0e^{\frac{2}{5}\sqrt{t}}$ 折现到现在的现值为 $A(t)=Re^{-rt}=R_0e^{\frac{2}{5}\sqrt{t}-rt}$。求导得 $A'(t)=R_0e^{\frac{2}{5}\sqrt{t}-rt}\left(\frac{1}{5\sqrt{t}}-r\right)$。令 $A'(t)=0$ 得唯一驻点 $t_0=\frac{1}{25r^2}$。又 $A''(t_0)=R_0e^{g(t_0)}\left[g'(t_0)^2+g''(t_0)\right]$，其中 $g(t)=\frac{2}{5}\sqrt{t}-rt$，$g'(t_0)=0$，$g''(t_0)=-\frac{1}{10t_0^{3/2}}\lt0$，故 $A''(t_0)\lt0$，$t_0$ 为极大值点；驻点唯一，故也是最大值点。于是窖藏 $t=\frac{1}{25r^2}$ 年售出可使现值最大。当 $r=0.06$ 时，$t=\frac{1}{25(0.06)^2}=\frac{100}{9}\approx11$（年）。</span></div>
+<div class="qans"><b>答案</b>　窖藏 $t=\frac{1}{25r^2}$ 年售出可使总收入的现值最大；当 $r=0.06$ 时 $t=\frac{100}{9}\approx11$（年）。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">求的是现值最大，不是总收入最大；必须乘折现因子。</span></div>
+</div>
+
+<div class="qbox" id="q2008-19">
+<div class="qmeta"><span class="qt qt-y">2008 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">积分·复利·增长</span></div>
+<div class="qstem">设银行存款的年利率为 $r=0.05$，并依年复利计算。某基金希望通过存款 $A$ 万元实现第一年提取 19 万元，第二年提取 28 万元，…，第 $n$ 年提取 $(10+9n)$ 万元，并能按此规律一直提取下去，问 $A$ 至少应为多少万元？</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">第 $n$ 年提款现值 $(10+9n)(1.05)^{-n}$，拆成等比与 $\sum nx^n$，用幂级数求和公式得 $3980$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">第 $n$ 年提取额的现值为 $A_n=(1+r)^{-n}(10+9n)$，故 $A=\sum_{n=1}^{\infty}A_n=10\sum_{n=1}^{\infty}\frac{1}{(1.05)^n}+9\sum_{n=1}^{\infty}\frac{n}{(1.05)^n}=200+9S\left(\frac{20}{21}\right)$，其中 $S(x)=\sum_{n=1}^{\infty}nx^n=x\left(\sum_{n=1}^{\infty}x^n\right)'=x\left(\frac{x}{1-x}\right)'=\frac{x}{(1-x)^2}\ (|x|\lt1)$。代入 $x=\frac{20}{21}$ 得 $S=420$，故 $A=200+9\times420=3980$（万元）。也可设第 $t$ 年取款后余额 $y_t$，由 $y_t=1.05y_{t-1}-(10+9t)$ 求得通解 $y_t=C(1.05)^t+180t+3980$，由 $y_t\ge0$ 得 $A=y_0=C+3980\ge3980$。</span></div>
+<div class="qans"><b>答案</b>　$3980$ 万元</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">现值求和别漏掉 $1.05$ 的幂次。</span></div>
+</div>
+
+<div class="qbox" id="q2023-14">
+<div class="qmeta"><span class="qt qt-y">2023 · 填14</span><span class="qt">填空题</span><span class="qt qt-kp">积分·复利·增长</span></div>
+<div class="qstem">设某公司在 $t$ 时刻的资产为 $f(t)$，从 $0$ 时刻到 $t$ 时刻的平均资产等于 $\frac{f(t)}{t}-t$。假设 $f(t)$ 连续且 $f(0)=0$，则 $f(t)=$______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\frac1t\int_0^tf=\frac ft-t$，乘 $t$ 后求导得 $f'-f=2t$，解一阶线性方程并用 $f(0)=0$ 定常数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由平均资产的定义，$\frac{1}{t}\int_0^tf(s)ds=\frac{f(t)}{t}-t$，两边乘 $t$ 得 $\int_0^tf(s)ds=f(t)-t^2$。两端对 $t$ 求导：$f(t)=f'(t)-2t$，即 $f'(t)-f(t)=2t$。解一阶线性方程：$f(t)=e^t\left(C+\int2te^{-t}dt\right)=e^t\left(C-2(t+1)e^{-t}\right)=Ce^t-2t-2$。由 $f(0)=0$ 得 $C-2=0$，即 $C=2$，故 $f(t)=2e^t-2t-2$。</span></div>
+<div class="qans"><b>答案</b>　$2e^t-2t-2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">变限积分方程先乘 $t$ 再求导，直接求导会被 $t$ 的商法则干扰。</span></div>
+</div>
+
+<div class="qbox" id="q2026-4">
+<div class="qmeta"><span class="qt qt-y">2026 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">积分·复利·增长</span></div>
+<div class="qstem">设 $t$ 时刻某证券的交易单价为 $p(t)$，某机构持有该证券的份额为 $q(t)$，若该机构在 $[0,T]$ 持续购入一定份额该证券，则这些证券的平均购入价格为（ ）<div class="opt">A. $\frac1T\int_0^Tp(t)dt$　B. $\frac{1}{q(T)-q(0)}\int_0^Tp(t)dt$　C. $\frac1T\int_0^Tp(t)q'(t)dt$　D. $\frac{1}{q(T)-q(0)}\int_0^Tp(t)q'(t)dt$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">总支出 $\int_0^Tp(t)q'(t)dt$，总份额 $q(T)-q(0)$，平均价是二者之比。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">在 $[t,t+dt]$ 内购入的份额为 $dq=q'(t)dt$，支出为 $p(t)dq=p(t)q'(t)dt$。故 $[0,T]$ 内总支出为 $\int_0^Tp(t)q'(t)dt$，总份额为 $q(T)-q(0)$，平均购入价格 $=\frac{1}{q(T)-q(0)}\int_0^Tp(t)q'(t)dt$。选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">分母是份额增量不是 $T$，分子要含 $q'(t)$。</span></div>
+</div>
+
+
+<h2 id="s9"><span class="no">九</span>结论清单：每一条都能现场推出来</h2>
+<p class="lead">把散落在 32 题里的结论集中起来。它们只来自三台推理机器：<b>乘积求导、极限/积分定义、拉格朗日乘数</b>。</p>
+<div class="tblwrap"><table>
+<tr><th>序号</th><th>结论</th><th>最简推理</th></tr>
+<tr><td>①</td><td>$MC=C'$，$MR=R'$</td><td>边际 = 导数（定义）</td></tr>
+<tr><td>②</td><td>$L'=MR-MC$</td><td>$L=R-C$ 求导</td></tr>
+<tr><td>③</td><td>利润最大 $MR=MC$</td><td>$L'=0$</td></tr>
+<tr><td>④</td><td>平均成本最低 $C'=\bar C$</td><td>$\bar C'=(QC'-C)/Q^2=0$</td></tr>
+<tr><td>⑤</td><td>$C=Q\bar C\Rightarrow C'=\bar C+Q\bar C'$</td><td>乘积求导</td></tr>
+<tr><td>⑥</td><td>$\eta=-\frac pQ Q'$</td><td>弹性定义 + 需求单调减</td></tr>
+<tr><td>⑦</td><td>$\frac{dQ}{Q}=-\eta\frac{dp}{p}$</td><td>⑥移项，变量分离</td></tr>
+<tr><td>⑧</td><td>$MR=p(1-\frac1\eta)$</td><td>$MR=p+Q\frac{dp}{dQ}$，代入 ⑥</td></tr>
+<tr><td>⑨</td><td>定价 $p=\frac{MC}{1-1/\eta}$</td><td>③ + ⑧</td></tr>
+<tr><td>⑩</td><td>$\frac{dR}{dp}=Q(1-E_d)$</td><td>$R=pQ$ 对 $p$ 求导</td></tr>
+<tr><td>⑪</td><td>$E_d\gt1$ 降价增收</td><td>⑩ 中 $\frac{dR}{dp}\lt0$</td></tr>
+<tr><td>⑫</td><td>收益对价格边际 $=Q+pQ'(p)$</td><td>乘积求导</td></tr>
+<tr><td>⑬</td><td>由边际 $MC$ 求 $C$：$\int MC+C(0)$</td><td>微积分基本定理</td></tr>
+<tr><td>⑭</td><td>连续复利 $A=A_0e^{rt}$</td><td>$A'=rA$ 解 ODE</td></tr>
+<tr><td>⑮</td><td>现值 $=R(t)e^{-rt}$</td><td>未来收入折现</td></tr>
+<tr><td>⑯</td><td>$\sum nx^n=\frac{x}{(1-x)^2}$</td><td>对 $\sum x^n=\frac{x}{1-x}$ 求导乘 $x$</td></tr>
+<tr><td>⑰</td><td>平均购入价 $=\frac{\int p\,dq}{\Delta q}$</td><td>总价除以总份额</td></tr>
+<tr><td>⑱</td><td>两市场最优 $MR_1=MR_2$</td><td>不相等时可转移销量增加总收入</td></tr>
+<tr><td>⑲</td><td>生产函数 $Q=AL^\alpha K^\beta$ 成本最小：$\frac{p_L}{p_K}=\frac{\alpha K}{\beta L}$</td><td>拉格朗日一阶两式相除</td></tr>
+<tr><td>⑳</td><td>$\alpha+\beta=1$ 规模报酬不变</td><td>把 $L,K$ 同乘 $t$，$Q$ 也乘 $t$</td></tr>
+</table></div>
+<div class="tip">真正独立的只有三条：<b>边际 = 导数（①②③④⑤）、弹性 = 百分比之比（⑥⑦⑧⑩⑪）、最值 = 一阶条件（③④⑨⑱⑲）</b>。其余都是改写。</div>
+
+
+<h2 id="s10"><span class="no">十</span>考前速记与易错清单</h2>
+<h3>10.1 一页纸</h3>
+<div class="steps"><ol>
+<li><b>本质</b>：经济题 = 文字翻译成函数 + 求导积分，无新知识。</li>
+<li><b>五类</b>：弹性反求（11 题）、利润定价（10 题）、多市场要素（6 题）、积分增长（5 题）。</li>
+<li><b>必背五条</b>：$R=pQ$，$L=R-C$，$\eta=-\frac pQ Q'$，$MC=C'$，$\bar C=C/Q$。</li>
+<li><b>弹性反求</b>：$\frac{dQ}{Q}=-\eta\frac{dp}{p}$，积分后用最大需求量定常数。</li>
+<li><b>利润最大</b>：$MR=MC$；定价模型 $p=\frac{MC}{1-1/\eta}$。</li>
+<li><b>平均成本最小</b>：$C'=\bar C$，不是 $C'=0$。</li>
+<li><b>分段价格</b>：分段求最值再比较，别忘检查分段点。</li>
+<li><b>新趋势</b>：2023、2026 连续考积分经济应用——平均量写积分式再求导。</li>
+</ol></div>
+
+<h3>10.2 最高频的坑</h3>
+<div class="tblwrap"><table>
+<tr><th>坑</th><th>正确做法</th></tr>
+<tr><td>$MR$ 对 $p$ 求导</td><td>$MR=dR/dQ$；收益对价格的边际是 $dR/dp=Q+pQ'$</td></tr>
+<tr><td>平均成本最小令 $C'=0$</td><td>令 $\bar C'=0$，推出 $C'=\bar C$</td></tr>
+<tr><td>弹性符号反了</td><td>先看 $Q'(p)$ 符号；需求单调减时 $Q'\lt0$</td></tr>
+<tr><td>$\bar C$ 当成边际成本</td><td>先还原 $C=Q\bar C$ 再求导</td></tr>
+<tr><td>分段价格只看一段</td><td>两段分别求最值，比较后取大者，检查分段点</td></tr>
+<tr><td>平均价格按时间平均</td><td>按数量加权：$\frac{\int p\,dq}{\Delta q}$（2026）</td></tr>
+<tr><td>连续复利忘折现</td><td>现值要乘 $e^{-rt}$ 再求最值（1998）</td></tr>
+<tr><td>经济意义不带单位</td><td>写清"在此基础上多 1 单位，某量约变化多少"</td></tr>
+</table></div>
+
+<div class="note"><b>最后一句：</b>经济应用是数三最容易拿分的"伪难题"——题干长、名词多，但数学动作是全套卷子里最固定的。把第二章的公式表看熟，做题先翻译成 $R=pQ$、$L=R-C$，再问"求的是边际、平均还是弹性"，32 道题的套路就全通了。</div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "$", right: "$", display: false}
+    ], throwOnError: false});
+  }
+});
+</script>
+<script id="st-cfg">window.ST_CFG={"name": "经济学应用专题手册", "cards": [{"sel": ".qbox", "keySel": ".qt-y"}], "headSel": ".qbox > .qmeta", "answers": [".q-idearow", ".q-solrow", ".qans"]};</script>
+<script id="st-engine">/* 自测模式引擎 v1 */
+(function () {
+  "use strict";
+  var CFG = window.ST_CFG || {};
+  var NAME = CFG.name || document.title || "manual";
+  var LS = "stkv3:" + NAME + ":";
+  var LS_MODE = "stmode3:" + NAME;
+  function $(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setItem(k, v) { try { if (v === null) localStorage.removeItem(LS + k); else localStorage.setItem(LS + k, v); } catch (e) {} }
+  function getItem(k) { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }
+  function getMode() { try { return localStorage.getItem(LS_MODE) || "off"; } catch (e) { return "off"; } }
+  function setMode(v) { try { localStorage.setItem(LS_MODE, v); } catch (e) {} }
+  var cards = [];
+  (CFG.cards || []).forEach(function (c) {
+    $(c.sel).forEach(function (el, i) {
+      var key = null;
+      if (c.keySel) { var kn = el.querySelector(c.keySel); if (kn) key = (kn.textContent || "").trim().replace(/\s+/g, " "); }
+      if (!key && el.id) key = el.id;
+      if (!key) key = (c.prefix || "card") + "-" + i;
+      el.classList.add("st-card"); el.setAttribute("data-stk", key);
+      cards.push({ el: el, key: key });
+    });
+  });
+  (CFG.answers || []).forEach(function (sel) { $(sel).forEach(function (el) { el.classList.add("st-ans"); }); });
+  var ansAll = $(".st-ans");
+  ansAll.forEach(function (el) {
+    if (el.previousElementSibling && el.previousElementSibling.classList && el.previousElementSibling.classList.contains("st-reveal")) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "st-reveal"; btn.textContent = "👁 先自己写，再看解答";
+    btn.addEventListener("click", function () {
+      var open = el.classList.toggle("st-open");
+      btn.textContent = open ? "▲ 收起解答" : "👁 先自己写，再看解答";
+    });
+    el.parentNode.insertBefore(btn, el);
+  });
+  function applyMark(card) {
+    var v = getItem(card.key);
+    card.el.classList.remove("st-known", "st-unknown");
+    if (v === "1") card.el.classList.add("st-known");
+    else if (v === "0") card.el.classList.add("st-unknown");
+    var w = card.el.querySelector(".st-mark");
+    if (w) {
+      w.setAttribute("data-v", v === null ? "" : v);
+      var b1 = w.querySelector(".st-yes"), b0 = w.querySelector(".st-no");
+      if (b1 && b0) { b1.classList.toggle("st-on", v === "1"); b0.classList.toggle("st-on", v === "0"); }
+    }
+  }
+  var heads = CFG.headSel ? $(CFG.headSel) : [];
+  cards.forEach(function (card) {
+    var el = card.el, h = null, dist = 1e9;
+    heads.forEach(function (hd) {
+      if (el.contains(hd)) { var d = 0, p = hd; while (p && p !== el) { p = p.parentElement; d++; } if (d < dist) { dist = d; h = hd; } }
+    });
+    if (!h) h = el;
+    var wrap = h.querySelector(".st-markwrap");
+    if (!wrap) {
+      wrap = document.createElement("span"); wrap.className = "st-markwrap";
+      wrap.innerHTML = '<span class="st-mark"><button type="button" class="st-yes" title="标记为已掌握">✓ 会</button><button type="button" class="st-no" title="标记为没掌握">✗ 没会</button></span>';
+      if (h === el) el.insertBefore(wrap, el.firstChild); else h.appendChild(wrap);
+      wrap.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t.classList.contains("st-yes") && !t.classList.contains("st-no")) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var v = t.classList.contains("st-yes") ? "1" : "0";
+        var cur = getItem(card.key);
+        setItem(card.key, cur === v ? null : v);
+        applyMark(card); refreshCount();
+      });
+    }
+    applyMark(card);
+  });
+  var bar = document.createElement("div");
+  bar.id = "st-bar";
+  bar.innerHTML = '<div class="st-row"><button type="button" id="st-exam">考试模式：关</button><button type="button" id="st-filter">只看未掌握：关</button></div>' +
+    '<div class="st-row"><span id="st-count">统计中…</span></div>' +
+    '<div class="st-row"><button type="button" id="st-reset" class="st-warn">重置标记</button><span class="st-credit">自测引擎</span></div>';
+  document.body.appendChild(bar);
+  function refreshCount() {
+    var y = 0, n = 0;
+    cards.forEach(function (c) { var v = getItem(c.key); if (v === "1") y++; else if (v === "0") n++; });
+    document.getElementById("st-count").textContent = "✓ 会 " + y + " · ✗ 没会 " + n + " / 共 " + cards.length + " 卡";
+  }
+  function getFilter() { return document.body.classList.contains("st-filter"); }
+  function setExam(on) {
+    document.body.classList.toggle("st-exam", on);
+    document.getElementById("st-exam").textContent = "考试模式：" + (on ? "开" : "关");
+    document.getElementById("st-exam").classList.toggle("st-active", on);
+    setMode((on ? "exam" : "noexam") + (getFilter() ? "+filter" : ""));
+  }
+  function setFilter(on) {
+    document.body.classList.toggle("st-filter", on);
+    document.getElementById("st-filter").textContent = "只看未掌握：" + (on ? "开" : "关");
+    document.getElementById("st-filter").classList.toggle("st-active", on);
+    setMode((document.body.classList.contains("st-exam") ? "exam" : "noexam") + (on ? "+filter" : ""));
+  }
+  document.getElementById("st-exam").addEventListener("click", function () { setExam(!document.body.classList.contains("st-exam")); });
+  document.getElementById("st-filter").addEventListener("click", function () { setFilter(!getFilter()); });
+  document.getElementById("st-reset").addEventListener("click", function () {
+    if (!window.confirm("确定清除本手册全部" + cards.length + "条掌握度标记？")) return;
+    cards.forEach(function (c) { setItem(c.key, null); applyMark(c); }); refreshCount();
+  });
+  var mode = getMode();
+  if (mode.indexOf("exam") === 0) setExam(true); else if (CFG.examDefault) setExam(true);
+  if (mode.indexOf("filter") >= 0) setFilter(true);
+  refreshCount();
+})();
+</script>
+
+</body>
+</html>

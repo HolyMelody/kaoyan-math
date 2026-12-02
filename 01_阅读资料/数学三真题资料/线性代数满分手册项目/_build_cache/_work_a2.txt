@@ -1,0 +1,17 @@
+x).
+\]</div>
+<p>乘法顺序就是操作顺序：右边的矩阵先上场，左边的后上场。</p>
+<p>这解释了为什么一般有</p>
+<div class="display-math">\[
+AB\ne BA.
+\]</div>
+<p>先拉伸再旋转，和先旋转再拉伸，结果通常不一样。</p>
+<p>矩阵乘法满足结合律：</p>
+<div class="display-math">\[
+(AB)C=A(BC).
+\]</div>
+<p>结合律的意思是：连续操作可以重新加括号，但顺序不能随便换。</p>
+<h3><a class="heading-anchor" id="matrix-s6"></a>2.1 矩阵乘法的三种理解</h3>
+<p>同一个乘积 \(C=AB\) 有三种读法，考研里全都常考。</p>
+<h4>按元素读</h4>
+<div class

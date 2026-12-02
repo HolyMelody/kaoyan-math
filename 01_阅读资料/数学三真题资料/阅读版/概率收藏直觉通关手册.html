@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三 · 概率收藏直觉通关手册</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f5f6f8; --paper:#fff; --ink:#1f2733; --sub:#5b6675;
+  --red:#c1121f; --red-soft:#fdecec; --navy:#15324f; --navy-soft:#e8eff6;
+  --amber:#a8600a; --amber-soft:#fdf1e0; --green:#0f7355; --green-soft:#e5f4ee;
+  --line:#e2e6ea; --shadow:0 2px 12px rgba(20,40,70,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.katex{font-size:1.04em}
+.banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 48%,#8a1520 100%);color:#fff;
+  padding:36px 20px 32px;position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;
+  border:1px solid rgba(255,255,255,.14);border-radius:50%}
+.banner .in{max-width:1100px;margin:auto;position:relative;z-index:1}
+.banner h1{margin:0 0 6px;font-size:29px;letter-spacing:1px;font-weight:800}
+.banner .sub{font-size:15px;opacity:.92}
+.banner .metaline{margin-top:13px;font-size:13px;opacity:.88}
+.banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1100px;margin:auto;padding:9px 20px;display:flex;gap:4px;
+  flex-wrap:wrap;align-items:center}
+.nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;
+  border-radius:7px;white-space:nowrap;font-weight:600}
+.nav a:hover{background:var(--navy-soft)}
+.nav .spacer{flex:1}
+.nav input{border:1px solid var(--line);border-radius:8px;padding:6px 11px;font-size:13px;
+  width:170px;outline:none;background:var(--bg)}
+.nav input:focus{border-color:var(--navy);background:#fff}
+.nav button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;
+  padding:6px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.nav button:hover{background:var(--navy-soft)}
+.wrap{max-width:1100px;margin:auto;padding:22px 20px 60px}
+h2{font-size:22px;margin:34px 0 14px;padding-left:12px;border-left:5px solid var(--red)}
+h3{font-size:17px;margin:22px 0 10px;color:var(--navy)}
+p{margin:8px 0}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy);
+  border-radius:12px;padding:14px 18px;box-shadow:var(--shadow);margin:16px 0}
+.lead b{color:var(--navy)}
+.warn{background:var(--amber-soft);border:1px solid #f0d7ae;border-left:5px solid var(--amber);
+  border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14px}
+.warn b{color:var(--amber)}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:14px 0}
+.act{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.act h4{margin:0 0 6px;font-size:16px;color:var(--red)}
+.act .fig{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;margin:8px 0}
+.act .fig svg{max-width:100%;height:auto}
+.act p{font-size:14px;margin:5px 0}
+.formula-strip{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.fstrip{background:var(--navy);color:#fff;border-radius:12px;padding:13px 16px;font-size:14.5px}
+.fstrip b{display:block;font-size:12.5px;opacity:.8;margin-bottom:4px}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+  margin:18px 0;overflow:hidden}
+.qhead{padding:12px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f8fafc,#fff);
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qhead .qid{font-weight:800;color:var(--navy);font-size:16px}
+.qhead .tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--navy-soft);color:var(--navy);font-weight:700}
+.qhead .tag.red{background:var(--red-soft);color:var(--red)}
+.qhead .tag.green{background:var(--green-soft);color:var(--green)}
+.qhead .tag.amber{background:var(--amber-soft);color:var(--amber)}
+.qbody{padding:14px 18px 18px}
+.stem{background:var(--bg);border-radius:9px;padding:9px 12px;font-size:14px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start}
+.blk{margin:8px 0}
+.blk .lbl{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--navy);
+  border-radius:5px;padding:1px 8px;margin-right:7px;vertical-align:1px}
+.blk.story .lbl{background:var(--green)}
+.blk.trg .lbl{background:var(--red)}
+.blk.move .lbl{background:var(--amber)}
+.blk.trap .lbl{background:var(--red)}
+.figure{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.figure svg{max-width:100%;height:auto}
+.figure .cap{font-size:12px;color:var(--sub);margin-top:4px}
+.movebox{background:var(--amber-soft);border:1px solid #f0d7ae;border-radius:9px;
+  padding:9px 12px;font-weight:700;font-size:14px;margin:10px 0}
+.movebox:before{content:"起手口令 · ";color:var(--amber)}
+details.solve{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#fcfdfe}
+details.solve summary{cursor:pointer;padding:9px 13px;font-weight:700;color:var(--navy);font-size:14px}
+details.solve[open] summary{border-bottom:1px solid var(--line)}
+.solve-in{padding:10px 14px 14px}
+.minifml{background:var(--navy-soft);border-radius:8px;padding:8px 11px;font-size:14px;margin:6px 0 10px}
+.step{margin:5px 0;padding-left:24px;position:relative;font-size:14px}
+.step:before{content:counter(st);counter-increment:st;position:absolute;left:0;top:1px;
+  width:18px;height:18px;border-radius:50%;background:var(--navy);color:#fff;
+  font-size:11px;line-height:18px;text-align:center;font-weight:800}
+.steps{counter-reset:st;margin:8px 0}
+.ansline{background:var(--red-soft);border:1px solid #f3cfcf;border-radius:8px;
+  padding:7px 11px;font-weight:800;color:var(--red);margin-top:10px}
+.rem{font-size:13.5px;color:var(--sub);border-top:1px dashed var(--line);margin-top:11px;padding-top:7px}
+body.hide-answer details.solve{display:none}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;
+  box-shadow:var(--shadow);font-size:13.5px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font-size:12.5px}
+tr:last-child td{border-bottom:none}
+.divider{height:1px;background:var(--line);margin:30px 0}
+.foot{text-align:center;color:var(--sub);font-size:12.5px;padding:20px 0}
+.backtop{position:fixed;right:20px;bottom:24px;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--navy);font-size:18px;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}
+.backtop.show{opacity:1;pointer-events:auto}
+@media(max-width:900px){.grid4,.formula-strip,.row{grid-template-columns:1fr}.figure{order:-1}}
+</style></head><body>
+<div class="banner"><div class="in">
+<h1>概率收藏直觉通关手册</h1>
+<div class="sub">从你的 45 条收藏里挑出的 10 道概率题：先给第一眼反应，再给兜底公式</div>
+<div class="metaline"><span>10 道收藏真题</span><span>4 个底层动作</span><span>10 张逻辑图</span><span>难度 34–46：基础到中等</span></div>
+</div></div>
+<div class="nav"><div class="in">
+<a href="#top">总纲</a><a href="#sec-cond">换圈</a><a href="#sec-indep">独立</a>
+<a href="#sec-count">分路计数</a><a href="#sec-wave">波动平均</a><a href="#cheat">速查表</a>
+<span class="spacer"></span>
+<button id="toggleAns" onclick="toggleAns()">遮住解析自测</button>
+<input id="searchBox" placeholder="搜题号 / 关键词" oninput="doSearch()">
+</div></div>
+<div class="wrap" id="top">
+<div class="lead">
+<b>为什么单看这些题你会卡：</b>这 10 题难度指数只有 34–46，属于基础到中等，却横跨四种完全不同的“换脑子”。你缺的不是算数能力，而是<b>第一眼看到题该做的那个动作</b>。每道题请先只看「第一眼 + 起手口令」，自己在纸上写 30 秒，再展开解析。
+</div>
+<div class="warn"><b>一条重要边界：</b>直觉负责“变大变小、谁大谁小、从哪下手”，落到具体数字必须回兜底公式。网上常见讲法会说“A 原本 0.5，B 发生变 0.8，那 B 不发生时 A 只能是 0.2”——这只在 $P(B)=0.5$ 时才对。真实关系是 $P(A)=P(A\mid B)P(B)+P(A\mid\bar B)P(\bar B)$。别把定性直觉当定量公式用。</div>
+<h2 id="gc">总纲：四个动作，两个兜底公式</h2>
+<div class="grid4"><div class="act"><h4>动作 1 · 缩圈：条件概率就是换一个圈数比例</h4><div class="fig"><svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<circle cx="310" cy="88" r="68" fill="#e8eff6" stroke="#15324f" stroke-width="1.6"/>
+<text x="310" y="24" text-anchor="middle" font-size="14" fill="#15324f" font-weight="bold">B 这个小教室</text>
+<rect x="248" y="58" width="58" height="52" rx="8" fill="#fdecec" stroke="#c1121f"/>
+<rect x="316" y="58" width="58" height="52" rx="8" fill="#e5f4ee" stroke="#0f7355"/>
+<text x="277" y="89" text-anchor="middle" font-size="12" fill="#c1121f">A₁B</text>
+<text x="345" y="89" text-anchor="middle" font-size="12" fill="#0f7355">A₂B</text>
+<text x="310" y="132" text-anchor="middle" font-size="12.5" fill="#5b6675">两块不重叠，才能直接相加</text>
+<text x="310" y="170" text-anchor="middle" font-size="13" fill="#a8600a" font-weight="bold">P[(A₁+A₂)B] = P(A₁B) + P(A₂B)</text>
+</svg></div><p>看到 $P(X\mid Y)$，脑子里把全集缩成 Y 那个圈，只在圈里数 X 占多少。所有条件题的第一笔都是写 $\frac{P(XY)}{P(Y)}$。</p></div><div class="act"><h4>动作 2 · 不理：独立就是“对方发生不发生，我都不变”</h4><div class="fig"><svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<rect x="18" y="24" width="270" height="128" rx="12" fill="#e8eff6" stroke="#15324f" stroke-width="1.6"/>
+<text x="153" y="45" text-anchor="middle" font-size="14" fill="#15324f" font-weight="bold">B 圈里看 A</text>
+<rect x="46" y="62" width="120" height="66" rx="9" fill="#fdecec" stroke="#c1121f" stroke-width="1.4"/>
+<text x="106" y="101" text-anchor="middle" font-size="13" fill="#c1121f">A 的比例</text>
+<rect x="330" y="24" width="270" height="128" rx="12" fill="#f4f5f7" stroke="#5b6675" stroke-width="1.6"/>
+<text x="465" y="45" text-anchor="middle" font-size="14" fill="#5b6675" font-weight="bold">B̄ 圈里看 A</text>
+<rect x="358" y="62" width="120" height="66" rx="9" fill="#fdecec" stroke="#c1121f" stroke-width="1.4"/>
+<text x="418" y="101" text-anchor="middle" font-size="13" fill="#c1121f">A 的比例</text>
+<text x="310" y="171" text-anchor="middle" font-size="13" fill="#a8600a" font-weight="bold">两个圈里 A 一样多 ⇒ B 在不在都不影响 A</text>
+</svg></div><p>$P(A\mid B)=P(A\mid\bar B)$ 或 $P(A\mid B)=P(A)$，翻译成人话就是“B 不影响 A”。两两独立不等于相互独立，要三个一起验证。</p></div><div class="act"><h4>动作 3 · 分路：两阶段问题画树，每路相乘再相加</h4><div class="fig"><svg viewBox="0 0 620 215" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<circle cx="60" cy="105" r="24" fill="#e8eff6" stroke="#15324f" stroke-width="1.5"/>
+<text x="60" y="110" text-anchor="middle" font-size="12" fill="#15324f" font-weight="bold">先抽 X</text>
+<line x1="84" y1="105" x2="150" y2="40" stroke="#5b6675"/>
+<line x1="84" y1="105" x2="150" y2="86" stroke="#5b6675"/>
+<line x1="84" y1="105" x2="150" y2="132" stroke="#5b6675"/>
+<line x1="84" y1="105" x2="150" y2="178" stroke="#5b6675"/>
+<text x="145" y="36" font-size="12" fill="#15324f">X=1 (1/4)</text>
+<text x="145" y="82" font-size="12" fill="#15324f">X=2 (1/4)</text>
+<text x="145" y="128" font-size="12" fill="#15324f">X=3 (1/4)</text>
+<text x="145" y="174" font-size="12" fill="#15324f">X=4 (1/4)</text>
+<rect x="280" y="22" width="300" height="34" rx="7" fill="#f4f5f7" stroke="#e2e6ea"/>
+<rect x="280" y="68" width="300" height="34" rx="7" fill="#e5f4ee" stroke="#0f7355"/>
+<rect x="280" y="114" width="300" height="34" rx="7" fill="#e5f4ee" stroke="#0f7355"/>
+<rect x="280" y="160" width="300" height="34" rx="7" fill="#e5f4ee" stroke="#0f7355"/>
+<text x="290" y="44" font-size="12.5" fill="#5b6675">P(Y=2|X=1) = 0</text>
+<text x="290" y="90" font-size="12.5" fill="#0f7355">P(Y=2|X=2) = 1/2</text>
+<text x="290" y="136" font-size="12.5" fill="#0f7355">P(Y=2|X=3) = 1/3</text>
+<text x="290" y="182" font-size="12.5" fill="#0f7355">P(Y=2|X=4) = 1/4</text>
+<text x="310" y="210" text-anchor="middle" font-size="12.5" fill="#a8600a" font-weight="bold">每路 = 走这条路 × 走通这条路，再相加</text>
+</svg></div><p>“先……再……”题型一律按第一阶段拆成互斥的几条路，每条路概率 = 走这条路 × 走通这条路。这就是全概率公式的画面。</p></div><div class="act"><h4>动作 4 · 去重叠：和事件先全加，再把多算的重叠扣掉</h4><div class="fig"><svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<circle cx="250" cy="92" r="62" fill="#fdecec" stroke="#c1121f" stroke-width="1.5" opacity=".85"/>
+<circle cx="370" cy="92" r="62" fill="#e5f4ee" stroke="#0f7355" stroke-width="1.5" opacity=".85"/>
+<circle cx="310" cy="145" r="56" fill="#e8eff6" stroke="#15324f" stroke-width="1.5" opacity=".8"/>
+<text x="212" y="86" text-anchor="middle" font-size="13" fill="#c1121f" font-weight="bold">只有 A</text>
+<text x="410" y="86" text-anchor="middle" font-size="13" fill="#0f7355" font-weight="bold">只有 B</text>
+<text x="310" y="175" text-anchor="middle" font-size="13" fill="#15324f" font-weight="bold">只有 C</text>
+<text x="310" y="30" text-anchor="middle" font-size="13" fill="#a8600a" font-weight="bold">只要三个单块，重叠块全部扣掉</text>
+<text x="310" y="196" text-anchor="middle" font-size="12.5" fill="#5b6675">恰一个 = 全加 − 2×两两交 + 3×三交</text>
+</svg></div><p>“至少一个”用对立面最省事；“恰有一个”先全加，再扣 2 倍两两交、加回 3 倍三交。画韦恩图就不会漏。</p></div></div>
+<div class="formula-strip">
+<div class="fstrip"><b>兜底公式 1 · 所有条件题都从这里起手</b>$P(X\mid Y)=\dfrac{P(XY)}{P(Y)}$</div>
+<div class="fstrip"><b>兜底公式 2 · 凡分情况就写它</b>$P(A)=\sum_k P(B_k)P(A\mid B_k)$</div>
+</div>
+<div class="lead"><b>用法：</b>不要一上来展开解析。先看“第一眼”判断属于哪个动作，把“起手口令”写在纸上，再往下算；算完再展开核对。收藏题里 7 道都靠上面四个动作起手，剩下 3 道只要多记两条小公式。</div>
+<h3 id="sec-cond">条件概率换圈 · 4 题</h3><div class="qcard" id="q-1994-9">
+<div class="qhead"><span class="qid">1994 · 选择（9）</span>
+<span class="tag red">触发：两个条件概率相加等于 1，而且分母一个是 $B$、一</span><span class="tag green">难度 42 · 中等</span>
+<span class="tag amber">收藏题</span></div>
+<div class="qbody">
+<div class="stem">设 $0\lt P(A)\lt1,\ 0\lt P(B)\lt1$，$P(A\mid B)+P(\bar A\mid\bar B)=1$，则事件 $A$ 和 $B$（　）</div>
+<div class="row"><div>
+  <div class="blk trg"><span class="lbl">第一眼</span>两个条件概率相加等于 1，而且分母一个是 $B$、一个是 $ar B$。</div>
+  <div class="blk story"><span class="lbl">大白话</span>题目说的是：在 B 圈里 A 的比例，加上在 B̄ 圈里“A 的反面”的比例，正好是 1。先把后一半翻过来：在同一个圈里，$P(\bar A\mid\bar B)=1-P(A\mid\bar B)$。于是原式就变成 $P(A\mid B)=P(A\mid\bar B)$——B 在不在，A 的占比都一样，这就是“独立”。</div>
+  <div class="movebox">分母不同先别相加；在同一个圈里翻对立，再看出两个条件占比相等 ⇒ 独立。</div>
+</div><div class="figure"><svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<rect x="18" y="24" width="270" height="128" rx="12" fill="#e8eff6" stroke="#15324f" stroke-width="1.6"/>
+<text x="153" y="45" text-anchor="middle" font-size="14" fill="#15324f" font-weight="bold">B 圈里看 A</text>
+<rect x="46" y="62" width="120" height="66" rx="9" fill="#fdecec" stroke="#c1121f" stroke-width="1.4"/>
+<text x="106" y="101" text-anchor="middle" font-size="13" fill="#c1121f">A 的比例</text>
+<rect x="330" y="24" width="270" height="128" rx="12" fill="#f4f5f7" stroke="#5b6675" stroke-width="1.6"/>
+<text x="465" y="45" text-anchor="middle" font-size="14" fill="#5b6675" font-weight="bold">B̄ 圈里看 A</text>
+<rect x="358" y="62" width="120" height="66" rx="9" fill="#fdecec" stroke="#c1121f" stroke-width="1.4"/>
+<text x="418" y="101" text-anchor="middle" font-size="13" fill="#c1121f">A 的比例</text>
+<text x="310" y="171" text-anchor="middle" font-size="13" fill="#a8600a" font-weight="bold">两个圈里 A 一样多 ⇒ B 在不在都不影响 A</text>
+</svg><div class="cap">同一个 A，在 B 与 B̄ 两个圈里占比相同 —— 这就是独立。</div></div></div>
+<details class="solve"><summary>展开落笔步骤与答案（先自己写 30 秒）</summary><div class="solve-in">
+  <div class="minifml"><b>兜底公式（只在算数时看）：</b>$P(\bar A\mid\bar B)=1-P(A\mid\bar B)$；$P(A\mid B)=P(A\mid\bar B)\iff A,B$ 独立</div>
+  <div class="steps"><div class="step">盯住两个分母不同，不能把 $P(\bar A\mid\bar B)$ 当成 $1-P(A\mid B)$。</div><div class="step">在同一个 $\bar B$ 圈里翻对立：$P(\bar A\mid\bar B)=1-P(A\mid\bar B)$。</div><div class="step">原式化为 $P(A\mid B)=P(A\mid\bar B)$。</div><div class="step">B 发生与否都不改变 A 的占比，按定义就是独立，选 D。</div></div>
+  <div class="ansline">答案：D · 独立</div>
+  <div class="blk trap"><span class="lbl">易错</span>网上常见讲法会说“B 不发生时 A 就变成 0.2”，那偷偷假设了 $P(B)=0.5$。真实关系是 $P(A)=P(A\mid B)P(B)+P(A\mid\bar B)P(\bar B)$：直觉判大小很稳，算具体数必须回公式。</div>
+</div></details>
+<div class="rem">一句话记住：分母不同先别加；同圈翻对立，异圈比占比。</div>
+</div></div><div class="qcard" id="q-1996-10">
+<div class="qhead"><span class="qid">1996 · 选择（10）</span>
+<span class="tag red">触发：条件概率内部出现加法：$P[(A_1+A_2)\mi</span><span class="tag green">难度 40 · 中等</span>
+<span class="tag amber">收藏题</span></div>
+<div class="qbody">
+<div class="stem">已知 $0\lt P(B)\lt1$ 且 $P[(A_1+A_2)\mid B]=P(A_1\mid B)+P(A_2\mid B)$，则（　）</div>
+<div class="row"><div>
+  <div class="blk trg"><span class="lbl">第一眼</span>条件概率内部出现加法：$P[(A_1+A_2)\mid B]$ 拆成两项。</div>
+  <div class="blk story"><span class="lbl">大白话</span>把 B 想成一间小教室。原话说：在这间教室里，属于 A₁ 或 A₂ 的人数，等于两拨人数直接相加。能直接相加，说明这两拨人在 B 里没有重叠。把教室人数乘回去，就是选项 B 的样子。</div>
+  <div class="movebox">见条件概率相加，第一笔就把分母 $P(B)$ 乘回去。</div>
+</div><div class="figure"><svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<circle cx="310" cy="88" r="68" fill="#e8eff6" stroke="#15324f" stroke-width="1.6"/>
+<text x="310" y="24" text-anchor="middle" font-size="14" fill="#15324f" font-weight="bold">B 这个小教室</text>
+<rect x="248" y="58" width="58" height="52" rx="8" fill="#fdecec" stroke="#c1121f"/>
+<rect x="316" y="58" width="58" height="52" rx="8" fill="#e5f4ee" stroke="#0f7355"/>
+<text x="277" y="89" text-anchor="middle" font-size="12" fill="#c1121f">A₁B</text>
+<text x="345" y="89" text-anchor="middle" font-size="12" fill="#0f7355">A₂B</text>
+<text x="310" y="132" text-anchor="middle" font-size="12.5" fill="#5b6675">两块不重叠，才能直接相加</text>
+<text x="310" y="170" text-anchor="middle" font-size="13" fill="#a8600a" font-weight="bold">P[(A₁+A₂)B] = P(A₁B) + P(A₂B)</text>
+</svg><div class="cap">在 B 圈里，A₁ 和 A₂ 两块不重叠，概率才能直接相加。</div></div></div>
+<details class="solve"><summary>展开落笔步骤与答案（先自己写 30 秒）</summary><div class="solve-in">
+  <div class="minifml"><b>兜底公式（只在算数时看）：</b>$P[(A_1+A_2)\mid B]=\dfrac{P[(A_1+A_2)B]}{P(B)}=\dfrac{P(A_1B)+P(A_2B)}{P(B)}$</div>
+  <div class="steps"><div class="step">条件概率就是“在 B 里数比例”，先把分母 $P(B)$ 写出来。</div><div class="step">两边同乘 $P(B)$，题目给了 $P(B)\gt0$，合法。</div><div class="step">用事件分配律 $(A_1+A_2)B=A_1B+A_2B$。</div><div class="step">得到 $P(A_1B+A_2B)=P(A_1B)+P(A_2B)$，选 B。</div></div>
+  <div class="ansline">答案：B</div>
+  <div class="blk trap"><span class="lbl">易错</span>D 长得像全概率公式，但题目没说 $A_1,A_2$ 对立且概率为正，不能套。</div>
+</div></details>
+<div class="rem">一句话记住：条件加法 → 乘回分母 → 分配律。</div>
+</div></div><div class="qcard" id="q-2012-14">
+<div class="qhead"><span class="qid">2012 · 填空（14）</span>
+<span class="tag red">触发：“互不相容”＋条件概率的分母是 $\bar C$</span><span class="tag green">难度 42 · 中等</span>
+<span class="tag amber">收藏题</span></div>
+<div class="qbody">
+<div class="stem">$A,C$ 互不相容，$P(AB)=\frac12$，$P(C)=\frac13$，求 $P(AB\mid\bar C)$。</div>
+<div class="row"><div>
+  <div class="blk trg"><span class="lbl">第一眼</span>“互不相容”＋条件概率的分母是 $\bar C$。</div>
+  <div class="blk story"><span class="lbl">大白话</span>A 和 C 不共地盘，所以 AB 也绝不可能落在 C 里——它整个待在 C̄。于是“在 C̄ 里看 AB”，其实没有砍掉任何 AB，只是分母从 1 换成了 2/3。</div>
+  <div class="movebox">见“互不相容”先画两个不碰的圆；跟 A 绑在一起的事件自动落在 C̄。</div>
+</div><div class="figure"><svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<rect x="20" y="26" width="580" height="120" rx="12" fill="#f4f5f7" stroke="#5b6675"/>
+<text x="36" y="46" font-size="13" fill="#5b6675" font-weight="bold">全集</text>
+<circle cx="215" cy="90" r="58" fill="#e8eff6" stroke="#15324f" stroke-width="1.6"/>
+<circle cx="405" cy="90" r="52" fill="#f4f5f7" stroke="#c1121f" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="215" y="95" text-anchor="middle" font-size="14" fill="#15324f" font-weight="bold">A</text>
+<text x="405" y="95" text-anchor="middle" font-size="14" fill="#c1121f" font-weight="bold">C</text>
+<rect x="163" y="70" width="104" height="40" rx="8" fill="#fdecec" stroke="#c1121f" stroke-width="1.5"/>
+<text x="215" y="95" text-anchor="middle" font-size="12" fill="#c1121f" font-weight="bold">AB</text>
+<text x="310" y="170" text-anchor="middle" font-size="13" fill="#a8600a" font-weight="bold">A 与 C 不碰 ⇒ AB 全在 C̄ 里，分子一分不少</text>
+</svg><div class="cap">A 与 C 不碰，所以 AB 整块都在 C̄ 里，分子一分不少。</div></div></div>
+<details class="solve"><summary>展开落笔步骤与答案（先自己写 30 秒）</summary><div class="solve-in">
+  <div class="minifml"><b>兜底公式（只在算数时看）：</b>$P(AB\mid\bar C)=\dfrac{P(AB\bar C)}{P(\bar C)}=\dfrac{P(AB)}{P(\bar C)}$（因 $AB\subset\bar C$）</div>
+  <div class="steps"><div class="step">$P(\bar C)=1-\frac13=\frac23$。</div><div class="step">$AC=\varnothing\Rightarrow ABC\subset AC=\varnothing\Rightarrow P(ABC)=0$。</div><div class="step">$P(AB\bar C)=P(AB)-P(ABC)=\frac12$。</div><div class="step">相除得 $\frac{1/2}{2/3}=\frac34$。</div></div>
+  <div class="ansline">答案：$\frac34$</div>
+  <div class="blk trap"><span class="lbl">易错</span>别把互不相容当成独立；分母是 P(C̄) 不是 P(C)。</div>
+</div></details>
+<div class="rem">一句话记住：互斥清空交集，分子原封不动，只换分母。</div>
+</div></div><div class="qcard" id="q-2018-14">
+<div class="qhead"><span class="qid">2018 · 填空（14）</span>
+<span class="tag red">触发：条件概率的分子事件被条件大圈包住：$AC\subse</span><span class="tag green">难度 44 · 中等</span>
+<span class="tag amber">收藏题</span></div>
+<div class="qbody">
+<div class="stem">$A,B,C$ 相互独立，$P(A)=P(B)=P(C)=\frac12$，求 $P(AC\mid A\cup B)$。</div>
+<div class="row"><div>
+  <div class="blk trg"><span class="lbl">第一眼</span>条件概率的分子事件被条件大圈包住：$AC\subseteq A\subseteq A\cup B$。</div>
+  <div class="blk story"><span class="lbl">大白话</span>AC 本身就在 A 里面，而 A 又在大圈 A∪B 里。所以“在 A∪B 里看 AC”，分子一点没少，还是 AC 的概率；只是把分母换成了大圈的面积。独立性只用来算这两个面积的大小。</div>
+  <div class="movebox">先判包含关系：分子事件是否整个落在条件大圈里；是 ⇒ 分子不化简。</div>
+</div><div class="figure"><svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<rect x="52" y="26" width="516" height="122" rx="60" fill="#e8eff6" stroke="#15324f" stroke-width="1.6"/>
+<text x="310" y="46" text-anchor="middle" font-size="13" fill="#15324f" font-weight="bold">条件大圈 A ∪ B</text>
+<circle cx="232" cy="94" r="48" fill="#fff" stroke="#15324f" stroke-width="1.5"/>
+<text x="232" y="99" text-anchor="middle" font-size="14" fill="#15324f" font-weight="bold">A</text>
+<rect x="190" y="78" width="84" height="36" rx="8" fill="#fdecec" stroke="#c1121f" stroke-width="1.6"/>
+<text x="232" y="101" text-anchor="middle" font-size="12" fill="#c1121f" font-weight="bold">AC</text>
+<text x="310" y="170" text-anchor="middle" font-size="13" fill="#a8600a" font-weight="bold">AC 被大圈整个包住 ⇒ 分子还是 AC，只换分母</text>
+</svg><div class="cap">AC 被 A∪B 整个包住，所以分子还是 AC，只换分母。</div></div></div>
+<details class="solve"><summary>展开落笔步骤与答案（先自己写 30 秒）</summary><div class="solve-in">
+  <div class="minifml"><b>兜底公式（只在算数时看）：</b>$P(AC\mid A\cup B)=\dfrac{P(AC)}{P(A\cup B)}$，因为 $AC\subseteq A\subseteq A\cup B$</div>
+  <div class="steps"><div class="step">$P(AC)=P(A)P(C)=\frac14$。</div><div class="step">$P(A\cup B)=\frac12+\frac12-\frac14=\frac34$（独立 ⇒ $P(AB)=\frac14$，不是 0）。</div><div class="step">相除得 $\frac{1/4}{3/4}=\frac13$。</div></div>
+  <div class="ansline">答案：$\frac13$</div>
+  <div class="blk trap"><span class="lbl">易错</span>把独立当互斥会把分母写成 1，答案变成 $\frac14$。</div>
+</div></details>
+<div class="rem">一句话记住：分子被大圈包住就别动它，只算分母。</div>
+</div></div><h3 id="sec-indep">独立与事件运算 · 2 题</h3><div class="qcard" id="q-2003-12">
+<div class="qhead"><span class="qid">2003 · 选择（12）</span>
+<span class="tag red">触发：掷两次硬币，问“两两独立”还是“相互独立”</span><span class="tag green">难度 42 · 中等</span>
+<span class="tag amber">收藏题</span></div>
+<div class="qbody">
+<div class="stem">一枚硬币独立掷两次，$A_1$＝第一次正面，$A_2$＝第二次正面，$A_3$＝正反各一次，$A_4$＝两次正面。则（　）</div>
+<div class="row"><div>
+  <div class="blk trg"><span class="lbl">第一眼</span>掷两次硬币，问“两两独立”还是“相互独立”。</div>
+  <div class="blk story"><span class="lbl">大白话</span>把两次结果摊成四个格子：正正、正反、反正、反反。A₁ 是上行，A₂ 是左列，A₃ 是斜对角。任意两个格子交锋正好占 1/4，等于各自 1/2 相乘；但要三个一起发生，得同时在上行、左列、斜对角——找不到这个格子，概率是 0，不是 1/8。</div>
+  <div class="movebox">独立性判断题先画样本空间格子，再算交事件概率，别凭感觉。</div>
+</div><div class="figure"><svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<text x="20" y="22" font-size="13" fill="#15324f" font-weight="bold">两次掷币的四格（每格 1/4）</text>
+<rect x="90" y="38" width="180" height="64" rx="7" fill="#fdecec" stroke="#c1121f" stroke-width="1.4"/>
+<rect x="278" y="38" width="180" height="64" rx="7" fill="#e5f4ee" stroke="#0f7355" stroke-width="1.4"/>
+<rect x="90" y="110" width="180" height="64" rx="7" fill="#e5f4ee" stroke="#0f7355" stroke-width="1.4"/>
+<rect x="278" y="110" width="180" height="64" rx="7" fill="#f4f5f7" stroke="#5b6675" stroke-width="1.4"/>
+<text x="180" y="68" text-anchor="middle" font-size="14" fill="#1f2733">正正</text>
+<text x="180" y="87" text-anchor="middle" font-size="11.5" fill="#5b6675">A₁ A₂ A₄</text>
+<text x="368" y="68" text-anchor="middle" font-size="14" fill="#1f2733">正反</text>
+<text x="368" y="87" text-anchor="middle" font-size="11.5" fill="#5b6675">A₁ A₃</text>
+<text x="180" y="140" text-anchor="middle" font-size="14" fill="#1f2733">反正</text>
+<text x="180" y="159" text-anchor="middle" font-size="11.5" fill="#5b6675">A₂ A₃</text>
+<text x="368" y="140" text-anchor="middle" font-size="14" fill="#1f2733">反反</text>
+<text x="368" y="159" text-anchor="middle" font-size="11.5" fill="#5b6675">都不属于</text>
+<text x="310" y="197" text-anchor="middle" font-size="13" fill="#a8600a" font-weight="bold">A₁A₂A₃ 找不到共同格子 ⇒ 两两独立，但不相互独立</text>
+</svg><div class="cap">四个格子摊开看：两两都交得上，三个一起却没有共同格子。</div></div></div>
+<details class="solve"><summary>展开落笔步骤与答案（先自己写 30 秒）</summary><div class="solve-in">
+  <div class="minifml"><b>兜底公式（只在算数时看）：</b>两两独立：$P(A_iA_j)=P(A_i)P(A_j)$；相互独立还要 $P(A_1A_2A_3)=P(A_1)P(A_2)P(A_3)$</div>
+  <div class="steps"><div class="step">四格每格 1/4：$A_1,A_2,A_3$ 各占两格，概率都是 1/2。</div><div class="step">$A_1A_2$={正正}，$A_1A_3$={正反}，$A_2A_3$={反正}，各 1/4 = 1/2×1/2 ⇒ 两两独立。</div><div class="step">$A_1A_2A_3=\varnothing$，概率 $0\ne1/8$ ⇒ 不相互独立。</div><div class="step">选 C。</div></div>
+  <div class="ansline">答案：C · 两两独立但不相互独立</div>
+  <div class="blk trap"><span class="lbl">易错</span>$A_3$ 与 $A_4$ 互斥且概率都为正，互斥事件一定不独立。</div>
+</div></details>
+<div class="rem">一句话记住：两两不算数，三个同时发生也要对上。</div>
+</div></div><div class="qcard" id="q-2020-7">
+<div class="qhead"><span class="qid">2020 · 选择（7）</span>
+<span class="tag red">触发：题干出现“恰有一个发生”，且给了两两交的概率</span><span class="tag green">难度 34 · 基础</span>
+<span class="tag amber">收藏题</span></div>
+<div class="qbody">
+<div class="stem">$P(A)=P(B)=P(C)=\frac14,\ P(AB)=0,\ P(AC)=P(BC)=\frac1{12}$，求恰有一个事件发生的概率。</div>
+<div class="row"><div>
+  <div class="blk trg"><span class="lbl">第一眼</span>题干出现“恰有一个发生”，且给了两两交的概率。</div>
+  <div class="blk story"><span class="lbl">大白话</span>画三个圆。先把三个圆的面积全加起来：重叠的地方被加了两次或三次。恰有一个只要单块，不要重叠块。每块被多算了几次就扣几次，于是“全加 − 2×两两交 + 3×三交”。</div>
+  <div class="movebox">见“恰有一个”，先写“全加、再扣重叠”，不要去猜独立性。</div>
+</div><div class="figure"><svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<circle cx="250" cy="92" r="62" fill="#fdecec" stroke="#c1121f" stroke-width="1.5" opacity=".85"/>
+<circle cx="370" cy="92" r="62" fill="#e5f4ee" stroke="#0f7355" stroke-width="1.5" opacity=".85"/>
+<circle cx="310" cy="145" r="56" fill="#e8eff6" stroke="#15324f" stroke-width="1.5" opacity=".8"/>
+<text x="212" y="86" text-anchor="middle" font-size="13" fill="#c1121f" font-weight="bold">只有 A</text>
+<text x="410" y="86" text-anchor="middle" font-size="13" fill="#0f7355" font-weight="bold">只有 B</text>
+<text x="310" y="175" text-anchor="middle" font-size="13" fill="#15324f" font-weight="bold">只有 C</text>
+<text x="310" y="30" text-anchor="middle" font-size="13" fill="#a8600a" font-weight="bold">只要三个单块，重叠块全部扣掉</text>
+<text x="310" y="196" text-anchor="middle" font-size="12.5" fill="#5b6675">恰一个 = 全加 − 2×两两交 + 3×三交</text>
+</svg><div class="cap">只要三个单块，重叠块全部扣掉。</div></div></div>
+<details class="solve"><summary>展开落笔步骤与答案（先自己写 30 秒）</summary><div class="solve-in">
+  <div class="minifml"><b>兜底公式（只在算数时看）：</b>$P(\text{恰一个})=\sum P(A_i)-2\sum P(A_iA_j)+3P(ABC)$</div>
+  <div class="steps"><div class="step">三个单独加：$\frac14+\frac14+\frac14=\frac34$。</div><div class="step">两两交之和：$0+\frac1{12}+\frac1{12}=\frac16$，扣两次 ⇒ 扣 $\frac13$。</div><div class="step">$P(AB)=0\Rightarrow ABC\subseteq AB\Rightarrow P(ABC)=0$，三交项不用加。</div><div class="step">$\frac34-\frac13=\frac5{12}$，选 D。</div></div>
+  <div class="ansline">答案：D · $\frac5{12}$</div>
+  <div class="blk trap"><span class="lbl">易错</span>$P(AB)=0$ 不代表独立；本题没给独立性，千万别乘出 $\frac1{64}$。</div>
+</div></details>
+<div class="rem">一句话记住：恰一个 = 全加 − 2×两两 + 3×三交。</div>
+</div></div><h3 id="sec-count">分路与计数 · 2 题</h3><div class="qcard" id="q-2005-5">
+<div class="qhead"><span class="qid">2005 · 填空（5）</span>
+<span class="tag red">触发：“先……再……”两段抽取，求后一阶段的概率</span><span class="tag green">难度 38 · 中等</span>
+<span class="tag amber">收藏题</span></div>
+<div class="qbody">
+<div class="stem">从 $1,2,3,4$ 中任取一个数记为 $X$，再从 $1,2,\cdots,X$ 中任取一个记为 $Y$，求 $P\{Y=2\}$。</div>
+<div class="row"><div>
+  <div class="blk trg"><span class="lbl">第一眼</span>“先……再……”两段抽取，求后一阶段的概率。</div>
+  <div class="blk story"><span class="lbl">大白话</span>Y 能不能等于 2，取决于第一步抽到的 X。把 X=1,2,3,4 四条路分开：每条路先走“抽到这个 X”（都是 1/4），再走“在这个 X 下抽到 2”（分别是 0、1/2、1/3、1/4）。把四条路的贡献加起来。</div>
+  <div class="movebox">见“先……再……”，立刻画树；每条路相乘，四条路相加。</div>
+</div><div class="figure"><svg viewBox="0 0 620 215" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<circle cx="60" cy="105" r="24" fill="#e8eff6" stroke="#15324f" stroke-width="1.5"/>
+<text x="60" y="110" text-anchor="middle" font-size="12" fill="#15324f" font-weight="bold">先抽 X</text>
+<line x1="84" y1="105" x2="150" y2="40" stroke="#5b6675"/>
+<line x1="84" y1="105" x2="150" y2="86" stroke="#5b6675"/>
+<line x1="84" y1="105" x2="150" y2="132" stroke="#5b6675"/>
+<line x1="84" y1="105" x2="150" y2="178" stroke="#5b6675"/>
+<text x="145" y="36" font-size="12" fill="#15324f">X=1 (1/4)</text>
+<text x="145" y="82" font-size="12" fill="#15324f">X=2 (1/4)</text>
+<text x="145" y="128" font-size="12" fill="#15324f">X=3 (1/4)</text>
+<text x="145" y="174" font-size="12" fill="#15324f">X=4 (1/4)</text>
+<rect x="280" y="22" width="300" height="34" rx="7" fill="#f4f5f7" stroke="#e2e6ea"/>
+<rect x="280" y="68" width="300" height="34" rx="7" fill="#e5f4ee" stroke="#0f7355"/>
+<rect x="280" y="114" width="300" height="34" rx="7" fill="#e5f4ee" stroke="#0f7355"/>
+<rect x="280" y="160" width="300" height="34" rx="7" fill="#e5f4ee" stroke="#0f7355"/>
+<text x="290" y="44" font-size="12.5" fill="#5b6675">P(Y=2|X=1) = 0</text>
+<text x="290" y="90" font-size="12.5" fill="#0f7355">P(Y=2|X=2) = 1/2</text>
+<text x="290" y="136" font-size="12.5" fill="#0f7355">P(Y=2|X=3) = 1/3</text>
+<text x="290" y="182" font-size="12.5" fill="#0f7355">P(Y=2|X=4) = 1/4</text>
+<text x="310" y="210" text-anchor="middle" font-size="12.5" fill="#a8600a" font-weight="bold">每路 = 走这条路 × 走通这条路，再相加</text>
+</svg><div class="cap">每条路 = 走这条路 × 走通这条路，最后相加。</div></div></div>
+<details class="solve"><summary>展开落笔步骤与答案（先自己写 30 秒）</summary><div class="solve-in">
+  <div class="minifml"><b>兜底公式（只在算数时看）：</b>$P(Y=2)=\sum_{k=1}^{4}P(X=k)P(Y=2\mid X=k)$</div>
+  <div class="steps"><div class="step">四条路概率都是 1/4。</div><div class="step">条件概率依次是 $0,\frac12,\frac13,\frac14$。</div><div class="step">相加：$\frac14\left(0+\frac12+\frac13+\frac14\right)=\frac14\cdot\frac{13}{12}=\frac{13}{48}$。</div></div>
+  <div class="ansline">答案：$\frac{13}{48}$</div>
+  <div class="blk trap"><span class="lbl">易错</span>Y 不是等可能取 1 到 4，别答 1/4；漏掉 X=3、4 也会错。</div>
+</div></details>
+<div class="rem">一句话记住：分情况 → 画树 → 每路相乘再相加。</div>
+</div></div><div class="qcard" id="q-2016-14">
+<div class="qhead"><span class="qid">2016 · 填空（14）</span>
+<span class="tag red">触发：“直到……才停止”“恰好第 4 次”——第一次达成类</span><span class="tag green">难度 43 · 中等</span>
+<span class="tag amber">收藏题</span></div>
+<div class="qbody">
+<div class="stem">袋中红白黑球各 1 个，有放回取球，直到三色都取到停止。求取球次数恰好为 4 的概率。</div>
+<div class="row"><div>
+  <div class="blk trg"><span class="lbl">第一眼</span>“直到……才停止”“恰好第 4 次”——第一次达成类问题。</div>
+  <div class="blk story"><span class="lbl">大白话</span>第 4 次才停，说明前 3 次刚好凑齐两种颜色（而且两种都出现过），第 4 次抽到第三种新颜色。把这件事切成前后两段：前段计数，后段一个 1/3。</div>
+  <div class="movebox">见“第 n 次才第一次达成”，切成“前 n−1 次差一点”＋“最后一次补上”。</div>
+</div><div class="figure"><svg viewBox="0 0 620 190" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<text x="20" y="25" font-size="13" fill="#15324f" font-weight="bold">第 4 次才集齐三色</text>
+<rect x="40" y="48" width="110" height="58" rx="9" fill="#fdecec" stroke="#c1121f"/>
+<rect x="170" y="48" width="110" height="58" rx="9" fill="#fdecec" stroke="#c1121f"/>
+<rect x="300" y="48" width="110" height="58" rx="9" fill="#fdecec" stroke="#c1121f"/>
+<rect x="430" y="48" width="140" height="58" rx="9" fill="#e5f4ee" stroke="#0f7355" stroke-width="1.8"/>
+<text x="95" y="84" text-anchor="middle" font-size="13" fill="#c1121f">红 / 白</text>
+<text x="225" y="84" text-anchor="middle" font-size="13" fill="#c1121f">红 / 白</text>
+<text x="355" y="84" text-anchor="middle" font-size="13" fill="#c1121f">红 / 白</text>
+<text x="500" y="80" text-anchor="middle" font-size="13" fill="#0f7355" font-weight="bold">第 4 次：黑</text>
+<text x="500" y="98" text-anchor="middle" font-size="11.5" fill="#0f7355">补上缺的那种颜色</text>
+<text x="310" y="130" text-anchor="middle" font-size="13" fill="#5b6675">前 3 次：选两色 3 种 × 排列 2³ − 2 = 6 种 = 18 种</text>
+<text x="310" y="160" text-anchor="middle" font-size="14" fill="#a8600a" font-weight="bold">18 / 3³ × 1/3 = 2/9</text>
+</svg><div class="cap">前 3 次“差一点”，第 4 次补上缺色。</div></div></div>
+<details class="solve"><summary>展开落笔步骤与答案（先自己写 30 秒）</summary><div class="solve-in">
+  <div class="minifml"><b>兜底公式（只在算数时看）：</b>$P=\frac{C_3^2(2^3-2)}{3^3}\times\frac13=\frac23\times\frac13=\frac29$</div>
+  <div class="steps"><div class="step">前 3 次恰含两种指定颜色且都出现：$2^3-2=6$ 种（减去的 2 是清一色）。</div><div class="step">选哪两种颜色 $C_3^2=3$，共 18 种；总序列 $3^3=27$，得 $\frac23$。</div><div class="step">第 4 次取第三种颜色：$\frac13$。</div><div class="step">相乘得 $\frac29$。</div></div>
+  <div class="ansline">答案：$\frac29$</div>
+  <div class="blk trap"><span class="lbl">易错</span>有放回 ⇒ 每步概率都是 1/3，总序列 3⁴；别按不放回算。</div>
+</div></details>
+<div class="rem">一句话记住：最后一步补缺色；前面“差一点”要减去清一色。</div>
+</div></div><h3 id="sec-wave">整体波动与平均 · 2 题</h3><div class="qcard" id="q-2001-4">
+<div class="qhead"><span class="qid">2001 · 填空（4）</span>
+<span class="tag red">触发：切比雪夫不等式＋给了相关系数 ρ</span><span class="tag green">难度 46 · 中等</span>
+<span class="tag amber">收藏题</span></div>
+<div class="qbody">
+<div class="stem">$EX=-2,\ EY=2,\ DX=1,\ DY=4,\ \rho=-0.5$，求 $P\{|X+Y|\ge6\}$ 的上界。</div>
+<div class="row"><div>
+  <div class="blk trg"><span class="lbl">第一眼</span>切比雪夫不等式＋给了相关系数 ρ。</div>
+  <div class="blk story"><span class="lbl">大白话</span>把 X+Y 当成一个新变量 Z。先算它平均多少（0），再算它有多晃（方差 3）。切比雪夫说：离平均值 6 那么远的概率，最多是“晃动程度 ÷ 6²”。相关系数是负的，说明 X 和 Y 常常反向动，抵消掉一部分波动，所以方差只有 3 而不是 5。</div>
+  <div class="movebox">切比雪夫题：第一笔先把括号里的式子当整体 Z，算 EZ 和 DZ。</div>
+</div><div class="figure"><svg viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<rect x="35" y="30" width="150" height="62" rx="10" fill="#e8eff6" stroke="#15324f"/>
+<text x="110" y="56" text-anchor="middle" font-size="13" fill="#15324f" font-weight="bold">X 的波动 1</text>
+<text x="110" y="77" text-anchor="middle" font-size="12" fill="#5b6675">EX = −2</text>
+<rect x="220" y="30" width="170" height="62" rx="10" fill="#fdecec" stroke="#c1121f"/>
+<text x="305" y="56" text-anchor="middle" font-size="13" fill="#c1121f" font-weight="bold">反向一起抵消</text>
+<text x="305" y="77" text-anchor="middle" font-size="12" fill="#c1121f">2·cov = −2</text>
+<rect x="425" y="30" width="155" height="62" rx="10" fill="#e8eff6" stroke="#15324f"/>
+<text x="502" y="56" text-anchor="middle" font-size="13" fill="#15324f" font-weight="bold">Y 的波动 4</text>
+<text x="502" y="77" text-anchor="middle" font-size="12" fill="#5b6675">EY = 2</text>
+<line x1="305" y1="96" x2="305" y2="116" stroke="#a8600a" stroke-width="2"/>
+<rect x="205" y="118" width="200" height="42" rx="9" fill="#fdf1e0" stroke="#a8600a"/>
+<text x="305" y="145" text-anchor="middle" font-size="13.5" fill="#a8600a" font-weight="bold">D(X+Y) = 1 − 2 + 4 = 3</text>
+<text x="310" y="176" text-anchor="middle" font-size="12.5" fill="#5b6675">切比雪夫：离均值 6 以外的概率 ≤ 3 / 6²</text>
+</svg><div class="cap">X 和 Y 反向抵消一部分波动，所以 X+Y 的方差只有 3。</div></div></div>
+<details class="solve"><summary>展开落笔步骤与答案（先自己写 30 秒）</summary><div class="solve-in">
+  <div class="minifml"><b>兜底公式（只在算数时看）：</b>$P(|Z-EZ|\ge\varepsilon)\le\dfrac{DZ}{\varepsilon^2}$；$D(X+Y)=DX+DY+2\operatorname{cov}(X,Y)$</div>
+  <div class="steps"><div class="step">$E(X+Y)=-2+2=0$。</div><div class="step">$\operatorname{cov}=\rho\sqrt{DX}\sqrt{DY}=-0.5\times1\times2=-1$。</div><div class="step">$D(X+Y)=1+4+2(-1)=3$。</div><div class="step">上界 $=\frac3{6^2}=\frac1{12}$。</div></div>
+  <div class="ansline">答案：$\frac1{12}$</div>
+  <div class="blk trap"><span class="lbl">易错</span>$\rho\ne0$ 时不能写 $D(X+Y)=DX+DY$；$6^2=36$ 别写成 6。</div>
+</div></details>
+<div class="rem">一句话记住：整体化 → 求方差 → 除以 ε²。</div>
+</div></div><div class="qcard" id="q-2003-6">
+<div class="qhead"><span class="qid">2003 · 填空（6）</span>
+<span class="tag red">触发：看到 $\frac1n\sum$ 与“依概率收敛”</span><span class="tag green">难度 40 · 中等</span>
+<span class="tag amber">收藏题</span></div>
+<div class="qbody">
+<div class="stem">$X\sim$ 参数 2 的指数分布，$Y_n=\frac1n\sum_{i=1}^n X_i^2$，求 $Y_n$ 依概率收敛于什么。</div>
+<div class="row"><div>
+  <div class="blk trg"><span class="lbl">第一眼</span>看到 $\frac1n\sum$ 与“依概率收敛”。</div>
+  <div class="blk story"><span class="lbl">大白话</span>大数定律一句话：一堆独立同分布的数取平均，平均值会贴住它们的理论均值。这里被平均的不是 X，而是 X²，所以答案是 E(X²)。指数分布 λ=2 时 EX=1/2、DX=1/4，于是 E(X²)=DX+(EX)²=1/2。</div>
+  <div class="movebox">见“1/n × 求和 →”，答案就是“被平均那个东西的期望”，别多想。</div>
+</div><div class="figure"><svg viewBox="0 0 620 175" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei,sans-serif">
+<text x="20" y="24" font-size="13" fill="#15324f" font-weight="bold">被平均的是 X²，不是 X</text>
+<circle cx="70" cy="74" r="24" fill="#e8eff6" stroke="#15324f"/>
+<circle cx="145" cy="74" r="24" fill="#e8eff6" stroke="#15324f"/>
+<circle cx="220" cy="74" r="24" fill="#e8eff6" stroke="#15324f"/>
+<text x="145" y="79" text-anchor="middle" font-size="13" fill="#15324f">Xᵢ²</text>
+<text x="145" y="112" text-anchor="middle" font-size="12" fill="#5b6675">独立同分布</text>
+<line x1="255" y1="74" x2="340" y2="74" stroke="#a8600a" stroke-width="2"/>
+<text x="297" y="64" text-anchor="middle" font-size="12" fill="#a8600a">求平均</text>
+<rect x="350" y="48" width="230" height="58" rx="10" fill="#fdf1e0" stroke="#a8600a"/>
+<text x="465" y="73" text-anchor="middle" font-size="13" fill="#a8600a" font-weight="bold">收敛到 E(X²)</text>
+<text x="465" y="93" text-anchor="middle" font-size="12" fill="#a8600a">= DX + (EX)² = 1/2</text>
+<text x="310" y="155" text-anchor="middle" font-size="13" fill="#5b6675">大数定律：一堆同类的平均，贴住它们的理论均值</text>
+</svg><div class="cap">被平均的是 X²，所以收敛到 E(X²)。</div></div></div>
+<details class="solve"><summary>展开落笔步骤与答案（先自己写 30 秒）</summary><div class="solve-in">
+  <div class="minifml"><b>兜底公式（只在算数时看）：</b>$\frac1n\sum Z_i\xrightarrow{P}EZ_1$；$EX^2=DX+(EX)^2$</div>
+  <div class="steps"><div class="step">令 $Z_i=X_i^2$，独立同分布。</div><div class="step">指数分布参数 2：$EX=\frac12,\ DX=\frac14$。</div><div class="step">$E(X^2)=\frac14+\left(\frac12\right)^2=\frac12$。</div><div class="step">所以依概率收敛于 $\frac12$。</div></div>
+  <div class="ansline">答案：$\frac12$</div>
+  <div class="blk trap"><span class="lbl">易错</span>本题数值上 EX 也是 1/2，但依据必须是 EX²，不能只写 EX。</div>
+</div></details>
+<div class="rem">一句话记住：平均的极限 = 被平均那个东西的期望。</div>
+</div></div>
+<div class="divider"></div>
+<h2 id="cheat">考前 2 分钟速查表</h2>
+<table><thead><tr><th>题型</th><th>看到什么</th><th>第一笔写什么</th><th>答案</th></tr></thead>
+<tbody><tr><td>选择 · 1994-9</td><td>两个条件概率相加等于 1，而且分母一个是 $B$、一个是 $ar B$</td><td><b>分母不同先别相加；在同一个圈里翻对立，再看出两个条件占比相等 ⇒ 独立</b></td><td>D · 独立</td></tr><tr><td>选择 · 1996-10</td><td>条件概率内部出现加法：$P[(A_1+A_2)\mid B]$ 拆成两项</td><td><b>见条件概率相加，第一笔就把分母 $P(B)$ 乘回去</b></td><td>B</td></tr><tr><td>选择 · 2003-12</td><td>掷两次硬币，问“两两独立”还是“相互独立”</td><td><b>独立性判断题先画样本空间格子，再算交事件概率，别凭感觉</b></td><td>C · 两两独立但不相互独立</td></tr><tr><td>填空 · 2012-14</td><td>“互不相容”＋条件概率的分母是 $\bar C$</td><td><b>见“互不相容”先画两个不碰的圆；跟 A 绑在一起的事件自动落在 C̄</b></td><td>$\frac34$</td></tr><tr><td>填空 · 2018-14</td><td>条件概率的分子事件被条件大圈包住：$AC\subseteq A\subseteq A\cup B$</td><td><b>先判包含关系：分子事件是否整个落在条件大圈里；是 ⇒ 分子不化简</b></td><td>$\frac13$</td></tr><tr><td>选择 · 2020-7</td><td>题干出现“恰有一个发生”，且给了两两交的概率</td><td><b>见“恰有一个”，先写“全加、再扣重叠”，不要去猜独立性</b></td><td>D · $\frac5{12}$</td></tr><tr><td>填空 · 2005-5</td><td>“先……再……”两段抽取，求后一阶段的概率</td><td><b>见“先……再……”，立刻画树；每条路相乘，四条路相加</b></td><td>$\frac{13}{48}$</td></tr><tr><td>填空 · 2016-14</td><td>“直到……才停止”“恰好第 4 次”——第一次达成类问题</td><td><b>见“第 n 次才第一次达成”，切成“前 n−1 次差一点”＋“最后一次补上”</b></td><td>$\frac29$</td></tr><tr><td>填空 · 2001-4</td><td>切比雪夫不等式＋给了相关系数 ρ</td><td><b>切比雪夫题：第一笔先把括号里的式子当整体 Z，算 EZ 和 DZ</b></td><td>$\frac1{12}$</td></tr><tr><td>填空 · 2003-6</td><td>看到 $\frac1n\sum$ 与“依概率收敛”</td><td><b>见“1/n × 求和 →”，答案就是“被平均那个东西的期望”，别多想</b></td><td>$\frac12$</td></tr></tbody></table>
+<div class="foot">概率收藏直觉通关手册 · 数据源：我的收藏.json 中 10 道概率题 + 1987—2026 真题库<br>
+配套：公式记不住看《概率公式本质手册》；要刷全部 119 题看《概率选择填空手册》</div>
+</div>
+<button class="backtop" id="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[
+    {left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});}
+});
+function doSearch(){
+  var q=document.getElementById('searchBox').value.trim().toLowerCase();
+  document.querySelectorAll('.qcard').forEach(function(c){
+    c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>=0)?'':'none';});
+}
+function toggleAns(){
+  var b=document.body,btn=document.getElementById('toggleAns');
+  b.classList.toggle('hide-answer');
+  btn.textContent=b.classList.contains('hide-answer')?'显示解析':'遮住解析自测';
+}
+window.addEventListener('scroll',function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  var bar=document.getElementById('bar');
+  if(bar)bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  document.getElementById('backtop').classList.toggle('show',h.scrollTop>400);
+});
+</script></body></html>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <rect width="820" height="480" fill="#f7fafb" rx="12"/>
+  <text x="410" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#103452">特殊矩阵的特征值位置（考研版）</text>
+  <text x="410" y="49" text-anchor="middle" font-size="12" fill="#5b6d7e">复平面上的特征值分布揭示矩阵结构 —— 从单位矩阵和初等矩阵出发</text>
+
+  <!-- ══ 第一行：三个基础矩阵 ══ -->
+  <!-- O矩阵 -->
+  <g transform="translate(60,80)">
+    <rect width="150" height="150" rx="8" fill="#fff" stroke="#b0bec5" stroke-width="1.5"/>
+    <!-- 坐标轴 -->
+    <line x1="10" y1="90" x2="140" y2="90" stroke="#999" stroke-width="1"/>
+    <line x1="75" y1="140" x2="75" y2="20" stroke="#999" stroke-width="1"/>
+    <!-- λ=0 -->
+    <circle cx="75" cy="90" r="8" fill="#c0563f"/>
+    <text x="75" y="115" text-anchor="middle" font-size="11" fill="#c0563f">∀λ=0</text>
+    <text x="75" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#103452">O（零矩阵）</text>
+    <text x="75" y="143" text-anchor="middle" font-size="10.5" fill="#5b6d7e">所有方向都被压成零</text>
+  </g>
+
+  <!-- I矩阵 -->
+  <g transform="translate(235,80)">
+    <rect width="150" height="150" rx="8" fill="#fff" stroke="#103452" stroke-width="2"/>
+    <line x1="10" y1="90" x2="140" y2="90" stroke="#999" stroke-width="1"/>
+    <line x1="75" y1="140" x2="75" y2="20" stroke="#999" stroke-width="1"/>
+    <!-- λ=1 -->
+    <circle cx="115" cy="90" r="8" fill="#103452"/>
+    <text x="75" y="115" text-anchor="middle" font-size="11" fill="#103452">∀λ=1</text>
+    <text x="75" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#103452">I（单位矩阵）</text>
+    <text x="75" y="143" text-anchor="middle" font-size="10.5" fill="#5b6d7e">任何方向都不改变</text>
+  </g>
+
+  <!-- 幂等（投影） -->
+  <g transform="translate(410,80)">
+    <rect width="150" height="150" rx="8" fill="#fff" stroke="#8e44ad" stroke-width="1.5"/>
+    <line x1="10" y1="90" x2="140" y2="90" stroke="#999" stroke-width="1"/>
+    <line x1="75" y1="140" x2="75" y2="20" stroke="#999" stroke-width="1"/>
+    <!-- λ=0 and λ=1 -->
+    <circle cx="75" cy="90" r="7" fill="#c0563f"/>
+    <circle cx="115" cy="90" r="7" fill="#8e44ad"/>
+    <text x="75" y="115" text-anchor="middle" font-size="11" fill="#8e44ad">λ=0 or 1</text>
+    <text x="75" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#8e44ad">P²=P（投影）</text>
+    <text x="75" y="143" text-anchor="middle" font-size="10.5" fill="#5b6d7e">投影方向不变，核空间压零</text>
+  </g>
+
+  <!-- 幂零 -->
+  <g transform="translate(585,80)">
+    <rect width="155" height="150" rx="8" fill="#fff" stroke="#c0563f" stroke-width="1.5"/>
+    <line x1="10" y1="90" x2="145" y2="90" stroke="#999" stroke-width="1"/>
+    <line x1="78" y1="140" x2="78" y2="20" stroke="#999" stroke-width="1"/>
+    <!-- λ=0 (叠在原点) -->
+    <circle cx="78" cy="90" r="8" fill="#c0563f"/>
+    <text x="78" y="115" text-anchor="middle" font-size="11" fill="#c0563f">∀λ=0</text>
+    <text x="78" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#c0563f">Nᵏ=O（幂零）</text>
+    <text x="78" y="143" text-anchor="middle" font-size="10.5" fill="#5b6d7e">重复操作最终归零</text>
+  </g>
+
+  <!-- ══ 第二行 ══ -->
+  <!-- 实对称 -->
+  <g transform="translate(60,265)">
+    <rect width="150" height="155" rx="8" fill="#fff" stroke="#f39c12" stroke-width="1.5"/>
+    <line x1="10" y1="90" x2="140" y2="90" stroke="#999" stroke-width="1"/>
+    <line x1="75" y1="140" x2="75" y2="20" stroke="#999" stroke-width="1"/>
+    <!-- 实数轴上的点 -->
+    <line x1="20" y1="90" x2="135" y2="90" stroke="#f39c12" stroke-width="3" opacity="0.4"/>
+    <circle cx="45" cy="90" r="6" fill="#f39c12"/>
+    <circle cx="90" cy="90" r="6" fill="#f39c12"/>
+    <circle cx="118" cy="90" r="6" fill="#f39c12"/>
+    <text x="75" y="118" text-anchor="middle" font-size="11" fill="#f39c12">∀λ∈ℝ</text>
+    <text x="75" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#f39c12">S=Sᵀ（对称）</text>
+    <text x="75" y="148" text-anchor="middle" font-size="10.5" fill="#5b6d7e">特征值全在实轴</text>
+  </g>
+
+  <!-- 正定 -->
+  <g transform="translate(235,265)">
+    <rect width="150" height="155" rx="8" fill="#fff" stroke="#27ae60" stroke-width="2"/>
+    <line x1="10" y1="90" x2="140" y2="90" stroke="#999" stroke-width="1"/>
+    <line x1="75" y1="140" x2="75" y2="20" stroke="#999" stroke-width="1"/>
+    <!-- 正实轴右半段 -->
+    <line x1="80" y1="90" x2="135" y2="90" stroke="#27ae60" stroke-width="3" opacity="0.4"/>
+    <circle cx="90" cy="90" r="6" fill="#27ae60"/>
+    <circle cx="115" cy="90" r="6" fill="#27ae60"/>
+    <text x="75" y="118" text-anchor="middle" font-size="11" fill="#27ae60">∀λ&gt;0</text>
+    <text x="75" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#27ae60">正定 S₊</text>
+    <text x="75" y="148" text-anchor="middle" font-size="10.5" fill="#5b6d7e">特征值全为正实数</text>
+  </g>
+
+  <!-- 正交 -->
+  <g transform="translate(410,265)">
+    <rect width="150" height="155" rx="8" fill="#fff" stroke="#1876ae" stroke-width="1.5"/>
+    <line x1="10" y1="90" x2="140" y2="90" stroke="#999" stroke-width="1"/>
+    <line x1="75" y1="140" x2="75" y2="20" stroke="#999" stroke-width="1"/>
+    <!-- 单位圆 -->
+    <circle cx="75" cy="90" r="45" fill="none" stroke="#1876ae" stroke-width="1.5" opacity="0.5"/>
+    <circle cx="120" cy="90" r="6" fill="#1876ae"/>
+    <circle cx="30" cy="90" r="6" fill="#1876ae"/>
+    <circle cx="75" cy="45" r="5" fill="#1876ae" opacity="0.7"/>
+    <circle cx="75" cy="135" r="5" fill="#1876ae" opacity="0.7"/>
+    <text x="75" y="118" text-anchor="middle" font-size="11" fill="#1876ae">|λ|=1</text>
+    <text x="75" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#1876ae">QᵀQ=I（正交）</text>
+    <text x="75" y="148" text-anchor="middle" font-size="10.5" fill="#5b6d7e">在单位圆上</text>
+  </g>
+
+  <!-- 可逆 -->
+  <g transform="translate(585,265)">
+    <rect width="155" height="155" rx="8" fill="#fff" stroke="#103452" stroke-width="1.5"/>
+    <line x1="10" y1="90" x2="145" y2="90" stroke="#999" stroke-width="1"/>
+    <line x1="78" y1="140" x2="78" y2="20" stroke="#999" stroke-width="1"/>
+    <!-- 避开原点的点 -->
+    <circle cx="40" cy="55" r="6" fill="#103452"/>
+    <circle cx="118" cy="70" r="6" fill="#103452"/>
+    <circle cx="50" cy="118" r="6" fill="#103452"/>
+    <!-- 原点空心 -->
+    <circle cx="78" cy="90" r="7" fill="#fff" stroke="#c0563f" stroke-width="2"/>
+    <text x="78" y="118" text-anchor="middle" font-size="11" fill="#103452">∀λ≠0</text>
+    <text x="78" y="12" text-anchor="middle" font-size="13" font-weight="700" fill="#103452">可逆矩阵</text>
+    <text x="78" y="148" text-anchor="middle" font-size="10.5" fill="#5b6d7e">特征值不含零</text>
+  </g>
+
+  <!-- ══ 底部推导链 ══ -->
+  <rect x="40" y="435" width="740" height="38" rx="8" fill="#103452"/>
+  <text x="410" y="453" text-anchor="middle" font-size="12.5" font-weight="700" fill="white">单位矩阵 I：λ=1（最特殊）→ 正交矩阵：|λ|=1 → 正定：λ&gt;0 → 实对称：λ∈ℝ → 可逆：λ≠0 → 一般矩阵</text>
+  <text x="410" y="469" text-anchor="middle" font-size="11" fill="#a8c4d8">幂零矩阵：λ=0（所有信息最终归零）　幂等矩阵：λ=0或1（投影的两种状态）</text>
+</svg>

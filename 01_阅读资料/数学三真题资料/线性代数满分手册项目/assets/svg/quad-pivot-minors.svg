@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 384" width="920" height="384" role="img" aria-label="顺序主子式与配方系数：d_k 等于相邻两个主子式之比">
+<title>顺序主子式与配方系数：d_k 等于相邻两个主子式之比</title>
+<defs>
+<marker id="arrI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5b6b7c"/></marker>
+<marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0f766e"/></marker>
+<marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#c2410c"/></marker>
+</defs>
+<rect x="0" y="0" width="920" height="384" fill="#ffffff"/>
+<text x="460.0" y="44.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" fill="#243447" text-anchor="middle" font-weight="600">配方系数 = 相邻顺序主子式之比</text>
+<text x="460.0" y="68.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">拿 A = [[3, 1], [1, 2]] 走一遍 2×2 的情形</text>
+<text x="82.0" y="176.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" fill="#243447" text-anchor="end" font-weight="600">A =</text>
+<rect x="100" y="136" width="124" height="124" fill="#ffffff" stroke="#243447" stroke-width="1.6"/>
+<line x1="162" y1="136" x2="162" y2="260" stroke="#243447" stroke-width="1"/>
+<line x1="100" y1="198" x2="224" y2="198" stroke="#243447" stroke-width="1"/>
+<text x="131.0" y="173.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" fill="#243447" text-anchor="middle" font-weight="600">3</text>
+<text x="193.0" y="173.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" fill="#243447" text-anchor="middle" font-weight="600">1</text>
+<text x="131.0" y="235.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" fill="#243447" text-anchor="middle" font-weight="600">1</text>
+<text x="193.0" y="235.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="16" fill="#243447" text-anchor="middle" font-weight="600">2</text>
+<rect x="102" y="138" width="58" height="58" fill="#bfdbfe" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="1.6" rx="4"/>
+<text x="131.0" y="282.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#1d4ed8" text-anchor="middle" font-weight="400">Δ₁：左上 1×1</text>
+<rect x="93" y="129" width="138" height="138" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4" rx="6"/>
+<rect x="306" y="138" width="214" height="56" rx="8" fill="#e6fffa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="413.0" y="162.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#0f766e" text-anchor="middle" font-weight="600">Δ₁ = 3</text>
+<text x="413.0" y="181.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#5b6b7c" text-anchor="middle" font-weight="400">左上 1×1 的行列式</text>
+<rect x="306" y="220" width="214" height="56" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+<text x="413.0" y="244.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" fill="#c2410c" text-anchor="middle" font-weight="600">Δ₂ = 3×2 − 1×1 = 5</text>
+<text x="413.0" y="263.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11" fill="#5b6b7c" text-anchor="middle" font-weight="400">整块 2×2 的行列式</text>
+<rect x="616" y="138" width="250" height="56" rx="8" fill="#e6fffa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="741.0" y="171.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14.5" fill="#0f766e" text-anchor="middle" font-weight="600">d₁ = Δ₁ = 3</text>
+<line x1="528" y1="166" x2="608" y2="166" stroke="#0f766e" stroke-width="1.5" marker-end="url(#arrT)"/>
+<rect x="616" y="220" width="250" height="56" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5"/>
+<text x="741.0" y="253.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14.5" fill="#c2410c" text-anchor="middle" font-weight="600">d₂ = Δ₂ ÷ Δ₁ = 5/3</text>
+<line x1="528" y1="248" x2="608" y2="248" stroke="#c2410c" stroke-width="1.5" marker-end="url(#arrO)"/>
+<text x="460.0" y="312.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="14.5" fill="#243447" text-anchor="middle" font-weight="600">f = 3z₁² + (5/3)z₂²   两个系数全正 → 正定</text>
+<text x="460.0" y="340.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">乘积校验：d₁ × d₂ = 3 × 5/3 = 5 = Δ₂</text>
+<text x="460.0" y="366.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="12" fill="#9aa7b3" text-anchor="middle" font-weight="400">“配方出来全是正项”与“顺序主子式全正”是同一件事</text>
+</svg>

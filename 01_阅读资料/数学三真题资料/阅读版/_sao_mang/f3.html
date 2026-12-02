@@ -1,0 +1,149 @@
+<!-- ============ 多元函数微分 + 二重积分 ============ -->
+<section class="chapter" id="c-multi" data-sub="gaoshu" data-ch="多元函数微积分">
+<h2><span class="no">四</span>多元函数微分<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">从一元到多元，核心思想不变：偏导是"只动一个变量"的导数，全微分是"所有方向的变化率打包"。本章 7 条。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gs-multi-limit" data-sub="gaoshu" data-ch="多元函数微积分" data-star="1">
+<div class="ftitle"><span class="idx">31</span>二元函数的极限与连续<span class="en">Multivariable Limit</span><span class="stars st1">★</span><span class="chip-pos">考纲在册 · 真题零直接证据</span></div>
+<div class="intu"><b>一句话直觉：</b>二元极限要求"从所有方向逼近都得到同一个值"——比一元极限苛刻得多。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">二重极限定义类似一元，但要沿<b>任意路径</b>（不只是左右）逼近。累次极限 $\lim_x\lim_y$ 与 $\lim_y\lim_x$ 可能不等——累次极限存在不代表二重极限存在。有界闭区域上二元连续函数有最值。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 判断二重极限不存在的标准方法：找两条不同路径极限不同；② 累次极限可交换的条件很苛刻，别默认可交换。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">数三 2016—2026 无直接设问，但概念是理解偏导、全微分的前提。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：温度随经纬度变化、海拔随经纬度变化——多变量系统的极限思想。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-partial">偏导数</a><a href="#gs-total-diff">全微分</a></div></div>
+</article>
+
+<article class="fcard" id="gs-partial" data-sub="gaoshu" data-ch="多元函数微积分" data-star="3">
+<div class="ftitle"><span class="idx">32</span>偏导数与二阶偏导<span class="en">Partial Derivative</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题 · 整合 13 题</span></div>
+<div class="intu"><b>一句话直觉：</b>偏导数是"只动一个变量、其他变量当常数"的导数——$f_x$ 是沿 $x$ 方向的斜率。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$f_x(x_0,y_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x,y_0)-f(x_0,y_0)}{\Delta x}$。二阶偏导 $f_{xx}$、$f_{xy}$、$f_{yy}$；<b>混合偏导相等</b> $f_{xy}=f_{yx}$（连续条件下）。含绝对值/分段点的偏导只能用定义。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 求 $f_x$ 时把 $y$ 当常数，别乱动；② 混合偏导相等要求二阶偏导连续，考研默认成立；③ 含 $|x|$、$|y|$ 的偏导在分段点要分左右。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求偏导、判断偏导存在性、二阶偏导——2016-11、2016-2、2017-2、2020-9、2023-17、2024-13、2025-14、2026-2 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：温度对纬度的偏导是"南北温差"，对经度的偏导是"东西温差"——多变量系统的局部变化率。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-total-diff">全微分</a><a href="#gs-multi-chain">多元复合求导</a></div></div>
+</article>
+
+<article class="fcard" id="gs-total-diff" data-sub="gaoshu" data-ch="多元函数微积分" data-star="3">
+<div class="ftitle"><span class="idx">33</span>全微分<span class="en">Total Differential</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 2021/2023</span></div>
+<div class="intu"><b>一句话直觉：</b>全微分是"所有方向的变化量打包成一个线性近似"——$df=f_xdx+f_ydy$ 是函数值变化的主部。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">可微定义：$f(x+dx,y+dy)-f(x,y)=f_xdx+f_ydy+o(\rho)$。可微的充分条件：偏导连续。由 $df$ 读出两个偏导；由全微分式 $Pdx+Qdy$ 反求原函数要满足 $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 可微必可导，可导不一定可微（偏导不连续时）；② 由全微分还原函数要验证"恰当性条件"；③ 全微分是"线性主部"，二阶项进余项。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求全微分、由全微分还原函数、判断可微性——2021-4、2023-12 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：误差传播 $df\approx f_xdx+f_ydy$ 是工程测量的基础；经济学里边际替代率是全微分的应用。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-partial">偏导数</a><a href="#gs-multi-chain">多元复合求导</a></div></div>
+</article>
+
+<article class="fcard" id="gs-multi-chain" data-sub="gaoshu" data-ch="多元函数微积分" data-star="2">
+<div class="ftitle"><span class="idx">34</span>多元复合函数求导<span class="en">Chain Rule</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题 · 整合 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>链式法则是"变化沿路径传导"——$z$ 随 $u,v$ 变，$u,v$ 又随 $x,y$ 变，变化率要沿所有路径累加。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心公式：$z=f(u,v)$，$u=u(x,y)$，$v=v(x,y)$ 时 $z_x=f_uu_x+f_vv_x$、$z_y=f_uu_y+f_vv_y$。二阶偏导要再走一遍路径，混合偏导要小心重复项。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 抽象函数（$f(x+y,x-y)$ 类）二阶偏导要按依赖图展开；② 混合偏导 $z_{xy}$ 与 $z_{yx}$ 应相等（连续条件下），可用来验算；③ 别漏掉"中间变量也依赖 $x$"的交叉项。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">抽象函数二阶偏导、混合偏导组合——2016-2、2017-2、2020-9 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：链式法则对应"传导的变化率"——温度随时间随纬度变化、成本随产量随原材料价格变化。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-partial">偏导数</a><a href="#gs-multi-implicit">多元隐函数求导</a></div></div>
+</article>
+
+<article class="fcard" id="gs-multi-implicit" data-sub="gaoshu" data-ch="多元函数微积分" data-star="3">
+<div class="ftitle"><span class="idx">35</span>多元隐函数求导<span class="en">Implicit Differentiation</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 2016/2023/2024/2025/2026</span></div>
+<div class="intu"><b>一句话直觉：</b>方程 $F(x,y,z)=0$ 没解出 $z=f(x,y)$，但每个 $(x,y)$ 仍对应唯一 $z$——对等式两边同时求导，把 $z$ 当 $x,y$ 的函数。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心公式：$z_x=-\frac{F_x}{F_z}$，$z_y=-\frac{F_y}{F_z}$（要求 $F_z\ne0$）。先代点求函数值，再边求导边代点——顺序很重要。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 求 $z_x$ 时把 $z$ 看成 $x,y$ 的函数，$z$ 的偏导项别漏；② 先代点求 $z$ 值再求导，别在求导时还带着 $z$；③ 二阶偏导要连续用链式法则。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">隐函数一阶/二阶偏导、全微分——2016-11、2017-2、2019-16、2020-10、2023-17、2024-13、2025-14、2026-2 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：状态方程（如 $PV=nRT$）中 $V$ 随 $P,T$ 变化的率——约束条件下的变化率。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-partial">偏导数</a><a href="#gs-multi-chain">多元复合求导</a></div></div>
+</article>
+
+<article class="fcard" id="gs-multi-extreme" data-sub="gaoshu" data-ch="多元函数微积分" data-star="3">
+<div class="ftitle"><span class="idx">36</span>多元函数极值<span class="en">Multivariable Extrema</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 6 题 · 2016/2024/2025/2026</span></div>
+<div class="intu"><b>一句话直觉：</b>二元函数极值点是"山顶/谷底"——梯度为零是候选，Hessian 矩阵判定是山顶还是谷底。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">必要条件：驻点 $f_x=f_y=0$。充分条件：$AC-B^2&gt;0$ 且 $A&gt;0$ 极小、$A&lt;0$ 极大（$A=f_{xx},B=f_{xy},C=f_{yy}$）；$AC-B^2&lt;0$ 非极值（鞍点）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 消元求驻点时防止丢解；② $AC-B^2=0$ 需另判；③ 鞍点是"一边山顶一边谷底"，不是极值——2016-11、2023-17、2024-13、2025-14、2026-2 考过。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求二元函数极值、由极值条件定参数、经济最值——几乎每年必有。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：成本函数的最优产量组合、效用最大化——多变量优化问题。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-lagrange">条件极值与拉格朗日乘数法</a><a href="#gs-extreme">函数极值</a></div></div>
+</article>
+
+<article class="fcard" id="gs-lagrange" data-sub="gaoshu" data-ch="多元函数微积分" data-star="2">
+<div class="ftitle"><span class="idx">37</span>条件极值与拉格朗日乘数法<span class="en">Lagrange Multipliers</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>约束条件下的极值——"在围栏内找最高点"，拉格朗日乘数法把约束和目标合成一个函数。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">约束 $g(x,y)=0$ 下求 $f$ 的极值：构造 $L=f+\lambda g$，解 $L$ 的驻点（$\nabla f+\lambda\nabla g=0$，$g=0$），再与边界值比较才能断言最值。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">约瑟夫·拉格朗日，18 世纪法国数学家，"分析力学"之父。这方法把"约束优化"转化为"无约束优化"——$\lambda$ 是约束的"影子价格"，经济学里对应拉格朗日乘数的经济解释。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 解出驻点后要与约束边界值比较才能断言最值；② $\lambda$ 是辅助变量，不是最终答案；③ 多个约束时每个约束配一个 $\lambda$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">条件最值应用（几何、经济）——2020-19 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：预算约束下的效用最大化、产能约束下的成本最小化——经济学的核心工具。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-multi-extreme">多元函数极值</a><a href="#gs-econ-app">导数的经济应用</a></div></div>
+</article>
+
+</div>
+</section>
+
+<section class="chapter" id="c-double" data-sub="gaoshu" data-ch="二重积分">
+<h2><span class="no">五</span>二重积分<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">二重积分是"曲面下体积"的数学化——把平面区域切成小块，每块体积=高×面积，求和取极限。本章 6 条。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gs-double-concept" data-sub="gaoshu" data-ch="二重积分" data-star="2">
+<div class="ftitle"><span class="idx">38</span>二重积分的概念与性质<span class="en">Double Integral</span><span class="stars st2">★★</span><span class="chip-pos">整合工具 · 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>二重积分是"把区域切成无穷小块，每块贡献=被积函数值×块面积，求和的极限"——黎曼和的二维版。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义类似一元定积分：$\iint_D f\,d\sigma=\lim\sum f(\xi_i,\eta_i)\Delta\sigma_i$。性质：线性、区域可加、保号性、中值定理。被积函数为常数时积分=常数×面积。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 二重积分是<b>数</b>不是函数；② 保号性用于不等式证明；③ 区域可加性是分块积分的基础。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">利用性质估值、判号——不单独大题，作为工具出现。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：曲面下体积、质量分布（密度积分求总质量）、概率论的联合分布积分。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-double-cartesian">直角坐标计算</a><a href="#gs-double-polar">极坐标计算</a></div></div>
+</article>
+
+<article class="fcard" id="gs-double-cartesian" data-sub="gaoshu" data-ch="二重积分" data-star="3">
+<div class="ftitle"><span class="idx">39</span>二重积分的直角坐标计算<span class="en">Cartesian Coordinates</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题 · 整合 8 题</span></div>
+<div class="intu"><b>一句话直觉：</b>把二重积分化成"先对 $y$ 积分再对 $x$ 积分"的累次积分——像切面包先竖切再横切。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">X 型区域（上下边界为函数）：$\int_a^b\int_{\varphi_1(x)}^{\varphi_2(x)}f\,dy\,dx$；Y 型区域（左右边界为函数）：$\int_c^d\int_{\psi_1(y)}^{\psi_2(y)}f\,dx\,dy$。先画区域定限，再套公式。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 先画区域再定限，别凭空写上下限；② 上下边界为分段函数时要分段积分；③ 交换次序时要重新画区域。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">直角坐标计算（含分块、含参）——2016-10、2016-12、2017-12、2022-4、2023-2、2024-2、2025-4 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：曲面下体积、质量分布——二维的"累积"思想。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-double-polar">极坐标计算</a><a href="#gs-double-exchange">交换积分次序</a></div></div>
+</article>
+
+<article class="fcard" id="gs-double-polar" data-sub="gaoshu" data-ch="二重积分" data-star="3">
+<div class="ftitle"><span class="idx">40</span>二重积分的极坐标计算<span class="en">Polar Coordinates</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题</span></div>
+<div class="intu"><b>一句话直觉：</b>极坐标把"直角坐标的网格"换成"极坐标的扇形网格"——圆、扇形、圆环用极坐标算更快。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">变换：$x=r\cos\theta$，$y=r\sin\theta$，$dxdy=r\,dr\,d\theta$（别忘 $r$！）。圆域、扇形、圆环用极坐标；零次齐次被积函数可约去 $r$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 雅可比行列式 $r$ 别忘乘；② $\theta$ 的范围要画对（通常 $0$ 到 $2\pi$ 或 $-\pi/2$ 到 $\pi/2$）；③ 绝对值、分段函数要先去绝对值再定限。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">极坐标计算（含分割区域、去绝对值）——2016-19、2017-19、2020-4、2023-13、2024-4、2025-3 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：圆形区域的质量分布、雷达扫描面积——旋转对称问题用极坐标。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-double-cartesian">直角坐标计算</a><a href="#gs-double-sym">二重积分的对称性</a></div></div>
+</article>
+
+<article class="fcard" id="gs-double-exchange" data-sub="gaoshu" data-ch="二重积分" data-star="3">
+<div class="ftitle"><span class="idx">41</span>交换二重积分次序<span class="en">Change Order</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题 · 整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>把"先对 $y$ 再对 $x$"换成"先对 $x$ 再对 $y$"——像把切面包的方向换一下。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">步骤：由累次积分还原积分区域 → 重新定限 → 改写次序。<b>穿线法</b>定限：从一边穿到另一边定上下限。$e^{-y^2}$ 等无初等原函数的因子要求先对另一变量积分。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 交换次序必须重新画区域，别直接换上下限；② 被积函数含 $e^{-y^2}$、$\frac{\sin x}{x}$ 类无初等原函数时，必须先积掉另一变量；③ 交换后积分值不变，但计算难度可能天差地别。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">交换次序、由累次积分还原区域——2016-12、2017-15、2022-13、2024-17、2025-19 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：交换积分次序对应"换个角度看问题"——有时换个顺序就能算出来。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-double-cartesian">直角坐标计算</a><a href="#gs-double-concept">二重积分的概念</a></div></div>
+</article>
+
+<article class="fcard" id="gs-double-sym" data-sub="gaoshu" data-ch="二重积分" data-star="3">
+<div class="ftitle"><span class="idx">42</span>二重积分的对称性<span class="en">Symmetry</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 5 题 · 2016/2024/2025</span></div>
+<div class="intu"><b>一句话直觉：</b>区域对称时，奇函数"左正右负"抵消为零；偶函数"左右一样"翻倍——和一元积分对称性同理。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心公式：区域关于 $x$ 轴对称且 $f$ 关于 $y$ 为奇 $\Rightarrow\iint f=0$；关于 $y$ 轴对称且 $f$ 关于 $x$ 为奇 $\Rightarrow\iint f=0$；关于 $y=x$ 对称时 $\iint f(x,y)=\iint f(y,x)$（轮换对称）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 对称性要求<b>区域和被积函数同时对称</b>；② 轮换对称 $f(x,y)=f(y,x)$ 时 $\iint f(x,y)dxdy=\iint f(y,x)dxdy$ 可推出 $\iint [f(x,y)-f(y,x)]=0$；③ 绝对值、分段函数要先去绝对值再判对称。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">利用对称性判零、化简被积函数——2016-19、2017-19、2018-10、2020-4、2023-13、2024-4、2025-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：圆形区域的质量分布、旋转对称体的体积——对称性是简化计算的利器。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-int-sym">定积分的对称性</a><a href="#gs-double-polar">极坐标计算</a></div></div>
+</article>
+
+<article class="fcard" id="gs-double-improper" data-sub="gaoshu" data-ch="二重积分" data-star="1">
+<div class="ftitle"><span class="idx">43</span>无界区域的反常二重积分<span class="en">Improper Double Integral</span><span class="stars st1">★</span><span class="chip-pos">主考点 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>积分区域无界时，把二重积分化成累次积分，取上限趋于无穷——用一元反常积分的判敛标准。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">数三只要求简单情形：无界区域上的二重积分化为累次积分后，取上限 $\to\infty$，按一元反常积分判敛。例：$\iint_{x^2+y^2\le1,x+y\ge0}$ 类区域。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 先化累次积分再取极限；② 判敛标准与一元反常积分相同；③ 数三不考复杂的无界区域。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">无界区域二重积分——2020-4 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部工具——概率论的无界密度积分。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-improper">反常积分</a><a href="#gs-double-concept">二重积分的概念</a></div></div>
+</article>
+
+</div>
+</section>
+
+<!-- @@NEXT3@@ -->

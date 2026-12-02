@@ -1,0 +1,111 @@
+<!-- ============ 一元函数积分学 ============ -->
+<section class="chapter" id="c-integral" data-sub="gaoshu" data-ch="一元函数积分学">
+<h2><span class="no">三</span>一元函数积分学<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">积分是"累加无穷小"——面积、体积、总量都是它。本章 10 条，计算技巧密集但概念不难。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gs-indef" data-sub="gaoshu" data-ch="一元函数积分学" data-star="3">
+<div class="ftitle"><span class="idx">21</span>原函数与不定积分<span class="en">Antiderivative &amp; Indefinite Integral</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题</span></div>
+<div class="intu"><b>一句话直觉：</b>原函数是"求导的逆过程"——已知速度反推路程；不定积分是"所有原函数的集合"（差一个常数）。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">$F'(x)=f(x)$ 则 $F$ 是 $f$ 的原函数，$\int f\,dx=F(x)+C$。不定积分求导回验是检验答案的唯一标准。基本积分表必须背熟，三角代换、根式代换、部分分式分解是处理特殊结构的工具。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 别忘 $+C$；② 分段函数积分要分段；③ "由原函数条件反求常数"是常见题型——先求不定积分再代初值定 $C$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">不定积分计算、有理函数积分、由原函数反求参数。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：由边际成本积分求总成本、由速度积分求路程——"累积"思想。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-int-def">定积分的概念</a><a href="#gs-change-var">换元积分法</a><a href="#gs-by-parts">分部积分法</a></div></div>
+</article>
+
+<article class="fcard" id="gs-int-table" data-sub="gaoshu" data-ch="一元函数积分学" data-star="2">
+<div class="ftitle"><span class="idx">22</span>基本积分公式与积分性质<span class="en">Basic Integral Formulas</span><span class="stars st2">★★</span><span class="chip-pos">工具级</span></div>
+<div class="intu"><b>一句话直觉：</b>基本积分表是"求导公式表的逆向版"——把常见导数公式倒过来读就是积分公式。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心公式：$\int x^n dx=\frac{x^{n+1}}{n+1}+C$（$n\ne-1$）、$\int\frac{dx}{x}=\ln|x|+C$、$\int e^x dx=e^x+C$、$\int\sin x\,dx=-\cos x+C$ 等。性质：线性性 $\int(af+bg)=a\int f+b\int g$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">$\int\frac{dx}{x}=\ln|x|$ 不是 $\ln x$——负数也要算；$n=-1$ 是特殊情形。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">作为所有积分计算的底层工具，不单独成题。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部工具——一切积分计算的起点。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-indef">原函数与不定积分</a><a href="#gs-change-var">换元积分法</a></div></div>
+</article>
+
+<article class="fcard" id="gs-change-var" data-sub="gaoshu" data-ch="一元函数积分学" data-star="3">
+<div class="ftitle"><span class="idx">23</span>换元积分法<span class="en">Substitution</span><span class="stars st3">★★★</span><span class="chip-pos">整合 8 题 · 2026 高频</span></div>
+<div class="intu"><b>一句话直觉：</b>换元是"换一个更好算的变量"——把复杂被积函数变成简单形式，代价是 $dx$ 也要跟着变。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">第一类（凑微分）：$\int f(\varphi(x))\varphi'(x)dx=\int f(u)du$。第二类（变量代换）：$x=\varphi(t)$，$dx=\varphi'(t)dt$，积分限同步换。三角代换处理 $\sqrt{a^2-x^2}$、$\sqrt{x^2+a^2}$、$\sqrt{x^2-a^2}$ 三类根式。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 定积分换元必须<b>同步换上下限</b>，换完别忘换回来（或不换回直接用新限）；② 分段被积函数要分段换元；③ 含参积分先换元把参数移出被积函数。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">凑微分、三角代换、根式代换、分离参变量——2016-12、2017-15、2018-10、2026-11、2026-18 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：变量代换对应"换单位"（公里换英里、时间换频率）——换个坐标系让问题变简单。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-by-parts">分部积分法</a><a href="#gs-int-def">定积分的概念</a></div></div>
+</article>
+
+<article class="fcard" id="gs-by-parts" data-sub="gaoshu" data-ch="一元函数积分学" data-star="3">
+<div class="ftitle"><span class="idx">24</span>分部积分法<span class="en">Integration by Parts</span><span class="stars st3">★★★</span><span class="chip-pos">整合 5 题 · 公式族第 19 名</span></div>
+<div class="intu"><b>一句话直觉：</b>把"乘积的积分"转化为"更简单的积分"——像把难题拆成两半，换一半出去。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">$\int u\,dv=uv-\int v\,du$。选 $u$ 的口诀："反对幂指三"（反三角、对数、幂函数优先作 $u$）；多项式×超越函数取多项式为 $u$；变限积分与多项式相乘时取变限积分为 $u$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 选错 $u$ 会越积越复杂；② 分部积分可能需要多次迭代（$\int x^2e^x dx$）；③ 变限积分 $\int_0^x f(t)dt$ 与多项式相乘时，取变限积分为 $u$ 可简化。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">定积分与不定积分分部、递推公式——2016-10、2018-10、2019-11、2019-19、2024-19 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：分部积分对应"交换运算顺序"（先求导后积分 vs 先积分后求导）——像金融里"先付息后还本"vs"先还本后付息"。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-change-var">换元积分法</a><a href="#gs-int-def">定积分的概念</a></div></div>
+</article>
+
+<article class="fcard" id="gs-int-def" data-sub="gaoshu" data-ch="一元函数积分学" data-star="3">
+<div class="ftitle"><span class="idx">25</span>定积分的概念与性质<span class="en">Definite Integral</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 7 题 · 公式族第 10 名（12 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>定积分是"把曲边梯形切成无穷多细条，每条面积=高×宽，求和的极限"——黎曼和的极限。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$\int_a^b f(x)dx=\lim_{\|\Delta\|\to0}\sum f(\xi_i)\Delta x_i$。性质：线性、区间可加、保号性、估值、积分中值定理 $\int_a^b f=\eta(f(b)-f(a))$（$\eta\in[a,b]$）。$\int|f|\ge|\int f|$。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">黎曼 1854 年用"黎曼和"严格化了积分概念——之前牛顿、莱布尼茨的"无穷小"一直是争议焦点。黎曼的定义是"分割-取点-求和-取极限"四步走，至今仍是理解定积分的入口。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $\int f$ 是<b>数</b>不是函数，含自身积分的方程可设 $A=\int f$ 解方程；② 保号性用于不等式证明；③ 周期函数整周期积分相等。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">黎曼和极限、积分比较大小、积分不等式、含自身积分的函数方程——16 题 16 分问。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：面积、体积、路程、总成本——一切"累积量"都是定积分。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-vlt">变上限积分</a><a href="#gs-int-sym">定积分的对称性</a></div></div>
+</article>
+
+<article class="fcard" id="gs-vlt" data-sub="gaoshu" data-ch="一元函数积分学" data-star="3">
+<div class="ftitle"><span class="idx">26</span>变上限积分与积分求导<span class="en">Variable Upper Limit</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 6 题 · 公式族第 16 名（9 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>$\Phi(x)=\int_a^x f(t)dt$ 是"从 a 到 x 的累积量"，它的导数就是 $f(x)$——微积分基本定理。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心公式：$\frac{d}{dx}\int_a^x f(t)dt=f(x)$。复合上限：$\frac{d}{dx}\int_a^{\varphi(x)}f=f(\varphi(x))\varphi'(x)$。含参上限：先换元把参数移出被积函数。变上限积分的奇偶性：$\int_0^x f$ 保持/反转 $f$ 的奇偶性。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 变上限积分求导时，被积函数里的 $x$ 要换成上限 $\varphi(x)$；② 含参积分 $\int_0^x f(x,t)dt$ 的导数要先换元 $u=x-t$ 分离参数；③ 变上限积分是积分方程化为微分方程的桥梁。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">变限求导、积分方程化微分方程、含参积分——2016-17、2016-18、2021-1、2023-14、2024-19、2025-14、2026-18 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：累计分布函数 $F(x)=\int_{-\infty}^x f$ 就是变上限积分——概率论的基础。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-int-def">定积分的概念</a><a href="#gs-ode-first">一阶线性微分方程</a></div></div>
+</article>
+
+<article class="fcard" id="gs-int-sym" data-sub="gaoshu" data-ch="一元函数积分学" data-star="3">
+<div class="ftitle"><span class="idx">27</span>定积分的对称性<span class="en">Symmetry of Definite Integral</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题 · 公式族第 10 名（12 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>对称区间上，奇函数"左正右负"相互抵消积分为零；偶函数"左右一样"翻倍。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心公式：$\int_{-a}^a f(x)dx$ 在 $f$ 奇时 $=0$、$f$ 偶时 $=2\int_0^a f$。轮换对称：$\int_0^a f(x)dx=\int_0^a f(a-x)dx$。区间关于点 $c$ 对称时可平移化简。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 对称性要求<b>区间关于原点对称</b>（或关于某点对称）；② 被积函数与区间要"同时对称"才能判零；③ $\int_0^a f(a-x)dx=\int_0^a f(x)dx$ 是常用变形。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">对称区间积分、快速判零、轮换对称——2016-3、2017-9、2018-2、2020-3、2022-13、2024-17、2025-19 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：奇函数对应"反对称"物理量（位移、力的某些分量）在对称区间上净效果为零。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-prop">函数性质</a><a href="#gs-double-sym">二重积分的对称性</a></div></div>
+</article>
+
+<article class="fcard" id="gs-improper" data-sub="gaoshu" data-ch="一元函数积分学" data-star="2">
+<div class="ftitle"><span class="idx">28</span>反常积分<span class="en">Improper Integral</span><span class="stars st2">★★</span><span class="chip-pos">主考点 5 题（含参判敛为主）</span></div>
+<div class="intu"><b>一句话直觉：</b>反常积分是"积分限到无穷或被积函数无界"的积分——用极限定义：$\int_1^\infty=\lim_{b\to\infty}\int_1^b$。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">两类：<b>无穷限</b>（$\int_a^\infty$）和<b>瑕积分</b>（被积函数在区间内无界，如 $\int_0^1\frac{dx}{x}$）。判敛标准：$\int_1^\infty\frac{dx}{x^p}$ 当 $p&gt;1$ 收敛；$\int_0^1\frac{dx}{x^q}$ 当 $q&lt;1$ 收敛。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 两端都是反常点时要<b>分别判敛</b>，取交集；② 含参反常积分要讨论参数范围；③ $\int_0^1\frac{dx}{x}$ 发散（对数发散），别当成正常积分。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判敛、求含参收敛范围、计算反常积分——2025-12 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：无穷区间上的"总量"（如无限期收益的现值）、概率论的密度积分（$\int_{-\infty}^\infty f=1$）。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-int-def">定积分的概念</a><a href="#gs-double-improper">无界区域反常二重积分</a></div></div>
+</article>
+
+<article class="fcard" id="gs-int-app" data-sub="gaoshu" data-ch="一元函数积分学" data-star="3">
+<div class="ftitle"><span class="idx">29</span>定积分的几何应用<span class="en">Geometric Applications</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 5 题</span></div>
+<div class="intu"><b>一句话直觉：</b>面积是"高×宽"的累加，体积是"截面积"的累加——积分就是把无穷小块拼起来。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心公式：平面图形面积 $\int|f|dx$（分段时分段算）；绕 $x$ 轴旋转体体积 $V=\pi\int y^2dx$；绕 $y$ 轴柱壳法 $V=2\pi\int x\cdot h(x)dx$；函数平均值 $\bar f=\frac{1}{b-a}\int_a^b f$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 面积要 $|f|$，别忘绝对值；② 旋转体体积选对旋转轴（绕 $x$ 轴用 $\pi y^2$，绕 $y$ 轴用柱壳法）；③ 平均值是"面积除以底"，不是"函数值的平均"。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">面积（含分段、级数求和）、旋转体体积、平均值——2016-10、2016-12、2018-10、2019-19、2024-19 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：油桶容积、土地面积、平均温度——一切"量"的计算。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-int-def">定积分的概念</a><a href="#gs-int-econ">定积分的经济应用</a></div></div>
+</article>
+
+<article class="fcard" id="gs-int-econ" data-sub="gaoshu" data-ch="一元函数积分学" data-star="2">
+<div class="ftitle"><span class="idx">30</span>定积分的经济应用<span class="en">Economic Applications</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>由边际函数积分求总量——边际是"变化率"，积分是"累积"，总量=边际的累积。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心关系：总量=边际的积分（$C(Q)=\int_0^Q MC\,dq+C_0$）；消费者剩余=需求曲线下方面积；加权平均按数量加权而非时间加权。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① "平均价格"要按数量加权 $\frac{\int p\,dQ}{\int dQ}$，不是简单算术平均；② 初始成本 $C_0$ 别忘加。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">由边际求总函数、平均购入价格、经济量平均——数三特色题型。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：企业总成本=边际成本的累积、消费者剩余是经济学福利分析的核心概念。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-econ-app">导数的经济应用</a><a href="#gs-int-app">定积分的几何应用</a></div></div>
+</article>
+
+</div>
+</section>
+
+<!-- @@NEXT2@@ -->

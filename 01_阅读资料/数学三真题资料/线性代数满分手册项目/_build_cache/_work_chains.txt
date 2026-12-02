@@ -1,0 +1,243 @@
+desktop\index.html @2306 texts=5
+ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{通解} 
+---
+desktop\index.html @2559 texts=6
+ \text{矩阵} \rightarrow \text{乘法} \rightarrow \text{单位矩阵} \rightarrow \text{逆矩阵} \rightarrow \text{初等矩阵} \rightarrow \text{消元} 
+---
+desktop\index.html @2829 texts=6
+ \text{行列式} \rightarrow \text{可逆性} \rightarrow \text{伴随矩阵} \rightarrow \text{特征值} \rightarrow \text{相似} \rightarrow \text{对角化} 
+---
+desktop\index.html @3097 texts=6
+ \text{内积} \rightarrow \text{正交} \rightarrow \text{实对称矩阵} \rightarrow \text{二次型} \rightarrow \text{合同} \rightarrow \text{正定} 
+---
+desktop\index.html @3402 texts=2
+ \text{可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. 
+---
+desktop\matrix.html @10518 texts=2
+ \boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } 
+---
+desktop\matrix.html @23378 texts=5
+ \text{初等矩阵} \rightarrow \text{左乘行变换} \rightarrow \text{右乘列变换} \rightarrow \text{逆操作} \rightarrow \text{矩阵方程}. 
+---
+desktop\quadratic.html @1823 texts=6
+ \text{内积} \rightarrow \text{正交} \rightarrow \text{实对称矩阵} \rightarrow \text{二次型} \rightarrow \text{合同} \rightarrow \text{正定性} 
+---
+desktop\quadratic.html @6776 texts=6
+ \text{二次型} \rightarrow \text{对称矩阵} \rightarrow \text{特征值} \rightarrow \text{正交对角化} \rightarrow \text{正交不变性} \rightarrow \text{最小特征值}. 
+---
+desktop\quadratic.html @7467 texts=5
+ \boxed{ \text{二次型描述方向上的平方量} \rightarrow \text{正交变换找到主方向} \rightarrow \text{合同变换化为标准形} \rightarrow \text{惯性指数记录符号结构} \rightarrow \text{正定性判断是否全程为正} } 
+---
+desktop\space.html @1958 texts=5
+ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{通解} 
+---
+desktop\space.html @20677 texts=6
+ \text{秩} \rightarrow \text{子式} \rightarrow \text{线性无关} \rightarrow \text{极大无关组} \rightarrow \text{线性表示} \rightarrow \text{矩阵分解}. 
+---
+desktop\space.html @21386 texts=6
+ \boxed{ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{基础解系} \rightarrow \text{通解} } 
+---
+desktop\structure.html @1888 texts=6
+ \text{行列式} \rightarrow \text{可逆性} \rightarrow \text{伴随矩阵} \rightarrow \text{特征值} \rightarrow \text{相似} \rightarrow \text{对角化} 
+---
+desktop\structure.html @3494 texts=2
+ \det A\ne0 \Longleftrightarrow A^{-1}\text{ 存在} \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. 
+---
+desktop\structure.html @10217 texts=5
+ \text{初等矩阵} \rightarrow \text{左行右列} \rightarrow \text{撤回顺序} \rightarrow \text{逆矩阵} \rightarrow \text{迹}. 
+---
+desktop\structure.html @11316 texts=5
+ \boxed{ \text{行列式判断是否压扁} \rightarrow \text{伴随连接逆矩阵} \rightarrow \text{特征值揭示特殊方向} \rightarrow \text{相似换坐标} \rightarrow \text{对角化拆解复杂操作} } 
+---
+desktop\structure.html @11762 texts=2
+det(A)=0\Longleftrightarrow A\text{ 不可逆}\Longleftrightarrow Ax=0\text{ 有非零解}.
+---
+mobile\index.html @1537 texts=5
+ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{通解} 
+---
+mobile\index.html @1790 texts=6
+ \text{矩阵} \rightarrow \text{乘法} \rightarrow \text{单位矩阵} \rightarrow \text{逆矩阵} \rightarrow \text{初等矩阵} \rightarrow \text{消元} 
+---
+mobile\index.html @2060 texts=6
+ \text{行列式} \rightarrow \text{可逆性} \rightarrow \text{伴随矩阵} \rightarrow \text{特征值} \rightarrow \text{相似} \rightarrow \text{对角化} 
+---
+mobile\index.html @2328 texts=6
+ \text{内积} \rightarrow \text{正交} \rightarrow \text{实对称矩阵} \rightarrow \text{二次型} \rightarrow \text{合同} \rightarrow \text{正定} 
+---
+mobile\index.html @2633 texts=2
+ \text{可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. 
+---
+mobile\index.html @5164 texts=5
+ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{通解} 
+---
+mobile\index.html @22362 texts=6
+ \text{秩} \rightarrow \text{子式} \rightarrow \text{线性无关} \rightarrow \text{极大无关组} \rightarrow \text{线性表示} \rightarrow \text{矩阵分解}. 
+---
+mobile\index.html @23071 texts=6
+ \boxed{ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{基础解系} \rightarrow \text{通解} } 
+---
+mobile\index.html @31306 texts=2
+ \boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } 
+---
+mobile\index.html @43233 texts=5
+ \text{初等矩阵} \rightarrow \text{左乘行变换} \rightarrow \text{右乘列变换} \rightarrow \text{逆操作} \rightarrow \text{矩阵方程}. 
+---
+mobile\index.html @44825 texts=6
+ \text{行列式} \rightarrow \text{可逆性} \rightarrow \text{伴随矩阵} \rightarrow \text{特征值} \rightarrow \text{相似} \rightarrow \text{对角化} 
+---
+mobile\index.html @45691 texts=2
+ \det A\ne0 \Longleftrightarrow A^{-1}\text{ 存在} \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. 
+---
+mobile\index.html @50784 texts=5
+ \text{初等矩阵} \rightarrow \text{左行右列} \rightarrow \text{撤回顺序} \rightarrow \text{逆矩阵} \rightarrow \text{迹}. 
+---
+mobile\index.html @51883 texts=5
+ \boxed{ \text{行列式判断是否压扁} \rightarrow \text{伴随连接逆矩阵} \rightarrow \text{特征值揭示特殊方向} \rightarrow \text{相似换坐标} \rightarrow \text{对角化拆解复杂操作} } 
+---
+mobile\index.html @52501 texts=6
+ \text{内积} \rightarrow \text{正交} \rightarrow \text{实对称矩阵} \rightarrow \text{二次型} \rightarrow \text{合同} \rightarrow \text{正定性} 
+---
+mobile\index.html @56598 texts=6
+ \text{二次型} \rightarrow \text{对称矩阵} \rightarrow \text{特征值} \rightarrow \text{正交对角化} \rightarrow \text{正交不变性} \rightarrow \text{最小特征值}. 
+---
+mobile\index.html @57289 texts=5
+ \boxed{ \text{二次型描述方向上的平方量} \rightarrow \text{正交变换找到主方向} \rightarrow \text{合同变换化为标准形} \rightarrow \text{惯性指数记录符号结构} \rightarrow \text{正定性判断是否全程为正} } 
+---
+mobile\index.html @57734 texts=2
+\alpha_1,\ldots,\alpha_m\text{ 线性无关}\Longleftrightarrow Ac=0\text{ 只有零解}\Longleftrightarrow r(A)=m.
+---
+source/four-theme-draft\00_ȫ�ֵ���.md @368 texts=5
+ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{通解} 
+---
+source/four-theme-draft\00_ȫ�ֵ���.md @536 texts=6
+ \text{矩阵} \rightarrow \text{乘法} \rightarrow \text{单位矩阵} \rightarrow \text{逆矩阵} \rightarrow \text{初等矩阵} \rightarrow \text{消元} 
+---
+source/four-theme-draft\00_ȫ�ֵ���.md @721 texts=6
+ \text{行列式} \rightarrow \text{可逆性} \rightarrow \text{伴随矩阵} \rightarrow \text{特征值} \rightarrow \text{相似} \rightarrow \text{对角化} 
+---
+source/four-theme-draft\00_ȫ�ֵ���.md @904 texts=6
+ \text{内积} \rightarrow \text{正交} \rightarrow \text{实对称矩阵} \rightarrow \text{二次型} \rightarrow \text{合同} \rightarrow \text{正定} 
+---
+source/four-theme-draft\00_ȫ�ֵ���.md @1117 texts=2
+ \text{可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. 
+---
+source/four-theme-draft\01_����һ_��������ռ�.html @2314 texts=5
+ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{通解} 
+---
+source/four-theme-draft\01_����һ_��������ռ�.html @7132 texts=2
+ \alpha_1,\ldots,\alpha_m\text{ 线性相关} \Longleftrightarrow Ac=0\text{ 有非零解} \Longleftrightarrow r(A)&lt;m. 
+---
+source/four-theme-draft\01_����һ_��������ռ�.html @10798 texts=6
+ \text{秩} \rightarrow \text{子式} \rightarrow \text{线性无关} \rightarrow \text{极大无关组} \rightarrow \text{线性表示} \rightarrow \text{矩阵分解}. 
+---
+source/four-theme-draft\01_����һ_��������ռ�.html @11282 texts=6
+ \boxed{ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{基础解系} \rightarrow \text{通解} } 
+---
+source/four-theme-draft\01_����һ_��������ռ�.md @273 texts=5
+ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{通解} 
+---
+source/four-theme-draft\01_����һ_��������ռ�.md @4263 texts=2
+ \alpha_1,\ldots,\alpha_m\text{ 线性相关} \Longleftrightarrow Ac=0\text{ 有非零解} \Longleftrightarrow r(A)<m. 
+---
+source/four-theme-draft\01_����һ_��������ռ�.md @4394 texts=2
+ \begin{aligned} \alpha_1,\ldots,\alpha_m\text{ 线性无关} &\Longleftrightarrow Ac=0\text{ 只有零解}\\ &\Longleftrightarrow r(A)=m. \end{aligned} 
+---
+source/four-theme-draft\01_����һ_��������ռ�.md @7214 texts=6
+ \text{秩} \rightarrow \text{子式} \rightarrow \text{线性无关} \rightarrow \text{极大无关组} \rightarrow \text{线性表示} \rightarrow \text{矩阵分解}. 
+---
+source/four-theme-draft\01_����һ_��������ռ�.md @7615 texts=6
+ \boxed{ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{基础解系} \rightarrow \text{通解} } 
+---
+source/four-theme-draft\02_����������_�����_�������_��.html @7446 texts=2
+ Be_1=\text{第 1 列}=e_1,\quad Be_2=\text{第 2 列}=e_2,\quad\ldots \quad\Longrightarrow\quad B=I. 
+---
+source/four-theme-draft\02_����������_�����_�������_��.html @9383 texts=2
+ \boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } 
+---
+source/four-theme-draft\02_����������_�����_�������_��.md @4443 texts=2
+ Be_1=\text{第 1 列}=e_1,\quad Be_2=\text{第 2 列}=e_2,\quad\ldots \quad\Longrightarrow\quad B=I. 
+---
+source/four-theme-draft\02_����������_�����_�������_��.md @5974 texts=2
+ \boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } 
+---
+source/four-theme-draft\02_����������_�����_�������_��.md @14490 texts=5
+ \text{初等矩阵} \rightarrow \text{左乘行变换} \rightarrow \text{右乘列变换} \rightarrow \text{逆操作} \rightarrow \text{矩阵方程}. 
+---
+source/four-theme-draft\03_������_����������������ṹ�ֽ�.md @231 texts=6
+ \text{行列式} \rightarrow \text{可逆性} \rightarrow \text{伴随矩阵} \rightarrow \text{特征值} \rightarrow \text{相似} \rightarrow \text{对角化} 
+---
+source/four-theme-draft\03_������_����������������ṹ�ֽ�.md @744 texts=2
+ \det A\ne0 \Longleftrightarrow A^{-1}\text{ 存在} \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. 
+---
+source/four-theme-draft\03_������_����������������ṹ�ֽ�.md @5867 texts=5
+ \text{初等矩阵} \rightarrow \text{左行右列} \rightarrow \text{撤回顺序} \rightarrow \text{逆矩阵} \rightarrow \text{迹}. 
+---
+source/four-theme-draft\03_������_����������������ṹ�ֽ�.md @6436 texts=5
+ \boxed{ \text{行列式判断是否压扁} \rightarrow \text{伴随连接逆矩阵} \rightarrow \text{特征值揭示特殊方向} \rightarrow \text{相似换坐标} \rightarrow \text{对角化拆解复杂操作} } 
+---
+source/four-theme-draft\04_������_����������������.md @181 texts=6
+ \text{内积} \rightarrow \text{正交} \rightarrow \text{实对称矩阵} \rightarrow \text{二次型} \rightarrow \text{合同} \rightarrow \text{正定性} 
+---
+source/four-theme-draft\04_������_����������������.md @4895 texts=6
+ \text{二次型} \rightarrow \text{对称矩阵} \rightarrow \text{特征值} \rightarrow \text{正交对角化} \rightarrow \text{正交不变性} \rightarrow \text{最小特征值}. 
+---
+source/four-theme-draft\04_������_����������������.md @5233 texts=5
+ \boxed{ \text{二次型描述方向上的平方量} \rightarrow \text{正交变换找到主方向} \rightarrow \text{合同变换化为标准形} \rightarrow \text{惯性指数记录符号结构} \rightarrow \text{正定性判断是否全程为正} } 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @1559 texts=5
+ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{通解} 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @1812 texts=6
+ \text{矩阵} \rightarrow \text{乘法} \rightarrow \text{单位矩阵} \rightarrow \text{逆矩阵} \rightarrow \text{初等矩阵} \rightarrow \text{消元} 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @2082 texts=6
+ \text{行列式} \rightarrow \text{可逆性} \rightarrow \text{伴随矩阵} \rightarrow \text{特征值} \rightarrow \text{相似} \rightarrow \text{对角化} 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @2350 texts=6
+ \text{内积} \rightarrow \text{正交} \rightarrow \text{实对称矩阵} \rightarrow \text{二次型} \rightarrow \text{合同} \rightarrow \text{正定} 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @2655 texts=2
+ \text{可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @5233 texts=5
+ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{通解} 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @10900 texts=2
+ \alpha_1,\ldots,\alpha_m\text{ 线性相关} \Longleftrightarrow Ac=0\text{ 有非零解} \Longleftrightarrow r(A)&lt;m. 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @11081 texts=2
+\begin{aligned}\alpha_1,\ldots,\alpha_m\text{ 线性无关}&\Longleftrightarrow Ac=0\text{ 只有零解}\\&\Longleftrightarrow r(A)=m.\end{aligned}
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @14009 texts=6
+ \text{秩} \rightarrow \text{子式} \rightarrow \text{线性无关} \rightarrow \text{极大无关组} \rightarrow \text{线性表示} \rightarrow \text{矩阵分解}. 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @14718 texts=6
+ \boxed{ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{基础解系} \rightarrow \text{通解} } 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @22953 texts=2
+ \boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @34880 texts=5
+ \text{初等矩阵} \rightarrow \text{左乘行变换} \rightarrow \text{右乘列变换} \rightarrow \text{逆操作} \rightarrow \text{矩阵方程}. 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @36472 texts=6
+ \text{行列式} \rightarrow \text{可逆性} \rightarrow \text{伴随矩阵} \rightarrow \text{特征值} \rightarrow \text{相似} \rightarrow \text{对角化} 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @37338 texts=2
+ \det A\ne0 \Longleftrightarrow A^{-1}\text{ 存在} \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @42431 texts=5
+ \text{初等矩阵} \rightarrow \text{左行右列} \rightarrow \text{撤回顺序} \rightarrow \text{逆矩阵} \rightarrow \text{迹}. 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @43530 texts=5
+ \boxed{ \text{行列式判断是否压扁} \rightarrow \text{伴随连接逆矩阵} \rightarrow \text{特征值揭示特殊方向} \rightarrow \text{相似换坐标} \rightarrow \text{对角化拆解复杂操作} } 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @44148 texts=6
+ \text{内积} \rightarrow \text{正交} \rightarrow \text{实对称矩阵} \rightarrow \text{二次型} \rightarrow \text{合同} \rightarrow \text{正定性} 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @48245 texts=6
+ \text{二次型} \rightarrow \text{对称矩阵} \rightarrow \text{特征值} \rightarrow \text{正交对角化} \rightarrow \text{正交不变性} \rightarrow \text{最小特征值}. 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @48936 texts=5
+ \boxed{ \text{二次型描述方向上的平方量} \rightarrow \text{正交变换找到主方向} \rightarrow \text{合同变换化为标准形} \rightarrow \text{惯性指数记录符号结构} \rightarrow \text{正定性判断是否全程为正} } 
+---

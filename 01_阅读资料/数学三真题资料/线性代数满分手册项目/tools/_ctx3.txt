@@ -1,0 +1,38 @@
+display-math">\[
+f(x)=x^TAx,
+\qquad
+A=
+\begin{pmatrix}
+1&1\\
+1&2
+\end{pmatrix}.
+\]</div>
+<p>交叉项 \(2x_1x_2\) 由对称的两个位置分摊，所以矩阵里对应元素是 1。</p>
+<p>二次型要研究的，就是 \(x^TAx\) 在各个方向上的符号和大小。</p>
+<h3><a class="heading-anchor" id="quadratic-sanli2"></a>三个二次型：椭圆、双曲线、退化成直线</h3>
+<p><b>例 1（正定型）：</b>\(f=x_1^2+x_2^2\)，等高线 \(x_1^2+x_2^2=c\) 是一圈圈椭圆（这里是圆）——从原点向任何方向都在往上走。</p>
+<p><b>例 2（不定型）：</b>\(f=x_1x_2\)，等高线 \(x_1x_2=c\) 是双曲线——沿 \(x_1=x_2\) 方向取正值、沿 \(x_1=-x_2\) 方向取负值，符号随方向变。</p>
+<p><b>例 3（退化型）：</b>\(f=(x_1+x_2)^2\)，等高线是两条平行直线 \(x_1+x_2=\pm\sqrt c\)——垂直于 \((1,1)\) 方向的整条轴上 \(f=0\)，说明这个二次型"压扁"了一个方向。</p>
+<h2><a class="heading-anchor" id="quadratic-s5"></a>2. 为什么总能使用对称矩阵</h2>
+<p>对任意方阵 \(A\)：</p>
+<div class="display-math">\[
+x^TAx=x^T\left(\frac{A+A^T}{2}\right)x.
+\]</div>
+<p>因为反对称部分满足：</p>
+<div class="display-math">\[
+x^T(A-A^T)x=0.
+\]</div>
+<p>所以二次型只看对称部分。数三的二次型，统一用实对称矩阵处理就行。</p>
+<h2><a class="heading-anchor" id="quadratic-s6"></a>3. 正交的价值是保持长度和角度</h2>
+<h3><a class="heading-anchor" id="quadratic-s7"></a>为什么需要正交矩阵？</h3>
+<p>换坐标时，若不想让长度和角度被人为改变，就得用保持内积的变换——正交矩阵就是它的矩阵写法。</p>
+<p>向量内积为</p>
+<div class="display-math">\[
+x^Ty.
+\]</div>
+<p>若</p>
+<div class="display-math">\[
+x^Ty=0,
+\]</div>
+<p>则称 \(x,y\) 正交。</p>
+<p>正交矩阵

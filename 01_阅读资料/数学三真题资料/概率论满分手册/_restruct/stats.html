@@ -1,0 +1,390 @@
+<h1><a class="heading-anchor" id="stats-s1"></a>主题四：数理统计</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html">最大似然估计实验</a><h2><a class="heading-anchor" id="stats-s0a"></a>读这一章之前：三分钟回血</h2>
+<div class="proof-note"><b>这一章只回答三个问题。</b>
+<ol>
+<li><b>箭头调了个头：已知分布求概率 → 已知样本反推总体。</b> 抽 10 件产品测寿命，只能拿这 10 个数"猜"真实均值——怎么猜合理、猜得好不好，都是本章的问题。</li>
+<li><b>样本均值/方差服从什么分布？</b> 正态总体下，\(\bar X\) 是正态、\((n-1)S^2/\sigma^2\sim\chi^2\)、标准化后是 \(t\)、两独立卡方比是 \(F\)——三大抽样分布是估计的工具箱。</li>
+<li><b>怎么估？怎么评？</b> 矩估计用样本矩替换总体矩；最大似然找"最像这批数据"的参数；无偏性/均方误差是评分标准。</li>
+</ol>
+<p>它调用前面全部主题：分布函数、期望方差、独立性、正态分布、极限定理。</p></div>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目长什么样</th><th>用哪几个概念</th><th>去哪节</th></tr></thead><tbody>
+<tr><td>求样本均值/方差的分布</td><td>三大抽样分布 + 自由度</td><td>§2、§6</td></tr>
+<tr><td>矩估计求参数</td><td>样本矩=总体矩，解方程组</td><td>§3</td></tr>
+<tr><td>最大似然估计</td><td>写似然函数，取对数求导</td><td>§4</td></tr>
+<tr><td>判断估计量无偏/求 MSE</td><td>\(E(\hat\theta)=\theta\)？\(\operatorname{MSE}=D(\hat\theta)+\text{偏差}^2\)</td><td>§5</td></tr>
+</tbody></table></div>｜<a href="../desktop/labs.html#clt">中心极限定理抽样实验</a></blockquote>
+<h2><a class="heading-anchor" id="stats-s0"></a>0. 五个前置词，当场重新认一遍</h2>
+<h3>总体与样本：估计的两端</h3>
+<p>总体是"全部个体"的分布（通常含未知参数 \(\theta\)）；样本是抽出的 \(n\) 个观测值 \(X_1,\dots,X_n\)，假设独立同分布于总体。统计量是样本的函数（如 \(\bar X, S^2\)）。</p>
+<h3>期望与方差：无偏性的判据</h3>
+<p>估计量 \(\hat\theta\) 无偏 ⟺ \(E(\hat\theta)=\theta\)。所以判断无偏就是算期望——主题二的工具直接搬过来。</p>
+<h3>正态分布与标准化：三大分布的地基</h3>
+<p>\(\bar X\sim N(\mu,\sigma^2/n)\)；\(Z=(\bar X-\mu)/(\sigma/\sqrt n)\sim N(0,1)\)。</p>
+<p>当 \(\sigma\) 未知时用 \(S\) 代替，分母从正态变成 \(t\)——这就是 \(t\) 分布的来源。</p>
+<h3>\(\chi^2\)、\(t\)、\(F\)：三个新分布</h3>
+<p>\(\chi^2\)：标准正态平方和；\(t\)：标准正态÷独立卡方开根；\(F\)：两独立卡方之比（各除自由度）。它们是"正态总体 + 样本量有限"的精确分布。</p>
+<h3>似然函数：MLE 的原料</h3>
+<p>把样本观测值看作参数 \(\theta\) 的函数 \(L(\theta)=\prod f(x_i;\theta)\)，找让它最大的 \(\theta\)。取对数是标准技巧（连乘变连加）。</p><h2><a class="heading-anchor" id="stats-s2"></a>这一主题要解决什么问题</h2>
+<p>前面四个主题都在做同一件事：<strong>已知分布，求概率</strong>。本主题把箭头调了个头——<strong>已知一堆样本数据，反推背后的总体分布</strong>。</p>
+<p>这就是"数理统计"（mathematical statistics）这个名字的全部含义。</p>
+<blockquote>工厂抽检 10 件产品，测得平均寿命 1000 小时——真实的平均寿命到底是多少？只能拿这 10 个数去"猜"。怎么猜才合理？猜出来的数质量怎么评价？</blockquote>
+<p>正态分布的均值和方差通常是未知的。</p>
+<p>抽样之后，我们只能算出样本均值 \(\bar X\) 和样本方差 \(S^2\)，问题是：它们服从什么分布？拿它们去估计 \(\mu,\sigma^2\) 有哪些方法？哪个估计更好？</p>
+<p>数理统计的总链条是：</p>
+<div class="display-math">\[
+\begin{gathered}\text{总体 }X\sim f(x;\theta)\ (\theta\text{ 未知})\rightarrow\text{简单随机样本 }X_1,\ldots,X_n\\\rightarrow\text{统计量 }(\bar X,S^2,\ldots)\rightarrow\text{三大抽样分布 }\chi^2,t,F\\\rightarrow\text{矩估计 / 最大似然估计}\rightarrow\text{无偏性与均方误差评选}\end{gathered}
+\]</div>
+<p>先立一条数三红线：本主题只考到<strong>点估计</strong>为止。假设检验（显著性检验、两类错误）和区间估计（置信区间）是数学一内容，数三不考，本手册不展开。</p>
+<h2><a class="heading-anchor" id="stats-s3"></a>1. 基本概念：总体、样本、统计量</h2>
+<p class="lead" data-lead="stats-s3"><b>一句话：</b>统计量只含样本、不含未知参数；抽样分布就是它的分布。</p>
+<div class="eg" data-eg="stats-s3"><b>先抽五只灯泡</b>
+<p>1000 只灯泡里抽 5 只，寿命 \(980,990,975,1005,1000\)：\(\bar X=990\)，偏差 \(-10,0,-15,15,10\)，\(S^2=\frac{100+0+225+225+100}{4}=162.5\)。</p>
+<p>——这两个数都不含未知参数，所以叫统计量；同一批数据能造出无数个统计量，选哪个看你想估什么。</p><p><b>换结构：</b>同一批数据把分母换成 \(n\)：\(\frac{650}{5}=130\)，与 \(S^2=162.5\) 差一档——分子相同、分母是约定，别把两种方差混着用。</p>
+<p><b>边界：</b>统计量不许含未知参数：\(\frac{\bar X-\mu}{S/\sqrt n}\) 里有未知的 \(\mu\)，它只是枢轴量，不是统计量。</p>
+</div>
+
+<h3>1.1 总体与样本</h3>
+<p><strong>总体</strong>（population）指研究对象的全部个体，用一个随机变量 \(X\) 表示，其分布函数或密度（含未知参数 \(\theta\)）就是要研究的对象。</p>
+<p>比如"某厂全部灯泡的寿命"是一个总体，\(X\sim E(\theta)\)。</p>
+<p><strong>样本</strong>（sample）是从总体中抽取的 \(n\) 个个体的观测值 \(X_1,X_2,\ldots,X_n\)。</p>
+<p>要保证样本"有代表性"，数三默认采用<strong>简单随机样本</strong>：\(X_1,\ldots,X_n\) 相互独立且与 \(X\) 同分布（i.i.d.，independent and identically distributed）。</p>
+<p>实际抽到的具体数值（比如 \(1023, 998, \ldots\)）叫<b>样本观测值</b>。</p>
+<h3>1.2 统计量：样本的函数，但不许含未知参数</h3>
+<p><strong>统计量</strong>（statistic）是样本的任意确定性函数，记作 \(T=T(X_1,\ldots,X_n)\)。它本身是一个随机变量——换一批样本它就换一个值。</p>
+<div class="card">
+<div class="fline"><b>核心约束</b><span class="formula">统计量的表达式中<b>不允许出现未知参数</b> \(\theta\)。\(\bar X=\frac1n\sum X_i\) 是统计量；\(\sum X_i-\theta\) 不是，因为含 \(\theta\)。</span></div>
+<div class="fline"><b>常用统计量</b><span class="formula">样本均值 \(\bar X=\dfrac1n\sum_{i=1}^n X_i\)；样本方差 \(S^2=\dfrac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2\)</span></div>
+</div>
+<p>注意 \(S^2\) 的分母是 \(n-1\) 而不是 \(n\)：因为 \(\bar X\) 用样本自身估计了 \(\mu\)，损失了 1 个自由度，\(n-1\) 才能保证 \(S^2\) 是 \(\sigma^2\) 的无偏估计（无偏性下一节细讲）。</p>
+<p>这个 \(n-1\) 是抽样分布里自由度的来源，也是选择题最高频的坑。</p>
+<h2><a class="heading-anchor" id="stats-s4"></a>2. 三大抽样分布：χ²、t、F</h2>
+<p class="lead" data-lead="stats-s4"><b>一句话：</b>χ² 是平方和，t 是正态除卡方开方，F 是两个卡方之比。</p>
+<p>正态总体的样本均值、样本方差本身不是正态分布，而是三种"新分布"。它们不要求背密度函数（数三不考），只要会<b>识别结构</b>和<b>查分位数</b>。</p>
+<h3>2.1 χ² 分布（卡方分布）</h3>
+<p>若 \(Z_1,Z_2,\ldots,Z_\nu\) 相互独立且都服从标准正态分布 \(N(0,1)\)，则它们的平方和</p>
+<div class="display-math">\[\chi^2(\nu)=\sum_{i=1}^{\nu}Z_i^2\]</div>
+<p>服从自由度为 \(\nu\) 的 \(\chi^2\) 分布，记作 \(\chi^2\sim\chi^2(\nu)\)。</p>
+<p><strong>自由度 \(\nu\) 就是独立标准正态变量的个数</strong>——平方后失去正负号信息，"自由"的维度只剩 \(\nu\) 个。</p>
+<p>性质：\(E(\chi^2(\nu))=\nu\)，\(D(\chi^2(\nu))=2\nu\)；可加性：独立的 \(\chi^2\) 变量相加，自由度相加。</p>
+<div class="eg"><b>三个例子：那个 \(n-1\) 是怎么来的</b>
+<p><b>例子 1（生成性：数值对一遍）：</b>\(n=5\)、\(\sigma^2=1\) 时，\(\dfrac{(n-1)S^2}{\sigma^2}=4S^2\sim\chi^2(4)\)，于是 \(E(4S^2)=4\)、\(D(4S^2)=8\)。</p>
+<p>换句话说 \(E(S^2)=1=\sigma^2\)——无偏就是这么来的。</p>
+<p><b>例子 2（换结构：样本量变了，自由度跟着变）：</b>把 \(n\) 换成 10：\(\dfrac{9S^2}{\sigma^2}\sim\chi^2(9)\)，\(E=9\)。</p>
+<p>自由度不是"有几个数"，而是"有几个数可以自由变"——\(\bar X\) 定下来之后，最后一个 \(X_i\) 被前 \(n-1\) 个决定了。所以只剩 \(n-1\) 个自由度。</p>
+<p><b>例子 3（反例：把 \(\frac1n\sum(X_i-\bar X)^2\) 直接当卡方）：</b>记 \(U=\frac1n\sum(X_i-\bar X)^2=\frac45S^2\)（\(n=5\)）。</p>
+<p>若写 \(U/\sigma^2\sim\chi^2(4)\) 就错了：\(U/\sigma^2=\frac{4}{5}\cdot\frac{4S^2}{4}=\frac{\chi^2(4)}{5}\)，期望只有 \(0.8\)，方差 \(0.32\)，都不是 \(\chi^2(4)\) 的 4 与 8。</p>
+<p>击中的是"自由度绑定在 \(\frac{(n-1)S^2}{\sigma^2}\) 这个特定组合上，不是任意平均"。</p>
+
+</div>
+<h3>2.2 t 分布</h3>
+<p>若 \(T\sim N(0,1)\) 与 \(V\sim\chi^2(\nu)\) 相互独立，则</p>
+<div class="display-math">\[t=\frac{T}{\sqrt{V/\nu}}\sim t(\nu),\]
+</div>
+<p>即"标准正态 ÷ √（独立卡方 ÷ 自由度）"。分子代表"估计的波动"，分母代表"波动的估计误差"——用样本方差代替总体方差后产生的分布。</p>
+<p>\(t(\nu)\) 关于 0 对称，\(\nu\to\infty\) 时趋于 \(N(0,1)\)。</p>
+<h3>2.3 F 分布</h3>
+<p>若 \(U\sim\chi^2(m)\)、\(V\sim\chi^2(n)\) 相互独立，则</p>
+<div class="display-math">\[F=\frac{U/m}{V/n}\sim F(m,n),\]
+</div>
+<p>两个卡方各自除以自己的自由度再作商。记号 \(F(m,n)\) 中 \(m\) 是<b>分子</b>的自由度、\(n\) 是<b>分母</b>的——顺序不能颠倒，这是最常见的书写错误。</p>
+<h3>2.4 分位数表怎么用</h3>
+<p>三大分布表给出的是<b>上侧分位点</b>：\(\chi^2_\alpha(\nu)\) 满足 \(P(\chi^2&gt;\chi^2_\alpha)=\alpha\)，\(t_\alpha(\nu)\)、\(F_\alpha(m,n)\) 同理。</p>
+<p>利用对称性，\(t\) 分布有 \(t_{1-\alpha}=-t_\alpha\)（如 \(t_{0.975}=1.96\) 对应双侧 95%）；\(F\) 分布有倒数关系 \(F_\alpha(m,n)=1/F_{1-\alpha}(n,m)\)。数三选择题常直接给出分位点值让你判断分布归属，看到"标准正态/卡方/自由度"字样就按定义拼结构。</p>
+<div class="pitfall"><b>易错：</b>χ²、t、F 都要求参与构造的变量<b>相互独立</b>且来自正态总体。若分子分母不独立（比如都含 \(\bar X\)），结构就破了——2018 年第 8 题的干扰项正是这样凑出来的。</div>
+<figure class="figure"><svg viewBox="0 0 700 250" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="卡方、t、F三种抽样分布形状对比">
+<text x="102" y="24" text-anchor="middle" font-size="14" fill="#b45309">χ²(ν)：右偏、从 0 起</text>
+<text x="347" y="24" text-anchor="middle" font-size="14" fill="#4a6fa5">t(ν)：对称、重尾</text>
+<text x="592" y="24" text-anchor="middle" font-size="14" fill="#0b7d78">F(m,n)：右偏长尾</text>
+<g stroke="#cbd8e2" stroke-width="1">
+<line x1="20" y1="200" x2="190" y2="200"/><line x1="265" y1="200" x2="435" y2="200"/><line x1="510" y1="200" x2="680" y2="200"/>
+</g>
+<path d="M20 200 C45 199 70 185 90 160 C110 135 130 125 150 140 C170 160 185 185 190 195" fill="none" stroke="#b45309" stroke-width="2.4"/>
+<path d="M265 200 C290 199 310 185 330 150 C345 125 355 115 365 118 C375 122 385 140 400 160 C415 178 425 190 435 196" fill="none" stroke="#4a6fa5" stroke-width="2.4"/>
+<path d="M510 200 C540 198 565 185 590 155 C615 128 640 115 660 118 C672 122 678 140 680 160" fill="none" stroke="#0b7d78" stroke-width="2.4"/>
+<g font-size="12" fill="#5b6d7e" text-anchor="middle">
+<text x="105" y="220">平方和 ≥ 0，只取正值</text><text x="350" y="220">ν→∞ 趋于 N(0,1)</text><text x="595" y="220">两个 χ² 之比</text>
+</g>
+</svg><figcaption>三大抽样分布只考「识别结构 + 查分位数」：χ² 是标准正态平方和（右偏、非负），t 是「正态 ÷ √卡方」（对称、ν 大时近正态），F 是「卡方/自由度之比」（右偏长尾）——形状差异全由构造决定。</figcaption></figure>
+<h2><a class="heading-anchor" id="stats-s5"></a>3. 矩估计：用样本矩替换总体矩</h2>
+<p class="lead" data-lead="stats-s5"><b>一句话：</b>矩估计拿样本矩顶替总体矩，解出参数——可能不唯一。</p>
+<p><strong>矩估计</strong>（method of moments）的思想朴素到近乎粗暴：分布的参数 \(\theta\) 决定了矩（期望、方差）。反过来矩也含 \(\theta\)。</p>
+<p>那么就用样本算出的矩去"顶替"总体矩，解出 \(\theta\)。</p>
+<h3>3.1 标准步骤</h3>
+<p>设总体含 \(k\) 个未知参数 \(\theta_1,\ldots,\theta_k\)。</p>
+<ol><li>写出总体的前 \(k\) 阶矩（或中心矩）关于 \(\theta\) 的表达式，如 \(E(X),E(X^2),\ldots\)；</li><li>用样本矩替换：一阶样本矩 \(\bar X\) 顶替 \(E(X)\)，二阶样本矩 \(\overline{X^2}=\frac1n\sum X_i^2\) 顶替 \(E(X^2)\)（注意：矩估计用分母 \(n\)，不是 \(n-1\)）；</li><li>解方程组得 \(\hat\theta_1,\ldots,\hat\theta_k\)。</li></ol>
+<p>一个参数常只需一阶矩：\(E(X)=g(\theta)\) 解出 \(\theta\)。两个参数常用 \(E(X)\) 与 \(D(X)\)，也可用 \(E(X)\) 与 \(E(X^2)\)。</p>
+<div class="eg"><b>三个例子：矩估计的分母为什么是 \(n\)</b>
+<p><b>例子 1（生成性：一组数算到底）：</b>样本 \(1,2,3\)（\(n=3\)）。</p>
+<p>\(\bar X=2\)；\(\hat\sigma^2=\frac13\bigl[(1-2)^2+(2-2)^2+(3-2)^2\bigr]=\frac23\)；而 \(S^2=\frac{1}{2}\times2=1\)。</p>
+<p>两条路线对齐：\(\frac{n-1}{n}S^2=\frac23\times1=\frac23\) ✓。分母恒为 \(n\)，因为"样本矩"就是 \(\frac1n\sum x_i^k\)，定义里没有 \(n-1\)。</p>
+
+<p><b>例子 2（换结构：一阶矩不够，换二阶矩）：</b>\(X\sim U(0,\theta)\)。</p>
+<p>用一阶矩：\(E(X)=\frac{\theta}{2}\Rightarrow\hat\theta=2\bar X\)；改用二阶矩：\(E(X^2)=\frac{\theta^2}{3}\Rightarrow\hat\theta=\sqrt{3\overline{X^2}}\)。</p>
+<p>同一组样本 \(1,2,3\)：前者 \(2\bar X=4\)，后者 \(\sqrt{3\times\frac{14}{3}}=\sqrt{14}\approx3.74\)。两个答案不同——矩估计**不唯一**，取哪阶矩都合法，只要方程能解。</p>
+
+<p><b>例子 3（反例：把 \(S^2\) 当矩估计）：</b>同例子 1，若写 \(\hat\sigma^2=S^2=1\)，就混了对象：\(S^2\) 是无偏修正（分母 \(n-1\)），矩估计是 \(\frac23\)（分母 \(n\)），两者差 \(\frac{n}{n-1}\) 倍。</p>
+<p>击中的是"无偏"和"矩估计"是两套标准：前者问期望等不等于真值，后者问是不是用样本矩顶替总体矩。</p>
+</div>
+<h3>3.2 例：均匀分布 \(U(0,\theta)\) 的矩估计</h3>
+<p>\(X\sim U(0,\theta)\)，\(E(X)=\theta/2\)。</p>
+<p>令 \(\bar X=\theta/2\)，得矩估计 \(\hat\theta=2\bar X\)。</p>
+<p>验证：\(E(2\bar X)=2\cdot\theta/2=\theta\)，恰好无偏——矩估计不保证无偏，但这里运气好。</p>
+<h3>3.3 例：泊松分布 \(P(\lambda)\) 的矩估计</h3>
+<p>\(E(X)=D(X)=\lambda\)，一阶矩就够：\(\bar X=\lambda\)，得 \(\hat\lambda=\bar X\)。这也是泊松分布的最大似然估计，两个方法在这里殊途同归。</p>
+<h3>3.4 优缺点</h3>
+<p><strong>优点</strong>：想法直白、计算量小、不需求导，离散型、复杂型分布都能套；<strong>缺点</strong>：只用了低阶矩，丢弃了分布形状的大量信息，精度通常不如最大似然；估计量不一定无偏、性质不好分析。</p>
+<p>考研里矩估计常作为"送分题"出现，套路固定。</p>
+<h2><a class="heading-anchor" id="stats-s6"></a>4. 最大似然估计（MLE）：哪组参数最"像"这批数据</h2>
+<p class="lead" data-lead="stats-s6"><b>一句话：</b>MLE 让这份样本最可能出现：写似然、取对数、求导置零。</p>
+<p><strong>最大似然估计</strong>（maximum likelihood estimation）换一个问法：假设参数取值是 \(\theta\)，那么恰好抽到这组样本 \(x_1,\ldots,x_n\) 的"可能性"有多大？把这个可能性看成 \(\theta\) 的函数，取使它最大的那个 \(\theta\)，就是 MLE。</p>
+<h3>4.1 似然函数的构造</h3>
+<p>连续总体：样本独立同分布，每个观测值 \(x_i\) 的密度为 \(f(x_i;\theta)\)，故</p>
+<div class="display-math">\[L(\theta)=\prod_{i=1}^{n}f(x_i;\theta).\]</div>
+<p>离散总体同理，把密度换成分布律 \(P\{X=x_i\}=p(x_i;\theta)\)，连乘。</p>
+<p>注意：<strong>似然函数不是概率</strong>——它是密度（或概率）的连乘积，只是把已观测到的固定数据当作变量、参数当作自变量来看待。写成 \(L(\theta)\) 时样本值 \(x_i\) 已经落定，不再随机。</p>
+<h3>4.2 求解三步</h3>
+<ol><li>写出 \(L(\theta)\)，通常先取对数化简：\(\ln L(\theta)=\sum\ln f(x_i;\theta)\)（对数单调，不改变最值点）；</li><li>对 \(\theta\) 求导令 \(\dfrac{d\ln L}{d\theta}=0\)，解出驻点；</li><li>验证是最大值（二阶导为负、端点比较，或直接说明似然趋于 0）。</li></ol>
+<p>多参数时对每个参数偏导为零，解方程组。</p>
+<div class="eg"><b>三个例子：似然最大化到底在做什么</b>
+<p><b>例子 1（生成性：正态走一遍求导）：</b>样本 \(1,2,3\)。</p>
+<p>对数似然 \(\ell=-\frac{n}{2}\ln(2\pi\sigma^2)-\frac{1}{2\sigma^2}\sum(x_i-\mu)^2\)。对 \(\mu\) 求导置零得 \(\hat\mu=\bar X=2\)；</p>
+<p>对 \(\sigma^2\) 求导置零得 \(\hat\sigma^2=\frac1n\sum(x_i-\bar X)^2=\frac23\)。和矩估计碰巧同值。但理由完全不同：一个来自"矩相等"，一个来自"这份样本最不意外"。</p>
+
+<p><b>例子 2（换结构：支撑含参数，求导失效）：</b>\(X\sim U(0,\theta)\)，\(L(\theta)=\theta^{-n}\)（当 \(0\le x_{(n)}\le\theta\)）。</p>
+<p>\(\theta\) 在分母上，\(L\) 随 \(\theta\) 增大单调下降——导数没有零点。可行域的下界是 \(\theta\ge x_{(n)}\)。所以最大值只能落在边界：\(\hat\theta=x_{(n)}=\max x_i\)。样本 \(1,2,3\) 给 \(\hat\theta=3\)。</p>
+<p><b>例子 3（反例：MLE 不保证无偏）：</b>上例的 \(\hat\theta=\max\) 有 \(E(\hat\theta)=\frac{n}{n+1}\theta=\frac34\theta\)（\(n=3\)），系统性偏小。</p>
+<p>击中"MLE 只是最像这组数据的参数，不是平均意义下正确的参数"——评价它得另算期望，这也是"有偏 ≠ 差"的入口：它方差更小，MSE 未必更差。</p>
+</div>
+<h3>4.3 不变性</h3>
+<div class="card">
+<div class="fline"><b>不变性原理</b><span class="formula">若 \(\hat\theta\) 是 \(\theta\) 的最大似然估计，则对任意函数 \(g\)，\(g(\hat\theta)\) 就是 \(g(\theta)\) 的最大似然估计。</span></div>
+</div>
+<p>例：正态总体 \(\sigma^2\) 的 MLE 是 \(\hat\sigma^2=\frac1n\sum(X_i-\bar X)^2\)，那么 \(\sigma\) 的 MLE 就是 \(\hat\sigma=\sqrt{\hat\sigma^2}\)，<b>不需要重新构造似然求导</b>。</p>
+<p>但反过来要小心：直接对 \(\sigma\) 求导得到的结果应与开方一致——若不一致，说明求导过程出错。</p>
+<h3>4.4 例：正态总体 \(N(\mu,\sigma^2)\) 两参数的 MLE</h3>
+<p>密度 \(f(x;\mu,\sigma^2)=\dfrac{1}{\sqrt{2\pi}\sigma}\exp\left(-\dfrac{(x-\mu)^2}{2\sigma^2}\right)\)，故</p>
+<div class="display-math">\[\ln L=-\frac n2\ln(2\pi)-n\ln\sigma-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2.\]</div>
+<p>先对 \(\mu\) 求导：\(\dfrac{\partial\ln L}{\partial\mu}=\dfrac{1}{\sigma^2}\sum(x_i-\mu)=0\)，得 \(\hat\mu=\bar X\)——MLE 的均值估计与矩估计相同。</p>
+<p>再对 \(\sigma^2\) 求导（把 \(\sigma^2\) 看成整体参数更省事）：令 \(\tau=\sigma^2\)，\(\ln L=-\frac n2\ln\tau-\frac{1}{2\tau}\sum(x_i-\mu)^2+\text{常数}\)，\(\dfrac{\partial\ln L}{\partial\tau}=-\dfrac{n}{2\tau}+\dfrac{1}{2\tau^2}\sum(x_i-\mu)^2=0\)，得</p>
+<div class="display-math">\[\hat\sigma^2_{\mathrm{MLE}}=\frac1n\sum_{i=1}^n(X_i-\bar X)^2.\]</div>
+<div class="pitfall"><b>关键对比：</b>MLE 的方差估计分母是 \(n\)，而无偏的样本方差 \(S^2\) 分母是 \(n-1\)。所以 \(\hat\sigma^2_{\mathrm{MLE}}=\frac{n-1}{n}S^2\) 是<b>有偏的</b>（系统性偏小）——MLE 不保证无偏，这是选择题和大题都爱考的边界。</div>
+<h3>4.5 含参数支撑：求导失效的情形</h3>
+<p>当分布的支撑（取值范围）本身含参数时，似然函数里可能出现示性函数，求导失效，MLE 常出现在<b>边界</b>。</p>
+<p>典型例子：\(X\sim U(0,\theta)\)，密度 \(f(x;\theta)=\frac1\theta\)（\(0\le x\le\theta\)）。</p>
+<p>若样本最大值为 \(x_{(n)}\)，则当 \(\theta&lt;x_{(n)}\) 时似然为 0（数据不可能来自该 \(\theta\)），当 \(\theta\ge x_{(n)}\) 时 \(L(\theta)=\theta^{-n}\) 随 \(\theta\) 增大而减小，故最大值在最小允许值处取得：</p>
+<div class="display-math">\[\hat\theta_{\mathrm{MLE}}=x_{(n)}=\max\{x_1,\ldots,x_n\}.\]</div>
+<p>此时 MLE 不是"解方程"而是"找边界"。</p>
+<p>注意它也是有偏的：\(E(X_{(n)})=\frac{n}{n+1}\theta\ne\theta\)，要修正需乘 \(\frac{n+1}{n}\)（2024 年第 22 题的前半就是这个修正）。</p>
+<figure class="figure"><svg viewBox="0 0 700 265" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="最大似然估计：似然曲线的峰值即估计量">
+<line x1="90" y1="210" x2="660" y2="210" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mS2)"/>
+<line x1="90" y1="215" x2="90" y2="45" stroke="#5b6d7e" stroke-width="1.4"/>
+<defs><marker id="mS2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5b6d7e"/></marker></defs>
+<path d="M90 210 C125 209 155 200 183 187 C210 172 240 140 270 110 C295 88 315 68 330 62 C342 60 352 64 365 75 C390 98 420 112 450 118 C480 124 520 140 555 158 C590 175 620 190 648 196" fill="none" stroke="#b45309" stroke-width="2.6"/>
+<line x1="330" y1="62" x2="330" y2="210" stroke="#92400e" stroke-width="1.3" stroke-dasharray="6 4"/>
+<circle cx="330" cy="62" r="4.5" fill="#92400e"/>
+<g font-size="11" fill="#8a9aa8">
+<circle cx="120" cy="222" r="2.6"/><circle cx="160" cy="222" r="2.6"/><circle cx="200" cy="222" r="2.6"/><circle cx="240" cy="222" r="2.6"/><circle cx="280" cy="222" r="2.6"/><circle cx="320" cy="222" r="2.6"/><circle cx="360" cy="222" r="2.6"/><circle cx="400" cy="222" r="2.6"/><circle cx="440" cy="222" r="2.6"/><circle cx="480" cy="222" r="2.6"/><circle cx="520" cy="222" r="2.6"/><circle cx="560" cy="222" r="2.6"/><circle cx="600" cy="222" r="2.6"/><circle cx="640" cy="222" r="2.6"/>
+</g>
+<text x="330" y="240" text-anchor="middle" font-size="12" fill="#202a35">θ̂_MLE：使 L(θ) 最大的参数值</text>
+<text x="95" y="55" font-size="13" fill="#103452">似然曲线 L(θ)=∏f(xᵢ;θ)（示意）</text>
+<text x="95" y="76" font-size="12" fill="#5b6d7e">样本点已落定（轴下刻度），参数 θ 是自变量；实际求导的是 ln L，单调变换不改峰值位置</text>
+</svg><figcaption>MLE 的图像直觉：把「这组数据有多像」画成 θ 的函数，峰值就是估计量；对数化只为求导方便（ln 单调），最大值点不变。含参支撑时峰值常在边界（如 U(0,θ) 取样本最大值）。</figcaption></figure>
+<h2><a class="heading-anchor" id="stats-s7"></a>5. 估计量的评选：无偏性与均方误差</h2>
+<p class="lead" data-lead="stats-s7"><b>一句话：</b>无偏看期望等于真值，MSE 看平均平方误差——有偏也可能更稳。</p>
+<div class="eg" data-eg="stats-s7"><b>先修一次偏差</b>
+<p>\(X_1,\dots,X_n\sim U(0,\theta)\)：\(\hat\theta_1=2\bar X\) 无偏（\(E=\theta\)）；\(\hat\theta_2=\max X_i\) 有偏，\(E=\frac{n}{n+1}\theta\)，乘 \(\frac{n+1}{n}\) 才无偏。</p>
+<p>——有偏不等于差：\(\hat\theta_2\) 方差更小，均方误差可能反而更低。</p><p><b>换结构：</b>\(n=3\) 时 \(E(\max)=\frac34\theta\)，修正系数 \(\frac43\)；\(n=100\) 时 \(E(\max)=\frac{100}{101}\theta\)，偏差只剩约 \(1\%\)——样本越大，偏得越少。</p>
+<p><b>边界：</b>无偏是对某个 \(\theta\) 说的，不是"永远准"；修正成无偏以后方差常常变大，两种好处不能同时拿满。</p>
+</div>
+
+<h3>5.1 无偏性：数三的核心标准</h3>
+<p>估计量 \(\hat\theta\) 称为 \(\theta\) 的<b>无偏估计</b>（unbiased estimator），若</p>
+<div class="display-math">\[E(\hat\theta)=\theta\quad\text{对一切 }\theta\text{ 成立}.\]</div>
+<p>含义：估计量"不偏不倚"，反复抽样取平均正好落在真值上。注意无偏性要求对<b>参数空间中每个 \(\theta\)</b> 都成立，不是只在某个值成立。</p>
+<p><strong>判定方法</strong>只有一条路：算 \(E(\hat\theta)\)，与 \(\theta\) 比较。</p>
+<p>常用工具是期望的线性性、独立性下方差可加、以及正态/指数等常见分布的矩。反例要警惕：\(\bar X\) 无偏估 \(\mu\) 但 \(\bar X^2\) 不无偏估 \(\mu^2\)（因为 \(E(\bar X^2)=\mu^2+\sigma^2/n\)）；MLE 的 \(\hat\sigma^2\) 有偏如上。</p>
+<h3>5.2 均方误差 MSE：会算即可</h3>
+<p>无偏只是"平均不偏"，不代表"每次都准"。衡量估计量整体质量用<b>均方误差</b>（mean squared error）：</p>
+<div class="display-math">\[\mathrm{MSE}(\hat\theta)=E\bigl[(\hat\theta-\theta)^2\bigr].\]</div>
+<p>把 \(\hat\theta-\theta\) 拆成"随机波动 + 系统偏差"：记 \(b(\hat\theta)=E(\hat\theta)-\theta\) 为偏差，展开平方取期望（交叉项中 \(E(\hat\theta-\theta-E(\hat\theta-\theta))\) 与常数偏差乘积期望为 0），得</p>
+<div class="display-math">\[\mathrm{MSE}(\hat\theta)=D(\hat\theta)+\bigl[E(\hat\theta)-\theta\bigr]^2=\text{方差}+\text{偏差}^2.\]</div>
+<p>三项结构值得记牢：<strong>方差项</strong>衡量随机抖动，<strong>偏差平方项</strong>衡量系统性偏离。无偏估计的 MSE 就等于方差。所以"无偏估计中方差最小者最优"——这就是<b>有效性</b>（efficiency）的数三口径。</p>
+<p>反直觉点：一个<b>有偏</b>估计若方差足够小，MSE 可能比所有无偏估计都小。2024 年第 22 题第 (2) 问正是考这个——均方误差最优点对应的 \(c\) 与无偏修正的 \(c\) 不同。</p>
+<h3>5.3 一行带过：最优无偏估计</h3>
+<p>在所有无偏估计中方差最小的那个称为<b>最小方差无偏估计</b>（UMVUE）。数三只要求知道定义，证明一般不考。</p>
+<div class="pitfall"><b>边界：</b>一致性（估计量随样本量增大依概率收敛到真值）大纲为「了解」级，一句话：\(\hat\theta\xrightarrow{P}\theta\)，样本越大越可能靠近真值；不展开。假设检验、区间估计数三不考，不出现。</div>
+<figure class="figure"><svg viewBox="0 0 700 255" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="无偏与有偏估计量的抽样分布对比">
+<text x="190" y="26" text-anchor="middle" font-size="14" fill="#103452">无偏：E(θ̂)=θ</text>
+<text x="555" y="26" text-anchor="middle" font-size="14" fill="#103452">有偏：E(θ̂)=θ+b</text>
+<line x1="60" y1="200" x2="320" y2="200" stroke="#5b6d7e" stroke-width="1.4"/>
+<line x1="380" y1="200" x2="660" y2="200" stroke="#5b6d7e" stroke-width="1.4"/>
+<path d="M77 200 C110 199 140 192 165 168 C180 152 187 142 190 136 C193 142 200 152 215 168 C240 192 270 199 302 200" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="2.4"/>
+<line x1="190" y1="60" x2="190" y2="205" stroke="#92400e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="190" y="222" text-anchor="middle" font-size="13" fill="#92400e">θ</text>
+<text x="190" y="52" text-anchor="middle" font-size="12" fill="#92400e">分布中心恰在 θ</text>
+<path d="M460 200 C495 199 520 192 540 172 C550 158 554 148 555 140 C556 148 560 158 570 172 C590 192 620 199 650 200" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="2.4"/>
+<line x1="480" y1="60" x2="480" y2="205" stroke="#92400e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="480" y1="110" x2="555" y2="110" stroke="#4a6fa5" stroke-width="1.6" marker-end="url(#mS3)" marker-start="url(#mS3)"/>
+<text x="517" y="100" text-anchor="middle" font-size="11" fill="#4a6fa5">b(θ̂)</text>
+<text x="480" y="222" text-anchor="middle" font-size="13" fill="#92400e">θ</text>
+<text x="555" y="52" text-anchor="middle" font-size="12" fill="#92400e">中心偏到 θ+b</text>
+<defs><marker id="mS3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4a6fa5"/></marker></defs>
+<text x="190" y="246" text-anchor="middle" font-size="12" fill="#5b6d7e">反复抽样取平均正好落在真值</text>
+<text x="555" y="246" text-anchor="middle" font-size="12" fill="#5b6d7e">系统性偏离 b，MSE 多出 b² 项</text>
+</svg><figcaption>无偏性的图像版：估计量本身是随机变量，反复抽样它有自己的分布——无偏要求这条分布的「重心」正好压在真参数 θ 上；有偏则整体偏移 b，均方误差 = 方差 + b²。</figcaption></figure>
+<h2><a class="heading-anchor" id="stats-s8"></a>6. 正态总体的经典结论（总表）</h2>
+<p class="lead" data-lead="stats-s8"><b>一句话：</b>四条一张表：X̄ 正态、S² 卡方、两者独立、t 与 F 由此拼出。</p>
+<div class="eg" data-eg="stats-s8"><b>先查一张表</b>
+<p>\(n=16\)，\(\bar X=10\)，\(S^2=4\)：\(T=\frac{\bar X-\mu}{S/\sqrt{16}}\sim t(15)\)，\(P(|T|\le2.131)=0.95\)。</p>
+<p>——这张表只给结构（谁除以谁、自由度多少），密度函数数三不考。</p><p><b>换结构：</b>换成卡方：\(\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(15)\)，均值 15、方差 30——与 \(t\) 一样，读的都是"结构 + 自由度"。</p>
+<p><b>边界：</b>\(t\) 与 \(F\) 都要求总体正态；总体不正态、\(n\) 又小时，这些精确分布全部失效。</p>
+</div>
+
+<p>设 \(X_1,\ldots,X_n\) 是来自 \(N(\mu,\sigma^2)\) 总体的简单随机样本，\(\bar X=\frac1n\sum X_i\)，\(S^2=\frac{1}{n-1}\sum(X_i-\bar X)^2\)。</p>
+<p>以下结论<b>全部以"正态总体 + 独立同分布"为前提</b>，缺一不可：</p>
+<div class="table-scroll"><table><thead><tr><th>统计量</th><th>分布</th><th>自由度/参数</th><th>用途</th></tr></thead><tbody>
+<tr><td>\(\bar X\)</td><td>\(N\left(\mu,\dfrac{\sigma^2}{n}\right)\)</td><td>方差缩小为 \(\sigma^2/n\)</td><td>估计均值</td></tr>
+<tr><td>\(\dfrac{(n-1)S^2}{\sigma^2}\)</td><td>\(\chi^2(n-1)\)</td><td>\(n-1\)，不是 \(n\)</td><td>估计/检验方差（检验不考）</td></tr>
+<tr><td>\(\bar X\) 与 \(S^2\)</td><td>相互独立</td><td>——</td><td>构造 t、F 的前提</td></tr>
+<tr><td>\(\dfrac{\bar X-\mu}{S/\sqrt n}\)</td><td>\(t(n-1)\)</td><td>\(n-1\)</td><td>均值的标准化（σ 未知时）</td></tr>
+<tr><td>两独立正态样本：\(\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\)</td><td>\(F(n-1,m-1)\)</td><td>各自样本量减 1</td><td>两总体方差比较</td></tr>
+</tbody></table></div>
+<p>逐条记牢推导骨架：\(\bar X\) 是独立正态的线性组合故仍正态，方差除以 \(n\)；\(S^2\) 是 \(n-1\) 个独立标准正态平方的平均（样本均值占掉 1 个自由度），故 \((n-1)S^2/\sigma^2\sim\chi^2(n-1)\)；</p>
+<p>把 \(\dfrac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)\) 与 \(\dfrac{(n-1)S^2/\sigma^2}{n-1}\sim\chi^2(n-1)/(n-1)\) 拼成 t 的定义，独立性保证结构合法；</p>
+<p>F 同理由两个独立卡方作商。</p>
+
+<p><strong>在线应用：</strong>2023 年第 9 题让你把两个方差比拼成 F——第一样本 \(\frac{(n-1)S_1^2}{\sigma^2}\sim\chi^2(n-1)\)，第二样本方差是 \(2\sigma^2\) 故 \(\frac{(m-1)S_2^2}{2\sigma^2}\sim\chi^2(m-1)\)，商得 \(\frac{2S_1^2}{S_2^2}\sim F(n-1,m-1)\)。</p>
+<p>看到"两个正态总体的样本方差比"，先各自标准化成卡方再作商，系数 \(2\sigma^2/\sigma^2\) 不要丢。</p>
+<h2><a class="heading-anchor" id="stats-s9"></a>7. 例子三连</h2>
+<p><b>例 1（矩估计：两参数正态）：</b>设 \(X\sim N(\mu,\sigma^2)\) 两参数均未知。</p>
+<p>把总体矩换成样本矩：\(E(X)=\mu\) 换成 \(\bar X\)，\(D(X)=\sigma^2\) 换成 \(\frac1n\sum_{i=1}^n(X_i-\bar X)^2\)，解得 \(\hat\mu=\bar X\)、\(\hat\sigma^2=\frac1n\sum_{i=1}^n(X_i-\bar X)^2=\frac{n-1}{n}S^2\)。</p>
+<p><b>两条路线只差写法</b>：若改用原点矩 \(E(X^2)=\mu^2+\sigma^2\) 代入，解出来仍是同一个 \(\frac{n-1}{n}S^2\)——分母永远是 \(n\)。</p>
+
+<p>注意 \(S^2\)（分母 \(n-1\)）是无偏修正，<b>不是</b>矩估计，两者差一个系数 \(\frac{n}{n-1}\)，这正是 08 表「矩估计必须用分母 \(n\)」那条的来历。</p>
+<p><b>例 2（MLE 速算）：</b>\(X\sim E(\theta)\)（均值为 \(\theta\) 的指数分布），密度 \(f(x;\theta)=\frac1\theta e^{-x/\theta}\)。</p>
+<p>\(\ln L=-n\ln\theta-\frac1\theta\sum x_i\)，求导 \(-\frac n\theta+\frac{\sum x_i}{\theta^2}=0\)，得 \(\hat\theta=\bar X\)。与矩估计一致（指数分布一阶矩即均值）。验证无偏：\(E(\bar X)=\theta\)，MLE 恰好无偏。</p>
+<p><b>例 3（MLE vs 无偏的边界）：</b>同上指数分布，若改估 \(g(\theta)=1/\theta\)，由不变性 \(\widehat{1/\theta}=1/\bar X\)。</p>
+<p>但 \(E(1/\bar X)\ne 1/\theta\)（由 Jensen 不等式，\(1/\bar X\) 有偏）——<b>MLE 经不变性得到的估计不一定无偏</b>。这组对照说明：MLE 的卖点是"大样本一致、计算直接"，无偏性要另算。</p>
+<h2><a class="heading-anchor" id="stats-s10"></a>8. 本节真题精讲</h2>
+<div class="exam-card"><span class="tag">2024 数三 · 解答第 22 题 · 完整真题</span>
+<p><b>题目：</b>设总体 \(X\) 服从 \([0,\theta]\) 上的均匀分布，\(\theta\in(0,+\infty)\) 未知，\(X_1,\ldots,X_n\) 为简单随机样本，\(X_{(n)}=\max\{X_1,\ldots,X_n\}\)，\(T_c=cX_{(n)}\)。</p>
+<p>（1）求 \(c\)，使 \(E(T_c)=\theta\)；（2）记 \(h(c)=E(T_c-\theta)^2\)，求使 \(h(c)\) 最小的 \(c\)。</p>
+<p><b>考点标签：</b>次序统计量（最大值）密度、无偏性、均方误差最小化。</p>
+<p><b>方法标签：</b>分布函数法求 \(X_{(n)}\) 密度 → 矩积分期望 → 一阶条件定无偏常数 → 二次函数顶点定 MSE 最优常数。</p>
+<p><b>完整解答：</b>\(X\) 的分布函数 \(F(x)=\begin{cases}0,&x&lt;0,\\ x/\theta,&0\le x&lt\theta,\\ 1,&x\ge\theta.\end{cases}\) 最大次序统计量密度公式 \(f_{(n)}(x)=n[F(x)]^{n-1}f(x)\)，代入得</p>
+<div class="display-math">\[f_{(n)}(x)=\begin{cases}\dfrac{n}{\theta^n}x^{n-1},&0\le x\le\theta,\\ 0,&\text{其他}.\end{cases}\]</div>
+<p>（1）\(E(X_{(n)})=\int_0^\theta x\cdot\frac{n}{\theta^n}x^{n-1}dx=\frac{n}{\theta^n}\cdot\frac{\theta^{n+1}}{n+1}=\frac{n}{n+1}\theta\)，故 \(E(T_c)=\frac{cn}{n+1}\theta=\theta\) 当且仅当</p>
+<div class="display-math">\[c=\frac{n+1}{n}.\]</div>
+<p>（2）\(E(X_{(n)}^2)=\int_0^\theta x^2\cdot\frac{n}{\theta^n}x^{n-1}dx=\frac{n}{\theta^n}\cdot\frac{\theta^{n+2}}{n+2}=\frac{n}{n+2}\theta^2\)。于是</p>
+<div class="display-math">\[h(c)=E(T_c-\theta)^2=c^2E(X_{(n)}^2)-2c\theta E(X_{(n)})+\theta^2=\theta^2\left(\frac{n}{n+2}c^2-\frac{2n}{n+1}c+1\right),\]</div>
+<p>这是关于 \(c\) 的开口向上二次函数，顶点在 \(c=\dfrac{B}{A}\)：\(A=\frac{n}{n+2}\)，一次项系数 \(-2B=-\frac{2n}{n+1}\) 即 \(B=\frac{n}{n+1}\)，故</p>
+<div class="display-math">\[c=\frac{n/(n+1)}{n/(n+2)}=\frac{n+2}{n+1}.\]</div>
+<p>此时最小均方误差 \(h_{\min}=\theta^2\left(1-\frac{n(n+2)}{(n+1)^2}\right)=\dfrac{\theta^2}{(n+1)^2}\)。</p>
+<p><b>解后反思：</b>本题两问用的是同一个 \(X_{(n)}\)，区别只在目标函数：第 (1) 问把期望对齐到 \(\theta\)（无偏条件，一阶方程）；第 (2) 问把"期望平方误差"对齐到最小（二次函数顶点）。</p>
+<p>注意两个答案不同——无偏的 \(c=\frac{n+1}{n}\)（\(n=10\) 时约 1.1，\(n\) 越大越接近 1），MSE 最优的 \(c=\frac{n+2}{n+1}\)（同样趋近 1。但总略小于前者）。</p>
+<p>有偏一点、方差小一点，综合 MSE 反而更低，这正是"无偏 ≠ 最优"的活教材。</p>
+<p><b>易错边界：</b></p>
+<p>① \(f_{(n)}(x)\) 的公式是 \(n[F(x)]^{n-1}f(x)\)，对的是<b>分布函数的幂次</b>，不是密度相乘；</p>
+<p>② \(h(c)\) 展开时 \(E(T_c-\theta)^2=c^2E(X_{(n)}^2)-2c\theta E(X_{(n)})+\theta^2\)，别漏掉交叉项里的 \(E(X_{(n)})\)；</p>
+<p>③ 顶点公式是 \(c=B/A\)（一元二次 \(Ac^2-2Bc+C\)），不是 \(-B/(2A)\) 的符号混淆——代入验证最稳。</p>
+
+<p><b>变式训练：</b>若改为 \(X_{(1)}=\min\{X_1,\ldots,X_n\}\)，其密度 \(f_{(1)}(x)=n[1-F(x)]^{n-1}f(x)=\frac{n}{\theta}\left(1-\frac x\theta\right)^{n-1}\)（\(0\le x\le\theta\)），可验证 \(E(X_{(1)})=\frac{\theta}{n+1}\)。</p>
+<p>试求：使 \(E(cX_{(1)})=\theta\) 的 \(c\)（答：\(c=n+1\)），并仿照第 (2) 问讨论 \(cX_{(1)}\) 的最小均方误差估计（提示：先算 \(E(X_{(1)}^2)=\frac{2\theta^2}{(n+1)(n+2)}\)，再对 \(c\) 求二次函数顶点）。</p>
+</div>
+<div class="exam-card"><span class="tag">2022 数三 · 解答第 22 题 · 完整真题</span>
+<p><b>题目：</b>设 \(X_1,\ldots,X_n\) 来自均值为 \(\theta\) 的指数分布总体的简单随机样本，\(Y_1,\ldots,Y_m\) 来自均值为 \(2\theta\) 的指数分布总体的简单随机样本，两样本相互独立，\(\theta&gt;0\) 未知。</p>
+<p>利用两样本求 \(\theta\) 的最大似然估计量 \(\hat\theta\)，并求 \(D(\hat\theta)\)。</p>
+<p><b>考点标签：</b>两独立总体合并似然、指数分布 MLE、估计量方差。</p>
+<p><b>方法标签：</b>分参数写密度 → 连乘合并似然 → 对数求导 → 独立和的方差公式。</p>
+<p><b>完整解答：</b>均值 \(\theta\) 的指数分布密度 \(f_X(x)=\frac1\theta e^{-x/\theta}\ (x&gt;0)\)，均值 \(2\theta\) 的密度 \(f_Y(y)=\frac{1}{2\theta}e^{-y/(2\theta)}\ (y&gt;0)\)。合并似然</p>
+<div class="display-math">\[
+\begin{gathered}
+L(\theta)=\prod_{i=1}^n\frac1\theta e^{-X_i/\theta}\cdot\prod_{j=1}^m\frac1{2\theta}e^{-Y_j/(2\theta)}\\
+=\frac{1}{2^m\theta^{m+n}}\exp\Bigl(-\frac1\theta\sum_i X_i-\frac1{2\theta}\sum_j Y_j\Bigr)
+\end{gathered}
+\]</div>
+<p>取对数 \(\ln L=-m\ln2-(m+n)\ln\theta-\frac1\theta\sum X_i-\frac{1}{2\theta}\sum Y_j\)，求导</p>
+<div class="display-math">\[\frac{d\ln L}{d\theta}=-\frac{m+n}{\theta}+\frac{\sum X_i}{\theta^2}+\frac{\sum Y_j}{2\theta^2}=0,\]</div>
+<p>乘 \(\theta^2\) 整理：\((m+n)\theta=\sum X_i+\frac12\sum Y_j\)，即</p>
+<div class="display-math">\[\hat\theta=\frac{2\sum_{i=1}^nX_i+\sum_{j=1}^mY_j}{2(m+n)}.\]</div>
+<p>方差：指数分布 \(D(X_i)=\theta^2\)，\(D(Y_j)=(2\theta)^2=4\theta^2\)，两样本独立故</p>
+<div class="display-math">\[D(\hat\theta)=\frac{4\cdot n\theta^2+4\cdot m\theta^2}{4(m+n)^2}=\frac{\theta^2}{m+n}.\]</div>
+<p><b>解后反思：</b>两参数不同（\(\theta\) 与 \(2\theta\)）的同族分布合并似然，是"参数共享"结构的标准处理：指数部分系数不同导致 \(\sum Y_j\) 带 \(1/2\)，常数部分 \(2^m\) 进对数后只贡献常数项、不影响求导结果。</p>
+<p>验证无偏：\(E(\hat\theta)=\frac{2n\theta+2m\theta}{2(m+n)}=\theta\)，恰为无偏估计，故 \(\mathrm{MSE}(\hat\theta)=D(\hat\theta)=\theta^2/(m+n)\)。</p>
+<p><b>易错边界：</b></p>
+<p>① 指数分布的均值参数化是 \(E(X)=\theta\)、方差 \(\theta^2\)——别和率参数 \(\lambda=1/\theta\) 的写法混用；</p>
+<p>② 合并似然时 \(Y\) 样本的密度常数是 \(\frac{1}{2\theta}\) 不是 \(\frac1\theta\)，漏掉这个 2 会让 \(\hat\theta\) 系数全错；</p>
+<p>③ \(D(\hat\theta)\) 中 \(Y\) 的系数是 \(\left(\frac{1}{2(m+n)}\right)^2\cdot 4\theta^2\) 量级，展开成 \(4m\theta^2/[4(m+n)^2]\) 别错位。</p>
+
+<p><b>变式训练：</b>若 \(Y\) 总体改为均值 \(\theta\)（与 \(X\) 完全同分布），则两样本可合并为 \(m+n\) 个 i.i.d. 样本，\(\hat\theta=\frac{\sum X_i+\sum Y_j}{m+n}\)，\(D(\hat\theta)=\frac{\theta^2}{m+n}\)。</p>
+<p>思考：为什么方差不变？（提示：有效信息量由总样本数决定，与参数是否共享无关——总信息 \(m+n\) 个观测。）</p>
+</div>
+<div class="exam-card"><span class="tag">2023 数三 · 选择第 10 题 · 速览</span>
+<p>设 \(X_1,X_2\) 为来自 \(N(\mu,\sigma^2)\) 的简单随机样本，\(\sigma\) 未知，\(\hat\sigma=a|X_1-X_2|\)，若 \(E(\hat\sigma)=\sigma\) 求 \(a\)。</p>
+<p><b>方法标签：</b>差的正态分布 \(X_1-X_2\sim N(0,2\sigma^2)\) → 半正态一阶矩 \(E|Y|=\tau\sqrt{2/\pi}\)，其中 \(\tau=\sqrt2\sigma\)，得 \(E|X_1-X_2|=\frac{2\sigma}{\sqrt\pi}\)，令 \(a\cdot\frac{2\sigma}{\sqrt\pi}=\sigma\) 得 \(a=\frac{\sqrt\pi}{2}\)。</p>
+<p><b>钩子：</b>无偏性方程是"系数 × 期望 = 真值"的一次方程，先算出含 \(\sigma\) 的期望再解系数。</p>
+
+</div>
+<h2><a class="heading-anchor" id="stats-s11"></a>9. 易错点清单</h2>
+<table class="t"><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
+<tr><td>似然函数 \(L(\theta)\) 是样本的概率</td><td>是密度/分布律关于参数的连乘积，样本值已固定</td><td>概率对样本求和为 1；似然对参数求最大</td></tr>
+<tr><td>MLE 一定无偏</td><td>MLE 不保证无偏，须另算 \(E(\hat\theta)\)</td><td>正态 \(\hat\sigma^2_{\mathrm{MLE}}=\frac{n-1}{n}S^2\) 系统性偏小</td></tr>
+<tr><td>不变性可乱用：\(g\) 的 MLE 不能直接写 \(g(\hat\theta)\)</td><td>不变性成立：\(\hat\theta\) 是 \(\theta\) 的 MLE ⇒ \(g(\hat\theta)\) 是 \(g(\theta)\) 的 MLE</td><td>最大化 \(L\) 与最大化 \(g\) 的像是同一件事；但估出的量仍可能有偏</td></tr>
+<tr><td>含参支撑也能求导得 MLE</td><td>支撑含参数时似然含示性函数，MLE 常在边界</td><td>\(U(0,\theta)\)：\(\theta&lt;\max x_i\) 时似然为 0，MLE \(=x_{(n)}\)</td></tr>
+<tr><td>样本方差分母是 \(n\)</td><td>无偏的 \(S^2\) 分母是 \(n-1\)；MLE 的方差分母是 \(n\)</td><td>用 \(\bar X\) 代 \(\mu\) 损失 1 个自由度；两条线别混</td></tr>
+<tr><td>\(\chi^2\)、\(t\)、\(F\) 构造不需要独立</td><td>分子分母必须相互独立（正态总体前提下）</td><td>不独立则比值不服从对应分布；2018-8、2023-9 实战</td></tr>
+<tr><td>\(F\) 分布记号 \(F(m,n)\) 顺序无所谓</td><td>\(m\) 是分子卡方自由度，\(n\) 是分母的</td><td>\(F_\alpha(m,n)=1/F_{1-\alpha}(n,m)\)，顺序敏感</td></tr>
+<tr><td>无偏估计就是最好的估计</td><td>无偏中方差最小才最优；有偏估计 MSE 可能更小</td><td>\(\mathrm{MSE}=D+b^2\)，2024-22(2) 实考</td></tr>
+<tr><td>\(\mathrm{MSE}=D(\hat\theta)-[E\hat\theta-\theta]^2\)</td><td>\(\mathrm{MSE}=D(\hat\theta)+[E\hat\theta-\theta]^2\)，方差与偏差<b>平方相加</b></td><td>展开 \((\hat\theta-\theta)^2\) 交叉项期望为零，符号必为正</td></tr>
+<tr><td>矩估计必须用 \(S^2\)（\(n-1\) 分母）</td><td>矩估计用样本矩（分母 \(n\)），不必套无偏修正</td><td>矩估计只要求方程可解；\(n-1\) 是无偏性给的修正，与方法无关</td></tr>
+<tr><td>\(E(\hat\theta)=\theta\) 只需在某个 \(\theta\) 成立</td><td>须对参数空间<b>每个</b> \(\theta\) 成立</td><td>无偏性是函数等式，不是点态等式</td></tr>
+<tr><td>两独立样本方差比直接写 \(S_1^2/S_2^2\sim F\)</td><td>先各自除以总体方差标准化成卡方再作商</td><td>\(S_i^2/\sigma_i^2\) 不是卡方，缺标准化因子就不是 F</td></tr>
+</tbody></table>
+<div class="expert"><b>如果你已经会了：</b>自由度是被约束吃掉的维数。\(\chi^2\) 里那 \(n\) 个平方，用 \(\bar X\) 替代 \(\mu\) 时消耗掉一个约束（\(\sum(X_i-\bar X)=0\)），自由度就从 \(n\) 掉到 \(n-1\)；\(t\) 分布尾巴更厚，是因为分母里那个 \(S\) 自己也在抖，把不确定性又乘了一遍。</div>
+<h2><a class="heading-anchor" id="ex-stats"></a>综合例题：同一组数据，三种估计量</h2>
+<div class="eg" data-eg="ex-stats"><b>题目</b>
+<p>\(X_1,\dots,X_4\) 来自 \(U(0,\theta)\)，观测值 \(1,2,3,4\)。求矩估计、最大似然估计；把 \(\max\) 修正成无偏后，与 \(2\bar X\) 比方差。</p>
+
+<div class="ans-open"><p class="ans-label">解答</p>
+<p>\(\bar X=2.5\)，矩估计 \(\hat\theta=2\bar X=5\)。</p>
+<p>似然 \(L(\theta)=\theta^{-4}\)（要求 \(\theta\ge\max x_i=4\)），在可行域上单调递减，故 MLE \(\hat\theta=4\)。</p>
+<p>\(\max\) 的期望是 \(\frac{n}{n+1}\theta=\frac45\theta\)，修正 \(\frac54\max\) 得无偏，取值为 \(5\)。</p>
+<p>方差：\(D(2\bar X)=\frac{4D(X)}{4}=\frac{\theta^2}{12}\approx0.083\theta^2\)；\(D(\frac54\max)=\frac{4\theta^2}{25\cdot6}=\frac{2}{75}\theta^2\approx0.027\theta^2\)。</p>
+<p>两者都无偏，后者更小——修正后的极值估计更有效。</p>
+</div></div>
+<h2><a class="heading-anchor" id="stats-s12"></a>10. 本节小结：五个主题的全书收束</h2>
+<p>数理统计是把前五主题"倒过来用"：样本均值的正态性来自正态线性组合封闭，样本方差的卡方分布来自标准正态平方和，t 与 F 来自"正态 ÷ 卡方估计"的拼接；矩估计与最大似然是两条估计路线，前者用矩等式、后者用概率乘积最大化；无偏性与均方误差是给估计量打分的两把尺子。</p>
+<p><strong>全书知识图谱回顾：</strong></p>
+<div class="display-math">\[
+\begin{gathered}\text{主题五 事件与概率}\rightarrow\text{主题一 一维分布}\rightarrow\text{主题一 多维分布}\\\rightarrow\text{主题二 数字特征}\rightarrow\text{主题三 极限定理}\rightarrow\text{主题四 数理统计}\\\text{独立性贯穿全程：独立}\Rightarrow\text{不相关}\Rightarrow\text{矩可分解}\Rightarrow\text{抽样分布可乘}\\\text{正态分布是主线：}N(\mu,\sigma^2)\Rightarrow\chi^2,t,F\Rightarrow\text{估计与评选}\end{gathered}
+\]</div>
+<p><strong>后续建议：</strong></p>
+<p>① 把六节各自的"易错点清单"合并成一张总表，考前一周每天过一遍；</p>
+<p>② 2016–2026 共 55 道概率真题（2016–2020 每年 5 题：选择 7、8／填空 14／解答 22、23；2021 年起每年 5 题：选择 8、9、10／填空 16／解答 22）按"函数分布 / 数字特征 / 估计与抽样分布"三类重做一遍，限时训练；</p>
+<p>③ 公式速查回到 <a href="../精华版/index.html">公式精华版</a> 与公式手册核对记号（尤其 \(N(\mu,\sigma^2)\) 第二参数是方差、\(S^2\) 分母 \(n-1\)、MLE 分母 \(n\) 三处）；</p>
+<p>④ 对"独立 ⇒ 不相关 ⇒ 正态例外"、"似然 vs 概率"、"无偏 vs MSE 最优"三组反直觉结论，各写一个自己的例子，写得出才算真会。</p>
+
+<p class="small">实验链接：<a href="../desktop/labs.html">最大似然估计实验</a> · <a href="../desktop/labs.html#clt">中心极限定理抽样实验</a>（desktop 端可交互）。</p>
+</section>
+<section class="proof-ladder"><h2>证明与分层例题补充</h2><p>本节将收录全书核心定理的证明阶梯与分层示范（正常/变式/反例三连），正文写作完成后补全。</p><h2><a class="heading-anchor" id="stats-s30"></a>遇到什么题，第一步用什么（速查表）</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目里的信号</th><th>第一步</th><th>去哪节</th></tr></thead><tbody>
+<tr><td>求 \(\bar X\) 或 \(S^2\) 的分布</td><td>正态总体：\(\bar X\) 正态、\((n-1)S^2/\sigma^2\sim\chi^2\)</td><td>§2、§6</td></tr>
+<tr><td>含 \(\sigma\) 未知的统计量分布</td><td>用 \(S\) 代 \(\sigma\)，得 \(t\) 分布</td><td>§2</td></tr>
+<tr><td>两样本方差比的分布</td><td>独立卡方比 → \(F\)</td><td>§2</td></tr>
+<tr><td>矩估计</td><td>样本矩=总体矩，列方程组解</td><td>§3</td></tr>
+<tr><td>最大似然估计</td><td>写 \(L(\theta)\)，取对数求导=0</td><td>§4</td></tr>
+<tr><td>判断无偏</td><td>算 \(E(\hat\theta)\) 是否等于 \(\theta\)</td><td>§5</td></tr>
+<tr><td>求 MSE</td><td>\(\operatorname{MSE}=D(\hat\theta)+[E(\hat\theta)-\theta]^2\)</td><td>§5</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="stats-s31"></a>教回去：用三句话复述这一章</h2>
+<ol>
+<li><b>它解决什么问题？</b> 已知样本反推总体：抽样分布是工具，矩估计/MLE 是算法，无偏性是评分标准。</li>
+<li><b>靠什么条件？</b> 三大分布要求正态总体+独立同分布；矩估计只需矩存在；MLE 需似然函数可微。</li>
+<li><b>和哪个旧概念怎么连？</b> 无偏性判据是期望（主题二）；抽样分布建立在正态分布（主题一）和独立性（导读）上；大样本性质靠主题三的极限定理。</li>
+</ol>
+<h2><a class="heading-anchor" id="stats-s32"></a>同一个套路，换一组数</h2>
+<p>设 \(X_1,\dots,X_n\) 取自 \(N(\mu,1)\)，\(\bar X\) 是样本均值。求 \(\bar X\) 的分布，并判断 \(\bar X\) 是否是 \(\mu\) 的无偏估计。</p>
+<div class="ans-open"><p class="ans-label">答案</p><p>\(\bar X\sim N(\mu,1/n)\)。\(E(\bar X)=\mu\)，所以是无偏估计。方差 \(D(\bar X)=1/n\to0\)，样本量越大估计越准——这正是"一致性"的直观基础。</p></div>
+<h2><a class="heading-anchor" id="stats-s33"></a>本章回收：剥掉比喻之后</h2>
+<p>硬通货：三大抽样分布的构造与自由度；矩估计=样本矩替换总体矩；MLE=似然函数最大化（先取对数）；无偏 ⟺ \(E(\hat\theta)=\theta\)；\(\operatorname{MSE}=D(\hat\theta)+\text{偏差}^2\)。</p>
+<p>数三不考假设检验与区间估计——本章到此为止，别学过头。</p></section>

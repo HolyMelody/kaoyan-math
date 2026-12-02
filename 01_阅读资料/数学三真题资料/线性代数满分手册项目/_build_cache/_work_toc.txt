@@ -1,0 +1,14 @@
+-nav"><a href="../index.html">项目入口</a><a href="../desktop/index.html">电脑互动版</a><a href="../desktop/labs.html">交互实验室</a><button id="tocToggle" type="button">目录</button></nav><aside id="bookToc" class="book-toc"></aside><section class="book-section" id="guide"><h1><a class="heading-anchor" id="guide-s1"></a>考研数学三线性代数：四个主题看完整体系</h1>
+<h2><a class="heading-anchor" id="guide-s2"></a>这门课到底要解决什么</h2>
+<p>线性代数不是一堆矩阵公式，它只反复回答四个问题：</p>
+<p>方程组能不能解、解有多少？矩阵代表什么操作、能不能撤回？换个写法之后，哪些性质不变？一个矩阵怎样描述长度、角度和各个方向上的平方量？</p>
+<p>本教程只保留四个主题：</p>
+<div class="display-math">\[
+\boxed{\begin{gathered}\text{方程组与空间}\qquad\text{矩阵与线性变换}\\\text{不变量、特征方向与结构分解}\qquad\text{二次型、正交与正定}\end{gathered}}
+\]</div>
+<p>行列式、秩、向量组、初等矩阵、逆矩阵、特征值、二次型，全都装进这四个主题里讲。</p>
+<h2><a class="heading-anchor" id="guide-s3"></a>四个主题分别解决什么问题</h2>
+<h3><a class="heading-anchor" id="guide-s4"></a>主题一：方程组与空间</h3>
+<p>它解决“能不能表示、能不能到达、解有多少”的问题。</p>
+<div class="display-math">\[
+\begin{gathered}Ax=b\rightarrow\text{线性表示}\rightarrow\text{列空间}\\\rightarrow\text{秩}\r

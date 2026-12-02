@@ -1,0 +1,87 @@
+desktop\index.html @1967 texts=15
+boxed{ \text{方程组与空间} \quad \text{矩阵与线性变换} \quad \text{不变量、特征方向与结构分解} \quad \text{二次型、正交与正定} } \]</div> <p>行列式、秩、向量组、初等矩阵、逆矩阵、特征值、二次型，全都装进这四个主题里讲。</p> <h2><a class="heading-anchor" id="guide-s3"></a>四个主题分别解决什么问题</h2> <h3><a class="heading-anchor" id="guide-s4"></a>主题一：方程组与空间</h3> <p>它解决“能不能表示、能不能到达、解有多少”的问题。</p> <div class="display-math">\[ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \right
+---
+desktop\matrix.html @10522 texts=3
+boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } \]</div> <h3><a class="heading-anchor" id="matrix-s15"></a>逆矩阵和其他概念是什么关系？</h3> <p>可逆性同时连接行列式、秩、方程组和零空间：</p> <div class="display-math">\[ A\text{ 可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow N(A)=\{0
+---
+desktop\quadratic.html @7471 texts=5
+boxed{ \text{二次型描述方向上的平方量} \rightarrow \text{正交变换找到主方向} \rightarrow \text{合同变换化为标准形} \rightarrow \text{惯性指数记录符号结构} \rightarrow \text{正定性判断是否全程为正} } \]</div><section class="proof-ladder"><h2>证明阶梯：从二次型到正定性</h2><div class="proof-card"><h3>基础：为什么二次型只看对称部分</h3><p>把 \(A\) 分解成对称部分和反对称部分：</p><div class="display-math">\[A=\frac{A+A^T}{2}+\frac{A-A^T}{2}.\]</div><p>设 \(K^T=-K\)，则 \(x^TKx\) 既等于它的转置，又等于它的相反数，
+---
+desktop\space.html @4687 texts=3
+boxed{\text{非齐次通解}=\text{一个特解}+\text{齐次通解}} \]</div> <p>齐次解全来自零空间。零空间越大，自由度越大。</p> <h2><a class="heading-anchor" id="space-s8"></a>4. 秩是“有效独立条件”的数量</h2> <h3><a class="heading-anchor" id="space-s9"></a>为什么需要秩？</h3> <p>矩阵的行数、列数经常虚报信息量。秩要数的是真话：这里面到底有几个互相独立的方向。</p> <p>消元时，每出现一个真正的新约束（主元行），秩就加一；主元的个数就是秩。</p> <p>从列空间角度看：</p> <div class="display-math">\[ r(A)=\dim C(A). \]</div> <p>从方程组角度看，秩是有效独立条件的个数。</
+---
+desktop\space.html @21390 texts=6
+boxed{ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{基础解系} \rightarrow \text{通解} } \]</div> <p>行列式管“方阵能不能唯一解”，秩管“一般情形能不能解、自由度有多少”，向量组则是同一件事的空间说法。</p><section class="proof-ladder"><h2>秩乘积不等式的推导</h2><div class="proof-card"><p>把 \(B\) 的列记为 \(b_j\)。\(AB\) 的第 \(j\) 列是 \(A b_j\)，因此：</p><div class="display-math">\[C(AB)\subseteq C(A)\Lon
+---
+desktop\structure.html @11320 texts=8
+boxed{ \text{行列式判断是否压扁} \rightarrow \text{伴随连接逆矩阵} \rightarrow \text{特征值揭示特殊方向} \rightarrow \text{相似换坐标} \rightarrow \text{对角化拆解复杂操作} } \]</div><section class="proof-ladder"><h2>证明阶梯：从行列式到特征结构</h2><div class="proof-card"><h3>基础：为什么 \(det(A)=0\) 等价于齐次方程有非零解</h3><p>若 \(det(A)=0\)，则 \(A\) 不可逆，齐次方程 \(Ax=0\) 的秩小于未知数个数，于是有自由变量，也就有非零解。反过来，若存在非零 \(x\) 使 \(Ax=0\)，假如 \(A\) 可逆，左乘 \(A^{-1}\) 会得到 \(x=0\)，矛盾——所
+---
+mobile\index.html @1198 texts=15
+boxed{ \text{方程组与空间} \quad \text{矩阵与线性变换} \quad \text{不变量、特征方向与结构分解} \quad \text{二次型、正交与正定} } \]</div> <p>行列式、秩、向量组、初等矩阵、逆矩阵、特征值、二次型，全都装进这四个主题里讲。</p> <h2><a class="heading-anchor" id="guide-s3"></a>四个主题分别解决什么问题</h2> <h3><a class="heading-anchor" id="guide-s4"></a>主题一：方程组与空间</h3> <p>它解决“能不能表示、能不能到达、解有多少”的问题。</p> <div class="display-math">\[ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \right
+---
+mobile\index.html @7254 texts=3
+boxed{\text{非齐次通解}=\text{一个特解}+\text{齐次通解}} \]</div> <p>齐次解全来自零空间。零空间越大，自由度越大。</p> <h2><a class="heading-anchor" id="space-s8"></a>4. 秩是“有效独立条件”的数量</h2> <h3><a class="heading-anchor" id="space-s9"></a>为什么需要秩？</h3> <p>矩阵的行数、列数经常虚报信息量。秩要数的是真话：这里面到底有几个互相独立的方向。</p> <p>消元时，每出现一个真正的新约束（主元行），秩就加一；主元的个数就是秩。</p> <p>从列空间角度看：</p> <div class="display-math">\[ r(A)=\dim C(A). \]</div> <p>从方程组角度看，秩是有效独立条件的个数。</
+---
+mobile\index.html @23075 texts=6
+boxed{ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{基础解系} \rightarrow \text{通解} } \]</div> <p>行列式管“方阵能不能唯一解”，秩管“一般情形能不能解、自由度有多少”，向量组则是同一件事的空间说法。</p></section> <section class="book-section" id="matrix"><h1><a class="heading-anchor" id="matrix-s1"></a>主题二：矩阵与线性变换</h1> <blockquote>配套操作：<a href="../desktop/labs.html#map">矩阵与线性变换</a>｜
+---
+mobile\index.html @31310 texts=3
+boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } \]</div> <h3><a class="heading-anchor" id="matrix-s15"></a>逆矩阵和其他概念是什么关系？</h3> <p>可逆性同时连接行列式、秩、方程组和零空间：</p> <div class="display-math">\[ A\text{ 可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow N(A)=\{0
+---
+mobile\index.html @44241 texts=7
+boxed{\text{矩阵是否保留了足够的信息，能否被撤回。}} \]</div></section> <section class="book-section" id="structure"><h1><a class="heading-anchor" id="structure-s1"></a>主题三：不变量、特征方向与结构分解</h1> <blockquote>配套操作：<a href="../desktop/labs.html#det">行列式面积</a>｜<a href="../desktop/labs.html#eigen">特征方向</a>｜<a href="../desktop/labs.html#diagonal">相似与对角化</a></blockquote> <h2><a class="heading-anchor" id="structure-s2"></a>这一主
+---
+mobile\index.html @51887 texts=11
+boxed{ \text{行列式判断是否压扁} \rightarrow \text{伴随连接逆矩阵} \rightarrow \text{特征值揭示特殊方向} \rightarrow \text{相似换坐标} \rightarrow \text{对角化拆解复杂操作} } \]</div></section> <section class="book-section" id="quadratic"><h1><a class="heading-anchor" id="quadratic-s1"></a>主题四：二次型、正交与正定</h1> <blockquote>配套操作：<a href="../desktop/labs.html#quad">二次型等高线</a>｜<a href="../desktop/labs.html#gram">Gram–Schmidt 正交化</a></blockqu
+---
+mobile\index.html @57293 texts=7
+boxed{ \text{二次型描述方向上的平方量} \rightarrow \text{正交变换找到主方向} \rightarrow \text{合同变换化为标准形} \rightarrow \text{惯性指数记录符号结构} \rightarrow \text{正定性判断是否全程为正} } \]</div></section><section class="proof-ladder"><h2>证明与分层例题补充</h2><div class="proof-card"><h3>矩阵乘积的逆</h3><p>连续操作先做右边，撤销时从最后一步开始：</p><div class="display-math">\[(AB)^{-1}=B^{-1}A^{-1}.\]</div><p>这直接解释了矩阵方程和初等矩阵撤回时的逆序。</p></div><div class="proof-card"><h
+---
+source/four-theme-draft\00_ȫ�ֵ���.md @169 texts=24
+boxed{ \text{方程组与空间} \quad \text{矩阵与线性变换} \quad \text{不变量、特征方向与结构分解} \quad \text{二次型、正交与正定} } \]  行列式、秩、向量组、初等矩阵、逆矩阵、特征值、二次型，全都装进这四个主题里讲。  ## 四个主题分别解决什么问题  ### 主题一：方程组与空间  它解决“能不能表示、能不能到达、解有多少”的问题。  \[ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{通解} \]  ### 主题二：矩阵与线性变换  它解决“矩阵做什么、怎样复合、怎样撤回”的问题。  \[ \text{矩阵} \rightarrow \text{乘法
+---
+source/four-theme-draft\01_����һ_��������ռ�.html @4775 texts=3
+boxed{\text{非齐次通解}=\text{一个特解}+\text{齐次通解}} \]</div> <p>齐次解全来自零空间。零空间越大，自由度越大。</p> <p><b>例：零空间决定自由度。</b>仍用 \(A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\)，解 \(Ax=\begin{pmatrix}3\\6\end{pmatrix}\)。</p> <p><b>例 1（特解 + 零空间方向）：</b>一个特解是 \(x_0=(3,0)\)，因为 \(A\begin{pmatrix}3\\0\end{pmatrix}=\begin{pmatrix}3\\6\end{pmatrix}\)。齐次方向：</p> <div class="display-math">\[ A\begin{pmatrix}2\\-1\end{pmatrix}=\begin{pm
+---
+source/four-theme-draft\01_����һ_��������ռ�.html @11286 texts=6
+boxed{ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{基础解系} \rightarrow \text{通解} } \]</div> <p>行列式管“方阵能不能唯一解”，秩管“一般情形能不能解、自由度有多少”，向量组则是同一件事的空间说法。</p></main><script>window.addEventListener('load',function(){if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\
+---
+source/four-theme-draft\01_����һ_��������ռ�.md @2312 texts=3
+boxed{\text{非齐次通解}=\text{一个特解}+\text{齐次通解}} \]  齐次解全来自零空间。零空间越大，自由度越大。  **例：零空间决定自由度。** 仍用 \(A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\)，解 \(Ax=\begin{pmatrix}3\\6\end{pmatrix}\)。  **例 1（特解 + 零空间方向）：** 一个特解是 \(x_0=(3,0)\)，因为 \(A\begin{pmatrix}3\\0\end{pmatrix}=\begin{pmatrix}3\\6\end{pmatrix}\)。齐次方向：  \[ A\begin{pmatrix}2\\-1\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix} \quad\Longrightarrow\quad x=\
+---
+source/four-theme-draft\01_����һ_��������ռ�.md @7619 texts=6
+boxed{ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{基础解系} \rightarrow \text{通解} } \]  行列式管“方阵能不能唯一解”，秩管“一般情形能不能解、自由度有多少”，向量组则是同一件事的空间说法。   ## 证明阶梯补充  由列空间包含关系，(C(AB)\subseteq C(A))，所以 (r(AB)\le r(A))。同理从行空间得到 (r(AB)\le r(B))，合并即 (r(AB)\le\min\{r(A),r(B)
+---
+source/four-theme-draft\02_����������_�����_�������_��.html @9387 texts=2
+boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } \]</div> <h3>4.3 逆矩阵的基本性质</h3> <p>若 \(A,B\) 可逆，则</p> <div class="display-math">\[ (AB)^{-1}=B^{-1}A^{-1}. \]</div> <p>验证很直接：</p> <div class="display-math">\[ (B^{-1}A^{-1})(AB) =B^{-1}(A^{-1}A)B =B^{-1}IB =I. \]</div> <p>撤销连续操作要倒着来：后做的先撤，先做的后撤。</p> <p>其他常用性质为</p> <div class="display-mat
+---
+source/four-theme-draft\02_����������_�����_�������_��.md @5978 texts=3
+boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } \]  ### 逆矩阵和其他概念是什么关系？  可逆性同时连接行列式、秩、方程组和零空间：  \[ A\text{ 可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow N(A)=\{0
+---
+source/four-theme-draft\03_������_����������������ṹ�ֽ�.md @6440 texts=5
+boxed{ \text{行列式判断是否压扁} \rightarrow \text{伴随连接逆矩阵} \rightarrow \text{特征值揭示特殊方向} \rightarrow \text{相似换坐标} \rightarrow \text{对角化拆解复杂操作} } \]   ## 关键推导补充  实对称矩阵的特征值为实数，因为 (x^*Ax=\lambda x^*x) 同时等于其共轭，而 (x^*x>0)。不同特征值的特征向量满足 (\lambda_1x_1^Tx_2=x_1^TAx_2=\lambda_2x_1^Tx_2)，故相互正交。 
+---
+source/four-theme-draft\04_������_����������������.md @5237 texts=5
+boxed{ \text{二次型描述方向上的平方量} \rightarrow \text{正交变换找到主方向} \rightarrow \text{合同变换化为标准形} \rightarrow \text{惯性指数记录符号结构} \rightarrow \text{正定性判断是否全程为正} } \]   ## 含参配方法补充  三元二次型先对含平方项的变量配方，再处理剩余二元部分。若剩余部分没有平方项，先换元把交叉项写成平方，再补出零平方方向，最后统计正、负、零惯性指数。 
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @1220 texts=15
+boxed{ \text{方程组与空间} \quad \text{矩阵与线性变换} \quad \text{不变量、特征方向与结构分解} \quad \text{二次型、正交与正定} } \]</div> <p>行列式、秩、向量组、初等矩阵、逆矩阵、特征值、二次型，全都装进这四个主题里讲。</p> <h2><a class="heading-anchor" id="guide-s3"></a>四个主题分别解决什么问题</h2> <h3><a class="heading-anchor" id="guide-s4"></a>主题一：方程组与空间</h3> <p>它解决“能不能表示、能不能到达、解有多少”的问题。</p> <div class="display-math">\[ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \right
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @7323 texts=3
+boxed{\text{非齐次通解}=\text{一个特解}+\text{齐次通解}} \]</div> <p>齐次解全来自零空间。零空间越大，自由度越大。</p> <h2><a class="heading-anchor" id="space-s8"></a>4. 秩是“有效独立条件”的数量</h2> <h3><a class="heading-anchor" id="space-s9"></a>为什么需要秩？</h3> <p>矩阵的行数、列数经常虚报信息量。秩要数的是真话：这里面到底有几个互相独立的方向。</p> <p>消元时，每出现一个真正的新约束（主元行），秩就加一；主元的个数就是秩。</p> <p>从列空间角度看：</p> <div class="display-math">\[ r(A)=\dim C(A). \]</div> <p>从方程组角度看，秩是有效独立条件的个数。</
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @14722 texts=6
+boxed{ Ax=b \rightarrow \text{线性表示} \rightarrow \text{列空间} \rightarrow \text{秩} \rightarrow \text{零空间} \rightarrow \text{基础解系} \rightarrow \text{通解} } \]</div> <p>行列式管“方阵能不能唯一解”，秩管“一般情形能不能解、自由度有多少”，向量组则是同一件事的空间说法。</p></section> <section class="book-section" id="matrix"><h1><a class="heading-anchor" id="matrix-s1"></a>主题二：矩阵与线性变换</h1> <blockquote>配套操作：<a href="../desktop/labs.html#map">矩阵与线性变换</a>｜
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @22957 texts=3
+boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } \]</div> <h3><a class="heading-anchor" id="matrix-s15"></a>逆矩阵和其他概念是什么关系？</h3> <p>可逆性同时连接行列式、秩、方程组和零空间：</p> <div class="display-math">\[ A\text{ 可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow N(A)=\{0
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @35888 texts=7
+boxed{\text{矩阵是否保留了足够的信息，能否被撤回。}} \]</div></section> <section class="book-section" id="structure"><h1><a class="heading-anchor" id="structure-s1"></a>主题三：不变量、特征方向与结构分解</h1> <blockquote>配套操作：<a href="../desktop/labs.html#det">行列式面积</a>｜<a href="../desktop/labs.html#eigen">特征方向</a>｜<a href="../desktop/labs.html#diagonal">相似与对角化</a></blockquote> <h2><a class="heading-anchor" id="structure-s2"></a>这一主
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @43534 texts=11
+boxed{ \text{行列式判断是否压扁} \rightarrow \text{伴随连接逆矩阵} \rightarrow \text{特征值揭示特殊方向} \rightarrow \text{相似换坐标} \rightarrow \text{对角化拆解复杂操作} } \]</div></section> <section class="book-section" id="quadratic"><h1><a class="heading-anchor" id="quadratic-s1"></a>主题四：二次型、正交与正定</h1> <blockquote>配套操作：<a href="../desktop/labs.html#quad">二次型等高线</a>｜<a href="../desktop/labs.html#gram">Gram–Schmidt 正交化</a></blockqu
+---
+source/four-theme-draft\���Դ��������ֲ�_�������.html @48940 texts=5
+boxed{ \text{二次型描述方向上的平方量} \rightarrow \text{正交变换找到主方向} \rightarrow \text{合同变换化为标准形} \rightarrow \text{惯性指数记录符号结构} \rightarrow \text{正定性判断是否全程为正} } \]</div></section></main><script>window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTa
+---

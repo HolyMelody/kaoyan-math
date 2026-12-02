@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三 · 概率公式本质手册（画面·触发·陷阱）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --paper:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --red:#c1121f; --red-soft:#fdecec; --navy:#15324f; --navy-soft:#e8eff6;
+    --amber:#a8600a; --amber-soft:#fdf1e0; --green:#0f7355; --green-soft:#e5f4ee;
+    --purple:#6b3fa0; --purple-soft:#f0e9f8;
+    --line:#e2e6ea; --shadow:0 2px 12px rgba(20,40,70,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .katex{font-size:1.03em;position:relative}
+
+  .banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 45%,#8a1520 100%);
+    color:#fff;padding:38px 20px 34px;position:relative;overflow:hidden}
+  .banner:after{content:"";position:absolute;right:-50px;top:-70px;width:240px;height:240px;
+    border:1px solid rgba(255,255,255,.14);border-radius:50%}
+  .banner .in{max-width:1080px;margin:auto;position:relative;z-index:1}
+  .banner h1{margin:0 0 6px;font-size:30px;letter-spacing:1px;font-weight:800}
+  .banner .sub{font-size:15px;opacity:.9}
+  .banner .metaline{margin-top:14px;font-size:13px;opacity:.85}
+  .banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{max-width:1080px;margin:auto;padding:9px 20px;display:flex;gap:4px;
+    flex-wrap:wrap;align-items:center}
+  .nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;
+    border-radius:7px;white-space:nowrap;font-weight:600}
+  .nav a:hover{background:var(--navy-soft)}
+  .nav .spacer{flex:1}
+  .nav .search{position:relative}
+  .nav .search input{border:1px solid var(--line);border-radius:8px;padding:6px 12px 6px 32px;
+    font-size:13px;width:150px;outline:none;background:var(--bg)}
+  .nav .search input:focus{border-color:var(--navy);background:#fff;width:200px}
+  .nav .search:before{content:"⌕";position:absolute;left:10px;top:3px;color:var(--sub);font-size:17px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+
+  h2{font-size:23px;margin:44px 0 4px;padding-bottom:9px;border-bottom:3px solid var(--red);
+    color:var(--navy);font-weight:800;scroll-margin-top:60px}
+  h2 .no{color:var(--red);margin-right:9px}
+  h3{font-size:17px;margin:26px 0 10px;color:var(--navy);
+    padding-left:11px;border-left:4px solid var(--amber);scroll-margin-top:60px}
+  .lead{color:var(--sub);font-size:13.5px;margin:4px 0 16px}
+
+  .fcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:15px 18px;margin:12px 0;box-shadow:var(--shadow)}
+  .fcard .ftitle{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fcard .ftitle .idx{background:var(--navy);color:#fff;font-size:11.5px;
+    padding:2px 8px;border-radius:6px;font-weight:700}
+  .fcard .ftitle .idx.combo-no{background:var(--purple)}
+  .fcard .tag{font-size:11px;font-weight:700;padding:1px 8px;border-radius:5px}
+  .tag-core{background:var(--red-soft);color:var(--red)}
+  .tag-mid{background:var(--amber-soft);color:var(--amber)}
+  .fml{background:#fbfaf7;border:1px dashed #d3ccbc;border-radius:9px;
+    padding:9px 14px;margin:8px 0;overflow-x:auto;text-align:center}
+  .fml .katex{font-size:1.08em}
+  .row{display:grid;grid-template-columns:76px 1fr;gap:6px 12px;margin-top:9px;font-size:13.5px}
+  .row .k{font-weight:700;color:var(--red);white-space:nowrap}
+  .row .k.use{color:var(--green)}
+  .row .v{color:#33404f}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  .kstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 6px;
+    padding:6px 10px;background:#f2f6fb;border:1px solid #dde6ef;border-radius:8px;font-size:12px}
+  .kstat .klabel{font-weight:800;color:var(--navy);letter-spacing:1px}
+  .kb{background:#fff;border:1px solid #d5dde5;border-radius:5px;padding:1px 7px;color:#3c4956;font-weight:600}
+  .kb-hot{background:var(--red-soft);border-color:#eec6c9;color:var(--red)}
+  .kb-warm{background:var(--amber-soft);border-color:#ecd3ae;color:var(--amber)}
+  .kb-cool{background:var(--navy-soft);border-color:#c7d6e5;color:var(--navy)}
+  .kb-gray{background:#f0f2f4;border-color:#dde1e5;color:#6c7681}
+  .kb-press{background:var(--purple-soft);border-color:#dcc8ef;color:var(--purple)}
+  .kx{color:var(--sub)}
+
+  .mapwrap{overflow-x:auto;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper)}
+  .maptable{border-collapse:collapse;width:100%;font-size:12.8px;min-width:640px}
+  .maptable th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-weight:700;white-space:nowrap}
+  .maptable td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+  .maptable tr:nth-child(even) td{background:#f7f9fb}
+  .maptable .sno{font-weight:800;color:var(--navy);white-space:nowrap;font-size:13px}
+  .maptable .ssub{font-weight:700;white-space:nowrap}
+  .ssub.高数{color:var(--red)}
+  .ssub.线代{color:var(--amber)}
+  .ssub.概率{color:var(--green)}
+  .maptable .shit{color:var(--sub)}
+
+  .combo{border-color:#d8c6ec}
+  .combo .fml{background:#faf7fd;border-color:#d8c6ec;text-align:left}
+  .combo ol{margin:4px 0;padding-left:22px}
+  .combo li{margin:5px 0;font-size:13.5px;color:#33404f}
+
+  .note{border-left:4px solid var(--navy);background:var(--navy-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .tip{border-left:4px solid var(--green);background:var(--green-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+
+  .divider{height:1px;background:var(--line);margin:30px 0}
+  .backtop{position:fixed;right:20px;bottom:22px;z-index:60;width:44px;height:44px;border-radius:50%;
+    background:var(--navy);color:#fff;border:none;box-shadow:0 4px 14px rgba(20,40,70,.25);
+    font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+  .backtop.show{opacity:1;pointer-events:auto}
+  #bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--amber));width:0;z-index:100}
+
+  @media(max-width:720px){
+    body{font-size:14.5px}
+    .banner h1{font-size:24px}
+    .grid2{grid-template-columns:1fr}
+    .nav .in{padding:8px 12px}
+    .nav a{font-size:12px;padding:4px 7px}
+    .nav .search input{width:120px}
+    .nav .search input:focus{width:150px}
+    .fcard{padding:13px 14px}
+    .row{grid-template-columns:1fr;gap:2px}
+    .row .k{margin-top:4px}
+    .wrap{padding:0 12px 60px}
+    .kstat{font-size:11.5px}
+  }
+
+
+  :root{--fig:#fbfaf7;--figline:#d3ccbc}
+  .banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 42%,#6b3fa0 100%)}
+  .essence-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:0;margin:16px 0;box-shadow:var(--shadow);overflow:hidden}
+  .essence-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:13px 18px;background:linear-gradient(90deg,#f0e9f8 0%,#f7f4fb 100%);
+    border-bottom:1px solid #e3d9f2}
+  .essence-head .idx{background:var(--purple);color:#fff;font-size:11.5px;
+    padding:3px 9px;border-radius:6px;font-weight:700;white-space:nowrap}
+  .essence-head .ttl{font-size:15.5px;font-weight:800;color:#3b2560;flex:1}
+  .essence-head .lv{font-size:11px;padding:2px 8px;border-radius:5px;font-weight:700;white-space:nowrap}
+  .lv-must{background:#fdecec;color:#c1121f}
+  .lv-core{background:#fdf1e0;color:#a8600a}
+  .lv-tool{background:#e8eff6;color:#15324f}
+  .ec-body{padding:15px 18px 17px}
+  .ec-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+  @media(max-width:860px){.ec-grid{grid-template-columns:1fr}}
+  .blk{border-radius:10px;padding:10px 13px;margin-bottom:10px;font-size:13.5px;line-height:1.75}
+  .blk .lbl{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.5px;
+    padding:1px 7px;border-radius:5px;margin-right:7px;vertical-align:1px}
+  .blk-ess{background:#f0e9f8;border:1px solid #ddd0ef;color:#33204f}
+  .blk-ess .lbl{background:var(--purple);color:#fff}
+  .blk-trg{background:#e8f2fb;border:1px solid #cfe0f2;color:#123a5e}
+  .blk-trg .lbl{background:#185fa5;color:#fff}
+  .blk-trp{background:#fdf1e0;border:1px solid #f0dcb6;color:#5b3a06}
+  .blk-trp .lbl{background:#a8600a;color:#fff}
+  .blk kbd{background:#fff;border:1px solid #d5dde5;border-bottom-width:2px;border-radius:4px;
+    padding:0 5px;font-size:12px;color:#c1121f;font-family:inherit;font-weight:700}
+  .formula{background:#fbfaf7;border:1px dashed #c9c0ad;border-radius:9px;
+    padding:9px 13px;margin:10px 0;text-align:center;overflow-x:auto}
+  .figure{background:var(--fig);border:1px solid var(--figline);border-radius:10px;
+    padding:8px;text-align:center;position:sticky;top:64px}
+  .figure svg{width:100%;height:auto;display:block}
+  .figure .cap{font-size:11.5px;color:var(--sub);margin-top:5px;line-height:1.5}
+  .usewhere{font-size:12.5px;color:var(--sub);border-top:1px dashed var(--line);
+    margin-top:11px;padding-top:9px}
+  .usewhere b{color:var(--green)}
+  .method{background:linear-gradient(135deg,#eef2fb 0%,#f7f3fc 100%);
+    border:1px solid #d8dff0;border-radius:14px;padding:18px 22px;margin:18px 0}
+  .method h3{margin-top:0;border:none;padding:0}
+  .flowrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:13px}
+  .flowrow .n{background:#fff;border:1px solid #cfd8e8;border-radius:9px;padding:7px 12px;font-weight:700;color:#15324f}
+  .flowrow .a{color:#6b3fa0;font-weight:800}
+  .trunk{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+  .trunk span{background:#fff;border:1px solid #d8dff0;border-radius:999px;padding:4px 12px;font-size:12.5px;color:#33204f}
+  .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:14px 0}
+  .toc a{display:block;background:#fff;border:1px solid var(--line);border-radius:9px;
+    padding:9px 12px;text-decoration:none;color:var(--navy);font-size:13px;font-weight:600}
+  .toc a:hover{border-color:var(--purple);background:#f7f3fc}
+  .toc a small{display:block;color:var(--sub);font-weight:400;font-size:11.5px;margin-top:2px}
+  .katex{font-size:1.05em}
+</style>
+</head>
+<body>
+<div id="bar" style="position:fixed;top:0;left:0;height:3px;background:#6b3fa0;width:0;z-index:99"></div>
+<div class="banner"><div class="in">
+  <h1>概率公式本质手册</h1>
+  <div class="sub">不念符号，记画面：每条公式 = 本质画面 + 触发词 + 前提陷阱</div>
+  <div class="metaline"><span>数学三 · 概率论与数理统计</span><span>30 条公式卡</span><span>19 张示意图</span><span>1987—2026 真题口径</span></div>
+</div></div>
+<div class="nav"><div class="in">
+  <a href="#method">怎么背</a><a href="#c1">事件与概率</a><a href="#c2">一维分布</a>
+  <a href="#c3">二维分布</a><a href="#c4">数字特征</a><a href="#c5">数理统计</a>
+  <a href="#c6">秒杀与陷阱</a><span class="spacer"></span>
+  <div class="search"><input id="searchBox" placeholder="搜公式/触发词" oninput="doSearch()"></div>
+</div></div>
+<div class="wrap">
+<div class="method" id="method">
+  <h3>为什么概率可以"背熟就快"</h3>
+  <p>选择填空 20 分，绝大多数题只做一件事：<b>认场景 → 调公式 → 算一步</b>。快，不是念公式念得快，是识别得快。所以每条公式要记三样东西，不是记读法：</p>
+  <div class="flowrow"><span class="n">看到题干特征</span><span class="a">→</span><span class="n">触发一条动作/画面</span><span class="a">→</span><span class="n">公式自动写出来</span></div>
+  <p style="margin-bottom:6px"><b>五条主干，其余都是派生：</b></p>
+  <div class="trunk"><span>① 条件概率与乘法</span><span>② 全概率与贝叶斯</span><span>③ 事件运算与独立</span><span>④ 分布函数与密度</span><span>⑤ 期望方差与常见分布</span></div>
+  <p style="margin:10px 0 0;color:var(--sub);font-size:12.5px">背法：先记住右边的图和"触发词"，公式是图的记录。每条亲手默写一遍，比看三遍有效。</p>
+</div>
+<div class="toc"><a href="#c1">一 事件与概率 · 集合语言<small>文氏图 · 条件 · 全概率 · 贝叶斯</small></a><a href="#c2">二 一维随机变量 · 分布<small>分布函数 · 密度 · 常见分布 · 函数分布</small></a><a href="#c3">三 二维随机变量 · 分布<small>联合 · 边缘 · 条件 · 独立 · 卷积</small></a><a href="#c4">四 数字特征 · 期望方差协方差<small>E · D · Cov · ρ</small></a><a href="#c5">五 数理统计 · 抽样与估计<small>三大分布 · 矩估计 · MLE · 无偏</small></a><a href="#c6">六 秒杀与陷阱 · 考前反复翻<small>触发词总表 · 高频失分点</small></a></div>
+<h2 id="c1"><span class="no">一</span>事件与概率 · 集合语言</h2>
+<p class="lead">所有概率公式都是"集合的面积"。这一章把符号翻译成画面，后面四章都建立在它上面。</p>
+
+<div class="essence-card" id="p1">
+  <div class="essence-head"><span class="idx">01</span><span class="ttl">事件运算：和、积、差、对立</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>把事件看成圆。<b>并</b>是两个圆占的全部地盘，<b>交</b>是重叠那一小块，<b>差</b>是从 A 里把重叠挖掉，<b>对立</b>是圆外面的整个世界。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"至少一个"→并；"同时""都"→交；"发生 A 但不发生 B"→差；"不发生""没有"→对立。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>互斥（不相交）≠ 对立（互补）：互斥只要求不重叠，对立还要求加起来是全部。$Aar B$ 与 $AB$ 才是互斥且并为 A 的一对。</div><div class="formula">$$A\cup B:\ \text{至少一个发生};\quad AB:\ \text{两个都发生};\quad A-B=A\bar B:\ \text{A 发生而 B 不发生};\quad \bar A:\ \text{A 不发生}$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<rect x="12" y="14" width="126" height="126" rx="6" fill="#E6F1FB" stroke="#85B7EB"/>
+<circle cx="75" cy="77" r="40" fill="#B5D4F4" fill-opacity="0.85" stroke="#185FA5" stroke-width="1.2"/>
+<circle cx="122" cy="77" r="40" fill="#FAEEDA" fill-opacity="0.75" stroke="#854F0B" stroke-width="1.2"/>
+<path d="M98.5 45 A40 40 0 0 0 98.5 109 A40 40 0 0 0 98.5 45Z" fill="#7F77DD" fill-opacity="0.55"/>
+<text x="52" y="82" font-size="13" fill="#042C53" font-family="sans-serif">A</text>
+<text x="133" y="82" font-size="13" fill="#412402" font-family="sans-serif">B</text>
+<text x="93" y="82" font-size="11" fill="#26215C" font-family="sans-serif">AB</text>
+<text x="12" y="154" font-size="11" fill="#5F5E5A" font-family="sans-serif">紫色 = 重叠，加减时要处理</text>
+<rect x="150" y="14" width="138" height="126" rx="6" fill="#fff" stroke="#e2e6ea"/>
+<circle cx="196" cy="77" r="40" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<circle cx="243" cy="77" r="40" fill="none" stroke="#854F0B" stroke-width="1.2"/>
+<path d="M219.5 45 A40 40 0 0 0 219.5 109" fill="none" stroke="#c1121f" stroke-width="2.5"/>
+<path d="M219.5 109 A40 40 0 0 0 219.5 45" fill="none" stroke="#c1121f" stroke-width="2.5"/>
+<text x="219" y="82" font-size="11" fill="#c1121f" font-family="sans-serif">挖掉</text>
+<text x="150" y="154" font-size="11" fill="#5F5E5A" font-family="sans-serif">A−B = 从 A 挖掉重叠</text>
+</svg><div class="cap">左：两圆重叠是 AB；右：A−B 是把重叠那块挖掉。</div></div></div><div class="usewhere"><b>用在哪 · </b>填16 的条件概率、选8 的事件关系判断，第一步都是把文字翻译成集合运算。</div></div>
+</div>
+
+<div class="essence-card" id="p2">
+  <div class="essence-head"><span class="idx">02</span><span class="ttl">加法公式与"至少有一个"</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>两块地盘相加，重叠那块被算了两遍，减一遍。三块更复杂，先都加、再减两两重叠、最后加回三重重叠——想象三张纸叠在一起补账。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"至少一个发生""A 或 B""至少有一人中奖"。凡是"至少"，先看能不能转成对立面 $1-P(ar Aar B)$ 更快。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>互斥时 $P(AB)=0$，加法公式退化成直接相加；不要把"至少一个"错写成 $P(A)+P(B)$，除非确认互斥。</div><div class="formula">$$P(A\cup B)=P(A)+P(B)-P(AB);\qquad P(A\cup B\cup C)=\sum P(A)-\sum P(AB)+P(ABC)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<rect x="12" y="14" width="126" height="126" rx="6" fill="#E6F1FB" stroke="#85B7EB"/>
+<circle cx="75" cy="77" r="40" fill="#B5D4F4" fill-opacity="0.85" stroke="#185FA5" stroke-width="1.2"/>
+<circle cx="122" cy="77" r="40" fill="#FAEEDA" fill-opacity="0.75" stroke="#854F0B" stroke-width="1.2"/>
+<path d="M98.5 45 A40 40 0 0 0 98.5 109 A40 40 0 0 0 98.5 45Z" fill="#7F77DD" fill-opacity="0.55"/>
+<text x="52" y="82" font-size="13" fill="#042C53" font-family="sans-serif">A</text>
+<text x="133" y="82" font-size="13" fill="#412402" font-family="sans-serif">B</text>
+<text x="93" y="82" font-size="11" fill="#26215C" font-family="sans-serif">AB</text>
+<text x="12" y="154" font-size="11" fill="#5F5E5A" font-family="sans-serif">紫色 = 重叠，加减时要处理</text>
+<rect x="150" y="14" width="138" height="126" rx="6" fill="#fff" stroke="#e2e6ea"/>
+<circle cx="196" cy="77" r="40" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<circle cx="243" cy="77" r="40" fill="none" stroke="#854F0B" stroke-width="1.2"/>
+<path d="M219.5 45 A40 40 0 0 0 219.5 109" fill="none" stroke="#c1121f" stroke-width="2.5"/>
+<path d="M219.5 109 A40 40 0 0 0 219.5 45" fill="none" stroke="#c1121f" stroke-width="2.5"/>
+<text x="219" y="82" font-size="11" fill="#c1121f" font-family="sans-serif">挖掉</text>
+<text x="150" y="154" font-size="11" fill="#5F5E5A" font-family="sans-serif">A−B = 从 A 挖掉重叠</text>
+</svg><div class="cap">两个圆面积相加，重叠块算了两次，必须减掉一次。</div></div></div><div class="usewhere"><b>用在哪 · </b>选8、填16 的高频动作；也是全概率公式能把各路相加的前提（各路必须互斥）。</div></div>
+</div>
+
+<div class="essence-card" id="p3">
+  <div class="essence-head"><span class="idx">03</span><span class="ttl">条件概率：把样本空间缩小</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>已知 A 发生，世界就只剩下 A 这个圈。<b>分母</b>是新世界的总量 $P(A)$，<b>分子</b>是你要的 B 在新世界里占的那块 $P(AB)$。条件概率就是在缩小的圈里重新数比例。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"已知…""在…条件下""若…发生，则…的概率""第一次取到…后，第二次…"。关键词一出现，立刻把那一条件写进分母。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>$P(B|A)\ne P(A|B)$，方向看"已知谁"——已知的写在竖线右边、分母里。$P(A)&gt;0$ 是前提，否则无意义。</div><div class="formula">$$P(B\mid A)=\frac{P(AB)}{P(A)}\quad (P(A)&gt;0)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<rect x="14" y="16" width="120" height="120" rx="8" fill="#F1EFE8" stroke="#B4B2A9"/>
+<text x="20" y="30" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">全体样本 Ω</text>
+<circle cx="76" cy="86" r="42" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+<text x="58" y="90" font-size="12" fill="#042C53" font-family="sans-serif">A</text>
+<rect x="38" y="55" width="62" height="66" fill="#B5D4F4" fill-opacity="0.9" stroke="#185FA5"/>
+<text x="50" y="94" font-size="11" fill="#042C53" font-family="sans-serif">AB</text>
+<text x="149" y="34" font-size="12" fill="#6b3fa0" font-family="sans-serif" font-weight="bold">已知 A 发生</text>
+<path d="M136 76 L160 76" stroke="#7F77DD" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#7F77DD" stroke-width="1.5"/></marker></defs>
+<rect x="166" y="16" width="120" height="120" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+<text x="172" y="30" font-size="10.5" fill="#042C53" font-family="sans-serif">新的全体 = A</text>
+<rect x="190" y="55" width="62" height="66" fill="#7F77DD" fill-opacity="0.4" stroke="#534AB7"/>
+<text x="202" y="94" font-size="11" fill="#26215C" font-family="sans-serif">AB</text>
+<text x="166" y="154" font-size="11" fill="#5F5E5A" font-family="sans-serif">在缩小后的圈里，AB 占 A 几成？</text>
+</svg><div class="cap">左边Ω缩小到 A 成为新的全体；在 A 里看 AB 占几成，就是 P(B|A)。</div></div></div><div class="usewhere"><b>用在哪 · </b>填16 六年三考（2022/2024/2025）；选10（2026）；也是贝叶斯公式的零件。</div></div>
+</div>
+
+<div class="essence-card" id="p4">
+  <div class="essence-head"><span class="idx">04</span><span class="ttl">乘法公式与独立性</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>乘法公式是"两步都发生"：先走第一步 $P(A)$，再在第一步已发生的世界里走第二步 $P(B|A)$，相乘。<b>独立</b>的意思是第二步的概率没被第一步改变，所以 $P(B|A)=P(B)$。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"先后""依次""不放回/有放回""相互独立"。看到"独立"就敢把 $P(B|A)$ 直接换成 $P(B)$。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>互斥 ≠ 独立。若 $P(A),P(B)&gt;0$ 且互斥，则 $P(AB)=0\ne P(A)P(B)$，两者绝不独立。多个事件两两独立也未必相互独立。</div><div class="formula">$$P(AB)=P(A)P(B\mid A);\quad A\perp B\iff P(AB)=P(A)P(B)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<rect x="12" y="14" width="126" height="126" rx="6" fill="#E6F1FB" stroke="#85B7EB"/>
+<circle cx="75" cy="77" r="40" fill="#B5D4F4" fill-opacity="0.85" stroke="#185FA5" stroke-width="1.2"/>
+<circle cx="122" cy="77" r="40" fill="#FAEEDA" fill-opacity="0.75" stroke="#854F0B" stroke-width="1.2"/>
+<path d="M98.5 45 A40 40 0 0 0 98.5 109 A40 40 0 0 0 98.5 45Z" fill="#7F77DD" fill-opacity="0.55"/>
+<text x="52" y="82" font-size="13" fill="#042C53" font-family="sans-serif">A</text>
+<text x="133" y="82" font-size="13" fill="#412402" font-family="sans-serif">B</text>
+<text x="93" y="82" font-size="11" fill="#26215C" font-family="sans-serif">AB</text>
+<text x="12" y="154" font-size="11" fill="#5F5E5A" font-family="sans-serif">紫色 = 重叠，加减时要处理</text>
+<rect x="150" y="14" width="138" height="126" rx="6" fill="#fff" stroke="#e2e6ea"/>
+<circle cx="196" cy="77" r="40" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<circle cx="243" cy="77" r="40" fill="none" stroke="#854F0B" stroke-width="1.2"/>
+<path d="M219.5 45 A40 40 0 0 0 219.5 109" fill="none" stroke="#c1121f" stroke-width="2.5"/>
+<path d="M219.5 109 A40 40 0 0 0 219.5 45" fill="none" stroke="#c1121f" stroke-width="2.5"/>
+<text x="219" y="82" font-size="11" fill="#c1121f" font-family="sans-serif">挖掉</text>
+<text x="150" y="154" font-size="11" fill="#5F5E5A" font-family="sans-serif">A−B = 从 A 挖掉重叠</text>
+</svg><div class="cap">独立时两圆互不"影响"：B 在 A 缩小后的占比与原来一样。</div></div></div><div class="usewhere"><b>用在哪 · </b>全概率与贝叶斯的分母、二项分布、卷积公式全都建立在"独立"上，是概率的地基。</div></div>
+</div>
+
+<div class="essence-card" id="p5">
+  <div class="essence-head"><span class="idx">05</span><span class="ttl">全概率公式：按原因分路</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>结果 A 会从好几条原因路过来。每条路的贡献 = <b>走上这条路的可能性</b> × <b>走通这条路的可能性</b>。把所有路的贡献加起来就是 A 的总量。画面是一棵树：先分叉到原因，再各自通向结果。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"不同来源""分情况讨论""先后两阶段""由甲厂/乙厂供货"" box 里换球再取"。凡是"分步且第二步依赖第一步"，就是全概率。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>各路必须<b>互斥且穷尽</b>（把 Ω 完整切块），否则相加会重复或漏项。这是最常见的失分点。</div><div class="formula">$$P(A)=\sum_{i}P(B_i)P(A\mid B_i),\quad B_i\ \text{互斥且}\ \bigcup B_i=\Omega$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 178" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="176" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<circle cx="40" cy="88" r="13" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="35" y="92" font-size="11" fill="#042C53" font-family="sans-serif">Ω</text>
+<path d="M53 84 L100 42 M53 90 L100 134" stroke="#888780" stroke-width="1.2" fill="none"/>
+<text x="66" y="58" font-size="10.5" fill="#185FA5" font-family="sans-serif">B₁</text>
+<text x="66" y="122" font-size="10.5" fill="#185FA5" font-family="sans-serif">B₂</text>
+<circle cx="108" cy="40" r="12" fill="#B5D4F4" stroke="#185FA5"/>
+<circle cx="108" cy="136" r="12" fill="#B5D4F4" stroke="#185FA5"/>
+<text x="103" y="44" font-size="10" fill="#042C53" font-family="sans-serif">B₁</text>
+<text x="103" y="140" font-size="10" fill="#042C53" font-family="sans-serif">B₂</text>
+<path d="M120 40 L166 40 M120 136 L166 136" stroke="#888780" stroke-width="1.2" fill="none"/>
+<text x="127" y="34" font-size="10" fill="#a8600a" font-family="sans-serif">P(A|B₁)</text>
+<text x="127" y="130" font-size="10" fill="#a8600a" font-family="sans-serif">P(A|B₂)</text>
+<circle cx="176" cy="40" r="13" fill="#FAEEDA" stroke="#854F0B"/>
+<circle cx="176" cy="136" r="13" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="171" y="44" font-size="10" fill="#412402" font-family="sans-serif">A</text>
+<text x="171" y="140" font-size="10" fill="#412402" font-family="sans-serif">A</text>
+<path d="M189 40 L228 88 M189 136 L228 88" stroke="#c1121f" stroke-width="1.6" fill="none"/>
+<circle cx="238" cy="88" r="20" fill="#FCEBEB" stroke="#c1121f" stroke-width="1.3"/>
+<text x="227" y="92" font-size="11" fill="#791F1F" font-family="sans-serif">结果 A</text>
+<text x="14" y="168" font-size="11" fill="#5F5E5A" font-family="sans-serif">正向：各路相乘再相加 → 全概率；反向：目标路 ÷ 所有路 → 贝叶斯</text>
+</svg><div class="cap">结果 A 可由 B₁、B₂ 各路过来；每路概率=走这条路的权重×走通的概率，全部相加。</div></div></div><div class="usewhere"><b>用在哪 · </b>2025-22 泊松混合压轴；填16；离散×连续混合题的标准起手式。</div></div>
+</div>
+
+<div class="essence-card" id="p6">
+  <div class="essence-head"><span class="idx">06</span><span class="ttl">贝叶斯公式：看到结果反推原因</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>已经看到结果 A 发生了，现在反查是哪个原因造成的。分子是<b>目标原因那条路</b>的贡献，分母是<b>所有能到 A 的路</b>的贡献总和——分母其实就是全概率。所以贝叶斯 = 全概率的一条路 ÷ 全概率。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"已知结果，求来自…的概率""检测呈阳性，问确实患病的概率""抽到正品，问来自哪箱""已知他及格，问是甲班的概率"。关键词是"已知结果，反推来源"。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>分母千万别只写分子那一项，必须把全部原因路加齐。把"先验"$P(B_j)$ 和"后验"$P(B_j|A)$ 搞混也是常见错误。</div><div class="formula">$$P(B_j\mid A)=\frac{P(B_j)P(A\mid B_j)}{\sum_{i}P(B_i)P(A\mid B_i)}$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 178" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="176" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<circle cx="40" cy="88" r="13" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="35" y="92" font-size="11" fill="#042C53" font-family="sans-serif">Ω</text>
+<path d="M53 84 L100 42 M53 90 L100 134" stroke="#888780" stroke-width="1.2" fill="none"/>
+<text x="66" y="58" font-size="10.5" fill="#185FA5" font-family="sans-serif">B₁</text>
+<text x="66" y="122" font-size="10.5" fill="#185FA5" font-family="sans-serif">B₂</text>
+<circle cx="108" cy="40" r="12" fill="#B5D4F4" stroke="#185FA5"/>
+<circle cx="108" cy="136" r="12" fill="#B5D4F4" stroke="#185FA5"/>
+<text x="103" y="44" font-size="10" fill="#042C53" font-family="sans-serif">B₁</text>
+<text x="103" y="140" font-size="10" fill="#042C53" font-family="sans-serif">B₂</text>
+<path d="M120 40 L166 40 M120 136 L166 136" stroke="#888780" stroke-width="1.2" fill="none"/>
+<text x="127" y="34" font-size="10" fill="#a8600a" font-family="sans-serif">P(A|B₁)</text>
+<text x="127" y="130" font-size="10" fill="#a8600a" font-family="sans-serif">P(A|B₂)</text>
+<circle cx="176" cy="40" r="13" fill="#FAEEDA" stroke="#854F0B"/>
+<circle cx="176" cy="136" r="13" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="171" y="44" font-size="10" fill="#412402" font-family="sans-serif">A</text>
+<text x="171" y="140" font-size="10" fill="#412402" font-family="sans-serif">A</text>
+<path d="M189 40 L228 88 M189 136 L228 88" stroke="#c1121f" stroke-width="1.6" fill="none"/>
+<circle cx="238" cy="88" r="20" fill="#FCEBEB" stroke="#c1121f" stroke-width="1.3"/>
+<text x="227" y="92" font-size="11" fill="#791F1F" font-family="sans-serif">结果 A</text>
+<text x="14" y="168" font-size="11" fill="#5F5E5A" font-family="sans-serif">正向：各路相乘再相加 → 全概率；反向：目标路 ÷ 所有路 → 贝叶斯</text>
+</svg><div class="cap">同样这棵树反过来走：目标那一条路的贡献 ÷ 所有路的贡献总和。</div></div></div><div class="usewhere"><b>用在哪 · </b>选10（2026）；与全概率成对出现，是填16 的常客。</div></div>
+</div>
+
+<div class="essence-card" id="p7">
+  <div class="essence-head"><span class="idx">07</span><span class="ttl">伯努利试验与二项分布</span><span class="lv lv-core">核心</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>做 n 次独立的事，每次只有成/败。要"恰好成功 k 次"：先从 n 次里<b>挑出哪 k 次成功</b>（$C_n^k$），再让这 k 次成功、其余失败。二项就是"挑位置×乘概率"。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"独立重复 n 次""每次成功概率相同""恰好 k 次""至少 k 次"。有"重复且独立"就锁定二项。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>必须先确认<b>独立</b>和<b>每次概率相同</b>；不放回抽样是超几何，不是二项。$P(X\ge k)$ 要用对立面或求和，别只算一项。</div><div class="formula">$$X\sim B(n,p):\quad P(X=k)=C_n^k p^k(1-p)^{n-k};\quad E(X)=np,\ D(X)=np(1-p)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 172" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="170" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M26 18 L26 138 L288 138" stroke="#5F5E5A" stroke-width="1.2" fill="none"/>
+<rect x="38" y="88" width="20" height="50" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="62" y="58" width="20" height="80" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="86" y="28" width="20" height="110" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="110" y="58" width="20" height="80" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="134" y="88" width="20" height="50" fill="#B5D4F4" stroke="#185FA5"/>
+<text x="30" y="154" font-size="10.5" fill="#185FA5" font-family="sans-serif">二项 B(n,p)：柱子高度 = 概率，加总 = 1</text>
+<path d="M170 24 L170 138 L292 138" stroke="#5F5E5A" stroke-width="1.2" fill="none"/>
+<path d="M178 134 L178 120 L194 120 L194 100 L210 100 L210 76 L226 76 L226 54 L242 54 L242 38 L258 38 L258 26 L274 26"
+  stroke="#7F77DD" stroke-width="2" fill="none"/>
+<text x="170" y="154" font-size="10.5" fill="#534AB7" font-family="sans-serif">泊松 P(λ)：λ 是柱形重心</text>
+</svg><div class="cap">二项的柱子：n 次独立重复中，成功 k 次的概率。</div></div></div><div class="usewhere"><b>用在哪 · </b>选8-9 的高频模型；也是 0-1 分布之和、正态近似、MLE 的起点。</div></div>
+</div>
+<h2 id="c2"><span class="no">二</span>一维随机变量 · 分布</h2>
+<p class="lead">分布函数管"≤"，密度管"面积"，常见分布管"直接套"。这一章解决第22题第一问的一半。</p>
+
+<div class="essence-card" id="p8">
+  <div class="essence-head"><span class="idx">08</span><span class="ttl">分布函数：只会爬升的累积账本</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>把 F(x) 想成一本账：记到 x 为止<b>累积</b>了多少概率。x 越大，账上只会越多，不会倒退，最后爬到 1。离散随机变量在取值点"跳一格"，连续随机变量平滑上升。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"分布函数""P(X≤x)""不超过 x 的概率""P(a<X≤b)"。求任何"区间概率"先想 F(b)−F(a)。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>离散是 $P(a&lt;X\le b)=F(b)-F(a)$，连续因为单点概率为0，$&lt;,\le$ 没区别。F 必须右连续，画图别把跳点画成开区间。</div><div class="formula">$$F(x)=P(X\le x);\quad 0\le F(x)\le 1;\ \text{单调不减、右连续};\quad P(a&lt;X\le b)=F(b)-F(a)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M32 20 L32 140 L280 140" stroke="#5F5E5A" stroke-width="1.2" fill="none"/>
+<path d="M32 140 L32 118 L96 118 L96 84 L150 84 L150 50 L230 50 L230 26 L280 26"
+  stroke="#534AB7" stroke-width="2.2" fill="none"/>
+<circle cx="96" cy="118" r="3" fill="#534AB7"/><circle cx="150" cy="84" r="3" fill="#534AB7"/>
+<line x1="96" y1="118" x2="96" y2="140" stroke="#7F77DD" stroke-dasharray="3 3"/>
+<text x="86" y="156" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">x</text>
+<text x="20" y="26" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">1</text>
+<text x="22" y="143" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">0</text>
+<text x="104" y="112" font-size="10.5" fill="#3C3489" font-family="sans-serif">F(x)=P(X≤x)</text>
+<text x="186" y="70" font-size="11" fill="#3C3489" font-family="sans-serif">只会爬升，不会下降</text>
+<text x="32" y="162" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">从 0 爬到 1 的累积曲线</text>
+</svg><div class="cap">F(x) 从0爬到1，永不下降；跳跃点是离散取值的概率。</div></div></div><div class="usewhere"><b>用在哪 · </b>第22题函数分布的标准起手式；选10；分布函数三性质是选择填空的概念题常客。</div></div>
+</div>
+
+<div class="essence-card" id="p9">
+  <div class="essence-head"><span class="idx">09</span><span class="ttl">密度与分布函数：高度与面积</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>密度 f(x) 是曲线的<b>高度</b>，本身不是概率；概率是曲线下的<b>面积</b>。分布函数 F 就是"从最左边一路扫到 x 的面积"。所以密度积分得分布，分布求导得密度——一对互逆动作。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"概率密度 f(x)""求分布函数""求 P(a<X<b)"。给出 f 求 F 就积分，给出 F 求 f 就求导。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>密度可以大于1（只要总面积为1），别把它当概率。分段密度求 F 时每段都要写出该段的完整积分表达式，别漏掉前面段的累积常数。</div><div class="formula">$$F(x)=\int_{-\infty}^{x}f(t)\,dt;\quad f(x)=F\'(x);\quad P(a&lt;X\le b)=\int_a^b f(x)\,dx$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="168" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M28 18 L28 140 L282 140" stroke="#5F5E5A" stroke-width="1.2" fill="none"/>
+<path d="M40 136 C90 136 100 38 155 38 C210 38 220 136 272 136" stroke="#185FA5" stroke-width="2.2" fill="none"/>
+<path d="M105 136 C115 110 130 70 155 38 C155 38 155 136 155 136 Z" fill="#B5D4F4" fill-opacity="0.85"/>
+<line x1="105" y1="136" x2="105" y2="105" stroke="#854F0B" stroke-dasharray="3 3"/>
+<line x1="155" y1="136" x2="155" y2="38" stroke="#c1121f" stroke-dasharray="3 3"/>
+<text x="92" y="154" font-size="11" fill="#854F0B" font-family="sans-serif">a</text>
+<text x="151" y="154" font-size="11" fill="#c1121f" font-family="sans-serif">b</text>
+<text x="160" y="32" font-size="11" fill="#c1121f" font-family="sans-serif">f(x)</text>
+<text x="112" y="96" font-size="10.5" fill="#042C53" font-family="sans-serif">阴影面积</text>
+<text x="112" y="110" font-size="10.5" fill="#042C53" font-family="sans-serif">= P(a&lt;X≤b)</text>
+<text x="28" y="164" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">密度是高度，概率是面积，分布函数是累积面积</text>
+</svg><div class="cap">f(x) 是曲线高度，F(x) 是累积面积；阴影面积就是区间概率。</div></div></div><div class="usewhere"><b>用在哪 · </b>解22 第一问"求 Y 的密度"：先写 F_Y 再求导，全靠这条关系。</div></div>
+</div>
+
+<div class="essence-card" id="p10">
+  <div class="essence-head"><span class="idx">10</span><span class="ttl">常见离散分布：0-1、二项、泊松、几何</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>四类离散模型各有场景：<b>0-1</b>是单次成败；<b>二项</b>是 n 次独立成败的成功次数；<b>泊松</b>是稀有事件在固定时间/空间内的计数（λ 是平均次数）；<b>几何</b>是"等到第一次成功"所需的次数。</div><div class="blk blk-trg"><span class="lbl">触发</span>"一次试验"→0-1；"n 次里成功几次"→二项；"单位时间内来几个/命中几个"→泊松；"直到第一次成功要几次"→几何。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>泊松的 $k=0,1,2,\dots$ 无上限，别套二项的有限范围。几何分布从 $k=1$ 起算（第一次就成功是 k=1）。</div><div class="formula">$$0\text{-}1:\ P(X=k)=p^k(1-p)^{1-k};\quad B(n,p):\ C_n^kp^k(1-p)^{n-k};\quad P(\lambda):\ \frac{\lambda^k}{k!}e^{-\lambda};\quad G(p):\ (1-p)^{k-1}p$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 172" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="170" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M26 18 L26 138 L288 138" stroke="#5F5E5A" stroke-width="1.2" fill="none"/>
+<rect x="38" y="88" width="20" height="50" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="62" y="58" width="20" height="80" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="86" y="28" width="20" height="110" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="110" y="58" width="20" height="80" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="134" y="88" width="20" height="50" fill="#B5D4F4" stroke="#185FA5"/>
+<text x="30" y="154" font-size="10.5" fill="#185FA5" font-family="sans-serif">二项 B(n,p)：柱子高度 = 概率，加总 = 1</text>
+<path d="M170 24 L170 138 L292 138" stroke="#5F5E5A" stroke-width="1.2" fill="none"/>
+<path d="M178 134 L178 120 L194 120 L194 100 L210 100 L210 76 L226 76 L226 54 L242 54 L242 38 L258 38 L258 26 L274 26"
+  stroke="#7F77DD" stroke-width="2" fill="none"/>
+<text x="170" y="154" font-size="10.5" fill="#534AB7" font-family="sans-serif">泊松 P(λ)：λ 是柱形重心</text>
+</svg><div class="cap">离散分布是柱子，柱子高度=概率，全部加起来=1。</div></div></div><div class="usewhere"><b>用在哪 · </b>选9（2025 常见离散分布）；二项与泊松是解22 混合分布、MLE 的底料。</div></div>
+</div>
+
+<div class="essence-card" id="p11">
+  <div class="essence-head"><span class="idx">11</span><span class="ttl">常见连续分布：均匀、指数、正态</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span><b>均匀</b>：区间上处处一样平，期望取中点。<b>指数</b>：从 0 开始陡降、拖长尾，平均等待时间是 $1/\lambda$。<b>正态</b>：关于 μ 对称的钟，μ 定中心、σ 定胖瘦。三个画面记住，期望方差就跟着画面走。</div><div class="blk blk-trg"><span class="lbl">触发</span>"在区间上等可能"→均匀；"等待时间/寿命/无记忆性"→指数；"误差、测量、人群指标"→正态。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>指数分布的 $E=1/\lambda$ 与泊松的 $E=\lambda$ 参数含义不同，别混。正态要记标准差 σ 在分母、方差 σ² 在参数位。</div><div class="formula">$$U(a,b):\ E=\frac{a+b}{2},\ D=\frac{(b-a)^2}{12};\quad E(\lambda):\ E=\frac1\lambda,\ D=\frac1{\lambda^2};\quad N(\mu,\sigma^2):\ f(x)=\frac1{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 176" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="174" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M18 16 L18 148 L290 148" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<path d="M30 140 L30 70 L96 70 L96 140" stroke="#185FA5" stroke-width="2" fill="none"/>
+<text x="36" y="62" font-size="10.5" fill="#185FA5" font-family="sans-serif">均匀：平顶</text>
+<path d="M120 140 L120 52 L170 140 L210 140" stroke="#a8600a" stroke-width="2" fill="none"/>
+<path d="M120 52 C150 105 174 130 210 140" stroke="#a8600a" stroke-width="2" fill="none"/>
+<text x="122" y="46" font-size="10.5" fill="#a8600a" font-family="sans-serif">指数：陡降长尾</text>
+<path d="M214 140 C238 140 240 58 266 58 C292 58 292 140 292 140" stroke="#534AB7" stroke-width="2" fill="none"/>
+<text x="228" y="52" font-size="10.5" fill="#534AB7" font-family="sans-serif">正态：对称钟</text>
+<text x="18" y="166" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">均匀看中点，指数记 1/λ，正态看对称与标准化</text>
+</svg><div class="cap">均匀是平顶，指数是陡降长尾，正态是对称钟形。</div></div></div><div class="usewhere"><b>用在哪 · </b>选9（2024 正态）；解22 常见分布混合；已知 E、D 反求参数是选择填空常规题。</div></div>
+</div>
+
+<div class="essence-card" id="p12">
+  <div class="essence-head"><span class="idx">12</span><span class="ttl">正态标准化：把钟形搬到标准位</span><span class="lv lv-core">核心</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>正态有无数种钟形，标准正态表只有一张。把 X <b>减 μ</b> 平移到中心、<b>除 σ</b> 缩放到标准宽度，任何正态都能查同一张表。$\Phi$ 是标准正态的分布函数。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"正态分布求概率""已知 X~N(μ,σ²) 求 P(X>a)"。第一动作永远是标准化。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>$\Phi(-x)=1-\Phi(x)$ 依赖对称性，只对标准正态成立。查表前先确认是 $\Phi$ 而非 f。</div><div class="formula">$$Z=\frac{X-\mu}{\sigma}\sim N(0,1);\quad P(X\le x)=\Phi\!\left(\frac{x-\mu}{\sigma}\right);\quad \Phi(-x)=1-\Phi(x)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M24 16 L24 140 L286 140" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<path d="M40 136 C70 136 78 46 112 46 C146 46 154 136 184 136" stroke="#B5D4F4" stroke-width="2" fill="none"/>
+<path d="M112 136 C142 136 150 46 184 46 C218 46 226 136 256 136" stroke="#534AB7" stroke-width="2" fill="none"/>
+<line x1="112" y1="42" x2="112" y2="140" stroke="#185FA5" stroke-dasharray="3 3"/>
+<line x1="184" y1="42" x2="184" y2="140" stroke="#534AB7" stroke-dasharray="3 3"/>
+<text x="103" y="38" font-size="10.5" fill="#185FA5" font-family="sans-serif">μ</text>
+<text x="179" y="38" font-size="10.5" fill="#534AB7" font-family="sans-serif">μ′</text>
+<path d="M186 96 L222 96" stroke="#c1121f" stroke-width="1.3" fill="none" marker-end="url(#ar2)"/>
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#c1121f" stroke-width="1.4"/></marker></defs>
+<text x="186" y="90" font-size="10.5" fill="#c1121f" font-family="sans-serif">平移减 μ，缩放除 σ</text>
+<text x="40" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">Z=(X−μ)/σ 把任意钟形搬到标准钟形 N(0,1)</text>
+</svg><div class="cap">减 μ 平移到中心0，除 σ 缩放到标准胖瘦。</div></div></div><div class="usewhere"><b>用在哪 · </b>选9（2024）；也是抽样分布 t、χ² 推导的起点。</div></div>
+</div>
+
+<div class="essence-card" id="p13">
+  <div class="essence-head"><span class="idx">13</span><span class="ttl">随机变量函数的分布：翻译不等式</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>Y 是直接算不出来的，但 X 的分布已知。<b>把"Y≤y"翻译成"X≤某个数"</b>，就能查 X 的账本。全程只做一件事：解不等式，写 F_Y，再求导得 f_Y。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"Y=g(X)，求 Y 的分布/密度""Y=X²""Y=e^X""Y=|X|"。看到"函数的分布"就起手写 $F_Y(y)=P(g(X)\le y)$。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>g 单调时不等式方向不变；g 递减（如 $Y=-X$）时方向要翻转。$Y=X^2$ 要分 y 的正负讨论。别直接套密度变换公式而跳过写 F 这一步。</div><div class="formula">$$F_Y(y)=P(Y\le y)=P(g(X)\le y);\quad f_Y(y)=F_Y\'(y)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M28 20 L28 138 L282 138" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<path d="M60 40 L250 132" stroke="#185FA5" stroke-width="1.2" fill="none"/>
+<text x="196" y="112" font-size="10.5" fill="#185FA5" font-family="sans-serif">x+y=z</text>
+<circle cx="150" cy="84" r="5" fill="#c1121f"/>
+<line x1="150" y1="84" x2="150" y2="138" stroke="#c1121f" stroke-dasharray="3 3"/>
+<line x1="150" y1="84" x2="216" y2="115" stroke="#c1121f" stroke-dasharray="3 3"/>
+<text x="128" y="78" font-size="10.5" fill="#c1121f" font-family="sans-serif">x</text>
+<text x="212" y="110" font-size="10.5" fill="#c1121f" font-family="sans-serif">z−x</text>
+<text x="34" y="30" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">y</text>
+<text x="28" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">固定和 z，让 x 走遍全程；y 被 z−x 锁定</text>
+</svg><div class="cap">把关于 Y 的不等式翻译成关于 X 的，再查 X 的账本。</div></div></div><div class="usewhere"><b>用在哪 · </b>解22 近6年5考（2021/2023/2024/2025/2026），现结构最固定的压轴第一问。</div></div>
+</div>
+<h2 id="c3"><span class="no">三</span>二维随机变量 · 分布</h2>
+<p class="lead">二维的核心动作只有两个：积分掉一个变量（求边缘/区域），固定一个变量（求条件）。配图先画区域。</p>
+
+<div class="essence-card" id="p14">
+  <div class="essence-head"><span class="idx">14</span><span class="ttl">联合与边缘：沿边求和或积分</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>联合分布是一张二维表；<b>边缘分布就是把另一个变量"积分掉"</b>——求谁的边缘，就对另一个变量积分。离散是沿行/列求和，连续是积分。区域概率是在 D 上把密度铺开求总质量。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"联合密度 f(x,y)""求边缘密度""求落在区域 D 内的概率"。先画 D 的草图，再定积分上下限。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>积分限必须来自草图：先定外层变量范围，再定内层随外层变化的范围。三角形/圆域别用矩形限。</div><div class="formula">$$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy;\quad f_Y(y)=\int_{-\infty}^{+\infty}f(x,y)\,dx;\quad P\{(X,Y)\in D\}=\iint_D f(x,y)\,dxdy$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="168" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<rect x="26" y="24" width="248" height="116" fill="#f7f9fc" stroke="#cfd8e8"/>
+<rect x="26" y="24" width="248" height="24" fill="#E6F1FB" stroke="#cfd8e8"/>
+<rect x="26" y="48" width="248" height="24" fill="#fff" stroke="#cfd8e8"/>
+<rect x="26" y="72" width="248" height="24" fill="#f4f7fb" stroke="#cfd8e8"/>
+<rect x="26" y="96" width="248" height="24" fill="#fff" stroke="#cfd8e8"/>
+<rect x="26" y="120" width="248" height="20" fill="#FAEEDA" stroke="#cfd8e8"/>
+<rect x="238" y="24" width="36" height="116" fill="#FCEBEB" fill-opacity="0.7" stroke="#cfd8e8"/>
+<text x="34" y="41" font-size="10.5" fill="#042C53" font-family="sans-serif">f(x,y)</text>
+<text x="242" y="94" font-size="10.5" fill="#791F1F" font-family="sans-serif">边缘</text>
+<text x="34" y="102" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">按行加 = f_X</text>
+<text x="34" y="132" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">按列加 = f_Y</text>
+<text x="26" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">离散：沿边求和；连续：对另一个变量积分</text>
+</svg><div class="cap">表格边缘那一列/行，就是把每行/列加起来——边缘分布。</div></div></div><div class="usewhere"><b>用在哪 · </b>解21、解22 的固定骨架；选8（2026 区域概率）。</div></div>
+</div>
+
+<div class="essence-card" id="p15">
+  <div class="essence-head"><span class="idx">15</span><span class="ttl">条件分布：切一刀再归一化</span><span class="lv lv-core">核心</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>已知 Y 取了某个值，世界就只剩那条切面。分子是切面上 x 处的值，分母是整条切面的总量——除以它，是为了让切面上的概率重新加起来等于 1。和一维条件概率完全是同一个"缩小世界"的动作。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"已知 Y=y，求 X 的条件密度/条件期望"。分母就是 Y 的边缘密度，前面刚算过。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>$f_Y(y)&gt;0$ 才有意义。连续型"Y=y"本身概率为0，条件分布是靠极限定义的，别纠结这一点。</div><div class="formula">$$f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)}\quad (f_Y(y)&gt;0)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M28 20 L28 138 L282 138" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<ellipse cx="150" cy="82" rx="92" ry="48" fill="#E6F1FB" fill-opacity="0.8" stroke="#185FA5" stroke-width="1.2"/>
+<line x1="196" y1="30" x2="120" y2="134" stroke="#c1121f" stroke-width="2.2" fill="none"/>
+<text x="200" y="30" font-size="11" fill="#c1121f" font-family="sans-serif">Y = y₀ 这条切面</text>
+<text x="52" y="120" font-size="10.5" fill="#042C53" font-family="sans-serif">固定 y₀ 后</text>
+<text x="52" y="134" font-size="10.5" fill="#042C53" font-family="sans-serif">只看这条线上的 X</text>
+<text x="28" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">条件分布 = 切片再除以该切片的总量，使面积重新为 1</text>
+</svg><div class="cap">固定 Y=y₀ 切一刀，只看这条线上的 X，再除以该切片总量。</div></div></div><div class="usewhere"><b>用在哪 · </b>解22 后两问常客；条件期望 $E(X|Y=y)$ 是数字特征与二维分布的交叉点。</div></div>
+</div>
+
+<div class="essence-card" id="p16">
+  <div class="essence-head"><span class="idx">16</span><span class="ttl">独立判定：联合能否拆成乘积</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>独立意味着 X 的取值不影响 Y。反映在联合表上，就是每个格子都能拆成"行的一个数 × 列的一个数"。<b>两个条件缺一不可</b>：函数可拆，且取值区域必须是矩形（不能是三角形/圆）。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"是否独立""相互独立求概率"。先验区域：不是矩形直接判不独立；是矩形再验函数能否拆。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>只看 $f(x,y)=g(x)h(y)$ 不够，区域非矩形照样不独立——这是选择填空的陷阱题高频设计。</div><div class="formula">$$X\perp Y\iff F(x,y)=F_X(x)F_Y(y)\iff f(x,y)=f_X(x)f_Y(y)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="168" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<rect x="26" y="24" width="248" height="116" fill="#f7f9fc" stroke="#cfd8e8"/>
+<rect x="26" y="24" width="248" height="24" fill="#E6F1FB" stroke="#cfd8e8"/>
+<rect x="26" y="48" width="248" height="24" fill="#fff" stroke="#cfd8e8"/>
+<rect x="26" y="72" width="248" height="24" fill="#f4f7fb" stroke="#cfd8e8"/>
+<rect x="26" y="96" width="248" height="24" fill="#fff" stroke="#cfd8e8"/>
+<rect x="26" y="120" width="248" height="20" fill="#FAEEDA" stroke="#cfd8e8"/>
+<rect x="238" y="24" width="36" height="116" fill="#FCEBEB" fill-opacity="0.7" stroke="#cfd8e8"/>
+<text x="34" y="41" font-size="10.5" fill="#042C53" font-family="sans-serif">f(x,y)</text>
+<text x="242" y="94" font-size="10.5" fill="#791F1F" font-family="sans-serif">边缘</text>
+<text x="34" y="102" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">按行加 = f_X</text>
+<text x="34" y="132" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">按列加 = f_Y</text>
+<text x="26" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">离散：沿边求和；连续：对另一个变量积分</text>
+</svg><div class="cap">联合表能写成"行因子×列因子"，且支撑区域是矩形，才独立。</div></div></div><div class="usewhere"><b>用在哪 · </b>选10（2024 二维函数分布）；独立是卷积、$D(X+Y)$ 化简的前提。</div></div>
+</div>
+
+<div class="essence-card" id="p17">
+  <div class="essence-head"><span class="idx">17</span><span class="ttl">卷积：求 Z=X+Y 的密度</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>要得到和 z，x 取多少都行，但 y 必须是 z−x。<b>让 x 走遍全程，每个点上把 $f_X(x)f_Y(z-x)$ 累加（积分）</b>。画面就是沿斜线 x+y=z 把密度乘起来扫一遍。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"Z=X+Y 求密度""两个独立随机变量之和"。看到"和的分布"且独立，直接写卷积积分。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>$f_Y(z-x)$ 的自变量是 z−x，别写成 $f_Y(x)$。积分范围受支撑集限制，不能想当然取 $(-\infty,+\infty)$ 后不分段。</div><div class="formula">$$f_{X+Y}(z)=\int_{-\infty}^{+\infty}f_X(x)f_Y(z-x)\,dx\quad (X\perp Y)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M28 20 L28 138 L282 138" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<path d="M60 40 L250 132" stroke="#185FA5" stroke-width="1.2" fill="none"/>
+<text x="196" y="112" font-size="10.5" fill="#185FA5" font-family="sans-serif">x+y=z</text>
+<circle cx="150" cy="84" r="5" fill="#c1121f"/>
+<line x1="150" y1="84" x2="150" y2="138" stroke="#c1121f" stroke-dasharray="3 3"/>
+<line x1="150" y1="84" x2="216" y2="115" stroke="#c1121f" stroke-dasharray="3 3"/>
+<text x="128" y="78" font-size="10.5" fill="#c1121f" font-family="sans-serif">x</text>
+<text x="212" y="110" font-size="10.5" fill="#c1121f" font-family="sans-serif">z−x</text>
+<text x="34" y="30" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">y</text>
+<text x="28" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">固定和 z，让 x 走遍全程；y 被 z−x 锁定</text>
+</svg><div class="cap">固定和 z，沿直线 x+y=z 扫一遍：x 走遍全程，y 被锁定为 z−x。</div></div></div><div class="usewhere"><b>用在哪 · </b>解22；卷积与 max/min 是二维函数分布的两大骨架。</div></div>
+</div>
+
+<div class="essence-card" id="p18">
+  <div class="essence-head"><span class="idx">18</span><span class="ttl">max 与 min：全部/任一</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span><b>最大值 ≤ z</b> 意味着<b>每个</b>变量都 ≤ z，独立时概率相乘 → $[F(z)]^n$。<b>最小值 ≤ z</b> 意味着<b>至少有一个</b> ≤ z，正面难算，改算对立面"全都 > z" → $1-[1-F(z)]^n$。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"最大者""最小者""$X_{(n)}$""$X_{(1)}$""系统寿命"。看到最大/最小就在草稿纸上写"全 ≤"或"全 >"。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>求密度时 max 的 $nF^{n-1}f$ 里的 n 最容易漏。$F_{\min}$ 别错写成 $[F(z)]^n$——那是 max。</div><div class="formula">$$F_{\max}(z)=[F(z)]^n,\quad f_{\max}(z)=nF^{n-1}(z)f(z);\quad F_{\min}(z)=1-[1-F(z)]^n$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M26 18 L26 140 L288 140" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<path d="M38 136 C90 136 100 52 150 52 C200 52 210 136 262 136" stroke="#185FA5" stroke-width="2" fill="none"/>
+<text x="40" y="30" font-size="10.5" fill="#185FA5" font-family="sans-serif">F(z)</text>
+<path d="M38 136 C80 136 92 96 150 96 C208 96 220 136 262 136" stroke="#7F77DD" stroke-width="2" fill="none"/>
+<text x="40" y="112" font-size="10.5" fill="#534AB7" font-family="sans-serif">F²(z)：乘积，更靠右</text>
+<path d="M38 136 C90 136 100 24 150 24 C200 24 210 136 262 136" stroke="#c1121f" stroke-width="2" fill="none"/>
+<text x="40" y="22" font-size="10.5" fill="#c1121f" font-family="sans-serif">1−(1−F)²：更靠左</text>
+<text x="26" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">max 要全部 ≤z 才发生；min 只要有一个 ≤z，取补集更好算</text>
+</svg><div class="cap">max 要"全部≤z"才小；min 只要"有一个≤z"就小，取补集更好算。</div></div></div><div class="usewhere"><b>用在哪 · </b>解22 与选10；次序统计量是压轴高频，也是无偏估计 $c\max X_i$ 的底座。</div></div>
+</div>
+<h2 id="c4"><span class="no">四</span>数字特征 · 期望方差协方差</h2>
+<p class="lead">数字特征是全卷计算量最大的考点群。核心是三句话：期望是重心，方差是离散，协方差是同向。</p>
+
+<div class="essence-card" id="p19">
+  <div class="essence-head"><span class="idx">19</span><span class="ttl">期望：加权平均的重心</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>期望是<b>按概率配重的重心</b>。求 $E[g(X)]$ 不用先求 g(X) 的分布——直接把每个 x 换成 g(x) 再配重求和，一步到位，这是最常用的省时动作。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"期望""均值""平均收益""E(aX+b)"。看到 $E(X^2)$、$E(XY)$ 也是同一动作：$g(x)=x^2$、$g(x,y)=xy$。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>期望是线性的（和的期望=期望的和），<b>不需要独立</b>。别把 $E(XY)=E(X)E(Y)$ 当成通用式——那需要独立。</div><div class="formula">$$E(X)=\sum x_ip_i\ \text{或}\ \int x f(x)dx;\quad E[g(X)]=\sum g(x_i)p_i\ \text{或}\ \int g(x)f(x)dx;\quad E(aX+b)=aE(X)+b$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M26 18 L26 138 L288 138" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<rect x="44" y="98" width="26" height="40" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="86" y="68" width="26" height="70" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="128" y="44" width="26" height="94" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="170" y="78" width="26" height="60" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="212" y="110" width="26" height="28" fill="#B5D4F4" stroke="#185FA5"/>
+<line x1="146" y1="26" x2="146" y2="140" stroke="#c1121f" stroke-width="2" stroke-dasharray="5 3"/>
+<path d="M140 26 L146 18 L152 26" fill="none" stroke="#c1121f" stroke-width="1.6"/>
+<text x="120" y="14" font-size="10.5" fill="#c1121f" font-family="sans-serif">重心 E(X)</text>
+<text x="26" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">每个取值按概率配重，期望是这套柱子的平衡点</text>
+</svg><div class="cap">每根柱子按概率配重，期望就是这套柱子的平衡点。</div></div></div><div class="usewhere"><b>用在哪 · </b>近11年期望 11 题；数字特征是选8-10、填16、解22 的必经之路。</div></div>
+</div>
+
+<div class="essence-card" id="p20">
+  <div class="essence-head"><span class="idx">20</span><span class="ttl">方差：离重心有多散</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>方差量的是<b>离重心的平方距离的平均</b>。公式 $E(X^2)-[E(X)]^2$ 是"平方的平均减去平均的平方"，两个量都好算，避免直接套定义。加减常数不改变离散程度（$+b$ 只是整体平移），乘 a 会把距离放大 $a^2$ 倍。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"方差""D(X)""均方误差""波动/风险"。已知 $E(X)$ 和 $E(X^2)$ 求方差，直接套展开式。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>$D(aX+b)=a^2D(X)$，常数 b 平方后是 0——常见错误是写成 $a^2D(X)+b^2$。方差不能为负。</div><div class="formula">$$D(X)=E[X-E(X)]^2=E(X^2)-[E(X)]^2;\quad D(aX+b)=a^2D(X)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M26 18 L26 138 L288 138" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<text x="34" y="34" font-size="10.5" fill="#185FA5" font-family="sans-serif">均值相同：</text>
+<line x1="60" y1="102" x2="60" y2="130" stroke="#185FA5" stroke-width="3"/>
+<line x1="84" y1="102" x2="84" y2="130" stroke="#185FA5" stroke-width="3"/>
+<line x1="108" y1="102" x2="108" y2="130" stroke="#185FA5" stroke-width="3"/>
+<line x1="92" y1="94" x2="92" y2="136" stroke="#c1121f" stroke-dasharray="3 3"/>
+<line x1="190" y1="72" x2="190" y2="134" stroke="#7F77DD" stroke-width="3"/>
+<line x1="222" y1="86" x2="222" y2="122" stroke="#7F77DD" stroke-width="3"/>
+<line x1="254" y1="60" x2="254" y2="140" stroke="#7F77DD" stroke-width="3"/>
+<line x1="222" y1="94" x2="222" y2="136" stroke="#c1121f" stroke-dasharray="3 3"/>
+<text x="164" y="34" font-size="10.5" fill="#534AB7" font-family="sans-serif">离散程度不同</text>
+<text x="26" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">方差 = 离均值的平方距离再平均；常数平移不改变它</text>
+</svg><div class="cap">均值相同，柱子离中心越远，方差越大。</div></div></div><div class="usewhere"><b>用在哪 · </b>近11年方差 12 题；与协方差合成 $D(X\pm Y)$ 是解22 的常规步骤。</div></div>
+</div>
+
+<div class="essence-card" id="p21">
+  <div class="essence-head"><span class="idx">21</span><span class="ttl">常见分布的期望方差总表</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>别把这张表当孤立数字背，把它挂回画面：<b>泊松的 λ 既是平均次数又决定离散</b>；<b>指数是泊松的等待时间，所以平均是 $1/\lambda$</b>；<b>均匀的中点就是期望，宽度决定方差</b>；<b>二项是 n 次 0-1 相加</b>。挂上画面就不会串。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干一认出分布类型，期望方差应当条件反射写出，不需要现推积分。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>指数用 λ 作率参数（$E=1/\lambda$）；若题目用 θ 作均值参数，则 $E=\theta$。看清参数定义。</div><div class="formula">$$0\text{-}1:\ E=p,D=p(1-p);\ B(n,p):\ E=np,D=np(1-p);\ P(\lambda):\ E=D=\lambda;\ U(a,b):\ E=\frac{a+b}{2},D=\frac{(b-a)^2}{12};\ E(\lambda):\ E=\frac1\lambda,D=\frac1{\lambda^2};\ N(\mu,\sigma^2):\ E=\mu,D=\sigma^2$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 176" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="174" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M18 16 L18 148 L290 148" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<path d="M30 140 L30 70 L96 70 L96 140" stroke="#185FA5" stroke-width="2" fill="none"/>
+<text x="36" y="62" font-size="10.5" fill="#185FA5" font-family="sans-serif">均匀：平顶</text>
+<path d="M120 140 L120 52 L170 140 L210 140" stroke="#a8600a" stroke-width="2" fill="none"/>
+<path d="M120 52 C150 105 174 130 210 140" stroke="#a8600a" stroke-width="2" fill="none"/>
+<text x="122" y="46" font-size="10.5" fill="#a8600a" font-family="sans-serif">指数：陡降长尾</text>
+<path d="M214 140 C238 140 240 58 266 58 C292 58 292 140 292 140" stroke="#534AB7" stroke-width="2" fill="none"/>
+<text x="228" y="52" font-size="10.5" fill="#534AB7" font-family="sans-serif">正态：对称钟</text>
+<text x="18" y="166" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">均匀看中点，指数记 1/λ，正态看对称与标准化</text>
+</svg><div class="cap">看形状记数字：均匀取中点，指数记倒数，泊松 E=D，二项看 n 和 p。</div></div></div><div class="usewhere"><b>用在哪 · </b>选9 每年一题；已知 E、D 反求参数；MLE 求出的估计量常要与这些真值比较。</div></div>
+</div>
+
+<div class="essence-card" id="p22">
+  <div class="essence-head"><span class="idx">22</span><span class="ttl">协方差与相关系数：同向还是反向</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>协方差问一件事：X 变大时 Y 是跟着变大（正）还是变小（负）。$\rho$ 是把协方差除以两者尺度得到的<b>无量纲版本</b>，只保留"同向程度"，取值在 −1 到 1。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"协方差""相关系数ρ""D(X+Y)""是否相关"。看到 $D(X+Y)$ 就想到要加 $2\operatorname{Cov}$。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>独立 ⇒ 不相关（Cov=0），但<b>不相关 ⇏ 独立</b>——ρ 只量线性关系。$\operatorname{Cov}(X,Y)=E(XY)-EX·EY$ 的第二项需要 $E(XY)$，别用 $EX·EY$ 代替第一项。</div><div class="formula">$$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y);\quad \rho=\frac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)D(Y)}};\quad D(X\pm Y)=D(X)+D(Y)\pm2\operatorname{Cov}(X,Y)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<rect x="14" y="14" width="88" height="130" fill="#f7fafc" stroke="#e2e6ea"/>
+<path d="M22 128 L94 34" stroke="#185FA5" stroke-width="1.6" fill="none"/>
+<circle cx="42" cy="104" r="2.5" fill="#185FA5"/><circle cx="58" cy="82" r="2.5" fill="#185FA5"/>
+<circle cx="74" cy="58" r="2.5" fill="#185FA5"/>
+<text x="20" y="24" font-size="10.5" fill="#185FA5" font-family="sans-serif">ρ&gt;0 同向</text>
+<rect x="106" y="14" width="88" height="130" fill="#f7fafc" stroke="#e2e6ea"/>
+<path d="M114 34 L186 128" stroke="#c1121f" stroke-width="1.6" fill="none"/>
+<circle cx="130" cy="58" r="2.5" fill="#c1121f"/><circle cx="148" cy="84" r="2.5" fill="#c1121f"/>
+<circle cx="168" cy="110" r="2.5" fill="#c1121f"/>
+<text x="112" y="24" font-size="10.5" fill="#c1121f" font-family="sans-serif">ρ&lt;0 反向</text>
+<rect x="198" y="14" width="88" height="130" fill="#f7fafc" stroke="#e2e6ea"/>
+<circle cx="214" cy="52" r="2.5" fill="#7F77DD"/><circle cx="236" cy="90" r="2.5" fill="#7F77DD"/>
+<circle cx="266" cy="44" r="2.5" fill="#7F77DD"/><circle cx="220" cy="116" r="2.5" fill="#7F77DD"/>
+<circle cx="270" cy="112" r="2.5" fill="#7F77DD"/>
+<text x="204" y="24" font-size="10.5" fill="#534AB7" font-family="sans-serif">ρ=0 无线性关系</text>
+<text x="14" y="160" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">ρ 只量线性同向程度；ρ=0 不代表独立</text>
+</svg><div class="cap">三组散点：正相关向右上、负相关向右下、ρ=0 看不出线性趋势。</div></div></div><div class="usewhere"><b>用在哪 · </b>近11年协方差 10 题；解22 常要求算 $D(aX+bY)$。</div></div>
+</div>
+
+<div class="essence-card" id="p23">
+  <div class="essence-head"><span class="idx">23</span><span class="ttl">独立与不相关的完整关系</span><span class="lv lv-core">核心</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>这是选择填空最爱考的逻辑方向题。记住一条链：<b>独立 ⇒ 不相关</b>，反箭头一般不成立；<b>唯一例外是二维正态</b>，在正态里两者等价。题干中若写明 $(X,Y)$ 服从二维正态分布，才敢双向推。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"独立与相关""ρ=0 能否推出独立""二维正态"。看到"二维正态＋ρ=0"立刻写"独立"。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>别把"不相关"当成"没有任何关系"，它只说没有线性关系。反例 $Y=X^2$ 在对称分布下 Cov=0 但显然不独立。</div><div class="formula">$$X\perp Y\Rightarrow \operatorname{Cov}(X,Y)=0;\quad \operatorname{Cov}(X,Y)=0\not\Rightarrow X\perp Y;\quad (X,Y)\sim N\Rightarrow \big(\rho=0\iff X\perp Y\big)$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<rect x="14" y="14" width="88" height="130" fill="#f7fafc" stroke="#e2e6ea"/>
+<path d="M22 128 L94 34" stroke="#185FA5" stroke-width="1.6" fill="none"/>
+<circle cx="42" cy="104" r="2.5" fill="#185FA5"/><circle cx="58" cy="82" r="2.5" fill="#185FA5"/>
+<circle cx="74" cy="58" r="2.5" fill="#185FA5"/>
+<text x="20" y="24" font-size="10.5" fill="#185FA5" font-family="sans-serif">ρ&gt;0 同向</text>
+<rect x="106" y="14" width="88" height="130" fill="#f7fafc" stroke="#e2e6ea"/>
+<path d="M114 34 L186 128" stroke="#c1121f" stroke-width="1.6" fill="none"/>
+<circle cx="130" cy="58" r="2.5" fill="#c1121f"/><circle cx="148" cy="84" r="2.5" fill="#c1121f"/>
+<circle cx="168" cy="110" r="2.5" fill="#c1121f"/>
+<text x="112" y="24" font-size="10.5" fill="#c1121f" font-family="sans-serif">ρ&lt;0 反向</text>
+<rect x="198" y="14" width="88" height="130" fill="#f7fafc" stroke="#e2e6ea"/>
+<circle cx="214" cy="52" r="2.5" fill="#7F77DD"/><circle cx="236" cy="90" r="2.5" fill="#7F77DD"/>
+<circle cx="266" cy="44" r="2.5" fill="#7F77DD"/><circle cx="220" cy="116" r="2.5" fill="#7F77DD"/>
+<circle cx="270" cy="112" r="2.5" fill="#7F77DD"/>
+<text x="204" y="24" font-size="10.5" fill="#534AB7" font-family="sans-serif">ρ=0 无线性关系</text>
+<text x="14" y="160" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">ρ 只量线性同向程度；ρ=0 不代表独立</text>
+</svg><div class="cap">ρ=0 只说明没有线性趋势，散点仍可能有曲线关系，所以推不出独立。</div></div></div><div class="usewhere"><b>用在哪 · </b>选9-10 的概念辨析题；与三大分布交叉出题。</div></div>
+</div>
+<h2 id="c5"><span class="no">五</span>数理统计 · 抽样与估计</h2>
+<p class="lead">统计量分布靠"组成结构"记，参数估计靠"流水线"记。这一章考法固定，是解22 后半问的主战场。</p>
+
+<div class="essence-card" id="p24">
+  <div class="essence-head"><span class="idx">24</span><span class="ttl">三大抽样分布：看组成结构</span><span class="lv lv-tool">工具</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>别背密度公式，记<b>构造</b>：χ² 是 n 个标准正态的平方和（所以非负右偏）；t 是标准正态除以自己估出来的标准差（所以像钟形但尾巴更厚）；F 是两个 χ² 各除自由度再相比（所以正值右偏）。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"统计量服从什么分布""χ²/t/F""样本方差的函数"。把统计量拆成这三块，对照结构认。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>$E(\chi^2(n))=n,\ D=2n$；$t$ 分布要求分子与分母独立。自由度别数错（样本方差是 n−1 不是 n）。</div><div class="formula">$$\chi^2(n)=\sum_{i=1}^n X_i^2\ (X_i\sim N(0,1));\quad t(n)=\frac{N(0,1)}{\sqrt{\chi^2(n)/n}};\quad F(n_1,n_2)=\frac{\chi^2(n_1)/n_1}{\chi^2(n_2)/n_2}$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="168" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M18 16 L18 146 L290 146" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<path d="M30 140 L40 54 L54 120 L70 40 L88 122 L106 68 L124 138 L142 96 L160 140" stroke="#185FA5" stroke-width="1.9" fill="none"/>
+<text x="26" y="32" font-size="10.5" fill="#185FA5" font-family="sans-serif">χ²：平方和，右偏</text>
+<path d="M168 140 C196 140 196 52 222 52 C248 52 248 140 278 140" stroke="#534AB7" stroke-width="1.9" fill="none"/>
+<line x1="222" y1="48" x2="222" y2="142" stroke="#7F77DD" stroke-dasharray="3 3"/>
+<text x="170" y="32" font-size="10.5" fill="#534AB7" font-family="sans-serif">t：标准钟，厚尾</text>
+<path d="M170 140 C188 140 188 100 210 100 C232 100 232 140 278 140" stroke="#a8600a" stroke-width="1.9" fill="none"/>
+<text x="18" y="162" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">F：两个 χ² 各除自由度之比，右偏</text>
+</svg><div class="cap">χ² 右偏、t 像正态但厚尾、F 右偏——形状来自它们的构造。</div></div></div><div class="usewhere"><b>用在哪 · </b>选9-10；是正态总体抽样分布与区间估计的基础。</div></div>
+</div>
+
+<div class="essence-card" id="p25">
+  <div class="essence-head"><span class="idx">25</span><span class="ttl">正态总体下的三大抽样结论</span><span class="lv lv-core">核心</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>正态样本有三条铁律：<b>均值仍是正态</b>（方差除以 n）、<b>样本方差归一化后是 χ²</b>（自由度 n−1）、<b>均值与方差独立</b>。第三条是 t 统计量能成立的关键。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"来自正态总体""求 $\bar X$ 的分布""求统计量的分布"。先确认总体正态，再套这三条。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>总体非正态时 $\bar X$ 只是近似正态（中心极限定理），不能套精确结论。自由度 n−1 是常见失分点。</div><div class="formula">$$\bar X\sim N\!\left(\mu,\frac{\sigma^2}{n}\right);\quad \frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1);\quad \frac{\bar X-\mu}{S/\sqrt n}\sim t(n-1),\ \text{且}\ \bar X\perp S^2$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="168" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M18 16 L18 146 L290 146" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<path d="M30 140 L40 54 L54 120 L70 40 L88 122 L106 68 L124 138 L142 96 L160 140" stroke="#185FA5" stroke-width="1.9" fill="none"/>
+<text x="26" y="32" font-size="10.5" fill="#185FA5" font-family="sans-serif">χ²：平方和，右偏</text>
+<path d="M168 140 C196 140 196 52 222 52 C248 52 248 140 278 140" stroke="#534AB7" stroke-width="1.9" fill="none"/>
+<line x1="222" y1="48" x2="222" y2="142" stroke="#7F77DD" stroke-dasharray="3 3"/>
+<text x="170" y="32" font-size="10.5" fill="#534AB7" font-family="sans-serif">t：标准钟，厚尾</text>
+<path d="M170 140 C188 140 188 100 210 100 C232 100 232 140 278 140" stroke="#a8600a" stroke-width="1.9" fill="none"/>
+<text x="18" y="162" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">F：两个 χ² 各除自由度之比，右偏</text>
+</svg><div class="cap">样本均值、样本方差、t 统计量各有一条固定结论。</div></div></div><div class="usewhere"><b>用在哪 · </b>选9（2023 F 分布、2025 统计量）；解22 的估计量评判常用到 $\bar X$ 的期望方差。</div></div>
+</div>
+
+<div class="essence-card" id="p26">
+  <div class="essence-head"><span class="idx">26</span><span class="ttl">矩估计：样本矩顶替总体矩</span><span class="lv lv-core">核心</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>总体的矩（期望等）是理论值，样本的矩能算出来。矩估计就是<b>用算得出来的样本矩顶替理论矩</b>：一阶矩不够就上二阶矩，有几个未知数就列几个方程。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"矩估计""求参数的矩估计量"。直接写 $\bar X=E(X)$ 的表达式再解参数。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>有些分布一阶矩解不出（如 $U(0,\theta)$ 一阶给出 $\theta=2\bar X$ 可行，但要坚持用矩法），别和 MLE 的答案混为一谈。</div><div class="formula">$$\hat\mu=\bar X=\frac1n\sum X_i;\quad \hat\mu_2=\overline{X^2}=\frac1n\sum X_i^2;\quad \text{令样本矩}=\text{总体矩，解出参数}$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M26 18 L26 138 L288 138" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<rect x="44" y="98" width="26" height="40" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="86" y="68" width="26" height="70" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="128" y="44" width="26" height="94" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="170" y="78" width="26" height="60" fill="#B5D4F4" stroke="#185FA5"/>
+<rect x="212" y="110" width="26" height="28" fill="#B5D4F4" stroke="#185FA5"/>
+<line x1="146" y1="26" x2="146" y2="140" stroke="#c1121f" stroke-width="2" stroke-dasharray="5 3"/>
+<path d="M140 26 L146 18 L152 26" fill="none" stroke="#c1121f" stroke-width="1.6"/>
+<text x="120" y="14" font-size="10.5" fill="#c1121f" font-family="sans-serif">重心 E(X)</text>
+<text x="26" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">每个取值按概率配重，期望是这套柱子的平衡点</text>
+</svg><div class="cap">用样本均值这个"重心"去顶替总体的理论重心。</div></div></div><div class="usewhere"><b>用在哪 · </b>选10（2021）；常与 MLE 同一题比较。</div></div>
+</div>
+
+<div class="essence-card" id="p27">
+  <div class="essence-head"><span class="idx">27</span><span class="ttl">最大似然估计：让已发生的事最可能</span><span class="lv lv-must">必背</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>数据已经摆在眼前了，问哪个参数最"说得通"。答案就是<b>让这组数据出现可能性最大的那个 θ</b>。操作是四步流水线：<b>连乘 → 取对数 → 求导 → 解方程</b>。取对数只是把乘积变成好求导的和，不改变最大值位置。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"最大似然估计""MLE""$\hat\theta_L$"。看到就默念四步：连乘、取对数、求导、解。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>要点有三：①离散型用分布律 $P(X=x_i)$，连续型用密度 $f(x_i)$；②$U(0,\theta)$ 这类<b>支撑集含参数</b>的不能求导，要看单调性取 $\hat\theta=\max X_i$；③求导后要验证是极大值。</div><div class="formula">$$L(\theta)=\prod_{i=1}^n f(x_i;\theta);\quad \ell(\theta)=\ln L(\theta);\quad \frac{d\ell}{d\theta}=0\ \Rightarrow\ \hat\theta$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<path d="M26 18 L26 140 L288 140" stroke="#5F5E5A" stroke-width="1.1" fill="none"/>
+<path d="M44 134 C90 134 110 34 160 34 C210 34 230 134 276 134" stroke="#534AB7" stroke-width="2.2" fill="none"/>
+<line x1="160" y1="30" x2="160" y2="142" stroke="#c1121f" stroke-width="1.8" stroke-dasharray="4 3"/>
+<circle cx="160" cy="34" r="4.5" fill="#c1121f"/>
+<text x="140" y="26" font-size="11" fill="#c1121f" font-family="sans-serif">L 最大</text>
+<text x="150" y="156" font-size="10.5" fill="#c1121f" font-family="sans-serif">θ̂</text>
+<text x="26" y="158" font-size="10.5" fill="#5F5E5A" font-family="sans-serif">连乘→取对数→求导为零：找让数据最可能出现的 θ</text>
+</svg><div class="cap">似然曲线的峰顶就是 θ̂——让这组数据出现概率最大的参数值。</div></div></div><div class="usewhere"><b>用在哪 · </b>解22 压轴（2022/2026）、选10（2021）；与无偏性、均方误差组合是近年主流。</div></div>
+</div>
+
+<div class="essence-card" id="p28">
+  <div class="essence-head"><span class="idx">28</span><span class="ttl">无偏性与均方误差：瞄得准不准</span><span class="lv lv-core">核心</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>评价一个估计量看两点：<b>瞄得准不准</b>（期望是否等于真值=无偏）和<b>落点稳不稳</b>（方差大小）。均方误差把两者合成一个数 = 方差 + 偏差²，所以"无偏"不等于"MSE 最小"。</div><div class="blk blk-trg"><span class="lbl">触发</span>题干出现"无偏""$E(aT)=\theta$""均方误差最小""$E(T-\theta)^2$"。题干常不出现"无偏"二字，要自己从期望条件认出来。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>2024-22 的教训：使 MSE 最小的系数 c 与使估计无偏的 c 往往不是同一个。别把两个目标混着用。求 $E(\max X_i)$ 时别漏 n 倍积分。</div><div class="formula">$$E(\hat\theta)=\theta\ \text{（无偏）};\quad \operatorname{MSE}=E(\hat\theta-\theta)^2=D(\hat\theta)+[E\hat\theta-\theta]^2$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<circle cx="82" cy="84" r="52" fill="#fff" stroke="#B4B2A9"/>
+<circle cx="82" cy="84" r="34" fill="#f7fafc" stroke="#D3D1C7"/>
+<circle cx="82" cy="84" r="17" fill="#E6F1FB" stroke="#85B7EB"/>
+<circle cx="82" cy="84" r="3.5" fill="#c1121f"/>
+<circle cx="70" cy="72" r="2.4" fill="#185FA5"/><circle cx="90" cy="78" r="2.4" fill="#185FA5"/>
+<circle cx="76" cy="94" r="2.4" fill="#185FA5"/>
+<text x="56" y="150" font-size="10.5" fill="#185FA5" font-family="sans-serif">无偏且稳定：好</text>
+<circle cx="222" cy="84" r="52" fill="#fff" stroke="#B4B2A9"/>
+<circle cx="222" cy="84" r="34" fill="#f7fafc" stroke="#D3D1C7"/>
+<circle cx="222" cy="84" r="17" fill="#E6F1FB" stroke="#85B7EB"/>
+<circle cx="82" cy="84" r="3.5" fill="#c1121f" transform="translate(140 0)"/>
+<circle cx="248" cy="64" r="2.4" fill="#c1121f"/><circle cx="254" cy="72" r="2.4" fill="#c1121f"/>
+<circle cx="250" cy="92" r="2.4" fill="#c1121f"/>
+<text x="196" y="150" font-size="10.5" fill="#c1121f" font-family="sans-serif">有偏（没瞄中靶心）</text>
+</svg><div class="cap">无偏是瞄准靶心（期望等于真值），有效是落点集中（方差小）。</div></div></div><div class="usewhere"><b>用在哪 · </b>解22 压轴（2016/2024/2026）、选9-10；5/11 年实考，按"解22 常客"对待。</div></div>
+</div>
+<h2 id="c6"><span class="no">六</span>秒杀与陷阱 · 考前反复翻</h2>
+<p class="lead">考前最后翻这一章。左边是"看到什么写什么"，右边是"写之前先确认什么"。</p>
+
+<div class="essence-card" id="p29">
+  <div class="essence-head"><span class="idx">29</span><span class="ttl">触发词总表：题干→动作</span><span class="lv lv-tool">工具</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>把识别过程压缩成条件反射：<b>"至少一个"→对立面；"已知条件"→换分母；"分来源"→画树做全概率；"反推来源"→贝叶斯；"最大/最小"→全≤/全>；"函数的分布"→翻译不等式再求导；"独立重复"→二项；"等待时间"→指数；"和的分布"→卷积；"让数据最可能"→MLE</b>。</div><div class="blk blk-trg"><span class="lbl">触发</span>这张表本身就是触发词。考前把它读三遍，考场上题干一出现关键词，手就自动动起来。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>触发只是起手式，不是答案。触发后仍要按前提检验（互斥？独立？区域矩形？），否则快而错。</div><div class="formula">$$\text{至少有一个}\to 1-P(\text{全不发生});\quad \text{已知…条件下}\to \text{缩小样本空间};\quad \text{不同来源}\to \text{全概率};\quad \text{已知结果反推}\to \text{贝叶斯}$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 178" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="176" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<circle cx="40" cy="88" r="13" fill="#E6F1FB" stroke="#185FA5"/>
+<text x="35" y="92" font-size="11" fill="#042C53" font-family="sans-serif">Ω</text>
+<path d="M53 84 L100 42 M53 90 L100 134" stroke="#888780" stroke-width="1.2" fill="none"/>
+<text x="66" y="58" font-size="10.5" fill="#185FA5" font-family="sans-serif">B₁</text>
+<text x="66" y="122" font-size="10.5" fill="#185FA5" font-family="sans-serif">B₂</text>
+<circle cx="108" cy="40" r="12" fill="#B5D4F4" stroke="#185FA5"/>
+<circle cx="108" cy="136" r="12" fill="#B5D4F4" stroke="#185FA5"/>
+<text x="103" y="44" font-size="10" fill="#042C53" font-family="sans-serif">B₁</text>
+<text x="103" y="140" font-size="10" fill="#042C53" font-family="sans-serif">B₂</text>
+<path d="M120 40 L166 40 M120 136 L166 136" stroke="#888780" stroke-width="1.2" fill="none"/>
+<text x="127" y="34" font-size="10" fill="#a8600a" font-family="sans-serif">P(A|B₁)</text>
+<text x="127" y="130" font-size="10" fill="#a8600a" font-family="sans-serif">P(A|B₂)</text>
+<circle cx="176" cy="40" r="13" fill="#FAEEDA" stroke="#854F0B"/>
+<circle cx="176" cy="136" r="13" fill="#FAEEDA" stroke="#854F0B"/>
+<text x="171" y="44" font-size="10" fill="#412402" font-family="sans-serif">A</text>
+<text x="171" y="140" font-size="10" fill="#412402" font-family="sans-serif">A</text>
+<path d="M189 40 L228 88 M189 136 L228 88" stroke="#c1121f" stroke-width="1.6" fill="none"/>
+<circle cx="238" cy="88" r="20" fill="#FCEBEB" stroke="#c1121f" stroke-width="1.3"/>
+<text x="227" y="92" font-size="11" fill="#791F1F" font-family="sans-serif">结果 A</text>
+<text x="14" y="168" font-size="11" fill="#5F5E5A" font-family="sans-serif">正向：各路相乘再相加 → 全概率；反向：目标路 ÷ 所有路 → 贝叶斯</text>
+</svg><div class="cap">看到左边的词，立刻启动右边那棵树，不要现场重新推导。</div></div></div><div class="usewhere"><b>用在哪 · </b>选8-10、填16 的秒杀入口；也是进解22 时确定第一步动作的依据。</div></div>
+</div>
+
+<div class="essence-card" id="p30">
+  <div class="essence-head"><span class="idx">30</span><span class="ttl">十大失分陷阱清单</span><span class="lv lv-tool">工具</span></div>
+  <div class="ec-body"><div class="ec-grid"><div>
+    <div class="blk blk-ess"><span class="lbl">本质</span>把最常见的坑集中在一起，每条都对应前面的卡：<b>①独立公式乱用于不独立；②互斥当对立；③$P(B|A)$ 与 $P(A|B)$ 搞反；④贝叶斯分母漏项；⑤全概率各路不互斥；⑥边缘积分限不看草图；⑦区域非矩形也判独立；⑧卷积里 $f_Y(z-x)$ 写错；⑨max 密度漏乘 n；⑩无偏与 MSE 最小混为一谈</b>。</div><div class="blk blk-trg"><span class="lbl">触发</span>每写完一步，回头扫一眼这张清单——尤其是用了"独立""互斥""矩形区域"这些前提的地方。</div><div class="blk blk-trp"><span class="lbl">前提陷阱</span>这些不是理解问题，是习惯问题。考前把它们抄在草稿纸角落，做题时对着查，能救回不少分。</div><div class="formula">$$P(A-B)=P(A)-P(AB)\ (\text{通用});\quad P(A)[1-P(B)]\ (\text{仅独立});\quad D(aX+b)=a^2D(X);\quad \rho=0\not\Rightarrow\text{独立}$$</div>
+  </div><div class="figure"><svg viewBox="0 0 300 168" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="298" height="166" rx="8" fill="#fff" stroke="#e2e6ea"/>
+<rect x="12" y="14" width="126" height="126" rx="6" fill="#E6F1FB" stroke="#85B7EB"/>
+<circle cx="75" cy="77" r="40" fill="#B5D4F4" fill-opacity="0.85" stroke="#185FA5" stroke-width="1.2"/>
+<circle cx="122" cy="77" r="40" fill="#FAEEDA" fill-opacity="0.75" stroke="#854F0B" stroke-width="1.2"/>
+<path d="M98.5 45 A40 40 0 0 0 98.5 109 A40 40 0 0 0 98.5 45Z" fill="#7F77DD" fill-opacity="0.55"/>
+<text x="52" y="82" font-size="13" fill="#042C53" font-family="sans-serif">A</text>
+<text x="133" y="82" font-size="13" fill="#412402" font-family="sans-serif">B</text>
+<text x="93" y="82" font-size="11" fill="#26215C" font-family="sans-serif">AB</text>
+<text x="12" y="154" font-size="11" fill="#5F5E5A" font-family="sans-serif">紫色 = 重叠，加减时要处理</text>
+<rect x="150" y="14" width="138" height="126" rx="6" fill="#fff" stroke="#e2e6ea"/>
+<circle cx="196" cy="77" r="40" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<circle cx="243" cy="77" r="40" fill="none" stroke="#854F0B" stroke-width="1.2"/>
+<path d="M219.5 45 A40 40 0 0 0 219.5 109" fill="none" stroke="#c1121f" stroke-width="2.5"/>
+<path d="M219.5 109 A40 40 0 0 0 219.5 45" fill="none" stroke="#c1121f" stroke-width="2.5"/>
+<text x="219" y="82" font-size="11" fill="#c1121f" font-family="sans-serif">挖掉</text>
+<text x="150" y="154" font-size="11" fill="#5F5E5A" font-family="sans-serif">A−B = 从 A 挖掉重叠</text>
+</svg><div class="cap">公式写对但前提没验，是概率失分的最大来源。</div></div></div><div class="usewhere"><b>用在哪 · </b>全卷通用；尤其解22 多个小问连做时，第一问的前提常在第二问失效。</div></div>
+</div>
+<div class="divider"></div>
+<div style="text-align:center;color:var(--sub);font-size:12.5px;padding:20px 0">
+  概率公式本质手册 · 数据源：1987—2026 真题全年份库与命题定位增强数据<br>
+  用法：选择填空靠本册触发词速调公式；大题套路见《概率大题手册》，全真题见《概率选择填空手册》
+</div>
+</div>
+<button class="backtop" id="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[
+    {left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});}
+});
+window.addEventListener('scroll',function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  document.getElementById('bar').style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  document.getElementById('backtop').classList.toggle('show',h.scrollTop>400);
+});
+function doSearch(){
+  var q=document.getElementById('searchBox').value.trim().toLowerCase();
+  document.querySelectorAll('.essence-card').forEach(function(c){
+    c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>=0)?'':'none';});
+}
+</script>
+</body>
+</html>

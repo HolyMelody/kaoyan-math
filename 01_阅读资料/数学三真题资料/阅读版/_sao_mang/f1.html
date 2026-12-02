@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考研数学三扫盲手册 · 概念直觉版</title>
+</head>
+<body>
+<div id="bar"></div>
+<div class="banner"><div class="in">
+  <h1>考研数学三 · 扫盲手册</h1>
+  <div class="sub">高等数学 / 线性代数 / 概率论与数理统计 —— 131 个名词概念，一词一条：直觉、来历、考法、星级、用途。</div>
+  <div class="metaline">
+    <span>不看会做题的前提</span><span>先懂名字再刷题</span><span>星级按 2016—2026 真题频次</span><span>搜索 / 筛选 / 折叠 / 打印</span><span>内嵌 KaTeX · 离线可用</span>
+  </div>
+</div></div>
+
+<div class="wrap" style="padding-top:18px">
+<div class="note"><b>这本册子怎么用：</b>它不是教材，是<b>概念字典</b>。每个词条回答五个问题——它在说什么（一句话直觉）、它从哪来（名字背后）、考试怎么考（题型+年份）、有多重要（★）、现实里干嘛（用途）。做题遇到生词回来查，考前一周按 ★★★ 顺一遍。星级口径：★★★ 十年真题主考点≥3次或大题必备工具；★★ 高频但不年年或只作整合环节；★ 背景了解即可。</div>
+
+<div class="toolbar" id="toolbar">
+  <div class="tool-in">
+    <button class="toc-toggle" id="tocToggle" type="button">☰ 目录</button>
+    <label>学科 <select id="fSub"><option value="all">全部</option><option value="gaoshu">高等数学</option><option value="xiandai">线性代数</option><option value="gailv">概率统计</option></select></label>
+    <label>章节 <select id="fCh"><option value="all">全部章节</option></select></label>
+    <label>重要度 <select id="fStar"><option value="all">全部</option><option value="3">★★★ 必考级</option><option value="2">★★ 高频级</option><option value="1">★ 背景级</option></select></label>
+    <span class="search"><input id="searchBox" type="text" placeholder="搜索名词、直觉、考法、年份…"></span>
+    <span class="count" id="count"></span>
+    <button class="reset-btn" id="resetBtn" type="button">重置</button>
+  </div>
+</div>
+<div class="layout">
+<aside class="toc" id="toc">
+<div class="toc-group"><b>高等数学</b><a href="#c-limit">函数、极限与连续</a><a href="#c-deriv">一元函数微分学</a><a href="#c-integral">一元函数积分学</a><a href="#c-multi">多元函数微分</a><a href="#c-double">二重积分</a><a href="#c-series">无穷级数</a><a href="#c-ode">微分方程与差分方程</a></div>
+<div class="toc-group"><b>线性代数</b><a href="#c-det">行列式</a><a href="#c-matrix">矩阵</a><a href="#c-vector">向量</a><a href="#c-eq">线性方程组</a><a href="#c-eigen">特征值与特征向量</a><a href="#c-quad">二次型</a></div>
+<div class="toc-group"><b>概率统计</b><a href="#c-event">随机事件和概率</a><a href="#c-dist">随机变量及其分布</a><a href="#c-multirv">多维随机变量</a><a href="#c-moment">数字特征</a><a href="#c-llt">大数定律与中心极限定理</a><a href="#c-stat">数理统计</a></div>
+<div class="toc-foot"><a href="#starIndex">全部词条索引</a></div>
+</aside>
+<main class="wrap" id="top">
+
+<!-- ============ 高等数学 ============ -->
+<section class="chapter" id="c-limit" data-sub="gaoshu" data-ch="函数、极限与连续">
+<h2><span class="no">一</span>函数、极限与连续<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">高数的地基。极限是一切的源头——导数是极限，积分是极限的和，级数是极限，微分方程的解也是极限过程。本章 8 条。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gs-func" data-sub="gaoshu" data-ch="函数、极限与连续" data-star="2">
+<div class="ftitle"><span class="idx">1</span>函数的概念与表示<span class="en">Function</span><span class="stars st2">★★</span><span class="chip-pos">整合工具 · 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>函数就是"一台不出错的机器"：投进一个输入，只吐出唯一的输出。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心是<b>单值性</b>：一个 x 只能对应一个 y。复合函数是机器套机器 $f(g(x))$；反函数是把机器倒过来跑，要原机器"一对一"才倒得动；分段函数是"看情况用不同机器"；隐函数是方程 $F(x,y)=0$ 没解出 $y=f(x)$ 的显式形式，但每个 x 仍对应唯一 y。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">反函数存在的前提是原函数单调（或在考察区间单调）；隐函数求导不需要先解出 $y$，这是数三每年都考的省力点。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">不单独大题考，常作为前置步骤：由实际问题建立函数关系、求定义域、求反函数。2026 年有题用到函数表示。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部基础设施——后面所有概念都建立在"函数"这个词上。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-deriv-def">导数定义</a><a href="#gs-multi-implicit">多元隐函数求导</a></div></div>
+</article>
+
+<article class="fcard" id="gs-prop" data-sub="gaoshu" data-ch="函数、极限与连续" data-star="2">
+<div class="ftitle"><span class="idx">2</span>函数性质：有界/单调/周期/奇偶<span class="en">Bounded·Monotone·Periodic·Even/Odd</span><span class="stars st2">★★</span><span class="chip-pos">整合工具 · 3 题</span></div>
+<div class="intu"><b>一句话直觉：</b>四个形容词描述函数的"脾气"：被关在笼子里、有界；一直朝一个方向走、单调；走一段路又原样重复、周期；镜像对称、奇偶。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">奇偶性最值钱：奇函数在对称区间上积分为零 $\int_{-a}^{a}f=0$（$f$ 奇时），偶函数翻倍 $\int_{-a}^{a}f=2\int_0^a f$；奇函数导数是偶函数。周期函数在整周期上积分相等——2016 年真题就用它秒掉一半积分区间。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">"奇函数积分为零"要求区间关于原点对称且函数在该区间可积；周期函数求积分先看区间含几个整周期，零头单独处理。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">几乎不单独出题，但每年都作为化简积分、判极限的暗器出现。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里周期性对应振动、波动；奇偶对称对应很多物理量的自然对称。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-int-sym">定积分的对称性</a><a href="#gs-double-sym">二重积分的对称性</a></div></div>
+</article>
+
+<article class="fcard" id="gs-seq-limit" data-sub="gaoshu" data-ch="函数、极限与连续" data-star="3">
+<div class="ftitle"><span class="idx">3</span>数列极限与单调有界/夹逼准则<span class="en">Sequence Limit</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 2020/2021/2022/2023/2025/2026</span></div>
+<div class="intu"><b>一句话直觉：</b>数列极限就是"项数无限多之后，数列住进了一个任意小的街区"；单调有界准则说"一直爬坡但封了顶的数列必然停在某个高度"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$\forall\varepsilon&gt;0,\ \exists N,\ n&gt;N\Rightarrow |x_n-a|&lt;\varepsilon$。两个常用判据：<b>单调有界必收敛</b>（递增有上界或递减有下界）；<b>夹逼准则</b>（被两列收敛到同一值的数列夹住）。2017 年真题经典题：$x_{n+1}=\sqrt{2+x_n}$ 递推数列，先证单调有界再求极限。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">单调有界只保证"收敛"，不保证极限好求——递推数列通常要两步：先用单调有界证极限存在，再令 $n\to\infty$ 两边取极限解出值。夹逼的两侧必须收敛到<b>同一个</b>数。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">① 递推数列极限（单调有界+取极限）；② 证明收敛性；③ 与函数极限互化（$x_n=f(n)$）。2020-1、2021-17、2022-1、2023-1、2025-20、2026-1 均涉及。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：级数收敛本质上就是部分和数列的极限。现实里：迭代算法、马尔可夫链稳态都是数列极限思想。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-func-limit">函数极限</a><a href="#gs-series-basic">常数项级数的概念</a></div></div>
+</article>
+
+<article class="fcard" id="gs-func-limit" data-sub="gaoshu" data-ch="函数、极限与连续" data-star="3">
+<div class="ftitle"><span class="idx">4</span>函数极限、左右极限与极限四则<span class="en">Function Limit</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 6 题 · 全题型常客</span></div>
+<div class="intu"><b>一句话直觉：</b>$x$ 无限逼近某点时 $f(x)$ 稳住不动的那个值；左右极限就是从左边走和从右边走看到的两个"预告"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">极限存在 $\iff$ 左右极限都存在且相等。极限四则运算法则在"各自极限存在"时成立。<b>1^∞ 型</b>（$\lim u^v$，$u\to1,v\to\infty$）必须取对数化为 $e^{\lim v(u-1)}$——这是最经典的变形。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"极限"一词来自拉丁语 limes（边界）。牛顿和莱布尼茨发明微积分时对"无穷小"吵了半个世纪，直到柯西、魏尔斯特拉斯用 $\varepsilon$-$\delta$ 定义才把极限概念钉死——所以极限的严格定义比微积分本身晚了近两百年。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 分段点、绝对值点、$\arctan(1/x)$ 类函数必须<b>分左右</b>；② 极限四则要求每个极限都存在，$\infty-\infty$、$0\cdot\infty$、$\frac{\infty}{\infty}$、$\frac00$ 是未定式，要先变形；③ $x\to\infty$ 可倒代换 $t=1/x$ 化为 $t\to0$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">选择/填空的极限计算、分段函数连续性参数、数列函数极限互化。22 题 23 分问，是全卷出现频次最高的考点之一。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：连续统的"逼近"思想——任何测量都是极限过程；导数、积分、级数全是它的孩子。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-infinitesimal">无穷小量及其比较</a><a href="#gs-continuity">函数连续与间断点</a><a href="#gs-taylor">泰勒公式</a></div></div>
+</article>
+
+<article class="fcard" id="gs-important-limits" data-sub="gaoshu" data-ch="函数、极限与连续" data-star="2">
+<div class="ftitle"><span class="idx">5</span>两个重要极限<span class="en">Two Important Limits</span><span class="stars st2">★★</span><span class="chip-pos">整合工具 · 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>$\frac{\sin x}{x}\to1$ 说"正弦在 0 附近几乎就是一条直线"；$(1+x)^{1/x}\to e$ 说"连续复利的极限就是自然对数底"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">$\lim_{x\to0}\frac{\sin x}{x}=1$ 来自单位圆几何（弦长≈弧长）。$\lim_{x\to0}(1+x)^{1/x}=e$ 是 $e$ 的定义方式之一，$1^\infty$ 型极限的发动机。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">$\frac{\sin x}{x}$ 只在 $x\to0$ 时等价于 1，别在别处乱用；$(1+x)^{1/x}$ 要凑出"底→1、指数→∞"的结构。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">作为求极限的标准化简工具嵌在大题里，很少单独成题。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">$e$ 是自然界最常见的增长率（复利、放射性衰变、人口模型）；$\sin x/x$ 是信号处理里 sinc 函数的原型。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-func-limit">函数极限</a><a href="#gs-infinitesimal">无穷小量及其比较</a></div></div>
+</article>
+
+<article class="fcard" id="gs-infinitesimal" data-sub="gaoshu" data-ch="函数、极限与连续" data-star="3">
+<div class="ftitle"><span class="idx">6</span>无穷小量及其比较<span class="en">Infinitesimal &amp; Equivalent</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 9 题 · 公式族频率第 1 名（62 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>无穷小是"比任何正数都小的量"；比较无穷小就是赛跑看谁跑得更快——等价无穷小是"跑得一样快"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">$x\to0$ 时 $\alpha,\beta$ 都是无穷小，若 $\lim\alpha/\beta=c\ne0$ 称<b>同阶</b>，$c=1$ 称<b>等价</b>（记 $\alpha\sim\beta$），$c=0$ 称 $\alpha$ 是 $\beta$ 的<b>高阶</b>。等价替换 $\sin x\sim x$、$1-\cos x\sim\frac{x^2}{2}$、$\ln(1+x)\sim x$、$e^x-1\sim x$ 是求极限的瑞士军刀。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"无穷小"是牛顿时代的概念，魏尔斯特拉斯用极限严格化后保留了这个名字。它不是"一个很小的数"，而是"一个趋于零的过程"——这是理解它的关键。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 等价替换只在<b>乘除因子</b>中整体替换，加减项里必须展开到够高阶（$1-\cos x-\frac{x^2}{2}$ 不能直接替换）；② $o(x)$、$O(x)$ 是"比 x 更快趋于零"和"不超过 x 量级"的缩写记号，泰勒余项全靠它们表达。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">几乎每道极限题、定阶题、参数反求题都用它；62 道真题涉及，是全卷密度最高的公式族。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：任何"小变化近似"都是无穷小思想——工程上 $\sin\theta\approx\theta$（小角度）、物理上一阶近似。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-func-limit">函数极限</a><a href="#gs-taylor">泰勒公式</a><a href="#gs-lhopital">洛必达法则</a></div></div>
+</article>
+
+<article class="fcard" id="gs-continuity" data-sub="gaoshu" data-ch="函数、极限与连续" data-star="3">
+<div class="ftitle"><span class="idx">7</span>函数连续与间断点分类<span class="en">Continuity &amp; Discontinuity</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 概念辨析高频</span></div>
+<div class="intu"><b>一句话直觉：</b>连续就是"画图不用抬笔"；间断点就是抬笔的地方，按抬笔的方式分四类。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">连续定义：$\lim_{x\to x_0}f(x)=f(x_0)$。间断点分类：<b>第一类</b>——左右极限都存在（可去型：极限存在但≠函数值；跳跃型：左右极限存在但不等）；<b>第二类</b>——至少一侧极限不存在（无穷间断、振荡间断）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $\frac00$ 型未定式处<b>未必间断</b>——$\frac{\sin x}{x}$ 在 0 处可去；② 间断点计数题要先找出所有"可疑点"（分母零点、分段点、$\arctan(1/x)$ 类），再逐个判左右极限；③ 闭区间连续函数才有最值、介值、零点这些性质，开区间不行。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">"求间断点并分类""由连续性反求参数""判断某点是否连续"是稳定题型；2024、2025、2026 均有涉及。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里连续性对应"没有瞬移"——物理量不会跳变（理想化假设）。数学内部：连续函数才能用介值定理、最值定理这些存在性武器。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-func-limit">函数极限</a><a href="#gs-closed-prop">闭区间连续函数性质</a></div></div>
+</article>
+
+<article class="fcard" id="gs-closed-prop" data-sub="gaoshu" data-ch="函数、极限与连续" data-star="2">
+<div class="ftitle"><span class="idx">8</span>闭区间连续函数性质<span class="en">Properties on Closed Interval</span><span class="stars st2">★★</span><span class="chip-pos">整合工具 · 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>一条不间断的曲线在封闭区间上，必有最高点、最低点，且会穿过中间所有高度。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">四大性质：<b>有界性</b>、<b>最大值最小值定理</b>、<b>介值定理</b>（连续函数取遍区间内一切中间值）、<b>零点定理</b>（端点异号必有零点）。注意前提是<b>闭区间</b>——$(0,1)$ 上的 $1/x$ 无最大值。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">"存在 $\xi$ 使 $f(\xi)=c$"这类证明题，答案就是介值定理或零点定理，写清验证条件即可。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">常作为大题证明题的最后一步"存在性"论证出现，不单独大题。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：温度必有最冷热时刻、连续价格必穿过某价位——都是介值定理的日常版。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-continuity">函数连续与间断点</a><a href="#gs-mvt">微分中值定理</a></div></div>
+</article>
+
+</div>
+</section>
+
+<section class="chapter" id="c-deriv" data-sub="gaoshu" data-ch="一元函数微分学">
+<h2><span class="no">二</span>一元函数微分学<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">导数是"瞬时变化率"，微分学研究函数的增减、凹凸、极值。本章 12 条，是选择+大题的主战场。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gs-deriv-def" data-sub="gaoshu" data-ch="一元函数微分学" data-star="3">
+<div class="ftitle"><span class="idx">9</span>导数定义与可导性<span class="en">Derivative</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 2021/2023/2024/2025</span></div>
+<div class="intu"><b>一句话直觉：</b>导数是"割线斜率的极限"——让两点无限靠近，割线变成切线，斜率就是导数。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$f'(x_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}$。<b>可导必连续，连续不一定可导</b>（$|x|$ 在 0 处连续但不可导）。分段点、含绝对值点只能用定义判断。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"导数"译自 fluxion（牛顿的"流数"），中文"导"取"引导变化"之意。牛顿与莱布尼茨各自发明微积分，史称"优先权之争"，1713 年双方妥协共用——所以今天求导法则两边都沾。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 用定义求 $f'(0)$ 时别忘了分左右导数；② "凑导数定义"是求极限的高级技巧：$\lim\frac{f(x)-f(x_0)}{x-x_0}$ 型直接读出 $f'(x_0)$；③ 可导点一定连续，但连续点可能不可导（角点、尖点、垂直切线）。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">"由定义判断可导性""用定义求极限""求分段函数在分段点的导数"——2021-2、2023-1、2024-1、2025-18 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：速度是位置的导数、边际成本是成本函数的导数、信号的斜率是变化率——一切"变化"的数学化。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-diff-rules">求导法则与高阶导数</a><a href="#gs-differential">微分</a><a href="#gs-mvt">微分中值定理</a></div></div>
+</article>
+
+<article class="fcard" id="gs-diff-geom" data-sub="gaoshu" data-ch="一元函数微分学" data-star="1">
+<div class="ftitle"><span class="idx">10</span>导数的几何意义（切线/法线）<span class="en">Tangent &amp; Normal</span><span class="stars st1">★</span><span class="chip-pos">整合工具 · 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>导数就是切线的斜率，法线斜率是它的负倒数。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">切线方程 $y-y_0=f'(x_0)(x-x_0)$，法线斜率 $-1/f'(x_0)$（$f'(x_0)\ne0$ 时）。隐函数、参数方程先求导再代点。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">法线斜率在 $f'(x_0)=0$ 时不存在（此时切线水平）；参数方程 $\frac{dy}{dx}=\frac{dy/dt}{dx/dt}$，别忘除以 $dx/dt$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求切线/法线方程，或"切线平行/垂直"条件反求参数。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">几何直观——导数的几何意义是理解一切微分思想的入口。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-deriv-def">导数定义</a><a href="#gs-mvt">微分中值定理</a></div></div>
+</article>
+
+<article class="fcard" id="gs-diff-rules" data-sub="gaoshu" data-ch="一元函数微分学" data-star="3">
+<div class="ftitle"><span class="idx">11</span>求导法则与高阶导数<span class="en">Differentiation Rules</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 5 题 · 公式族第 4 名（23 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>求导法则是"变化率的运算法则"——和的变化率、积的变化率、复合的变化率各有口诀。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心法则：$(uv)'=u'v+uv'$、$\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$、链式法则 $[f(g(x))]'=f'(g(x))g'(x)$。高阶导数常用递推：$y=e^x\sin x$ 的 $n$ 阶导数用二项式展开套路。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 幂指函数 $u^v$ 先化 $e^{v\ln u}$ 再求导；② 隐函数 $F(x,y)=0$ 对 $x$ 求导时把 $y$ 看成 $x$ 的函数，$y'$ 项移到一边；③ 分段函数在分段点用定义，别套公式。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">复合/隐/幂指求导、二阶以上导数、分段点求导——几乎每年必有。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：链式法则对应"传导的变化率"（温度随时间随纬度变化）；高阶导数对应加速度的变化率（加加速度）。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-deriv-def">导数定义</a><a href="#gs-multi-chain">多元复合求导</a></div></div>
+</article>
+
+<article class="fcard" id="gs-differential" data-sub="gaoshu" data-ch="一元函数微分学" data-star="1">
+<div class="ftitle"><span class="idx">12</span>微分与一阶微分形式不变性<span class="en">Differential</span><span class="stars st1">★</span><span class="chip-pos">考纲在册 · 真题零直接证据</span></div>
+<div class="intu"><b>一句话直觉：</b>微分 $dy=f'(x)dx$ 是"变化量的一阶近似"——$dx$ 是自变量的微小变化，$dy$ 是函数值跟着变的微小量。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">可微 $\iff$ 可导（对一元函数）。一阶微分形式不变性：无论 $x$ 是自变量还是中间变量，$dy=f'(x)dx$ 形式不变——这是多元链式法则的理论基础。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">微分是"线性主部"，二阶及以上没有简单的"二阶微分"对应物（$d^2y$ 与 $dy'$ 不是一回事）。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">数三 2016—2026 无直接设问，但它是理解全微分、近似计算的概念基础。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：误差传播、线性近似 $f(x+\Delta x)\approx f(x)+f'(x)\Delta x$ 是工程计算的基础。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-diff-rules">求导法则</a><a href="#gs-total-diff">全微分</a></div></div>
+</article>
+
+<article class="fcard" id="gs-mvt" data-sub="gaoshu" data-ch="一元函数微分学" data-star="3">
+<div class="ftitle"><span class="idx">13</span>微分中值定理<span class="en">Mean Value Theorems</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题 · 2020/2025</span></div>
+<div class="intu"><b>一句话直觉：</b>罗尔定理说"两端一样高的光滑山坡上，必有一处水平"；拉格朗日把它推广成"平均速度等于某瞬时速度"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">三兄弟：<b>罗尔定理</b>（$f(a)=f(b)$ 时存在 $\xi$ 使 $f'(\xi)=0$）；<b>拉格朗日中值定理</b>（存在 $\xi$ 使 $f'(\xi)=\frac{f(b)-f(a)}{b-a}$，即函数差=导数×区间长）；<b>柯西中值定理</b>（两函数之比版本，$\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}$）。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">罗尔定理以法国数学家罗尔命名，但最早的证明思想来自印度数学家巴斯卡拉（二次方程求根公式的作者）；拉格朗日是"分析力学"之父，这个定理是他在《微分学基础》里系统化的；柯西把它推广到两函数之比，为洛必达法则铺路。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 用定理前必须验证"闭区间连续、开区间可导"；② 柯西中值定理要求 $g'(x)\ne0$；③ "存在 $\xi$"类证明题，套哪个定理取决于要证的等式结构——比值结构用柯西，差商结构用拉格朗日。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">证明题中构造辅助函数（如 $f(x)-kx$、$e^{-x}f(x)$）后套用；2020-1、2020-19、2025-20 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：平均速度=某瞬时速度（开车平均 60km/h 必有时刻恰好 60km/h）——这是拉格朗日定理的物理直觉。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-deriv-def">导数定义</a><a href="#gs-taylor">泰勒公式</a><a href="#gs-mono">函数单调性</a></div></div>
+</article>
+
+<article class="fcard" id="gs-taylor" data-sub="gaoshu" data-ch="一元函数微分学" data-star="3">
+<div class="ftitle"><span class="idx">14</span>泰勒公式与麦克劳林展开<span class="en">Taylor &amp; Maclaurin</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题 · 公式族第 1 名（62 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>用一个多项式在展开点附近"冒充"任意光滑函数——展开点越近，多项式和真函数越像。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">$f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+R_n(x)$。展开点 $x_0=0$ 时叫<b>麦克劳林展开</b>。两种余项：<b>皮亚诺余项</b> $o((x-x_0)^{n+1})$（只管极限）、<b>拉格朗日余项</b> $\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$（可估计误差）。常用展开：$e^x$、$\sin x$、$\cos x$、$\ln(1+x)$、$(1+x)^\alpha$。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">布鲁克·泰勒 1715 年提出，麦克劳林是他学生（苏格兰数学家）。这个公式是"用多项式逼近一切"的思想源头——现代机器学习的泰勒展开、物理里的微扰论都是它的后代。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 展开点不同结果不同，别张冠李戴；② 加减项里要展开到<b>足够阶</b>才能用等价替换的逻辑；③ 证明不等式时常用"泰勒展开+余项符号"套路。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">极限计算、定阶、证明不等式、积分估计——62 道真题涉及，是高数密度之王。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：物理近似（小角度 $\sin\theta\approx\theta$）、工程计算（$e^x$ 的多项式逼近）、金融（期权定价的泰勒展开）——一切"复杂函数用简单函数近似"都是它。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-infinitesimal">无穷小量及其比较</a><a href="#gs-mvt">微分中值定理</a><a href="#gs-series-basic">幂级数的和函数</a></div></div>
+</article>
+
+<article class="fcard" id="gs-lhopital" data-sub="gaoshu" data-ch="一元函数微分学" data-star="2">
+<div class="ftitle"><span class="idx">15</span>洛必达法则<span class="en">L'Hôpital's Rule</span><span class="stars st2">★★</span><span class="chip-pos">工具 3 题 · 2025/2026</span></div>
+<div class="intu"><b>一句话直觉：</b>$\frac00$ 型极限里，分子分母"赛跑"，谁跑得快（导数大）极限就是谁的速度比。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">$\lim\frac{f}{g}=\lim\frac{f'}{g'}$，前提是 $\frac00$ 或 $\frac\infty\infty$ 型且导数比的极限存在（或为 $\infty$）。可连续使用，但每步都要验证型。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">1696 年法国数学家洛必达（侯爵）在《无穷小分析》里首次发表，后世以他命名。讽刺的是：真正的证明者是他的老师约翰·伯努利——洛必达买下了伯努利的讲稿，署名出版了。所以这条法则差点叫"伯努利法则"。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 不是所有 $\frac00$ 都能用——必须先验证是未定式；② 求导后若仍是 $\frac00$ 可继续用，但别忘记每步验证；③ 与等价无穷小配合能减少求导次数。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">多作为求极限的辅助工具，单独成题少；2025-18、2026-18 用过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：$\frac{\text{收益}}{\text{成本}}$ 的边际分析、$\frac{\text{人口增长}}{\text{资源消耗}}$ 的效率比——比值的极限思想。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-mvt">微分中值定理</a><a href="#gs-infinitesimal">无穷小量及其比较</a></div></div>
+</article>
+
+<article class="fcard" id="gs-mono" data-sub="gaoshu" data-ch="一元函数微分学" data-star="3">
+<div class="ftitle"><span class="idx">16</span>函数单调性判别<span class="en">Monotonicity</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 全题型常客</span></div>
+<div class="intu"><b>一句话直觉：</b>导数的符号就是函数的"方向盘"——$f'&gt;0$ 一路向北，$f'&lt;0$ 一路向南。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">$f'&gt;0$ 单调增，$f'&lt;0$ 单调减。驻点（$f'=0$）和不可导点把定义域划分成单调区间。证明单调性常用构造辅助函数：证 $f(x)&gt;f(a)$ 就构造 $g(x)=f(x)-f(a)$ 证 $g'&gt;0$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 单调区间的分界点是<b>驻点+不可导点</b>，别漏掉 $|x|$ 类；② "单调"和"严格单调"在考研里通常不区分，但证明时要写严格不等号；③ 由单调性反求参数时，常转化为"$f'\ge0$ 恒成立"的不等式问题。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求单调区间、判断方程根的个数（单调函数至多一个根）、证明不等式、数列单调性——2022-22、2023-17、2024-13、2025-2 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：成本函数单调增对应"产量越大成本越高"；需求函数单调减对应"价格越高需求越少"——经济学的一切单调关系。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-extreme">函数极值</a><a href="#gs-concave">凹凸性拐点渐近线</a></div></div>
+</article>
+
+<article class="fcard" id="gs-extreme" data-sub="gaoshu" data-ch="一元函数微分学" data-star="3">
+<div class="ftitle"><span class="idx">17</span>函数极值<span class="en">Extreme Values</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 5 题 · 公式族第 5 名（21 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>极值点是"山顶"或"谷底"——导数从正变负是山顶，从负变正是谷底。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">必要条件：极值点处 $f'=0$（或不存在）。第一充分条件：$f'$ 左右变号。第二充分条件：$f''(x_0)&gt;0$ 极小、$f''(x_0)&lt;0$ 极大、$f''(x_0)=0$ 需另判。注意：$f'(x_0)=0$ 只是<b>候选</b>，不一定是极值。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 驻点≠极值点（$x^3$ 在 0 处）；② 不可导点也可能是极值点（$|x|$ 在 0 处）；③ 求极值要代回原函数求函数值，别只写点。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求极值点/极值、由极值条件反求参数、判断某点是否极值——几乎每年必有。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：利润最大化、成本最小化、最佳投产量——一切"最优"问题都是极值问题。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-mono">函数单调性</a><a href="#gs-maxmin">最大值最小值</a></div></div>
+</article>
+
+<article class="fcard" id="gs-concave" data-sub="gaoshu" data-ch="一元函数微分学" data-star="3">
+<div class="ftitle"><span class="idx">18</span>凹凸性、拐点与渐近线<span class="en">Concavity, Inflection, Asymptote</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 公式族第 5 名（21 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>凹凸性看"函数图像的弯曲方向"——$f''&gt;0$ 像杯子（凹），$f''&lt;0$ 像山包（凸）；拐点是弯曲方向反转的点；渐近线是"无限远处函数想贴近的线"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">$f''&gt;0$ 凹（下凸），$f''&lt;0$ 凸（上凸）——注意中国教材的"凹凸"与西方相反。拐点要求 $f''$ 变号，$f''=0$ 只是候选。渐近线三种：水平 $\lim f=c$、铅直 $\lim|f|=\infty$、斜 $k=\lim f/x,\ b=\lim(f-kx)$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 拐点必须验证 $f''$ 变号，$f''(x_0)=0$ 不够；② 斜渐近线要分两步求 $k$ 和 $b$，$k$ 不存在就没有斜渐近线；③ 凹凸区间的分界点是 $f''=0$ 或 $f''$ 不存在的点。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求拐点、渐近线、凹凸区间、由凹凸性反求参数——2022-18、2023-17、2024-13、2025-2、2026-19 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：成本函数的凹凸性对应"规模经济/不经济"；渐近线对应"长期趋势"（S 型增长曲线的水平渐近线是容量上限）。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-mono">函数单调性</a><a href="#gs-extreme">函数极值</a></div></div>
+</article>
+
+<article class="fcard" id="gs-maxmin" data-sub="gaoshu" data-ch="一元函数微分学" data-star="2">
+<div class="ftitle"><span class="idx">19</span>最大值最小值及应用<span class="en">Max/Min Problems</span><span class="stars st2">★★</span><span class="chip-pos">主考点 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>最值是"全场最高/最低"，极值只是"局部最高/最低"——最值要在所有候选点里比较。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">闭区间最值在<b>驻点、不可导点、端点</b>三类候选中产生。实际问题最值：先建模（目标函数+约束），求驻点，再验证是最大还是最小。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 分段函数最值必须分段求再比较；② 唯一驻点+实际问题背景通常就是最值，但要验证；③ 开区间上最值可能不存在。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">几何最值（面积/体积最值）、经济最值（利润最大化）、分段函数最值。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：最佳生产量、最优价格、最大利润——一切"最优决策"都是最值问题。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-extreme">函数极值</a><a href="#gs-econ-app">导数的经济应用</a></div></div>
+</article>
+
+<article class="fcard" id="gs-econ-app" data-sub="gaoshu" data-ch="一元函数微分学" data-star="3">
+<div class="ftitle"><span class="idx">20</span>导数在经济分析中的应用<span class="en">Economic Applications</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 数三特色</span></div>
+<div class="intu"><b>一句话直觉：</b>边际量是"多做一单位的成本/收益"——导数就是边际；弹性是"价格变 1% 需求变百分之几"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心概念：<b>边际成本</b> $C'(Q)$、<b>边际收益</b> $R'(Q)$、<b>边际需求</b>；<b>需求弹性</b> $\eta=-\frac{p}{Q}\frac{dQ}{dp}$；<b>平均量</b>与<b>总量</b>的关系：平均成本最低时边际成本=平均成本。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"边际"一词来自经济学的 marginal analysis（边际分析），1870 年代杰文斯、门格尔、瓦尔拉斯几乎同时提出——用导数研究经济问题的思想，正是数三命题人钟爱的"数学与经济结合"的体现。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 弹性公式有负号（需求定律），别丢；② "平均成本最低"对应 $AC'=0$ 即 $MC=AC$，不是 $C'=0$；③ 由弹性反求需求函数要先写出 $\eta$ 的定义再解微分方程。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求边际量、弹性、利润最大化（$MR=MC$）、由弹性反求需求函数——2019-12、2020-11、2022-18、2024-14 均考，是数三区别于数一数二的标志性考点。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：企业定价看边际收益=边际成本、政府调税看弹性——这是真正的"数学服务经济"。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-maxmin">最大值最小值</a><a href="#gs-ode-econ">微分方程的经济应用</a></div></div>
+</article>
+
+</div>
+</section>
+
+<!-- @@NEXT@@ -->
+</main>
+</div>
+<button class="backtop" id="backtop" type="button" aria-label="回到顶部">↑</button>
+<!-- @@SCRIPTS@@ -->
+</body>
+</html>

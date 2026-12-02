@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>概率论公式精华版｜考研数学三</title>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+<style>
+/* ===== 纸质风格：对齐 mobile 版 book.css / mobile-book.css（暖色版） ===== */
+:root{
+ --ink:#3d2c1e; --navy:#4a2f16; --teal:#b45309; --paper:#f7f3ea;
+ --bg:#e8e0d0; --line:#e0d5c0; --soft:#f3ecdd; --warn:#c0563f;
+ --muted:#7a6548; --shadow:0 10px 34px rgba(120,72,15,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+ background:var(--bg);
+ background-image:radial-gradient(1200px 500px at 50% -10%,#f2ecdd 0%,#e8e0d0 60%);
+ font:16px/1.9 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+ -webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:26px auto;background:var(--paper);
+ padding:46px 54px 80px;min-height:calc(100vh - 60px);
+ box-shadow:var(--shadow);border-radius:6px}
+
+/* ===== 头部 ===== */
+header.hero{margin:-46px -54px 30px;padding:38px 54px 30px;color:#fff;
+ background:linear-gradient(120deg,#78350f,#b45309);border-radius:6px 6px 0 0;position:relative}
+header.hero h1{margin:0 0 6px;font-family:"YouYuan","幼圆","Microsoft YaHei","PingFang SC",sans-serif;
+ font-size:1.9rem;letter-spacing:.08em;font-weight:700}
+header.hero .sub{opacity:.88;font-size:.9rem}
+header.hero .badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+header.hero .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+ padding:3px 12px;border-radius:999px;font-size:.76rem}
+
+/* ===== 吸顶目录 ===== */
+.stickynav{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.94);
+ backdrop-filter:blur(8px);margin:0 -54px 8px;padding:9px 54px;
+ border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.stickynav::-webkit-scrollbar{display:none}
+.stickynav a{display:inline-block;color:var(--muted);text-decoration:none;font-size:.8rem;
+ padding:4px 11px;border-radius:999px;margin-right:4px;transition:.15s}
+.stickynav a:hover{background:var(--soft);color:var(--teal)}
+
+/* ===== 章节标题：左侧色条（mobile 同款） ===== */
+h2{font-size:1.3rem;margin:44px 0 16px;padding:10px 0 10px 16px;color:var(--navy);
+ border-left:5px solid var(--teal);background:linear-gradient(90deg,var(--soft),transparent 70%);
+ border-radius:0 8px 8px 0;page-break-after:avoid;letter-spacing:.04em}
+h2 .no{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;
+ border-radius:7px;background:var(--teal);color:#fff;font-size:.8rem;margin-right:12px;
+ vertical-align:-4px;font-family:Consolas,monospace}
+h3{font-size:1.05rem;margin:28px 0 10px;color:var(--navy);
+ border-left:4px solid var(--teal);padding-left:12px;page-break-after:avoid}
+p{margin:9px 0}
+ol,ul{padding-left:26px}
+li{margin:6px 0}
+li::marker{color:var(--teal)}
+b,strong{color:var(--navy)}
+code{background:#f3ead9;padding:1px 5px;border-radius:4px;font:13.5px/1.5 Consolas,monospace;color:#92600a}
+a{color:var(--teal)}
+.goback{font-size:.85rem;color:var(--muted);margin:-6px 0 14px}
+.goback a{margin-right:14px;text-decoration:none;border-bottom:1px dashed var(--line)}
+.goback a:hover{border-bottom-color:var(--teal);color:var(--teal)}
+
+/* ===== 表格：暖色表头 + 斑马纹 ===== */
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;line-height:1.7;
+ background:#fffdf8;border:1px solid var(--line)}
+th{background:#5b3a1a;color:#fff;text-align:left;font-weight:600;white-space:nowrap;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--soft)}
+tbody tr:hover td{background:#efe3cd}
+td:first-child{font-weight:600;color:var(--navy)}
+
+/* ===== 公式块：稿纸感 ===== */
+.box{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--teal);
+ padding:13px 17px;margin:16px 0;border-radius:0 8px 8px 0}
+.key{background:#fdf6e8;border-left:4px solid #b45309;padding:14px 18px;margin:16px 0;
+ border-radius:0 8px 8px 0;text-align:center}
+.note{background:#fdf0ea;border-left:4px solid var(--warn);padding:11px 15px;margin:14px 0;
+ border-radius:0 8px 8px 0;font-size:.92rem}
+.display-math{background:#f6efe1;border:1px solid var(--line);border-left:4px solid var(--teal);
+ padding:13px 16px;margin:16px 0;overflow-x:auto;text-align:center;border-radius:0 7px 7px 0}
+.katex{font-size:1.03em}
+.badge2{display:inline-block;background:var(--teal);color:#fff;font-size:.72rem;
+ padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:2px}
+footer{margin-top:50px;padding-top:16px;border-top:1px dashed var(--line);
+ color:var(--muted);font-size:.82rem;text-align:center}
+
+/* ===== 打印 ===== */
+@media print{
+ body{background:#fff;font-size:11pt}
+ main{max-width:none;margin:0;padding:0;background:#fff;box-shadow:none;border-radius:0}
+ header.hero{margin:0;padding:14px 0;color:#000;background:none!important}
+ header.hero h1{color:#000;font-size:16pt}
+ header.hero .badges{display:none}
+ .stickynav,.toc{display:none}
+ h2{background:none!important;color:#000;border-left:4px solid #999}
+ h2 .no{background:#999;color:#fff}
+ h3{page-break-after:avoid}
+ table{page-break-inside:auto}
+ tr,td,th{page-break-inside:avoid}
+ .box,.key,.note,.display-math{page-break-inside:avoid}
+ a{color:#000;text-decoration:none}
+}
+@media (max-width:640px){
+ main{margin:0;padding:34px 18px 60px;border-radius:0;min-height:auto}
+ header.hero{margin:-34px -18px 24px;padding:30px 20px 24px}
+ .stickynav{margin:0 -18px;padding:8px 18px}
+ table{font-size:.85rem}
+ th,td{padding:6px 7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <h1>概率论公式精华版</h1>
+ <div class="sub">考研数学三 · 做题翻性质 · 考前背公式 · 二级公式关系总表</div>
+ <div class="badges"><span class="badge">手机单列</span><span class="badge">打印即 PDF</span><span class="badge">数三范围</span><span class="badge">配套满分手册</span></div>
+</header>
+
+<div class="note"><b>不考范围（一行记住）：</b>假设检验、区间估计（置信区间）不在数三大纲内，本页不收录；特征函数不出现；矩母函数仅作工具性一行注。公式记号与《概率论满分手册》mobile/desktop 正文完全一致（如 \(N(\mu,\sigma^2)\) 第二参数是方差、\(S^2\) 分母 \(n-1\)、MLE 方差分母 \(n\)）。</div>
+
+<nav class="stickynav">
+ <a href="#s0">符号</a> <a href="#s1">分布·一维</a> <a href="#s2">分布·多维</a> <a href="#s3">数字特征</a> <a href="#s4">极限定理</a> <a href="#s5">数理统计</a> <a href="#s6">概率计算</a> <a href="#s7">关系总表</a> <a href="#s8">易错点</a>
+</nav>
+
+<h2 id="s0"><span class="no">00</span>符号速查</h2>
+<p style="color:var(--muted);font-size:.9rem;margin-top:-6px">先扫一遍符号，后面所有表格都能看懂。概率论大小写敏感，\(P\) 管事件、\(p/f\) 管取值。</p>
+<table>
+<tr><th>符号</th><th>读法 / 含义</th></tr>
+<tr><td>\(P(A)\)</td><td>事件 \(A\) 的概率；\(P(AB)\) 或 \(P(A\cap B)\) 为交事件概率</td></tr>
+<tr><td>\(P(A\mid B)\)</td><td>条件概率：已知 \(B\) 发生后 \(A\) 的概率，\(=P(AB)/P(B)\)</td></tr>
+<tr><td>\(\overline A\)（或 \(A^c\)）</td><td>对立事件（逆事件），\(P(\overline A)=1-P(A)\)</td></tr>
+<tr><td>\(X,Y,Z\)</td><td>随机变量（大写）；\(x,y,z\) 为其取值（小写）</td></tr>
+<tr><td>\(F(x)\)</td><td>分布函数 \(P(X\le x)\)；一维用 \(F\)，二维用 \(F(x,y)\)</td></tr>
+<tr><td>\(f(x)\)</td><td>概率密度（连续型）或分布律记作 \(p_k\)（离散型）</td></tr>
+<tr><td>\(E(X)\)</td><td>数学期望（均值）；\(D(X)=\operatorname{Var}(X)\) 方差；\(\sigma=\sqrt{D(X)}\) 标准差</td></tr>
+<tr><td>\(\operatorname{Cov}(X,Y)\)</td><td>协方差；\(\rho(X,Y)\) 相关系数 \(\in[-1,1]\)</td></tr>
+<tr><td>\(M_X(t)\)</td><td>矩母函数（工具性记号，非大纲硬性要求）</td></tr>
+<tr><td>\(\bar X\)</td><td>样本均值 \(\frac1n\sum X_i\)；\(S^2=\frac1{n-1}\sum(X_i-\bar X)^2\) 样本方差</td></tr>
+<tr><td>\(\Phi(x)\)</td><td>标准正态分布函数；\(u_\alpha\) 上 \(\alpha\) 分位点</td></tr>
+<tr><td>\(\chi^2(\nu),\ t(\nu),\ F(m,n)\)</td><td>卡方、t、F 三大抽样分布</td></tr>
+<tr><td>\(\hat\theta\)</td><td>参数 \(\theta\) 的估计量（矩估计或最大似然估计）</td></tr>
+<tr><td>\(X_{(n)},X_{(1)}\)</td><td>最大、最小次序统计量</td></tr>
+</table>
+
+<h2 id="s1"><span class="no">01</span>主题一·随机变量与分布（上）｜一维随机变量及其分布</h2>
+<p class="goback">回正文：<a href="../mobile/index.html#dist">移动版 · 主题一</a><a href="../desktop/dist.html">电脑版 · 主题一</a></p>
+<h3>1.1 分布函数三性质与概率公式</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>定义</td><td>\(F(x)=P(X\le x)\)</td><td>累积概率，离散/连续/混合统一刻画</td></tr>
+<tr><td>性质 1</td><td>单调不减：\(x_1\le x_2\Rightarrow F(x_1)\le F(x_2)\)</td><td></td></tr>
+<tr><td>性质 2</td><td>右连续：\(F(x+0)=F(x)\)</td><td>离散型在跳跃点右端点取实心值</td></tr>
+<tr><td>性质 3</td><td>\(F(-\infty)=0,\ F(+\infty)=1,\ 0\le F(x)\le1\)</td><td></td></tr>
+<tr><td>跳跃=单点概率</td><td>\(F(x)-F(x-0)=P(X=x)\)</td><td>连续型处处连续，单点概率为 0</td></tr>
+<tr><td>区间概率（万能公式）</td><td>\(P(a&lt;X\le b)=F(b)-F(a)\)</td><td>左开右闭；右端点算进去、左端点不算</td></tr>
+<tr><td>其余写法</td><td>\(P(X\le a)=F(a),\ P(X&gt;a)=1-F(a),\ P(X\ge a)=1-F(a-0)\)</td><td>离散型在跳跃点 \(P(X&lt;a)=F(a-0)\) 与 \(F(a)\) 差一个 \(p_a\)</td></tr>
+</table>
+<h3>1.2 离散 / 连续 / 混合型刻画</h3>
+<table>
+<tr><th>类型</th><th>刻画</th><th>关键公式</th><th>备注</th></tr>
+<tr><td>离散型</td><td>分布律 \(p_k=P(X=x_k)\)</td><td>\(p_k\ge0,\ \sum_k p_k=1\)</td><td>\(F\) 为右连续阶梯，跳跃高度 \(=p_k\)</td></tr>
+<tr><td>连续型</td><td>密度 \(f(x)\)</td><td>\(f\ge0,\ \displaystyle\int_{-\infty}^{+\infty}f=1,\ P(a&lt;X\le b)=\int_a^b f\)</td><td>\(F(x)=\displaystyle\int_{-\infty}^x f(t)\,dt,\ F'(x)=f(x)\)（\(f\) 连续点）；\(f\) 可 \(>1\)，它不是概率</td></tr>
+<tr><td>混合型</td><td>离散点 + 连续段</td><td>\(F\) 连续段 + 跳跃点</td><td>2016-22 \(Z=U+X\) 型；分段写 \(F\) 再求导</td></tr>
+</table>
+<h3>1.3 常见分布全表（必背）</h3>
+<table>
+<tr><th>分布</th><th>记号</th><th>分布律 / 密度</th><th>背景</th><th>\(E(X)\)</th><th>\(D(X)\)</th></tr>
+<tr><td>0-1 分布</td><td>\(B(1,p)\)</td><td>\(P(X=k)=p^k(1-p)^{1-k},\ k=0,1\)</td><td>一次试验成功/失败</td><td>\(p\)</td><td>\(p(1-p)\)</td></tr>
+<tr><td>二项分布</td><td>\(B(n,p)\)</td><td>\(\dbinom{n}{k}p^k(1-p)^{n-k},\ k=0,1,\ldots,n\)</td><td>\(n\) 次独立重复试验成功次数</td><td>\(np\)</td><td>\(np(1-p)\)</td></tr>
+<tr><td>泊松分布</td><td>\(P(\lambda)\)</td><td>\(\dfrac{\lambda^k}{k!}e^{-\lambda},\ k=0,1,2,\ldots\)</td><td>稀有事件计数；\(E=D=\lambda\) 是身份证</td><td>\(\lambda\)</td><td>\(\lambda\)</td></tr>
+<tr><td>几何分布</td><td>\(G(p)\)</td><td>\((1-p)^{k-1}p,\ k=1,2,\ldots\)</td><td>直到首次成功的试验次数</td><td>\(\dfrac1p\)</td><td>\(\dfrac{1-p}{p^2}\)</td></tr>
+<tr><td>超几何分布</td><td>\(H(N,M,n)\)</td><td>\(\dfrac{\dbinom{M}{k}\dbinom{N-M}{n-k}}{\dbinom{N}{n}}\)</td><td>不放回抽 \(n\) 个恰好 \(k\) 个"特殊"</td><td>\(\dfrac{nM}{N}\)</td><td>\(\dfrac{nM(N-M)(N-n)}{N^2(N-1)}\)</td></tr>
+</table>
+<table>
+<tr><th>分布</th><th>记号</th><th>密度 \(f(x)\)</th><th>背景</th><th>\(E(X)\)</th><th>\(D(X)\)</th></tr>
+<tr><td>均匀分布</td><td>\(U(a,b)\)</td><td>\(\dfrac{1}{b-a}\ (a&lt;x&lt;b)\)，其他为 0</td><td>区间等可能落点；矩形支撑</td><td>\(\dfrac{a+b}{2}\)</td><td>\(\dfrac{(b-a)^2}{12}\)</td></tr>
+<tr><td>指数分布</td><td>\(E(\lambda)\)</td><td>\(\lambda e^{-\lambda x}\ (x&gt;0)\)，其他为 0</td><td>寿命/等待时间；无记忆性</td><td>\(\dfrac1\lambda\)</td><td>\(\dfrac{1}{\lambda^2}\)</td></tr>
+<tr><td>正态分布</td><td>\(N(\mu,\sigma^2)\)</td><td>\(\dfrac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\)</td><td>误差、独立同分布之和的极限</td><td>\(\mu\)</td><td>\(\sigma^2\)</td></tr>
+</table>
+<p class="small">识别要点：\(P(\lambda)\) 期望=方差；\(E(\lambda)\) 无记忆性；\(N(\mu,\sigma^2)\) <b>第二参数是方差不是标准差</b>；超几何在 \(N\to\infty\) 时近似 \(B(n,p)\)。</p>
+<h3>1.4 标准正态 \(\Phi\) 与泊松定理</h3>
+<table>
+<tr><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>\(\Phi(-x)=1-\Phi(x)\)</td><td>对称性；查表只查 \(x\ge0\)，负数折算</td></tr>
+<tr><td>\(\Phi(0)=\dfrac12\)</td><td></td></tr>
+<tr><td>\(P(|Z|\le a)=2\Phi(a)-1\)</td><td>\(Z\sim N(0,1)\)，对称区间一步到位</td></tr>
+<tr><td>\(P(Y\le y)=\Phi\!\left(\dfrac{y-\mu}{\sigma}\right)\)</td><td>\(Y\sim N(\mu,\sigma^2)\) 标准化换算</td></tr>
+<tr><td>上 \(\alpha\) 分位点 \(u_\alpha\)</td><td>\(\Phi(u_\alpha)=1-\alpha\)，如 \(u_{0.05}=1.645\)</td></tr>
+</table>
+<p>常用值：\(\Phi(1)\approx0.8413,\ \Phi(1.645)\approx0.95,\ \Phi(1.96)\approx0.975,\ \Phi(2)\approx0.9772\)。</p>
+<h3>1.5 分布函数法三步（\(Y=g(X)\)）</h3>
+<div class="key">
+\[F_Y(y)=P(g(X)\le y)\ \Rightarrow\ \text{把 }\{g(X)\le y\}\text{ 翻译成 }X\text{ 的区间/区域}\ \Rightarrow\ f_Y(y)=F_Y'(y)\]
+</div>
+<p>离散型更简单：同一 \(y\) 值的所有原像概率相加，\(P(Y=y)=\sum_{g(x_i)=y}P(X=x_i)\)。</p>
+<p>严格单调变换可用公式法 \(f_Y(y)=f_X(g^{-1}(y))\,\bigl|(g^{-1})'(y)\bigr|\)，<b>一般（分段/非单调）必须分布函数法</b>。独立时 \(F_{\max}=F_1F_2,\ F_{\min}=1-(1-F_1)(1-F_2)\)（详见 2.3 函数的分布：最大值与最小值）。</p>
+
+<h2 id="s2"><span class="no">02</span>主题一·随机变量与分布（下）多维随机变量</h2>
+<p class="goback">回正文：<a href="../mobile/index.html#dist">移动版 · 主题一</a><a href="../desktop/dist.html">电脑版 · 主题一</a></p>
+<h3>2.1 联合分布与边缘 / 条件</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>联合分布函数</td><td>\(F(x,y)=P(X\le x,\ Y\le y)\)</td><td>对每个变量单调不减、右连续；\(F(-\infty,y)=F(x,-\infty)=0,\ F(+\infty,+\infty)=1\)</td></tr>
+<tr><td>矩形概率</td><td>\(P(x_1&lt;X\le x_2,\ y_1&lt;Y\le y_2)=F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1)\)</td><td>二维容斥：右下+左上−两个异色角，结果 \(\ge0\)</td></tr>
+<tr><td>联合密度</td><td>\(f(x,y)\ge0,\ \displaystyle\iint_{\mathbb R^2}f(x,y)\,dx\,dy=1\)</td><td>\(P((X,Y)\in D)=\displaystyle\iint_D f\,dx\,dy\)</td></tr>
+<tr><td>边缘密度</td><td>\(f_X(x)=\displaystyle\int_{-\infty}^{+\infty}f(x,y)\,dy,\quad f_Y(y)=\displaystyle\int_{-\infty}^{+\infty}f(x,y)\,dx\)</td><td>把另一变量"积掉"；积分限由支撑区域决定</td></tr>
+<tr><td>条件密度</td><td>\(f_{X\mid Y}(x\mid y)=\dfrac{f(x,y)}{f_Y(y)}\)</td><td>除以<b>被条件变量</b>的边缘密度；离散型 \(p_{i\mid j}=p_{ij}/p_{\cdot j}\)</td></tr>
+<tr><td>边缘分布函数</td><td>\(F_X(x)=F(x,+\infty),\ F_Y(y)=F(+\infty,y)\)</td><td>边缘分布律 = 联合表行和/列和</td></tr>
+<tr><td>密度与 \(F\)</td><td>\(f(x,y)=\dfrac{\partial^2 F}{\partial x\,\partial y}\)</td><td>二阶混合偏导</td></tr>
+</table>
+<h3>2.2 独立性判定（联合=边缘乘积）</h3>
+<table>
+<tr><th>版本</th><th>公式</th><th>备注</th></tr>
+<tr><td>分布函数版</td><td>\(F(x,y)=F_X(x)F_Y(y)\)</td><td>对任意 \(x,y\)</td></tr>
+<tr><td>密度版</td><td>\(f(x,y)=f_X(x)f_Y(y)\)</td><td>处处成立</td></tr>
+<tr><td>离散版</td><td>\(p_{ij}=p_{i\cdot}\,p_{\cdot j}\)</td><td>联合表逐格与"行边缘×列边缘"对比</td></tr>
+<tr><td>快速判据 1</td><td>连续型支撑非矩形（圆域、三角形）\(\Rightarrow\) 必不独立</td><td>边缘支撑是投影区间，乘积支撑是矩形，形状不匹配</td></tr>
+<tr><td>快速判据 2</td><td>找一个点使乘积关系失败即证不独立</td><td>不必验证所有点</td></tr>
+<tr><td>二维均匀</td><td>\((X,Y)\) 在矩形 \(D\) 上均匀（\(D\) 的边与坐标轴平行）\(\Rightarrow X,Y\) 独立</td><td>密度常数 \(1/S_D\)；斜放矩形不成立</td></tr>
+<tr><td>二维正态</td><td>\(\rho=0\iff X,Y\) 独立</td><td>不相关即独立的<b>唯一例外</b></td></tr>
+</table>
+<div class="note"><b>信息单向流动：</b>联合决定边缘；边缘+"独立"才能还原联合。同边缘可对应无穷多种联合（2016/2020 真题反例）。事件独立 \(\ne\) 随机变量独立（2022-10 实考）。</div>
+<h3>2.3 函数的分布（\(Z=g(X,Y)\)）</h3>
+<table>
+<tr><th>变换类型</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>总纲（分布函数法）</td><td>\(F_Z(z)=P(g(X,Y)\le z)=\displaystyle\iint_{\{g(x,y)\le z\}}f(x,y)\,dx\,dy,\quad f_Z(z)=F_Z'(z)\)</td><td>先画区域再积分，分段讨论 \(z\)</td></tr>
+<tr><td>和（卷积）</td><td>\(Z=X+Y,\ X,Y\) 独立：\(f_Z(z)=\displaystyle\int_{-\infty}^{+\infty}f_X(x)f_Y(z-x)\,dx\)</td><td>独立是前提；不独立须对 \(f(x,y)\) 在直线上积分</td></tr>
+<tr><td>最大值</td><td>\(F_{\max}(z)=F_X(z)F_Y(z)\)</td><td>独立时；"全都不超过 \(z\)"=事件概率乘积</td></tr>
+<tr><td>最小值</td><td>\(F_{\min}(z)=1-[1-F_X(z)][1-F_Y(z)]\)</td><td>独立时；取补"至少一个不超过"</td></tr>
+<tr><td>\(n\) 个独立同分布</td><td>\(F_{\max}(z)=F(z)^n,\ F_{\min}(z)=1-[1-F(z)]^n\)</td><td>即次序统计量 \(X_{(n)},X_{(1)}\) 的分布</td></tr>
+<tr><td>次序统计量密度</td><td>\(f_{X_{(n)}}(x)=n[F(x)]^{n-1}f(x),\quad f_{X_{(1)}}(x)=nf(x)[1-F(x)]^{n-1}\)</td><td>对 <b>F</b> 操作，不是对密度相乘</td></tr>
+<tr><td>几何概型型</td><td>\((X,Y)\) 在区域 \(D\) 均匀：\(F_Z(z)=\dfrac{S(\{(x,y)\in D:g(x,y)\le z\})}{S_D}\)</td><td>概率=面积比，退化为几何分割</td></tr>
+</table>
+
+<h2 id="s3"><span class="no">03</span>主题二·数字特征</h2>
+<p class="goback">回正文：<a href="../mobile/index.html#moment">移动版 · 主题二</a><a href="../desktop/moment.html">电脑版 · 主题二</a></p>
+<h3>3.1 期望 \(E(X)\)</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>离散型定义</td><td>\(E(X)=\sum_k x_k p_k\)</td><td></td></tr>
+<tr><td>连续型定义</td><td>\(E(X)=\displaystyle\int_{-\infty}^{+\infty}x\,f(x)\,dx\)</td><td>存在需 \(E|X|&lt;\infty\)（绝对可积），密度归一推不出期望存在</td></tr>
+<tr><td>线性性</td><td>\(E(aX+bY)=aE(X)+bE(Y)\)</td><td><b>不需要独立</b>，对任意有限个变量成立</td></tr>
+<tr><td>常数平移</td><td>\(E(X+c)=E(X)+c\)</td><td></td></tr>
+<tr><td>函数期望</td><td>\(E[g(X)]=\sum_k g(x_k)p_k\) 或 \(\displaystyle\int g(x)f(x)\,dx\)</td><td>不必先求 \(g(X)\) 的分布</td></tr>
+<tr><td>尾概率公式</td><td>\(E(X)=\displaystyle\int_0^{+\infty}P(X&gt;x)\,dx-\int_{-\infty}^{0}P(X&lt;x)\,dx\)</td><td>\(X\ge0\) 时只剩 \(E(X)=\int_0^{+\infty}P(X&gt;x)\,dx\)</td></tr>
+<tr><td>全期望</td><td>\(E[E(Y\mid X)]=E(Y)\)</td><td>工具性结论</td></tr>
+<tr><td>反例警示</td><td>\(E[g(X)]\ne g(E(X))\)（一般不成立）</td><td>如 \(E(e^{-X})\ne e^{-E(X)}\)</td></tr>
+</table>
+<h3>3.2 方差 \(D(X)\)</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>定义</td><td>\(D(X)=\operatorname{Var}(X)=E[(X-E(X))^2]\)</td><td>二阶中心矩</td></tr>
+<tr><td>计算公式</td><td>\(D(X)=E(X^2)-[E(X)]^2\)</td><td>顺序不可反：方差恒 \(\ge0\)</td></tr>
+<tr><td>非负性</td><td>\(D(X)\ge0\)，\(D(X)=0\iff X=E(X)\) a.s.</td><td></td></tr>
+<tr><td>平移不变</td><td>\(D(X+c)=D(X)\)</td><td>常数不进方差</td></tr>
+<tr><td>缩放平方</td><td>\(D(aX)=a^2D(X)\)</td><td>含常数：\(D(aX+b)=a^2D(X)\)</td></tr>
+<tr><td>一般可加式</td><td>\(D(X\pm Y)=D(X)+D(Y)\pm2\operatorname{Cov}(X,Y)\)</td><td>协方差正放大、负抵消</td></tr>
+<tr><td>独立/不相关可加</td><td>\(X,Y\) 独立（或不相关）\(\Rightarrow D(X+Y)=D(X)+D(Y)\)</td><td>2022-8：不相关即可拆方差</td></tr>
+<tr><td>积的方差</td><td>\(D(XY)\) 无可乘性</td><td>独立时 \(D(XY)=E(X^2)E(Y^2)-[E(X)E(Y)]^2\)，须拆混合矩</td></tr>
+</table>
+<h3>3.3 协方差、相关系数与独立/不相关关系</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>协方差定义</td><td>\(\operatorname{Cov}(X,Y)=E[(X-E(X))(Y-E(Y))]=E(XY)-E(X)E(Y)\)</td><td></td></tr>
+<tr><td>性质</td><td>对称 \(\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)\)；双线性可逐项展开；\(\operatorname{Cov}(X,X)=D(X)\)</td><td>\(\operatorname{Cov}(X+Y,X-Y)=D(X)-D(Y)\)</td></tr>
+<tr><td>相关系数</td><td>\(\rho(X,Y)=\dfrac{\operatorname{Cov}(X,Y)}{\sigma(X)\sigma(Y)}=\dfrac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)D(Y)}}\in[-1,1]\)</td><td>柯西不等式保证 \(|\rho|\le1\)</td></tr>
+<tr><td>\(\rho=\pm1\)</td><td>\(\iff\) 两变量几乎必然存在线性关系 \(Y=aX+b\)（\(a&gt;0\) 正相关、\(a&lt;0\) 负相关）</td><td></td></tr>
+<tr><td>独立 \(\Rightarrow\) 不相关</td><td>\(X,Y\) 独立 \(\Rightarrow E(XY)=E(X)E(Y)\Rightarrow\operatorname{Cov}=0\)</td><td>独立还推出混合矩可拆：\(E(X^2Y^2)=E(X^2)E(Y^2)\)</td></tr>
+<tr><td>不相关 \(\not\Rightarrow\) 独立</td><td>反例：\(X\sim N(0,1),\ Y=X^2\)（\(E(XY)=E(X^3)=0=E(X)E(Y)\)）</td><td>仅二维正态例外：不相关 \(\iff\) 独立</td></tr>
+</table>
+<h3>3.4 矩与矩母函数（一行注）</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>备注</th></tr>
+<tr><td>\(k\) 阶原点矩</td><td>\(E(X^k)\)</td><td>一阶=期望</td></tr>
+<tr><td>\(k\) 阶中心矩</td><td>\(E[(X-E(X))^k]\)</td><td>二阶=方差；三阶刻画偏度，密度关于中心对称时为 0（2024-8 实考）</td></tr>
+<tr><td>矩母函数</td><td>\(M_X(t)=E(e^{tX}),\ M_X^{(k)}(0)=E(X^k)\)</td><td>工具性记号；\(M_X\) 在 0 邻域存在 \(\Rightarrow\) 各阶矩存在，反之不然</td></tr>
+</table>
+
+<h2 id="s4"><span class="no">04</span>主题三·大数定律与中心极限定理</h2>
+<p class="goback">回正文：<a href="../mobile/index.html#limit">移动版 · 主题三</a><a href="../desktop/limit.html">电脑版 · 主题三</a></p>
+<h3>4.1 依概率收敛与切比雪夫不等式</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>依概率收敛</td><td>\(X_n\xrightarrow{P}a\iff \displaystyle\lim_{n\to\infty}P(|X_n-a|\ge\varepsilon)=0,\ \forall\varepsilon&gt;0\)</td><td>允许个别试验离谱，只要求"离谱概率→0"</td></tr>
+<tr><td>封闭性</td><td>\(X_n\xrightarrow{P}a,\ Y_n\xrightarrow{P}b\Rightarrow cX_n+dY_n\xrightarrow{P}ca+db\)</td><td>对连续函数也封闭</td></tr>
+<tr><td>切比雪夫不等式</td><td>\(P(|X-E(X)|\ge\varepsilon)\le\dfrac{D(X)}{\varepsilon^2},\quad P(|X-E(X)|&lt;\varepsilon)\ge1-\dfrac{D(X)}{\varepsilon^2}\)</td><td>任意分布的<b>保底上界</b>，分母是 \(\varepsilon^2\)、分子是方差</td></tr>
+<tr><td>3σ 法则（保底版）</td><td>\(P(|X-E(X)|\ge3\sigma)\le\dfrac{1}{9}\approx0.111\)</td><td>不要求正态，只要求方差存在</td></tr>
+</table>
+<h3>4.2 大数定律（考纲表述）</h3>
+<table>
+<tr><th>定律</th><th>条件</th><th>结论</th><th>考纲地位</th></tr>
+<tr><td>切比雪夫大数定律</td><td>独立、方差存在（可不同分布）</td><td>\(\bar X_n-\frac1n\sum E(X_i)\xrightarrow{P}0\)</td><td>了解，用来证别的</td></tr>
+<tr><td>伯努利大数定律</td><td>独立重复试验、每次成功概率 \(p\)</td><td>频率 \(f_n(A)\xrightarrow{P}p\)</td><td>重点：频率稳定到概率</td></tr>
+<tr><td>辛钦大数定律</td><td>独立同分布、期望存在（方差可不存在）</td><td>\(\bar X_n\xrightarrow{P}\mu=E(X_1)\)</td><td>重点，真题直接考（如 \(\frac1n\sum X_i^2\xrightarrow{P}E(X^2)\)）</td></tr>
+<tr><td>强大数定律</td><td>独立同分布、期望存在</td><td>\(P\Bigl(\displaystyle\lim_{n\to\infty}\bar X_n=\mu\Bigr)=1\)</td><td>了解：几乎必然收敛，强于依概率收敛</td></tr>
+</table>
+<p class="small">证明骨架：\(E(\bar X_n)=\mu\)，独立时 \(D(\bar X_n)=\dfrac{\sigma^2}{n}\to0\)，代入切比雪夫即得。收敛值永远是变量<b>自身期望</b>；频率 ≠ 概率，只是依概率收敛于概率。</p>
+<h3>4.3 中心极限定理与 \(\Phi\) 用法</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>列维-林德伯格 CLT</td><td>\(\displaystyle\lim_{n\to\infty}P\left\{\frac{S_n-n\mu}{\sqrt n\,\sigma}\le x\right\}=\Phi(x)\)，即 \(\dfrac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow{d}N(0,1)\)</td><td>\(X_i\) 独立同分布，\(\mu=EX_i,\ \sigma^2=DX_i\in(0,+\infty)\)</td></tr>
+<tr><td>近似分布形式</td><td>\(S_n\approx N(n\mu,\,n\sigma^2),\quad \bar X_n\approx N\!\left(\mu,\,\dfrac{\sigma^2}{n}\right)\)</td><td>方差乘 \(n\) / 除以 \(n\)，不是 \(\sigma^2\)</td></tr>
+<tr><td>棣莫弗-拉普拉斯</td><td>\(\dfrac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1)\)</td><td>\(S_n\sim B(n,p)\) 特例；与泊松定理极限路径不同（一个 \(p\) 固定、一个 \(np\to\lambda\)）</td></tr>
+<tr><td>CLT 三步法</td><td>① 标准化 \(Z=\dfrac{S_n-n\mu}{\sigma\sqrt n}\) → ② 事件翻译成 \(Z\) 区间查 \(\Phi\) → ③ 还原原始刻度</td><td>或等价用 \(S_n\approx N(n\mu,n\sigma^2)\) 直接算</td></tr>
+<tr><td>\(\Phi\) 性质</td><td>\(\Phi(-x)=1-\Phi(x),\ \Phi(0)=\tfrac12,\ P(|Z|\le a)=2\Phi(a)-1\)</td><td>查表只查 \(x\ge0\)</td></tr>
+</table>
+<p class="small">分工记牢：<b>大数定律管"到哪去"（收敛），CLT 管"怎么波动"（形态）</b>；切比雪夫是两者的桥（保底界 + 大数定律证明工具）。</p>
+
+<h2 id="s5"><span class="no">05</span>主题四·数理统计（数三范围）</h2>
+<p class="goback">回正文：<a href="../mobile/index.html#stats">移动版 · 主题四</a><a href="../desktop/stats.html">电脑版 · 主题四</a></p>
+<div class="note"><b>本节不含假设检验与区间估计（数三不考）。</b>只到点估计为止。</div>
+<h3>5.1 基本概念与三大抽样分布</h3>
+<table>
+<tr><th>名称</th><th>公式 / 定义</th><th>备注</th></tr>
+<tr><td>简单随机样本</td><td>\(X_1,\ldots,X_n\) 相互独立且与总体同分布（i.i.d.）</td><td></td></tr>
+<tr><td>样本均值</td><td>\(\bar X=\dfrac1n\sum_{i=1}^n X_i\)</td><td></td></tr>
+<tr><td>样本方差</td><td>\(S^2=\dfrac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2\)</td><td>分母 \(n-1\)：用 \(\bar X\) 估 \(\mu\) 损失 1 个自由度；是 \(\sigma^2\) 的无偏估计</td></tr>
+<tr><td>统计量</td><td>样本的确定性函数 \(T=T(X_1,\ldots,X_n)\)</td><td>表达式中<b>不许出现未知参数</b> \(\theta\)</td></tr>
+<tr><td>\(\chi^2(\nu)\) 分布</td><td>\(\chi^2=\sum_{i=1}^{\nu}Z_i^2,\ Z_i\stackrel{iid}{\sim}N(0,1)\)</td><td>自由度 \(\nu\)=独立标准正态个数；\(E=\nu,\ D=2\nu\)；独立可加（自由度相加）</td></tr>
+<tr><td>\(t(\nu)\) 分布</td><td>\(t=\dfrac{T}{\sqrt{V/\nu}},\ T\sim N(0,1),\ V\sim\chi^2(\nu)\) 独立</td><td>"标准正态 ÷ √（卡方/自由度）"；关于 0 对称；\(\nu\to\infty\) 趋于 \(N(0,1)\)</td></tr>
+<tr><td>\(F(m,n)\) 分布</td><td>\(F=\dfrac{U/m}{V/n},\ U\sim\chi^2(m),\ V\sim\chi^2(n)\) 独立</td><td>\(m\)=分子自由度、\(n\)=分母自由度，顺序敏感；分子分母须独立</td></tr>
+</table>
+<h3>5.2 分位数表用法</h3>
+<table>
+<tr><th>分位点</th><th>定义</th><th>常用关系</th></tr>
+<tr><td>上 \(\alpha\) 分位点 \(\chi^2_\alpha(\nu),\ t_\alpha(\nu),\ F_\alpha(m,n)\)</td><td>\(P(\chi^2&gt;\chi^2_\alpha)=\alpha\)（\(t,F\) 同理）</td><td>表中直接查</td></tr>
+<tr><td>\(t\) 对称性</td><td>\(t_{1-\alpha}(\nu)=-t_\alpha(\nu)\)</td><td>如 \(t_{0.975}=1.96\) 对应双侧 95%</td></tr>
+<tr><td>\(F\) 倒数关系</td><td>\(F_\alpha(m,n)=\dfrac{1}{F_{1-\alpha}(n,m)}\)</td><td>分子分母自由度对调取倒数</td></tr>
+</table>
+<h3>5.3 正态总体五条经典结论（前提：\(X_i\stackrel{iid}{\sim}N(\mu,\sigma^2)\)）</h3>
+<table>
+<tr><th>统计量</th><th>分布</th><th>自由度/参数</th><th>用途</th></tr>
+<tr><td>\(\bar X\)</td><td>\(N\!\left(\mu,\ \dfrac{\sigma^2}{n}\right)\)</td><td>方差缩为 \(\sigma^2/n\)</td><td>估计均值</td></tr>
+<tr><td>\(\dfrac{(n-1)S^2}{\sigma^2}\)</td><td>\(\chi^2(n-1)\)</td><td>\(n-1\)，不是 \(n\)</td><td>估计/讨论方差</td></tr>
+<tr><td>\(\bar X\) 与 \(S^2\)</td><td>相互独立</td><td>——</td><td>构造 \(t,F\) 的前提</td></tr>
+<tr><td>\(\dfrac{\bar X-\mu}{S/\sqrt n}\)</td><td>\(t(n-1)\)</td><td>\(n-1\)</td><td>\(\sigma\) 未知时均值标准化</td></tr>
+<tr><td>两独立正态样本：\(\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\)</td><td>\(F(n_1-1,n_2-1)\)</td><td>各自样本量减 1</td><td>两总体方差比较</td></tr>
+</table>
+<p class="small">骨架：\(\bar X\) 是正态线性组合仍正态；\((n-1)S^2/\sigma^2\) 是 \(n-1\) 个独立标准正态平方和（\(\bar X\) 占掉 1 个自由度）；\(t\) 由 "\(N(0,1)\) ÷ \(\sqrt{\chi^2/(n-1)}\)" 拼成；\(F\) 由两卡方标准化后作商。两样本时先各自除以总体方差再作商，系数不能丢（2023-9 实考）。</p>
+<h3>5.4 点估计：矩估计与最大似然</h3>
+<table>
+<tr><th>方法</th><th>步骤 / 公式</th><th>备注</th></tr>
+<tr><td>矩估计（三步）</td><td>① 写总体前 \(k\) 阶矩关于 \(\theta\) 的表达式 → ② 用样本矩替换：\(\bar X\) 顶 \(E(X)\)、\(\overline{X^2}=\frac1n\sum X_i^2\) 顶 \(E(X^2)\) → ③ 解方程组</td><td>矩估计用分母 \(n\)（不是 \(n-1\)）；方法不唯一，看步骤自洽即可</td></tr>
+<tr><td>常见结论</td><td>\(U(0,\theta)\)：\(\hat\theta=2\bar X\)；\(P(\lambda)\)：\(\hat\lambda=\bar X\)；\(N(\mu,\sigma^2)\)：\(\hat\mu=\bar X\)，\(\hat\sigma^2=\frac1n\sum(X_i-\bar X)^2=\frac{n-1}{n}S^2\)（分母 \(n\)；\(S^2\) 是无偏修正，不是矩估计）</td><td></td></tr>
+<tr><td>似然函数</td><td>连续：\(L(\theta)=\displaystyle\prod_{i=1}^n f(x_i;\theta)\)；离散：连乘分布律 \(p(x_i;\theta)\)</td><td>似然不是概率：样本已落定，参数是自变量</td></tr>
+<tr><td>MLE 求解</td><td>① 写 \(L(\theta)\)，取对数 \(\ln L=\sum\ln f(x_i;\theta)\) → ② 对 \(\theta\) 求导令 \(\dfrac{d\ln L}{d\theta}=0\) → ③ 验证最大值</td><td>多参数逐个偏导=0</td></tr>
+<tr><td>不变性</td><td>\(\hat\theta\) 是 \(\theta\) 的 MLE \(\Rightarrow g(\hat\theta)\) 是 \(g(\theta)\) 的 MLE</td><td>不必重新求导；但结果仍可能有偏</td></tr>
+<tr><td>含参支撑</td><td>支撑含 \(\theta\) 时似然含示性函数，MLE 常在<b>边界</b></td><td>\(U(0,\theta)\)：\(\hat\theta_{\mathrm{MLE}}=x_{(n)}=\max\{x_i\}\)，且 \(E(X_{(n)})=\frac{n}{n+1}\theta\) 有偏</td></tr>
+<tr><td>正态 MLE</td><td>\(\hat\mu=\bar X,\quad \hat\sigma^2_{\mathrm{MLE}}=\dfrac1n\sum_{i=1}^n(X_i-\bar X)^2=\dfrac{n-1}{n}S^2\)</td><td>MLE 方差系统性偏小（有偏）；对比样本方差分母 \(n-1\)</td></tr>
+</table>
+<h3>5.5 估计量评选：无偏性与均方误差</h3>
+<table>
+<tr><th>名称</th><th>公式 / 定义</th><th>备注</th></tr>
+<tr><td>无偏估计</td><td>\(E(\hat\theta)=\theta\) 对参数空间<b>每个</b> \(\theta\) 成立</td><td>判定只有一条路：算 \(E(\hat\theta)\) 比较；\(\bar X\) 无偏估 \(\mu\) 但 \(\bar X^2\) 不无偏估 \(\mu^2\)</td></tr>
+<tr><td>均方误差</td><td>\(\mathrm{MSE}(\hat\theta)=E[(\hat\theta-\theta)^2]=D(\hat\theta)+\bigl[E(\hat\theta)-\theta\bigr]^2=\text{方差}+\text{偏差}^2\)</td><td>交叉项期望为 0；符号必为正</td></tr>
+<tr><td>有效性（数三口径）</td><td>无偏估计中 \(D(\hat\theta)\) 最小者最优</td><td>无偏时 \(\mathrm{MSE}=D\)</td></tr>
+<tr><td>最优无偏（UMVUE）</td><td>所有无偏估计中方差最小者</td><td>只需知道定义</td></tr>
+<tr><td>一致性</td><td>样本量增大时 \(\hat\theta\xrightarrow{P}\theta\)（依概率收敛）</td><td>大纲「了解」级，一句话带过；别只写「θ̂→θ」而漏掉收敛方式</td></tr>
+</table>
+<div class="key">
+\[\text{无偏：}E(\hat\theta)=\theta\Rightarrow \mathrm{MSE}=D(\hat\theta)\quad(\text{无偏中方差最小=有效})\]
+\[\text{一般：}\mathrm{MSE}=D+b^2\ (b=E\hat\theta-\theta)\Rightarrow \text{有偏估计 MSE 可能更小（2024-22 实考）}\]
+</div>
+<h3>5.6 次序统计量速查</h3>
+<table>
+<tr><th>公式</th><th>备注</th></tr>
+<tr><td>\(f_{X_{(n)}}(x)=n[F(x)]^{n-1}f(x)\)</td><td>最大值密度；2016/2024/2026 解答反复用</td></tr>
+<tr><td>\(f_{X_{(1)}}(x)=nf(x)[1-F(x)]^{n-1}\)</td><td>最小值密度</td></tr>
+<tr><td>\(X\sim U(0,\theta)\)：\(E(X_{(n)})=\dfrac{n}{n+1}\theta,\ E(X_{(1)})=\dfrac{\theta}{n+1}\)</td><td>无偏修正常数 \(c=\frac{n+1}{n}\)（对 \(X_{(n)}\)）</td></tr>
+</table>
+
+<h2 id="s6"><span class="no">06</span>主题五·概率计算专题（事件与概率）</h2>
+<p class="goback">回正文：<a href="../mobile/index.html#calc">移动版 · 主题五</a><a href="../desktop/calc.html">电脑版 · 主题五</a></p>
+<h3>6.1 公理与基本性质</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>公理一（非负性）</td><td>\(P(A)\ge 0\)</td><td>对任意事件 \(A\)</td></tr>
+<tr><td>公理二（规范性）</td><td>\(P(\Omega)=1\)</td><td>必然事件概率为 1</td></tr>
+<tr><td>公理三（可数可加性）</td><td>\(P\bigl(\bigcup_{i=1}^{\infty}A_i\bigr)=\sum_{i=1}^{\infty}P(A_i)\)</td><td>\(A_i\) 两两互斥；有限可加是其特例</td></tr>
+<tr><td>对立事件</td><td>\(P(\overline A)=1-P(A)\)</td><td>\(\overline A\) 与 \(A\) 互斥且并为 \(\Omega\)</td></tr>
+<tr><td>加法（容斥）</td><td>\(P(A\cup B)=P(A)+P(B)-P(AB)\)</td><td>重叠部分被数两次，要减 \(P(AB)\)</td></tr>
+<tr><td>差事件</td><td>\(P(A-B)=P(A)-P(AB)\)</td><td>\(A\subseteq B\) 时 \(P(B-A)=P(B)-P(A)\)</td></tr>
+<tr><td>单调性</td><td>\(A\subseteq B\Rightarrow P(A)\le P(B)\)</td><td>公理三直接推出</td></tr>
+<tr><td>Boole 不等式</td><td>\(P\bigl(\bigcup_{i=1}^n A_i\bigr)\le\sum_{i=1}^n P(A_i)\)</td><td>"至少发生一个"的概率上界</td></tr>
+<tr><td>三事件容斥</td><td>\(P(A\cup B\cup C)=\sum P(A_i)-\sum P(A_iA_j)+P(ABC)\)</td><td>"恰有一个"型：\(\sum P(A_i)-2\sum P(A_iA_j)+3P(A_1A_2A_3)\)</td></tr>
+</table>
+<h3>6.2 条件概率、全概率、贝叶斯、独立性</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>条件概率定义</td><td>\(P(A\mid B)=\dfrac{P(AB)}{P(B)}\)</td><td>\(P(B)&gt;0\)；分母是 \(B\)，不是 \(A\)</td></tr>
+<tr><td>乘法公式</td><td>\(P(AB)=P(B)\,P(A\mid B)=P(A)\,P(B\mid A)\)</td><td>三种写法等价，看哪个条件概率已知</td></tr>
+<tr><td>乘法公式推广</td><td>\(P(A_1A_2\cdots A_n)=P(A_1)P(A_2\mid A_1)\cdots P(A_n\mid A_1\cdots A_{n-1})\)</td><td>不放回抽样连乘用</td></tr>
+<tr><td>全概率公式</td><td>\(P(B)=\sum_{i=1}^n P(A_i)\,P(B\mid A_i)\)</td><td>\(A_1,\ldots,A_n\) 为完备事件组（两两互斥且 \(\bigcup A_i=\Omega\)）</td></tr>
+<tr><td>贝叶斯公式</td><td>\(P(A_i\mid B)=\dfrac{P(A_i)\,P(B\mid A_i)}{\sum_{j=1}^n P(A_j)\,P(B\mid A_j)}\)</td><td>后验 = 各层贡献的归一化份额</td></tr>
+<tr><td>独立性（两事件）</td><td>\(P(AB)=P(A)P(B)\)</td><td>必须用定义验证，不能凭"看起来无关"</td></tr>
+<tr><td>相互独立（\(n\) 事件）</td><td>任意 \(k\)（\(2\le k\le n\)）个事件的联合概率等于各自概率之积</td><td>两两独立 \(\not\Rightarrow\) 相互独立</td></tr>
+<tr><td>独立的等价刻画</td><td>\(P(A\mid B)=P(A)\iff P(AB)=P(A)P(B)\)（概率非零时）</td><td>独立性对对立事件封闭：\(A,B\) 独立则 \(\bar A,\bar B\) 也独立</td></tr>
+</table>
+<h3>6.3 三大概型、计数公式与伯努利概型</h3>
+<table>
+<tr><th>名称</th><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>古典概型</td><td>\(P(A)=\dfrac{A\text{ 含样本点数}}{\Omega\text{ 样本点总数}}=\dfrac{m}{n}\)</td><td>有限 + 等可能；分子分母必须同一计数层级</td></tr>
+<tr><td>几何概型</td><td>\(P(A)=\dfrac{A\text{ 对应区域测度}}{\Omega\text{ 的测度}}\)</td><td>长度/面积/体积之比；连续样本空间</td></tr>
+<tr><td>排列</td><td>\(P(n,k)=\dfrac{n!}{(n-k)!}\)</td><td>有顺序</td></tr>
+<tr><td>组合</td><td>\(C(n,k)=\dbinom{n}{k}=\dfrac{n!}{k!(n-k)!}\)</td><td>无顺序；与排列关系 \(P(n,k)=C(n,k)\,k!\)</td></tr>
+<tr><td>可重复排列</td><td>\(n^k\)</td><td>每次独立从 \(n\) 个中选一个，共 \(k\) 次</td></tr>
+<tr><td>伯努利概型</td><td>\(P(A_k)=C(n,k)p^k(1-p)^{n-k}\)</td><td>\(n\) 次独立重复试验恰成功 \(k\) 次</td></tr>
+<tr><td>生日问题</td><td>\(P(\text{至少两人同生日})=1-\dfrac{365\times364\times\cdots\times(365-n+1)}{365^n}\)</td><td>\(n=23\) 时概率已超过 \(1/2\)</td></tr>
+</table>
+<div class="key">
+\[\lim_{\substack{n\to\infty\\ np\to\lambda}}\binom{n}{k}p^k(1-p)^{n-k}=\frac{\lambda^k}{k!}e^{-\lambda}\qquad(\text{泊松定理：}B(n,p)\to P(\lambda))\]
+</div>
+<p class="small">其他计数工具：隔板法（相同球放不同盒）、错排数 \(!n\approx n!/e\)、"至少一次"先取对立"一次都不发生"——详见主题五 §3 计数三件套（移动版同步）。</p>
+
+<h2 id="s7"><span class="no">07</span>概念关系总表（核心中的核心）</h2>
+<p>把全书最容易混的关系一次摆清。做题先定位"手里是哪种关系"，再选公式。</p>
+<h3>7.1 独立 / 不相关 / 互斥 / 对立 四角关系</h3>
+<div class="key">
+\[\boxed{\begin{aligned}
+\text{独立}&\Longrightarrow\text{不相关}\ (\operatorname{Cov}=0,\ \rho=0)\\
+\text{不相关}&\;\overset{\text{一般}}{\not\Longrightarrow}\text{独立}\quad(\text{二维正态是唯一例外})\\
+\text{互斥}&\;\overset{P(A),P(B)&gt;0}{\not\Longrightarrow}\text{独立}\quad(P(AB)=0\ne P(A)P(B))\\
+\text{对立}&\Longrightarrow\text{互斥}\ \not\Longrightarrow\ \text{独立}\\
+\text{独立（概率非零）}&\Longrightarrow P(A\mid B)=P(A)
+\end{aligned}}\]
+</div>
+<table>
+<tr><th>关系</th><th>判定公式</th><th>一句话</th></tr>
+<tr><td>互斥</td><td>\(P(AB)=0\)（\(AB=\varnothing\)）</td><td>不能同时发生</td></tr>
+<tr><td>对立</td><td>\(P(A)+P(\overline A)=1\)，\(A\cup\overline A=\Omega\)</td><td>恰好一真；对立必互斥，互斥不必对立</td></tr>
+<tr><td>独立（事件）</td><td>\(P(AB)=P(A)P(B)\)</td><td>知道 \(A\) 不改变 \(B\) 的概率</td></tr>
+<tr><td>独立（随机变量）</td><td>\(f(x,y)=f_X(x)f_Y(y)\) 处处成立</td><td>比事件独立强：要求联合密度处处分解</td></tr>
+<tr><td>不相关</td><td>\(\operatorname{Cov}(X,Y)=0\iff\rho=0\)</td><td>只切断线性联动；独立\(\Rightarrow\)不相关，反之不然</td></tr>
+</table>
+<h3>7.2 期望 / 方差 / 协方差可分解链</h3>
+<table>
+<tr><th>命题</th><th>条件</th><th>结论</th></tr>
+<tr><td>\(E(XY)=E(X)E(Y)\)</td><td>\(X,Y\) 独立</td><td>不独立须对联合分布求和/积分（2021-16：\(E(XY)=3/10\ne1/4\)）</td></tr>
+<tr><td>\(E(X^2Y^2)=E(X^2)E(Y^2)\)</td><td>\(X,Y\) 独立</td><td>拆混合矩是 \(D(XY)\) 类题的钥匙（2016-8）</td></tr>
+<tr><td>\(D(X+Y)=D(X)+D(Y)\)</td><td>独立<b>或不相关</b></td><td>一般式 \(D(X\pm Y)=DX+DY\pm2\operatorname{Cov}\)</td></tr>
+<tr><td>\(D(XY)=D(X)D(Y)\)</td><td>任何时候都不成立</td><td>积的方差无可乘性，回定义拆矩</td></tr>
+<tr><td>\(E(X+Y)=E(X)+E(Y)\)</td><td>无条件</td><td>期望线性性不需独立</td></tr>
+</table>
+<h3>7.3 分布函数万能公式</h3>
+<div class="key">
+\[P(a&lt;X\le b)=F(b)-F(a),\qquad P(x_1&lt;X\le x_2,\ y_1&lt;Y\le y_2)=F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1)\]
+</div>
+<p>一维左开右闭（跟随 \(F\) 的"\(\le\)"定义）；二维是二维容斥。</p>
+<p>离散型在跳跃点区分 \(P(X&lt;a)=F(a-0)\) 与 \(P(X\le a)=F(a)\)，差一个单点概率 \(p_a=F(a)-F(a-0)\)。</p>
+<h3>7.4 矩母函数与各阶矩</h3>
+<div class="key">
+\[M_X(t)=E(e^{tX})\ \text{存在}\Rightarrow E(X^k)=M_X^{(k)}(0)\ \text{各阶矩存在}\]
+</div>
+<p>工具性记号（数三不要求）：求和分布、识别分布的快捷工具；正态/指数/泊松的矩母函数都有现成公式，例题需要时顺带使用。</p>
+<h3>7.5 估计量评选链与大数定律→矩估计→MLE 链</h3>
+<table>
+<tr><th>链条</th><th>内容</th></tr>
+<tr><td>大数定律 → 矩估计思想</td><td>\(\frac1n\sum X_i^k\xrightarrow{P}E(X^k)\)（辛钦）⇒ 用样本矩 \(\frac1n\sum x_i^k\) 替换总体矩解参数——矩估计"为什么合理"的理论背书</td></tr>
+<tr><td>矩估计 → MLE</td><td>矩估计用矩等式（不需求导、可能丢信息）；MLE 用似然最大化（用全部信息、含参支撑走边界）。两法常同结论（如 \(P(\lambda)\)、指数均值参数），但不保证相同（如 \(U(0,\theta)\)：矩估计 \(2\bar X\) vs MLE \(\max x_i\)）</td></tr>
+<tr><td>评选链</td><td>无偏性 \(E(\hat\theta)=\theta\)（数三核心）→ 有偏时看 \(\mathrm{MSE}=D+b^2\) → 无偏估计中 \(D\) 最小=有效 → 全体无偏中方差最小=UMVUE（一行定义）→ 一致性（了解级）</td></tr>
+<tr><td>抽样分布链</td><td>正态总体 → \(\bar X\) 仍正态（方差 \(/n\)）→ \((n-1)S^2/\sigma^2\sim\chi^2(n-1)\)（独立性保 \(n-1\)）→ 拼成 \(t(n-1)\)、两样本方差比拼成 \(F\)</td></tr>
+</table>
+<h3>7.6 总口诀</h3>
+<div class="key">
+\[\text{独立}\Rightarrow\text{不相关}\Rightarrow\text{期望/方差可分解}\Rightarrow\text{矩母函数连乘}\Rightarrow\text{抽样分布结构合法}\]
+\[\text{正态是主线：}N(\mu,\sigma^2)\Rightarrow\chi^2,t,F\Rightarrow\text{点估计与评选}\qquad(\text{二维正态：不相关}\iff\text{独立})\]
+</div>
+
+<h2 id="s8"><span class="no">08</span>易错点速查总表（汇总去重精选）</h2>
+<p>从五个主题的易错点清单汇总去重，考前一周每天过一遍。</p>
+<table>
+<tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr>
+<tr><td>互斥就是对立</td><td>互斥只要求交为空；对立还要求并为全集</td><td>"点数是 1"与"点数是 2"互斥但不对立</td></tr>
+<tr><td>互斥就是独立</td><td>互斥看 \(P(AB)=0\)，独立看 \(P(AB)=P(A)P(B)\)；正概率互斥必不独立</td><td>2025-16 实战</td></tr>
+<tr><td>概率为 0 的事件不可能发生</td><td>概率 0 只表示"几乎不发生"；不可能事件是空集</td><td>几何概型中单点概率为 0</td></tr>
+<tr><td>条件概率分母用 \(P(A)\)</td><td>\(P(A\mid B)\) 分母是 \(P(B)\)</td><td>已知 \(B\) 发生，世界缩到 \(B\) 内</td></tr>
+<tr><td>不放回抽样各次独立</td><td>边际概率相同但事件不独立</td><td>第一次结果改变第二次条件概率</td></tr>
+<tr><td>两两独立即相互独立</td><td>必须验证任意子集的乘积公式</td><td>存在经典反例（四事件两两独立整体不独立）</td></tr>
+<tr><td>\(P(A\cup B)=P(A)+P(B)\)</td><td>要减去 \(P(AB)\)</td><td>重叠部分被数两次</td></tr>
+<tr><td>全概率公式不用完备组</td><td>\(A_i\) 必须两两互斥且并为 \(\Omega\)</td><td>否则重复计数或漏计</td></tr>
+<tr><td>贝叶斯公式分母是 \(P(A_i)\)</td><td>分母是 \(P(B)=\sum_j P(A_j)P(B\mid A_j)\)</td><td>后验是各层贡献的归一化份额</td></tr>
+<tr><td>"至少一次"正面硬数</td><td>改数对立事件"一次都不发生"</td><td>对立概率通常更简单</td></tr>
+<tr><td>密度 \(f(x)\) 就是概率</td><td>密度是单位长度概率，须积分才得概率，且可 \(&gt;1\)</td><td>\(U(0,0.1)\) 的密度是 10</td></tr>
+<tr><td>连续型里 \(P(X&lt;a)\) 与 \(P(X\le a)\) 不同</td><td>连续型单点概率为 0，两者相等；离散型差一个 \(p_a\)</td><td>\(P(X=a)=0\) 是连续型定义推论</td></tr>
+<tr><td>分布函数一定连续</td><td>离散型 \(F\) 是右连续阶梯，有跳跃</td><td>跳跃高度 \(=P(X=x)\)</td></tr>
+<tr><td>\(F'(x)=f(x)\) 处处成立</td><td>只在 \(f\) 的连续点成立</td><td>分布函数可能不可导</td></tr>
+<tr><td>\(N(\mu,\sigma)\) 第二参数是标准差</td><td>是方差 \(\sigma^2\)；标准差要开方</td><td>大纲记号约定；2022-8、2024-9 实战</td></tr>
+<tr><td>密度非负就合法</td><td>还必须 \(\int f=1\)；含参数时常数由规范性定</td><td>2019-23：\(A=\sqrt{2/\pi}\) 由归一性定</td></tr>
+<tr><td>\(n\) 个独立 \(B(1,p)\) 之和还是 \(B(1,p)\)</td><td>和服从 \(B(n,p)\)</td><td>每次试验贡献一次伯努利</td></tr>
+<tr><td>max/min 把密度相乘</td><td>对分布函数操作：\(F_{\max}=F_XF_Y\)、\(F_{\min}=1-(1-F_X)(1-F_Y)\)（独立时）</td><td>"全不超过"/"至少一个不超过"是事件概率翻译</td></tr>
+<tr><td>\(X\) 有期望则 \(g(X)\) 也有</td><td>\(E|g(X)|\) 需另验积分收敛</td><td>2023-22：\(X\) 有期望而 \(Y=e^X\) 期望不存在</td></tr>
+<tr><td>函数分布可直接套 \(f_Y(y)=f_X(g^{-1}(y))\)</td><td>仅 \(g\) 严格单调时可用；一般必须分布函数法</td><td>分段/非单调漏乘 \(\bigl|(g^{-1})'\bigr|\) 或漏段</td></tr>
+<tr><td>边缘分布能还原联合分布</td><td>边缘决定不了联合；必须补"独立"才有 \(f=f_Xf_Y\)</td><td>同边缘可对应无穷多种联合</td></tr>
+<tr><td>联合密度积分限总是 \(-\infty\) 到 \(+\infty\)</td><td>边缘密度积分限由支撑区域决定</td><td>\(f(x,y)\) 只在 \(D\) 上非零</td></tr>
+<tr><td>条件密度 \(f(x,y)/f_X(x)\) 通用</td><td>条件 \(Y\mid X\) 除 \(f_X(x)\)，条件 \(X\mid Y\) 除 \(f_Y(y)\)</td><td>分母是被条件变量的边缘密度，写反即颠倒</td></tr>
+<tr><td>\(E(XY)=E(X)E(Y)\) 恒成立</td><td>仅当 \(X,Y\) 独立时成立</td><td>2021-16：\(E(XY)=3/10\ne1/4\)</td></tr>
+<tr><td>卷积公式对任何 \(X,Y\) 成立</td><td>\(f_Z=\int f_X(x)f_Y(z-x)dx\) 需要 \(X,Y\) 独立</td><td>不独立时被积函数是 \(f(x,y)\) 不是乘积</td></tr>
+<tr><td>事件独立推出随机变量独立</td><td>事件独立只对那两个事件成立，不等于联合密度分解</td><td>2022-10 实考：事件独立但 \(\operatorname{Cov}\ne0\)</td></tr>
+<tr><td>支撑是圆域/三角形也可能独立</td><td>连续型支撑非矩形 \(\Rightarrow\) 必不独立</td><td>边缘支撑是投影区间，乘积支撑是矩形</td></tr>
+<tr><td>混合型 \(Z=U+X\) 可套卷积</td><td>离散+连续混合按 \(U\) 的取值分类写分段 \(F_Z\)</td><td>\(U\) 没有密度，卷积不适用（2016-22）</td></tr>
+<tr><td>\(D(XY)=D(X)D(Y)\)</td><td>方差无可乘性，须用定义拆混合矩</td><td>2016-8：正确值 14，乘积 8 是干扰项</td></tr>
+<tr><td>\(D(X)=E(X^2)-[E(X)]^2\) 写成 \([E(X)]^2-E(X^2)\)</td><td>顺序是 \(E(X^2)\) 减 \([E(X)]^2\)</td><td>方差恒非负，反序必为负</td></tr>
+<tr><td>\(D(aX+b)=a^2D(X)+b\)</td><td>常数项不进方差：\(D(aX+b)=a^2D(X)\)</td><td>波动与平移无关；2022-8 的 \(+1\) 是干扰项</td></tr>
+<tr><td>\(D(X+Y)=D(X)+D(Y)\) 直接用</td><td>需不相关（或独立）；一般式 \(DX+DY\pm2\operatorname{Cov}\)</td><td>2023-16 实战</td></tr>
+<tr><td>不相关就是独立</td><td>独立\(\Rightarrow\)不相关；反之不然；二维正态是唯一例外</td><td>\(Y=X^2\) 反例；2019-22(Ⅲ) 亲考</td></tr>
+<tr><td>\(|\rho|\) 可以大于 1</td><td>\(|\rho(X,Y)|\le1\)，等号当且仅当线性关系</td><td>柯西不等式</td></tr>
+<tr><td>\(E[g(X)]=g(E(X))\)</td><td>一般不成立，只对特殊函数/分布成立</td><td>\(E(e^{-X})\ne e^{-E(X)}\)</td></tr>
+<tr><td>CLT 适用于任意一组随机变量</td><td>考纲形式要求独立同分布且方差有限</td><td>破坏条件需另证（林德伯格条件，了解级）</td></tr>
+<tr><td>标准化只除以 \(\sigma\)</td><td>和 \(S_n\) 的分母是 \(\sigma\sqrt n\)；均值 \(\bar X_n\) 的分母是 \(\sigma/\sqrt n\)</td><td>漏 \(\sqrt n\) 是 CLT 第一大失分点</td></tr>
+<tr><td>\(\Phi(-x)\) 要查负数列</td><td>用 \(\Phi(-x)=1-\Phi(x)\) 折算成正数</td><td>查表只给 \(x\ge0\)</td></tr>
+<tr><td>大数定律收敛到 \((EX)^2\) 等其他矩</td><td>收敛到变量自身期望 \(EX\)（对 \(Y=g(X)\) 是 \(E[g(X)]\)）</td><td>2022-9 实战</td></tr>
+<tr><td>频率等于概率</td><td>频率依概率收敛于概率，二者不相等</td><td>伯努利大数定律是极限关系不是恒等式</td></tr>
+<tr><td>切比雪夫不等式给出精确概率</td><td>它只给保底上界 \(D(X)/\varepsilon^2\)</td><td>界可能 \(>1\) 无信息；要近似值用 CLT 查 \(\Phi\)</td></tr>
+<tr><td>弱大数和强大数是一回事</td><td>弱大数是依概率收敛，强大数是几乎必然收敛</td><td>前者允许例外序列；考纲对强大数只要求表述</td></tr>
+<tr><td>\(S_n\) 近似正态时方差仍写 \(\sigma^2\)</td><td>\(S_n\approx N(n\mu,\,n\sigma^2)\)，方差乘 \(n\)</td><td>和的方差是各方差之和</td></tr>
+<tr><td>泊松定理和棣莫弗-拉普拉斯是一回事</td><td>前者 \(B(n,p)\to P(\lambda)\)（稀有事件），后者 \(B(n,p)\) 标准化后 \(\to N(0,1)\)</td><td>极限路径不同；适用场景相反</td></tr>
+<tr><td>似然函数 \(L(\theta)\) 是样本的概率</td><td>是密度/分布律关于参数的连乘积，样本值已固定</td><td>概率对样本求和为 1；似然对参数求最大</td></tr>
+<tr><td>MLE 一定无偏</td><td>MLE 不保证无偏，须另算 \(E(\hat\theta)\)</td><td>正态 \(\hat\sigma^2_{\mathrm{MLE}}=\frac{n-1}{n}S^2\) 系统性偏小</td></tr>
+<tr><td>含参支撑也能求导得 MLE</td><td>支撑含参数时似然含示性函数，MLE 常在边界</td><td>\(U(0,\theta)\)：MLE \(=\max x_i\)；2024-22、2026 实战</td></tr>
+<tr><td>样本方差分母是 \(n\)</td><td>无偏的 \(S^2\) 分母是 \(n-1\)；MLE 的方差分母是 \(n\)</td><td>用 \(\bar X\) 代 \(\mu\) 损失 1 个自由度；两条线别混</td></tr>
+<tr><td>\(\chi^2,t,F\) 构造不需要独立</td><td>分子分母必须相互独立（正态总体前提下）</td><td>不独立则比值不服从对应分布；2018-8、2023-9</td></tr>
+<tr><td>\(F\) 分布记号 \(F(m,n)\) 顺序无所谓</td><td>\(m\) 是分子卡方自由度，\(n\) 是分母的</td><td>\(F_\alpha(m,n)=1/F_{1-\alpha}(n,m)\)，顺序敏感</td></tr>
+<tr><td>无偏估计就是最好的估计</td><td>无偏中方差最小才最优；有偏估计 MSE 可能更小</td><td>\(\mathrm{MSE}=D+b^2\)；2024-22(2) 实考</td></tr>
+<tr><td>\(\mathrm{MSE}=D(\hat\theta)-[E\hat\theta-\theta]^2\)</td><td>\(\mathrm{MSE}=D(\hat\theta)+[E\hat\theta-\theta]^2\)，方差与偏差<b>平方相加</b></td><td>展开交叉项期望为零，符号必为正</td></tr>
+<tr><td>矩估计必须用 \(S^2\)（\(n-1\) 分母）</td><td>矩估计用样本矩（分母 \(n\)），不必套无偏修正</td><td>\(n-1\) 是无偏性给的修正，与方法无关</td></tr>
+<tr><td>\(E(\hat\theta)=\theta\) 只需在某个 \(\theta\) 成立</td><td>须对参数空间<b>每个</b> \(\theta\) 成立</td><td>无偏性是函数等式，不是点态等式</td></tr>
+<tr><td>两独立样本方差比直接写 \(S_1^2/S_2^2\sim F\)</td><td>先各自除以总体方差标准化成卡方再作商</td><td>\(S_i^2/\sigma_i^2\) 不是卡方，缺标准化因子就不是 F</td></tr>
+</table>
+
+<footer style="margin-top:40px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:10px">
+概率论公式精华版 · 配套《概率论满分手册》五主题版使用 · 公式以手册正文为准 · 数三范围（不含假设检验、区间估计、特征函数）
+</footer>
+</main>
+<script>window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','button'],strict:false});});</script>
+</body>
+</html>

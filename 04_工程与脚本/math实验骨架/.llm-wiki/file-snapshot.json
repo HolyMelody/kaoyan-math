@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "updatedAt": 1795848211084,
+  "files": {
+    "purpose.md": {
+      "hash": "5100de6b7c7374a01e4d03a849efdfc9",
+      "size": 614,
+      "mtimeMs": 1795848210855
+    },
+    "schema.md": {
+      "hash": "ebe58e02cf8b8c912ca9dbbca2a2e18b",
+      "size": 3497,
+      "mtimeMs": 1795848210852
+    },
+    "wiki/index.md": {
+      "hash": "d91e1fb23c75e4ae861b00fd75a7aee1",
+      "size": 93,
+      "mtimeMs": 1795848210821
+    },
+    "wiki/log.md": {
+      "hash": "d7bdc68cd6f94231b754ce9624cd6e80",
+      "size": 49,
+      "mtimeMs": 1795848210822
+    },
+    "wiki/overview.md": {
+      "hash": "3a6b8de12b70516be93fe9f2f947b45c",
+      "size": 210,
+      "mtimeMs": 1795848210823
+    }
+  }
+}

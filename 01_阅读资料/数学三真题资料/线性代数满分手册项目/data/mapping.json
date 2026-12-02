@@ -1,0 +1,14 @@
+{
+  "version": "0.1",
+  "scope": "数学三线性代数主线映射第一批",
+  "chapters": [
+    {"id":"vectors","title":"向量组与线性表示","prerequisites":[],"core":["线性组合与线性表示","线性相关与线性无关","极大线性无关组与向量组的秩","向量组等价"],"figures":["张成与基","列向量组合"]},
+    {"id":"matrix","title":"矩阵与运算","prerequisites":["vectors"],"core":["矩阵的运算","矩阵方程","分块矩阵","逆矩阵与伴随矩阵","矩阵的秩"],"figures":["矩阵四种视角","复合变换"]},
+    {"id":"elementary-system","title":"初等变换与线性方程组","prerequisites":["matrix"],"core":["初等变换与初等矩阵","齐次线性方程组","非齐次线性方程组","含参数方程组的讨论"],"figures":["消元流程","左乘行变换"]},
+    {"id":"det","title":"行列式","prerequisites":["matrix"],"core":["行列式的概念与性质","行列式的计算","行列式按行（列）展开","克拉默法则"],"figures":["有向面积与体积","初等变换缩放"]},
+    {"id":"rank","title":"秩、像空间与解结构","prerequisites":["vectors","elementary-system"],"core":["矩阵的秩","齐次线性方程组","非齐次线性方程组"],"extension":["四个基本子空间"],"figures":["秩与零空间","像空间"]},
+    {"id":"eigen","title":"特征值、相似与对角化","prerequisites":["matrix","det"],"core":["特征值与特征向量","相似矩阵","矩阵可相似对角化","实对称矩阵","矩阵的高次幂"],"figures":["不变方向","换基"]},
+    {"id":"quad","title":"二次型与正定性","prerequisites":["eigen"],"core":["二次型及其矩阵表示","合同变换与合同矩阵","标准形与规范形","惯性定理与惯性指数","正定二次型"],"figures":["二次型地形","主轴变换"]}
+  ],
+  "verified_special": [{"question":"2022-15","point":"迹","note":"需以原卷/证据矩阵核验题面；旧版页面将其同时放入初等变换索引，不能把页面标签当作唯一考点结论。"}]
+}

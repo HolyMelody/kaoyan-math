@@ -1,0 +1,51 @@
+”，所以上面这句话写成：</p>
+<div class="display-math">\[
+(x,y)\mapsto(x,y+3x).
+\]</div>
+<p>关键一步：操作怎么写成矩阵？新坐标怎么算——
+<div class="display-math">\[
+egin{aligned}
+	ext{新横坐标}&=1\cdot x+0\cdot y,\
+	ext{新纵坐标}&=3\cdot x+1\cdot y.
+\end{aligned}
+\]</div>
+<p>把这两行的系数抄进矩阵、把 \((x,y)\) 竖成列向量，就得到</p>
+<p></p>
+<div class="display-math">\[
+E=
+\begin{pmatrix}
+1&0\\
+3&1
+\end{pmatrix},
+\qquad\text{也就是}\qquad
+E\begin{pmatrix}x\\y\end{pmatrix}
+=
+\begin{pmatrix}x\\y+3x\end{pmatrix}.
+\]</div>
+<p>矩阵的每一行就是一条“新坐标公式”——行看系数，列看基向量的像，两种看法其实是一回事。</p>
+<p>撤回的对象是操作之后的那个点 \((x,\,y+3x)\)。让它的第二个坐标减去 3 倍它的第一个坐标——也就是 \((y+3x)-3x=y\)，点就回到 \((x,y)\)：</p>
+<div class="display-math">\[
+(x,y+3x)\mapsto(x,y).
+\]</div>
+<p>撤回规则也抄成矩阵。记操作后的点 \((u,v)=(x,\,y+3x)\)。撤回规则：</p>
+<div class="display-math">\[
+(u,v)\mapsto(u,\ v-3u)=(x,\ (y+3x)-3x)=(x,y).
+\]</div>
+<p>系数抄下来：第一行是 \(1\) 和 \(0\)，第二行是 \(-3\) 和 \(1\)：</p>
+<div class="display-math">\[
+E^{-1}=
+\begin{pmatrix}
+1&0\\
+-3&1
+\end{pmatrix}.
+\]</div>
+<p>直接相乘可得</p>
+<div class="display-math">\[
+E^{-1}E=EE^{-1}=I.
+\]</div>
+<p>\(I\) 的意思是“操作痕迹为零”。逆矩阵不是神秘对象，就是把原操作一步步退回去的操作。</p>
+<h3><a class="heading-anchor" id="matrix-s14"></a>为什么有些矩阵可逆，有些矩阵不可逆？</h3>
+<p>可逆性的核心是信息是否被保留。</p>
+<p>拉伸、压缩、旋转和剪切仍然能区分不同输入。知道输出后，可以沿着相反操作回到输入。</p>
+<p>如果一个平面被压成一条线，同一条压缩方向上的无数个点会挤到同一个输出。输出已经分不清原来是哪个输入，撤回就不可能了。</p>
+<p

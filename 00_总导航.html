@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考研数学三 · 资料总导航</title>
+<style>
+:root{
+  --ink:#132431; --sub:#51667a; --line:#d8e3ea; --bg:#eef2f5;
+  --brand:#0b7d78; --brand-d:#08605b; --deep:#0d2e44;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:19px/1.85 system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px 90px}
+
+/* ── 顶部 ── */
+.hero{background:linear-gradient(135deg,#0c2c42 0%,#0a6b65 62%,#0d8a72 100%);color:#fff;padding:46px 0 42px}
+.hero .wrap{padding-bottom:0}
+.crumb{font-size:14px;letter-spacing:.18em;opacity:.72;margin-bottom:14px;font-weight:600}
+.hero h1{margin:0 0 14px;font-size:40px;line-height:1.25;letter-spacing:.01em;font-weight:800}
+.hero p{margin:0;max-width:900px;font-size:18px;line-height:1.85;opacity:.92}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.stats span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:7px 16px;font-size:14.5px}
+.stats b{font-size:16.5px;font-weight:800}
+
+/* ── 吸顶目录 ── */
+.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  box-shadow:0 2px 14px rgba(16,52,82,.07)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 24px;scrollbar-width:none}
+.toc .wrap::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;text-decoration:none;color:#2d4557;font-size:14.5px;font-weight:700;
+  padding:8px 11px;border-radius:999px;background:#f1f5f8;border:1px solid transparent;white-space:nowrap;transition:.12s}
+.toc a:hover{background:#e0eef5;color:var(--brand-d);border-color:#c6dce8}
+
+/* ── 分区 ── */
+section{margin-top:54px;scroll-margin-top:78px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sec-head .n{font-size:15px;font-weight:800;color:#fff;background:var(--brand);
+  width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-head h2{margin:0;font-size:26px;font-weight:800;letter-spacing:.01em;color:var(--deep)}
+.sec-head .path{font-size:14px;color:#8aa0b0;font-weight:600;margin-left:4px}
+.sec-desc{margin:0 0 18px 42px;color:var(--sub);font-size:17px;line-height:1.75}
+
+/* ── 起手四宫格 ── */
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.qcard{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);
+  border-left:6px solid var(--brand);border-radius:14px;padding:20px 22px;transition:.15s}
+.qcard:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(16,52,82,.13);border-left-color:#0d8a72}
+.qcard .q{font-size:16px;color:var(--sub);font-weight:600}
+.qcard .t{font-size:22px;font-weight:800;margin:3px 0 6px;color:var(--deep)}
+.qcard .d{font-size:16px;color:var(--sub);line-height:1.65}
+
+/* ── 三卡 ── */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;
+  box-shadow:0 4px 16px rgba(16,52,82,.06);display:flex;flex-direction:column}
+.mcard .top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.mcard .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.mcard h3{margin:0;font-size:20.5px;font-weight:800;color:var(--deep);line-height:1.4}
+.mcard p{margin:0 0 14px;font-size:16px;color:var(--sub);line-height:1.7;flex:1}
+.mcard .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcard .acts .btn{text-align:center;padding:9px 8px}
+
+/* ── 行卡片 ── */
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;transition:.15s}
+.row:hover{box-shadow:0 8px 22px rgba(16,52,82,.09)}
+.row .ric{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:800;flex-shrink:0}
+.row h3{margin:0 0 4px;font-size:20px;font-weight:800;color:var(--deep);line-height:1.45}
+.row h3 .tag{font-size:13px;font-weight:700;color:var(--brand-d);background:#e3f3f0;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.row h3 .dir{font-size:12.5px;font-weight:600;color:#93a4b2;margin-left:8px}
+.row p{margin:0;font-size:16px;color:var(--sub);line-height:1.65}
+.row .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* ── 按钮 ── */
+.btn{display:inline-block;padding:8px 15px;border-radius:9px;font-size:15.5px;font-weight:700;
+  text-decoration:none;white-space:nowrap;transition:.12s;line-height:1.4}
+.btn-main{background:var(--brand);color:#fff}
+.btn-main:hover{background:var(--brand-d)}
+.btn-ghost{background:#f0f5f8;color:#2f4a5e;border:1px solid #d3e0e8}
+.btn-ghost:hover{background:#e2edf4;border-color:#bcd4e2}
+
+/* ── 折叠 ── */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:12px}
+summary{cursor:pointer;font-size:16.5px;font-weight:800;color:#2f4a5e;list-style:none;outline:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";display:inline-block;width:18px;margin-right:6px;color:var(--brand);transition:.15s}
+details[open] summary::before{transform:rotate(90deg)}
+details .acts{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+details .hint{margin:6px 0 0 24px;font-size:15.5px;color:var(--sub)}
+
+/* ── 维护提示 ── */
+.note{background:#fffdf5;border:1px solid #ecdfb8;border-left:6px solid #d9a441;border-radius:14px;padding:20px 24px;margin-top:56px}
+.note h2{margin:0 0 10px;font-size:20px;color:#6b4e12}
+.note ul{margin:0;padding-left:22px;font-size:16px;line-height:1.9;color:#5c4a24}
+.note code{background:#f4ecd5;padding:1px 6px;border-radius:4px;font-size:15px}
+
+.footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:15.5px;color:#7a90a0;line-height:2}
+.footer b{color:#365067}
+.footer a{color:var(--brand-d);text-decoration:none;font-weight:700}
+
+/* ── 我的收藏 ── */
+#fav{margin-top:26px}
+#fav .sec-head .n{background:#c2410c}
+.favbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px 42px}
+.favbar .stat{font-size:14.5px;color:var(--sub);font-weight:700}
+.favbar .stat b{color:#c2410c;font-size:17px;font-weight:800}
+.favbar input{flex:1;min-width:180px;max-width:300px;font:14px/1.4 inherit;padding:6px 11px;
+  border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.favbar input:focus{outline:2px solid #cfe3dd;border-color:var(--brand)}
+.favgrp2{background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand);
+  border-radius:11px;padding:10px 13px 12px;margin-bottom:9px}
+.favgrp2 h3{margin:0 0 8px;font-size:14.5px;font-weight:800;color:var(--deep);
+  display:flex;align-items:baseline;gap:7px;line-height:1.4}
+.favgrp2 h3 em{font-style:normal;font-size:12px;color:#8aa0b0;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:baseline;gap:5px;text-decoration:none;color:var(--ink);
+  background:#f8fafb;border:1px solid #e6edf1;border-radius:7px;padding:3px 8px;
+  font-size:13px;line-height:1.5;transition:.12s}
+.chip:hover{border-color:var(--brand);background:#f0faf7;color:var(--brand-d)}
+.chip b{color:#c2410c;font-weight:800;font-size:13px}
+.chip em{font-style:normal;color:#8aa0b0;font-size:11.5px}
+.favempty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:24px;
+  text-align:center;color:var(--sub);font-size:15px;line-height:1.9}
+
+@media(max-width:900px){
+  .trio,.quick{grid-template-columns:1fr}
+  .favbar{margin-left:0}
+  .row{grid-template-columns:46px 1fr;gap:12px}
+  .row .ric{width:46px;height:46px;font-size:20px}
+  .row .acts{grid-column:1/-1;justify-content:flex-start}
+  .hero h1{font-size:31px}
+  .sec-head h2{font-size:23px}
+  .sec-head .path{display:none}
+  .sec-desc{margin-left:0}
+  .wrap{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="crumb">考研数学三 · 本地资料</div>
+    <h1>资料总导航</h1>
+    <p>整个数学文件夹只有一个入口，就在这一页。资料按四类归位：<b>阅读资料</b>（HTML 手册）、<b>AI 易读</b>（md / jsonl 数据）、<b>原始资料</b>（PDF 原书与扫描件）、<b>工程脚本</b>。全部离线，双击即可打开。</p>
+    <div class="stats">
+      <span><b>23</b> 本手册</span>
+      <span><b>62</b> 份 AI 数据</span>
+      <span><b>247</b> 道近年真题</span>
+      <span><b>147</b> 条积分公式</span>
+      <span><b>1000+</b> 份 PDF</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#fav" style="background:#fdeee9;color:#9a3412;border-color:#f7d4c6">★ 我的收藏</a>
+    <a href="#start">① 从这里开始</a>
+    <a href="#must">② 三本满分手册</a>
+    <a href="#exam">③ 真题题库</a>
+    <a href="#drill">④ 题型训练</a>
+    <a href="#topic">⑤ 专题突破</a>
+    <a href="#formula">⑥ 公式速查</a>
+    <a href="#ai">⑦ AI 易读资料</a>
+    <a href="#raw">⑧ 原始资料</a>
+    <a href="#tool">⑨ 工程与工具</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 我的收藏：置顶，默认全部展开 -->
+  <section id="fav">
+    <div class="sec-head"><span class="n">★</span><h2>我的收藏</h2><span class="path" id="favCnt">读取中…</span></div>
+    <p class="sec-desc">在手册里点过的题目都收在这里，每次进来一次全展开，不用再翻。看得越多攒得越多，每天从头过一遍就是一轮复习。</p>
+    <div class="favbar" id="favBar" style="display:none">
+      <span class="stat">共 <b id="favNum">0</b> 题</span>
+      <input id="favQ" type="search" placeholder="按年份 / 知识点 / 题干 过滤，例如 2019、中值定理">
+    </div>
+    <div id="favBox"><div class="favempty">正在读取收藏…</div></div>
+  </section>
+
+  <!-- ① -->
+  <section id="start">
+    <div class="sec-head"><span class="n">1</span><h2>从这里开始</h2></div>
+    <p class="sec-desc">四个最常用入口，按当下目标直接进。</p>
+    <div class="quick">
+      <a class="qcard" href="01_阅读资料/数学三真题资料/阅读版/数学三真题按题号整理.html">
+        <div class="q">我要刷题 · 按题号</div>
+        <div class="t">真题按题号整理</div>
+        <div class="d">2016—2026 共 247 题，每题带解题地图与题号知识全景。</div>
+      </a>
+      <a class="qcard" href="01_阅读资料/数学三真题资料/阅读版/复习总导航.html">
+        <div class="q">我要补体系</div>
+        <div class="t">手册使用地图</div>
+        <div class="d">22 本手册的用法与顺序，含冲刺期节奏表与自测引擎说明。</div>
+      </a>
+      <a class="qcard" href="01_阅读资料/数学三真题资料/阅读版/高数公式大全.html">
+        <div class="q">我要背公式</div>
+        <div class="t">高数公式大全</div>
+        <div class="d">514 条纯公式，必背 / 会推 / 了解三档，含同济积分表必考 35 条。</div>
+      </a>
+      <a class="qcard" href="01_阅读资料/数学三真题资料/阅读版/数学三冲刺手册.html">
+        <div class="q">我要冲刺</div>
+        <div class="t">冲刺手册</div>
+        <div class="d">真题规律 + 公式区 + 40 讲精讲 + 242 题真题库。</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ② -->
+  <section id="must">
+    <div class="sec-head"><span class="n">2</span><h2>三本满分手册</h2><span class="path">01_阅读资料/</span></div>
+    <p class="sec-desc">按章节重讲的完整体系，配互动版、手机版与公式精华版。</p>
+    <div class="trio">
+
+      <div class="mcard">
+        <div class="top"><div class="ic" style="background:#e8f9f6">📐</div><h3>线性代数<br>满分手册</h3></div>
+        <p>四主题体系：方程组与空间、矩阵与变换、不变量与结构、二次型正定。含 12 个可操作实验与 SVG 图解。</p>
+        <div class="acts">
+          <a class="btn btn-main" href="01_阅读资料/数学三真题资料/线性代数满分手册项目/desktop/index.html">电脑互动版</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/线性代数满分手册项目/mobile/index.html">手机版</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/线性代数满分手册项目/精华版/index.html">公式精华</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/线性代数满分手册项目/desktop/labs.html">实验室</a>
+        </div>
+      </div>
+
+      <div class="mcard">
+        <div class="top"><div class="ic" style="background:#eef4ff">🎲</div><h3>概率论<br>满分手册</h3></div>
+        <p>随机事件与概率、随机变量与分布、数字特征、大数定律与中心极限定理、参数估计，含真题对照。</p>
+        <div class="acts">
+          <a class="btn btn-main" href="01_阅读资料/数学三真题资料/概率论满分手册/desktop/index.html">电脑互动版</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/概率论满分手册/mobile/index.html">手机版</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/概率论满分手册/精华版/index.html">公式精华</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/概率论满分手册/index.html">项目入口</a>
+        </div>
+      </div>
+
+      <div class="mcard">
+        <div class="top"><div class="ic" style="background:#fdeee9">∫</div><h3>同济积分表<br>精讲整理版</h3></div>
+        <p>16 类 147 条积分公式，每条拆成 4—7 步不跳步推导；按真题标注「考过（附年份-题号）」与「11 年未出现」。</p>
+        <div class="acts">
+          <a class="btn btn-main" href="01_阅读资料/同济积分表_精讲版/同济积分表刷题手稿_精讲版.html">打开精讲版</a>
+          <a class="btn btn-ghost" href="01_阅读资料/同济积分表_精讲版/同济积分表刷题手稿_精讲版.md">纯文本 .md</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ③ -->
+  <section id="exam">
+    <div class="sec-head"><span class="n">3</span><h2>真题题库</h2><span class="path">01_阅读资料/数学三真题资料/阅读版/</span></div>
+    <p class="sec-desc">同一批题，三种看法：按题号查解析、按年份做整卷、按考点找规律。</p>
+    <div class="rows">
+
+      <div class="row">
+        <div class="ric" style="background:#fff3e0">📋</div>
+        <div>
+          <h3>真题 · 按题号<span class="tag">247 题</span></h3>
+          <p>2016—2026 全部题目，题干 + 解题地图 + 题号知识全景（每个题号的全部考点、公式、综合星级、掌握阶梯）。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/数学三真题按题号整理.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#eef4ff">📅</div>
+        <div>
+          <h3>真题 · 按年份<span class="tag">40 年整卷</span></h3>
+          <p>1987 年以来的真题按年份整卷排列，用来限时模拟与感受年度难度变化。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/数学三真题按年份整理.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#f3e8ff">🎯</div>
+        <div>
+          <h3>真题 · 按考点</h3>
+          <p>按知识点重新归类，同一考点的所有年份题目聚在一起，适合专项看命题手法。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/数学三真题按知识点分类.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#e8f9f6">🧪</div>
+        <div>
+          <h3>新结构模拟卷<span class="tag">4 套</span></h3>
+          <p>2021—2026 真题按新结构槽位重排的 4 套“新卷”，每题保持原槽位、年份错开，考试模式默认开启。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/数学三新结构模拟卷.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#fdeee9">⚡</div>
+        <div>
+          <h3>冲刺手册<span class="tag">242 题库</span></h3>
+          <p>真题规律 + 公式区 + 40 讲精讲 + 2006—2025 真题库，考前两周主用。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/数学三冲刺手册.html">打开</a></div>
+      </div>
+
+    </div>
+
+    <details>
+      <summary>旧版与备份（3 份，一般不用，需要时再翻）</summary>
+      <p class="hint">早期版本的完整解析与公式思想手册，遇到新版本删改过的题目可以来这里对照。</p>
+      <div class="acts">
+        <a class="btn btn-ghost" href="03_原始资料/旧版归档/数学三真题按题号完整解析版.html">按题号完整解析版</a>
+        <a class="btn btn-ghost" href="03_原始资料/旧版归档/数学三真题按题号公式与思想手册.html">公式与思想手册</a>
+        <a class="btn btn-ghost" href="03_原始资料/旧版归档/数学三十年真题按题号完整归档.html">三十年真题归档</a>
+      </div>
+    </details>
+  </section>
+
+  <!-- ④ -->
+  <section id="drill">
+    <div class="sec-head"><span class="n">4</span><h2>题型训练</h2><span class="path">01_阅读资料/数学三真题资料/阅读版/</span></div>
+    <p class="sec-desc">按题型刷：大题练步骤分，选择填空练速度与认结构，突击手册用来考前过模板。</p>
+    <div class="rows">
+
+      <div class="row">
+        <div class="ric" style="background:#e8f9f6">∫</div>
+        <div>
+          <h3>高数大题手册<span class="tag">213 道</span></h3>
+          <p>解答题按考点专题编排，每题带「水平指数 + 实战分」双标尺与考点战绩，专题有难度画像。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/高数大题手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#eef4ff">📐</div>
+        <div>
+          <h3>线代大题手册<span class="tag">80 道</span></h3>
+          <p>按五大体系编排，双标尺 + 考点战绩 + 卷面地图（第 21 题独苗位）。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/线代大题手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#f3e8ff">🎲</div>
+        <div>
+          <h3>概率大题手册<span class="tag">81 道</span></h3>
+          <p>按五大专题编排，双标尺 + 考点战绩 + 卷面地图（第 22 题固定位）。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/概率大题手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#fff3e0">🗂</div>
+        <div>
+          <h3>概率选择填空<span class="tag">119 道</span></h3>
+          <p>规律统计 + 五大专题 + 六年题位地图，全部落在基础档与中等档。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/概率选择填空手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#eef4ff">🔢</div>
+        <div>
+          <h3>线代选择填空<span class="tag">116 道</span></h3>
+          <p>五大专题 + 六年题位地图 + 六维难度徽章与起手索引，运算轻、难在认结构。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/线性代数选择填空手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#fdeee9">🧩</div>
+        <div>
+          <h3>母题精练手册<span class="tag">205 张卡</span></h3>
+          <p>12 章 205 张母题卡，每题配详解与考情标签，一题带一串变式。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/母题精练手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#edf5ff">⚡</div>
+        <div>
+          <h3>三科突击手册</h3>
+          <p>高数、线代、概率各一本：灵魂主线 + 题型卡 + 模板 + 快问快答，考前一周过一遍。</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/高数突击手册.html">高数</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/阅读版/线代突击手册.html">线代</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/阅读版/概率突击手册.html">概率</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑤ -->
+  <section id="topic">
+    <div class="sec-head"><span class="n">5</span><h2>专题突破</h2><span class="path">01_阅读资料/数学三真题资料/阅读版/</span></div>
+    <p class="sec-desc">单点薄弱时按专题整块补，每个专题都把四十年真题纳入。</p>
+    <div class="rows">
+
+      <div class="row">
+        <div class="ric" style="background:#eef4ff">∞</div>
+        <div>
+          <h3>无穷级数<span class="tag">53 题全解</span></h3>
+          <p>级数是什么（主线章）+ 考情 + 10 个考点星级 + 六讲真题全解。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/数学三无穷级数专题手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#e8f9f6">→</div>
+        <div>
+          <h3>求极限与连续性<span class="tag">116 题</span></h3>
+          <p>一个本质三件事：抓主部、做变形、认结构。四十年相关真题全部纳入。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/数学三求极限与连续性专题手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#f3e8ff">dy</div>
+        <div>
+          <h3>微分方程与差分方程<span class="tag">52 题</span></h3>
+          <p>一个本质两条平行线：由已知变化规律反推原函数。含差分方程部分。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/数学三微分方程与差分方程专题手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#fff3e0">¥</div>
+        <div>
+          <h3>经济学应用</h3>
+          <p>数三特有考点：把文字翻译成函数，再用求导与积分。弹性、边际、收益最大化套路。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/数学三经济学应用专题手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#fdeee9">30</div>
+        <div>
+          <h3>概率 32 分保 30 讲义<span class="tag">1—4 天</span></h3>
+          <p>依据 2026 考纲，全 7 章 31 个考点、93 道三阶例题，适合短时间提分。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/考研数学三_概率32分保30讲义.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#edf5ff">💡</div>
+        <div>
+          <h3>概率收藏直觉通关<span class="tag">10 题</span></h3>
+          <p>你收藏的 10 道概率题：4 个底层动作 + 大白话 + 逻辑图 + 起手口令，先写 30 秒再展开。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/概率收藏直觉通关手册.html">打开</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑥ -->
+  <section id="formula">
+    <div class="sec-head"><span class="n">6</span><h2>公式速查</h2></div>
+    <p class="sec-desc">四本公式书，分别覆盖高数全量、考前速记、概率本质与积分推导。</p>
+    <div class="rows">
+
+      <div class="row">
+        <div class="ric" style="background:#e8f9f6">∑</div>
+        <div>
+          <h3>高数公式大全<span class="tag">514 条</span></h3>
+          <p>八专题 70 块 514 条纯公式，必背 / 会推 / 了解三档；含同济积分表必考 35 条、三角与不等式速查、易错 20 条、考前 30 分钟。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/高数公式大全.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#eef4ff">🗒</div>
+        <div>
+          <h3>公式速记手册<span class="tag">56 张卡</span></h3>
+          <p>56 张公式卡（带考情徽章）+ 卷面题号地图 + 5 条组合连招，适合考前翻。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/公式速记手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#e8f9f6">📖</div>
+        <div>
+          <h3>考研数学三扫盲手册<span class="tag">131 词条</span></h3>
+          <p>高数 / 线代 / 概率三科 131 个名词概念，一词一条：一句话直觉 + 名字背后 + 考法 + ★ 星级 + 用途。做题遇到生词、概念记混、考前按星级顺一遍用。</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/考研数学三扫盲手册.html">打开</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/阅读版/考研数学三扫盲手册.pdf">PDF 打印版</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#f3e8ff">🎲</div>
+        <div>
+          <h3>概率公式本质<span class="tag">30 张卡</span></h3>
+          <p>每条公式 = 本质画面 + 触发词 + 前提陷阱，配 19 张示意图。概率最弱先背这本。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="01_阅读资料/数学三真题资料/阅读版/概率公式本质手册.html">打开</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#fdeee9">∫</div>
+        <div>
+          <h3>同济积分表精讲<span class="tag">147 条</span></h3>
+          <p>147 条积分公式逐条分步推导，标注真题考过的年份题号、必背与了解档次。</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-main" href="01_阅读资料/同济积分表_精讲版/同济积分表刷题手稿_精讲版.html">打开</a>
+          <a class="btn btn-ghost" href="01_阅读资料/同济积分表_精讲版/同济积分表刷题手稿_精讲版.md">.md</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑦ -->
+  <section id="ai">
+    <div class="sec-head"><span class="n">7</span><h2>AI 易读资料</h2><span class="path">02_AI易读资料/</span></div>
+    <p class="sec-desc">给 AI 读的结构化数据（md / jsonl / json），也适合你自己查原始统计。想看全量清单，先开索引。</p>
+
+    <div class="rows">
+      <div class="row">
+        <div class="ric" style="background:#e8f9f6">🧾</div>
+        <div>
+          <h3>AI 易读资料 · 索引<span class="tag">62 份文档</span></h3>
+          <p>按四个包分组列出全部文档：真题统计、公式书、GitHub 笔记、命题分析底稿。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="02_AI易读资料/00_索引.html">打开索引</a></div>
+      </div>
+    </div>
+
+    <details open>
+      <summary>AI 易读资料包 · 真题统计与考点定位</summary>
+      <p class="hint">四十年的考点频率、整题级定位、逐题数据卡，是各种统计标注的底层数据。</p>
+      <div class="acts">
+        <a class="btn btn-ghost" href="02_AI易读资料/AI易读资料包/00_使用说明与数据字典.md">使用说明与数据字典</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/AI易读资料包/考点40年统一频率表.md">考点 40 年频率表</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/AI易读资料包/整题级定位速览.md">整题级定位速览</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/AI易读资料包/考点题号索引.md">考点题号索引</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/AI易读资料包/数学三真题全维度单题卡.jsonl">全维度单题卡（jsonl）</a>
+      </div>
+    </details>
+
+    <details>
+      <summary>公式书 AI 易读包 · 三本外部公式书</summary>
+      <p class="hint">把市面公式书转成纯文本，方便检索与对照。</p>
+      <div class="acts">
+        <a class="btn btn-ghost" href="02_AI易读资料/公式书AI易读包/00_使用说明.md">使用说明</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/公式书AI易读包/27张宇数学公式手册_AI易读.md">张宇公式手册</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/公式书AI易读包/27Kira考研数学公式大全_AI易读.md">Kira 公式大全</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/公式书AI易读包/2027周洋鑫考前21记_AI易读.md">周洋鑫考前 21 记</a>
+      </div>
+    </details>
+
+    <details>
+      <summary>AI 备用资料 · 命题规律与年度画像</summary>
+      <p class="hint">1987—2015 与 2016—2026 两段的命题画像、规律分析与组合统计。</p>
+      <div class="acts">
+        <a class="btn btn-ghost" href="02_AI易读资料/AI备用资料/1987-2015命题规律分析.md">1987—2015 命题规律</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/AI备用资料/2016-2026年度命题画像.md">2016—2026 年度画像</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/AI备用资料/2016-2026知识点组合与解题主链.md">知识点组合与解题主链</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/AI备用资料/2016-2026命题定位审计.md">命题定位审计</a>
+      </div>
+    </details>
+
+    <details>
+      <summary>GitHub 资料 AI 易读包 · 外部笔记与补充真题</summary>
+      <p class="hint">把 GitHub 上收集的笔记、LaTeX 源码、Notebooks 转成可检索文本。</p>
+      <div class="acts">
+        <a class="btn btn-ghost" href="02_AI易读资料/GitHub资料AI易读包/00_网上资料GitHub_使用说明.md">使用说明</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/GitHub资料AI易读包/数三补充真题_2010-2026.md">数三补充真题 2010—2026</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/GitHub资料AI易读包/数三逐套视频索引.md">逐套视频索引</a>
+        <a class="btn btn-ghost" href="02_AI易读资料/GitHub资料AI易读包/数三重点题清单_2010-2026.jsonl">重点题清单（jsonl）</a>
+      </div>
+    </details>
+  </section>
+
+  <!-- ⑧ -->
+  <section id="raw">
+    <div class="sec-head"><span class="n">8</span><h2>原始资料</h2><span class="path">03_原始资料/</span></div>
+    <p class="sec-desc">PDF 原书、讲义、扫描手稿与题目照片。这些是加工前的素材，点开文件夹可直接浏览文件列表。</p>
+    <div class="rows">
+
+      <div class="row">
+        <div class="ric" style="background:#fdeee9">📕</div>
+        <div>
+          <h3>教材与习题解答<span class="tag">6 本 PDF</span></h3>
+          <p>浙大《概率论与数理统计》第四版、盛骤习题全解、茆诗松教程与习题解答、同济高数习题全解指导（上册）。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="03_原始资料/教材/">打开文件夹</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#eef4ff">📚</div>
+        <div>
+          <h3>参考书与讲义<span class="tag">21 个系列</span></h3>
+          <p>周洋鑫、没咋了、Kira、张宇等全程班讲义与强化讲义，真题一网打尽扫描版、答案速查，以及数三专题目录。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="03_原始资料/参考书与讲义/">打开文件夹</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#e8f9f6">✍️</div>
+        <div>
+          <h3>积分表手稿扫描件<span class="tag">16 份 PDF</span></h3>
+          <p>同济教材积分表的原始手稿扫描：每份首页是公式条目，后面是手写证明（已重写为精讲版）。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="03_原始资料/积分表手稿扫描件/">打开文件夹</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#fff3e0">🗄</div>
+        <div>
+          <h3>真题原件<span class="tag">1987—2025</span></h3>
+          <p>未加工的历年真题原卷、答案解析与源文本，按年份与科目分目录存放。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="03_原始资料/真题原件/">打开文件夹</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#f3e8ff">🖼</div>
+        <div>
+          <h3>图片<span class="tag">手机拍摄</span></h3>
+          <p>拍下来的题目与笔记照片，作为 OCR 与整理的原始输入。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="03_原始资料/图片/">打开文件夹</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#edf5ff">🗃</div>
+        <div>
+          <h3>旧版归档<span class="tag">3 份 HTML</span></h3>
+          <p>早期版本的完整解析册与公式思想手册，留档对照用。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="03_原始资料/旧版归档/">打开文件夹</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑨ -->
+  <section id="tool">
+    <div class="sec-head"><span class="n">9</span><h2>工程与工具</h2><span class="path">04_工程与脚本/</span></div>
+    <p class="sec-desc">收藏同步、外部资料站、生成脚本与参考文档。平时不用打开，需要改东西时进。</p>
+    <div class="rows">
+
+      <div class="row">
+        <div class="ric" style="background:#fdeee9">🔄</div>
+        <div>
+          <h3>收藏与同步</h3>
+          <p>点收藏的题目会写进 <code>01_阅读资料/数学三真题资料/我的收藏.json</code>，本页顶部的「我的收藏」实时读这份数据，攒多少列多少。</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-main" href="#fav">跳到我的收藏</a>
+          <a class="btn btn-ghost" href="http://localhost:8765/收藏页/" target="_blank" rel="noopener">旧版收藏页</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#fff3e0">📖</div>
+        <div>
+          <h3>收藏清单</h3>
+          <p>手动整理的收藏条目，已标注的重要知识点与真题。</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-main" href="01_阅读资料/数学三真题资料/我的收藏清单.md">查看清单</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/已导入清单/我的收藏清单_按题号整理.md">按题号整理</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#eef4ff">🌐</div>
+        <div>
+          <h3>GitHub 参考资料</h3>
+          <p>MIT 18.06 笔记、The Art of Linear Algebra、可视化项目等外部站点。</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-main" href="01_阅读资料/数学三真题资料/GitHub资料/kaoyan-math-site-main/index.html">资料站</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/GitHub资料/sanshu-formula-main/index.html">公式站</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#e8f9f6">🤝</div>
+        <div>
+          <h3>给 AI 接手用的文档</h3>
+          <p>换设备或换对话时交给 AI；含项目文件规矩与真题命题系统提示词。</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-main" href="01_阅读资料/数学三真题资料/提示词/接手提示词.md">接手提示词</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/README_文件规矩.md">文件规矩</a>
+          <a class="btn btn-ghost" href="01_阅读资料/数学三真题资料/阅读版/深化真题命题系统提示词.html">命题提示词</a>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#f3e8ff">⚙️</div>
+        <div>
+          <h3>生成脚本与工作区</h3>
+          <p>手册生成脚本、检查脚本、历史备份与调试记录；另有早期知识库骨架与空壳归档。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="04_工程与脚本/">打开工程区</a></div>
+      </div>
+
+      <div class="row">
+        <div class="ric" style="background:#edf5ff">📝</div>
+        <div>
+          <h3>参考文档</h3>
+          <p>真题资料整理提示词等工程说明文档，改动结构前可先看这里。</p>
+        </div>
+        <div class="acts"><a class="btn btn-main" href="04_工程与脚本/参考文档/">打开文件夹</a></div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="note">
+    <h2>以后新增资料，挂到哪</h2>
+    <ul>
+      <li>做好的 <b>HTML 手册</b> → 放进 <code>01_阅读资料/</code>，再在本页对应分区加一行入口。</li>
+      <li>给 AI 读的 <b>md / jsonl / json</b> → 放进 <code>02_AI易读资料/</code> 下的对应包，然后重跑 <code>04_工程与脚本/_work/gen_library_index.py</code> 刷新索引。</li>
+      <li><b>PDF 原书、扫描件、题目照片</b> → 放进 <code>03_原始资料/</code> 对应子目录，本页「原始资料」区已按文件夹给入口，无需逐个加链接。</li>
+      <li><b>脚本、备份、调试文件</b> → 放 <code>04_工程与脚本/</code>，不要放在根目录，根目录只保留本页和一个启动 bat。</li>
+      <li>加完入口后让 AI 跑一次链接校验，确认没有断链再收工。</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <b>路径说明：</b>本页在 <code>数学/</code> 根目录，所有链接基于此处的相对路径；移动本页或改动四个分类目录名都会导致链接失效。<br>
+    <b>怎么用：</b>双击同目录下的 <b>打开数学三导航.bat</b>（桌面快捷方式指向它），即可启动服务并打开本页。<br>
+    <b>手册地图：</b>想看 22 本手册的用法与复习顺序，进 <a href="01_阅读资料/数学三真题资料/阅读版/复习总导航.html">复习总导航</a>。
+  </div>
+
+</main>
+<script>
+(function(){
+  var box=document.getElementById('favBox'),
+      cnt=document.getElementById('favCnt'),
+      bar=document.getElementById('favBar'),
+      num=document.getElementById('favNum'),
+      q=document.getElementById('favQ');
+
+  if(location.protocol==='file:'){
+    cnt.textContent='需要启动服务';
+    box.innerHTML='<div class="favempty">当前是本机直接打开（file://），读不到收藏数据。<br>双击「打开数学三导航.bat」启动服务后再进这一页，收藏会全部摊开在上面。</div>';
+    return;
+  }
+
+  var FILEMAP={
+    '按题号整理 / 按年份整理':{file:'数学三真题按题号整理.html',prefix:'y'},
+    '高数大题手册':{file:'高数大题手册.html',prefix:'q-'},
+    '线代大题手册':{file:'线代大题手册.html',prefix:'q-'},
+    '概率大题手册':{file:'概率大题手册.html',prefix:'q-'},
+    '概率选择填空手册':{file:'概率选择填空手册.html',prefix:'q-'},
+    '线性代数选择填空手册':{file:'线性代数选择填空手册.html',prefix:'q-'}
+  };
+
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+  function ynum(k){
+    var p=String(k).split('-');
+    return (parseInt(p[0],10)||0)*1000+(parseInt(p[1],10)||0);
+  }
+
+  var state=null;
+
+  function render(){
+    if(!state) return;
+    var favs=state.favs, det=state.det, kw=(q.value||'').trim().toLowerCase();
+    var groups={}, total=0, hit=0;
+    favs.forEach(function(k){
+      var d=det[k]||{};
+      var topic=d.t||'未分类';
+      total++;
+      var hay=(k+' '+(d.t||'')+' '+(d.k||'')+' '+(d.j||'')).toLowerCase();
+      if(kw && hay.indexOf(kw)<0) return;
+      hit++;
+      (groups[topic]=groups[topic]||[]).push({k:k,d:d});
+    });
+    cnt.textContent = kw ? ('匹配 '+hit+' / 共 '+total+' 题') : ('共 '+total+' 题');
+    num.textContent = total;
+    bar.style.display = total ? 'flex' : 'none';
+
+    if(!total){
+      box.innerHTML='<div class="favempty">还没有收藏。<br>在手册里点题目旁的收藏按钮，这里就会自动出现——攒到一天，从头翻一遍就是一轮复习。</div>';
+      return;
+    }
+    if(!hit){
+      box.innerHTML='<div class="favempty">没有匹配「'+esc(kw)+'」的题，换个关键词试试。</div>';
+      return;
+    }
+    var order=Object.keys(groups).sort(function(a,b){
+      return groups[b].length-groups[a].length || a.localeCompare(b,'zh');
+    });
+    box.innerHTML=order.map(function(topic){
+      var arr=groups[topic].slice().sort(function(a,b){return ynum(a.k)-ynum(b.k);});
+      var chips=arr.map(function(o){
+        var p=String(o.k).split('-'), d=o.d;
+        var fm=FILEMAP[d.f]||FILEMAP['按题号整理 / 按年份整理'];
+        var href='/阅读版/'+encodeURIComponent(fm.file)+'#'+fm.prefix+o.k;
+        return '<a class="chip" href="'+href+'" target="_blank" rel="noopener" title="'+esc((d.j||'')+' '+(d.t||'')+' 第'+p[1]+'题')+'">'
+          + '<b>'+esc(p[0])+'</b>第'+esc(p[1])+'题'
+          + (d.k?'<em>'+esc(d.k)+'</em>':'')
+          + '</a>';
+      }).join('');
+      return '<div class="favgrp2"><h3>'+esc(topic)+'<em>'+arr.length+' 题</em></h3><div class="chips">'+chips+'</div></div>';
+    }).join('');
+  }
+
+  function load(){
+    Promise.all([
+      fetch('/__fav_api/load').then(function(r){return r.json();}),
+      fetch('/__fav_api/detail').then(function(r){return r.json();})
+    ]).then(function(rs){
+      var favs=rs[0]||[], det=rs[1]||{};
+      var sig=favs.join('|');
+      if(state && sig===state.sig) return;
+      state={favs:favs,det:det,sig:sig};
+      render();
+    }).catch(function(){
+      cnt.textContent='读取失败';
+      box.innerHTML='<div class="favempty">收藏读取失败，服务可能已经停了。<br>重新双击「打开数学三导航.bat」即可。</div>';
+    });
+  }
+
+  q.addEventListener('input', render);
+  load();
+  setInterval(load, 5000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>

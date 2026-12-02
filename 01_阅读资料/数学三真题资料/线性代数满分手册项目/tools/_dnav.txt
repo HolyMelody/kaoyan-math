@@ -1,0 +1,2 @@
+span>全局导读</a><a href="space.html" ><span>01</span>方程组与空间</a><a href="matrix.html" ><span>02</span>矩阵及其运算、逆矩阵、伴随矩阵与秩</a><a href="structure.html" ><span>03</span>不变量、特征方向与结构分解</a><a href="quadratic.html" ><span>04</span>二次型、正交与正定</a></nav><div class="rail-foot"><a href="labs.html">交互实验室 →</a><a href="../mobile/index.html">手机阅读版 ↗</a><span id="localProgress">进度保存在本机</span></div></aside><main class="desktop-book book"><h1><a class="heading-anchor" id="guide-s1"></a>考研数学三线性代数：四个主题看完整体系</h1>
+<h2><a cl

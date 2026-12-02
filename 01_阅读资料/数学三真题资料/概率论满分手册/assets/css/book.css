@@ -1,0 +1,155 @@
+/* 基础排版：移动书籍版与电脑互动版共用 */
+:root{
+  --ink:#202a35; --navy:#103452; --teal:#b45309; --paper:#fff; --bg:#eef2f5;
+  --line:#d9e2e9; --soft:#f7fafb; --warn:#c0563f; --muted:#5b6d7e;
+  --shadow:0 8px 24px rgba(16,52,82,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.85 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.book{max-width:920px;margin:0 auto;background:var(--paper);padding:44px 56px 80px;min-height:100vh;box-shadow:0 0 28px rgba(16,52,82,.07)}
+.eyebrow{color:var(--teal);font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.14em}
+h1,h2,h3,h4{color:var(--navy);line-height:1.4}
+h1{font-family:"YouYuan","幼圆","Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;font-weight:700;font-size:32px;margin:12px 0 24px;letter-spacing:.05em}
+h2{font-weight:700}
+h2{font-size:23px;border-bottom:2px solid var(--teal);padding-bottom:8px;margin:46px 0 16px;scroll-margin-top:90px}
+h3{font-size:19px;margin:30px 0 10px;scroll-margin-top:90px}
+h4{font-size:17px;margin:24px 0 8px}
+p{margin:11px 0}
+.lead{font-size:17.5px;color:#33475c;border-left:4px solid var(--teal);background:var(--soft);padding:14px 18px;border-radius:0 8px 8px 0}
+strong,b{color:var(--navy)}
+code{background:#eef4f6;padding:1px 5px;border-radius:4px;font:13.5px/1.5 Consolas,monospace;color:#92400e}
+ul,ol{padding-left:26px}
+li{margin:6px 0}
+blockquote{border-left:4px solid var(--teal);background:#fdf6ec;margin:16px 0;padding:8px 16px;color:#7c4a12}
+kbd{font:11px system-ui,sans-serif;background:#e8eef2;border:1px solid #cbd8e2;border-radius:4px;padding:1px 5px}
+.small-note{font-size:13.5px;color:var(--muted)}
+pre{background:#192b39;color:#e8f0f4;border-radius:8px;padding:14px;overflow:auto;font:13.5px/1.65 Consolas,monospace}
+
+/* 公式 */
+.display-math{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--teal);padding:13px 16px;margin:18px 0;overflow-x:auto;text-align:center;position:relative;border-radius:0 7px 7px 0}
+.display-math .katex-display{margin:.25em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.display-math:focus-within{outline:2px solid var(--teal)}
+.katex{font-size:1.02em}
+.copy-math{position:absolute;right:6px;top:5px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:5px;font:11px system-ui,sans-serif;padding:2px 6px;cursor:pointer;opacity:0;transition:opacity .15s}
+.display-math:hover .copy-math,.display-math:focus-within .copy-math{opacity:1}
+.katex-error{color:var(--warn);background:#fdeee9;padding:2px 4px;border-radius:3px}
+
+/* 表格 */
+.table-scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--soft)}
+
+/* 图 */
+.figure{margin:22px 0;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;text-align:center}
+.figure svg{width:100%;height:auto;max-width:680px;display:block;margin:0 auto}
+.figure figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.65;text-align:left}
+
+/* 知识块与提示 */
+section.kb{margin-bottom:12px}
+.pitfall{background:#fff5f1;border-left:4px solid var(--warn);padding:11px 15px;border-radius:0 7px 7px 0;margin:16px 0;font-size:15px}
+.extension{background:#f2f7ff;border-left:4px solid #4a6fa5;padding:11px 15px;border-radius:0 7px 7px 0;margin:16px 0;font-size:15px}
+.question-chain{display:grid;gap:9px;margin:18px 0}
+.q-item{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:11px 14px}
+.q-item b{flex:0 0 26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--teal);color:#fff;font-size:13px}
+.next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}
+.next-grid a{display:block;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:7px;padding:13px 15px;background:var(--soft)}
+.next-grid a:hover{text-decoration:none;border-color:var(--teal);box-shadow:var(--shadow)}
+.next-grid b{display:block;margin-bottom:4px}
+.next-grid span{font-size:13px;color:var(--muted)}
+details.selftest{background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:10px 14px;margin:12px 0}
+details.selftest summary{cursor:pointer;font-weight:600;color:var(--navy)}
+
+/* 真题卡片 */
+.exam-card{border:1px solid var(--line);border-left:4px solid #4a6fa5;border-radius:0 8px 8px 0;padding:12px 16px;margin:14px 0;background:#fbfdff}
+.exam-card .tag{display:inline-block;background:var(--navy);color:#fff;font:700 11.5px/1.5 system-ui,sans-serif;padding:3px 9px;border-radius:4px;margin-bottom:7px;letter-spacing:.02em}
+.exam-card p{margin:7px 0;font-size:14.8px}
+.exam-table{font-size:13.5px}
+.exam-table td:nth-child(4){min-width:150px}
+.exam-table details{font-size:13px}
+.exam-table summary{cursor:pointer;color:var(--teal)}
+
+/* 交互卡片 */
+.lab-card{border:1px solid var(--line);border-radius:10px;padding:0 18px 16px;margin:20px 0;background:#fff;box-shadow:var(--shadow)}
+.lab-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding:14px 0 10px;margin-bottom:10px}
+.lab-head b{font-size:17px}
+.lab-head span{font-size:12.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:2px 8px;border-radius:20px}
+.lab-link{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:12px}
+.lab-link b{color:var(--navy)}
+
+/* 实验内部通用结构（由 labs.js 注入） */
+.lab{margin:12px 0}
+.lab-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,290px);gap:14px}
+.lab-canvas-wrap{position:relative;background:#fbfdfe;border:1px solid var(--line);border-radius:8px;padding:8px;min-height:250px}
+.lab-canvas-wrap canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}
+.lab-side{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.7}
+.lab-side h4{margin:6px 0;font-size:14px}
+.lab-readout{font:12.5px/1.7 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;word-break:break-all;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:8px 0;max-height:200px;overflow:auto}
+.lab-controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0}
+.lab-controls label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.lab-controls input[type=range]{width:108px;accent-color:var(--teal)}
+.lab-controls input[type=number]{width:64px;padding:3px 5px;border:1px solid var(--line);border-radius:5px;font:13px Consolas,monospace}
+.lab-controls select,.lab-controls button{font:13px system-ui,sans-serif;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:6px;padding:5px 9px;cursor:pointer}
+.lab-controls button:hover,.lab-controls button.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.lab-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.lab-step{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-top:8px;font:12.5px/1.7 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;max-height:230px;overflow:auto}
+.lab-flag{padding:6px 10px;border-radius:5px;background:#fbeed3;color:#92600a;font-size:13px;margin:8px 0}
+.lab-flag.warn{background:#fdeee9;color:#a33c28}
+.lab-hidden{display:none !important}
+
+@media(max-width:760px){
+  .book{padding:26px 18px 60px}
+  .lab-stage{grid-template-columns:1fr}
+  h1{font-size:26px}h2{font-size:21px}h3{font-size:18px}
+}
+@media print{
+  body{background:#fff}
+  .desktop-header,.chapter-rail,.section-toc,.copy-math,.lab-controls,.back-top{display:none !important}
+  .desktop-layout{display:block}
+  .desktop-book{max-width:none;box-shadow:none;padding:0}
+  .lab-card,.exam-card,.figure{break-inside:avoid}
+  a{color:var(--ink)}
+}
+.proof-note{margin:10px 0;padding:10px 14px;border-left:4px solid #1876ae;background:#eef7fc;color:#355268;line-height:1.75}.proof-note b{color:#103452}
+.proof-ladder{margin:24px 0}.proof-card{margin:12px 0;padding:14px 16px;border:1px solid #dce5eb;border-left:4px solid #b45309;border-radius:9px;background:#fff}.proof-card h3{margin:0 0 7px;color:#103452}.proof-card p{margin:6px 0}
+
+/* 默认懂/可跳过内容：虚化降级——老手跳过，新手可读 */
+.dim{color:#93a1ad;font-size:.93em}
+.dim-tag{display:inline-block;font:600 11px/1.7 system-ui,sans-serif;color:#7c8a99;background:#f0f3f6;border:1px solid #dde4ea;border-radius:4px;padding:0 7px;margin-right:7px;letter-spacing:.04em;vertical-align:1px}
+
+
+/* 老手通道 */
+.expert{border:1px dashed #c9d6e0;background:#f7fafc;border-radius:10px;padding:12px 16px;margin:18px 0;color:#28414f}
+.expert>b{color:#0b7d78}
+/* 例题解答折叠 */
+details.ans{margin-top:10px;background:#fff;border:1px solid #dce5eb;border-radius:8px;padding:10px 14px}
+details.ans summary{cursor:pointer;color:#0b7d78;font-weight:600}
+details.ans p{margin:.5em 0}
+
+/* 可见解答：书里的解不该藏在点击后面 */
+.ans-open {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-left: 3px solid #c8b89a;
+  background: #fbf9f4;
+  border-radius: 0 6px 6px 0;
+}
+.ans-open .ans-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: #8a7a5c;
+}
+.qa-open {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 1px dashed #d8d0bd;
+  border-radius: 8px;
+}
+.qa-open .qa-q {
+  margin: 0 0 6px;
+}

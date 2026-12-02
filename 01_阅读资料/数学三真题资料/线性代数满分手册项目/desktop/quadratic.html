@@ -1,0 +1,601 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>主题四：二次型、正交与正定｜电脑互动版</title><link rel="stylesheet" href="../vendor/katex/katex.min.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../vendor/katex/auto-render.min.js"></script><link rel="stylesheet" href="../assets/css/book.css"><link rel="stylesheet" href="../assets/css/desktop.css"></head><body class="desktop"><button id="tocFab" class="toc-tab" type="button">目录</button><div id="tocMask" class="toc-mask"></div><aside id="bookToc" class="book-toc"></aside><header class="desktop-header"><a class="brand" href="../index.html">线性代数<span>满分手册</span></a><nav><a  href="index.html">全局导读</a><a  href="space.html">方程组与空间</a><a  href="matrix.html">矩阵及其运算</a><a  href="structure.html">不变量与结构分解</a><a class="active" href="quadratic.html">二次型与正定</a></nav><button id="openSearch" title="全局搜索（Ctrl+K）">⌕ 搜索 <kbd>Ctrl K</kbd></button></header><div class="desktop-layout"><aside class="chapter-rail"><div class="rail-label">FOUR THEMES · 学习路线</div><nav><a href="index.html" ><span>00</span>全局导读</a><a href="space.html" ><span>01</span>方程组与空间</a><a href="matrix.html" ><span>02</span>矩阵及其运算、逆矩阵、伴随矩阵与秩</a><a href="structure.html" ><span>03</span>不变量、特征方向与结构分解</a><a href="quadratic.html" class="active"><span>04</span>二次型、正交与正定</a></nav><div class="rail-foot"><a href="labs.html">交互实验室 →</a><a href="../mobile/index.html">手机阅读版 ↗</a><a href="../精华版/index.html">公式精华版 ↗</a><span id="localProgress">进度保存在本机</span></div></aside><main class="desktop-book book">
+<h1><a class="heading-anchor" id="quadratic-s1"></a>主题四：二次型、正交与正定</h1>
+<blockquote>配套操作：<a href="labs.html#quad">二次型等高线</a>｜<a href="labs.html#eigen">特征方向</a></blockquote>
+
+<h2><a class="heading-anchor" id="quadratic-s2"></a>读这一章之前：五分钟回血</h2>
+<div class="proof-note"><b>这一章只回答三个问题。</b>
+<ol>
+<li><b>这个二次型长什么样？</b> 它给每个方向 \(x\) 打一个分 \(f(x)=x^TAx\)。分数随方向变，等高线只有三张脸：封闭椭圆、双曲线、退化成的平行线。</li>
+<li><b>能不能把它转到好看的姿势？</b> 换坐标。三种换法是同一件事的三档力度：配方法（一次消一个交叉项）、正交变换（一次转到主轴）、合同到规范形（系数只剩 \(\pm1\) 和 0）。</li>
+<li><b>转完能读出什么？</b> 对角元的正负号。全正，就叫正定，几何上是一个碗。</li>
+</ol>
+<b>它站在主题三的肩膀上。</b> 主题三讲"同一个矩阵换一套基，什么不变"，用的是 \(P^{-1}AP\)；这一章讲"同一个二次型换一套变量，什么不变"，用的是 \(C^TAC\)。两个式子只差一个位置，保的东西完全不同——这是整章最大的坑，第 5 节专门立一块碑。这一章用到的特征值、特征空间、内积，第 0 节会当场重新讲一遍，不靠主题三的记忆。</div>
+
+<p>先把五个反复出现的记号认下来。不认识的现在花十秒记住，后面看到就不用回头查。</p>
+<div class="table-scroll"><table><thead><tr><th>记号</th><th>读法</th><th>它管什么</th></tr></thead><tbody>
+<tr><td>\(A^T\)</td><td>A 的转置</td><td>行列互换。\((1,2)^T\) 是把横排的两个数竖过来写成列向量</td></tr>
+<tr><td>\(x^Ty\)</td><td>内积</td><td>上下对齐相乘再相加，得到一个数。\(x^Ty=0\) 就叫 \(x\) 与 \(y\) 正交（垂直）</td></tr>
+<tr><td>\(\|x\|\)</td><td>长度</td><td>\(\sqrt{x^Tx}\)。单位化就是除以自己的长度</td></tr>
+<tr><td>\(x^TAx\)</td><td>二次型</td><td>把 \(x\) 的代进去算出来的那个"分数"，一个数</td></tr>
+<tr><td>\(I\)</td><td>单位矩阵</td><td>对角全 1、其余全 0，表示"什么都不做"</td></tr>
+</tbody></table></div>
+
+<p>先看地图。下面三幅图是同一个式子 \(f(x)=c\) 在三种参数下的等高线——把"分数相同"的方向连起来画成的曲线。</p>
+
+<figure class="figure"><img src="../assets/svg/quad-contour-trio.svg" alt="二次型等高线三联图：椭圆、双曲线、平行线" style="width:100%;max-width:960px">
+<figcaption>从左到右：\(f=x_1^2+x_2^2\) 的等高线是同心圆（分数随方向单调涨，围成封闭圈）；\(f=x_1x_2\) 的等高线是双曲线（有的方向分数为正、有的为负，等高线在原点处被撕开）；\(f=(x_1+x_2)^2\) 的等高线是两条平行直线（沿 \(x_1+x_2=0\) 整条线上分数恒等于 0，曲面被压成一张折纸）。<b>翻译回数学：</b>等高线封闭 ⟺ 特征值同号；等高线是双曲线 ⟺ 特征值异号；等高线退化成平行线 ⟺ 有一个特征值等于 0。</figcaption></figure>
+
+<p>这三张脸就是整章的地图。后面所有概念，都是在解释"为什么偏偏是这三种，以及怎么提前算出来是哪种"。</p>
+
+<div class="exam-card"><span class="tag">这一章在考场上的六张脸</span>
+<div class="table-scroll"><table class="exam-table"><thead><tr><th>题目长什么样</th><th>用哪几个概念</th><th>在哪一节解决</th></tr></thead><tbody>
+<tr><td>求正交矩阵 \(Q\)，使 \(Q^TAQ=\Lambda\)</td><td>特征值 + 特征向量 + 正交化</td><td>第 2 节、第 4 节（2022-21 原题）</td></tr>
+<tr><td>用配方法化二次型为标准形/规范形</td><td>合同变换（初等配方）</td><td>第 2 节</td></tr>
+<tr><td>判断二次型是否正定</td><td>定义 / 顺序主子式 / 特征值</td><td>第 6 节（本章最高频）</td></tr>
+<tr><td>求二次型在单位球面上的最值</td><td>正定 + Rayleigh 商</td><td>第 6 节、第 7 节</td></tr>
+<tr><td>两个二次型是否合同</td><td>惯性定理（数正负项）</td><td>第 5 节</td></tr>
+<tr><td>已知标准形，反求 \(f\) 或矩阵 \(A\)</td><td>标准形与矩阵的互译</td><td>第 1 节</td></tr>
+</tbody></table></div>
+</div>
+<p>每节开头会先挂上它对应的题型。看到"这节是在解决考场哪道题"，再往下读，就不会觉得概念是从目录里硬推出来的。</p>
+
+<h2><a class="heading-anchor" id="quadratic-s3"></a>0. 三个前置词，当场重新认一遍</h2>
+<p>这一节专门给"主题三没吃透"的人。你已经熟的可以跳过去，不熟的在这里花五分钟把地基补上——本章后面每隔一段就要用它。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s4"></a>特征值、特征向量：让 \(Av\) 只伸缩、不转向</h3>
+<p>大多数向量被 \(A\) 作用一次以后会拐弯。有一类特殊方向不拐弯，只被拉长或压短：</p>
+<div class="display-math">\[ Av=\lambda v,\qquad v\ne0. \]</div>
+<p>读法：\(v\) 是那个不拐弯的方向，\(\lambda\) 是它被放大的倍数。\(v\) 叫<b>特征向量</b>，\(\lambda\) 叫<b>特征值</b>。\(\lambda\) 可以是负数（方向反过来），也可以是 0（这个方向被压没了）。</p>
+<p>看一个能一眼验算的例子。\(A=\begin{pmatrix}2&0\\0&3\end{pmatrix}\) 把横坐标拉 2 倍、纵坐标拉 3 倍。取 \(v=(1,0)^T\)：</p>
+<div class="display-math">\[ Av=\begin{pmatrix}2&0\\0&3\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}2\\0\end{pmatrix}=2v. \]</div>
+<p>方向没变，倍数 2。取 \(v=(0,1)^T\) 得 \(Av=3v\)。取 \(v=(1,1)^T\) 得 \(Av=(2,3)^T\)，方向偏了——它不是特征向量。所以"特征方向"是稀缺的，不是每个方向都算。</p>
+<p>怎么把 \(\lambda\) 算出来？把 \(Av=\lambda v\) 移项：</p>
+<div class="display-math">\[ (A-\lambda I)v=0,\qquad v\ne0. \]</div>
+<p>这是一个齐次方程组。要它有<b>非零解</b>，系数矩阵必须不可逆（可逆矩阵只把零向量送到零向量，给不出非零解）。所以</p>
+<div class="display-math">\[ \det(\lambda I-A)=0. \]</div>
+<p>这个方程叫<b>特征方程</b>，左端是 \(\lambda\) 的 \(n\) 次多项式，叫<b>特征多项式</b>。解出它的根，就是全部特征值（重根要按重数数）。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s5"></a>特征空间：同一个 \(\lambda\) 的整片方向</h3>
+<p>把某个 \(\lambda\) 代回 \((A-\lambda I)x=0\) 去解，得到的全部解（再补上零向量）叫这个特征值的<b>特征空间</b>。它通常不是一条线，而是一整片。</p>
+<p>例子。\(A=\begin{pmatrix}2&0&0\\0&2&0\\0&0&3\end{pmatrix}\)。\(\lambda=2\) 的特征空间是整个 \(xy\) 平面：平面上任何向量 \(v=(v_1,v_2,0)^T\) 都满足 \(Av=2v\)，方向全都不拐。</p>
+<p>这个"整片"是后面一切麻烦的源头。你在这张平面里随便取两个不共线的向量，都合法。取 \(v_1=(1,0,0)^T\)、\(v_2=(0,1,0)^T\)，内积是 0，互相垂直，很漂亮。</p>
+<p>取 \(v_1=(1,0,0)^T\)、\(v_2=(1,1,0)^T\)，它们照样张成这张平面，但内积是 1，是歪的。</p>
+<p>同一个特征值里，正交不正交取决于你怎么取——第 4 节的 Gram–Schmidt 就是专门治这个的。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s6"></a>张成、线性无关、基</h3>
+<p>三个词，一句话一个：</p>
+<ul>
+<li><b>张成</b>（记作 \(\operatorname{span}\)）：这一组向量的所有线性组合能盖住的范围。</li>
+<li><b>线性无关</b>：组里没有任何一个能被其余几个拼出来，没有冗余。</li>
+<li><b>基</b>：既能张成整个空间、又线性无关的一组向量。这组向量的个数就叫这个空间的维数。</li>
+</ul>
+<p>平面里 \((1,0)^T,(0,1)^T\) 是一组基；\((1,0)^T,(1,1)^T\) 也是一组基。两组基张成的是同一张平面，只是第二组是歪的。这句话本章要用三次：<b>换基不换空间</b>。</p>
+
+<h2><a class="heading-anchor" id="quadratic-s7"></a>1. 二次型：矩阵装在方向上的计分器</h2>
+<p class="lead" data-lead="quadratic-s7"><b>一句话：</b>二次型是装在方向上的计分器：xᵀAx 给每个方向打分。</p>
+<div class="exam-card"><span class="tag">考场题型 1</span><p><b>已知二次型写矩阵，或已知标准形反求 \(f\)、反求 \(A\)。</b>这类题只考"多项式 ↔ 矩阵"的来回翻译，本节把翻译规则写成一张表。</p></div>
+
+<h3><a class="heading-anchor" id="quadratic-s8"></a>为什么需要二次型</h3>
+<p>线性函数 \(f(x)=a_1x_1+a_2x_2\) 只会按比例放大输出，画出来是一张斜平面，没有"最低点"，也没有"弯曲"。可长度、能量、误差、曲面形状这些量都带平方：</p>
+<div class="display-math">\[ f(x_1,x_2)=x_1^2+2x_1x_2+2x_2^2. \]</div>
+<p>它不是线性的。把向量放大两倍，函数值放大四倍（\(f(2x)=4f(x)\)）。所以这个函数只关心<b>方向</b>，不太关心长度——长度只负责把分数按平方放大。</p>
+<p>代几个数感受一下"按方向打分"：</p>
+<div class="display-math">\[ f(1,0)=1,\qquad f(0,1)=2,\qquad f(1,1)=1+2+2=5. \]</div>
+<p>同一台机器，三个方向三个分数。把它写成矩阵：</p>
+<div class="display-math">\[ f(x)=x^TAx,\qquad A=\begin{pmatrix}1&1\\1&2\end{pmatrix}. \]</div>
+<p>"计分器"这个说法翻译回数学就是一句话：<b>\(f\) 是 \(x\) 的二次齐次函数，它的全部信息装在唯一的对称矩阵 \(A\) 里</b>。研究 \(f\) 的形状，等于研究 \(A\) 的形状。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s9"></a>\(x^TAx\) 怎么把六项压进三个数</h3>
+<p>把 \(x^TAx\) 完整展开，一个元素都不许漏：</p>
+<div class="display-math">\[ \begin{aligned} x^TAx&=\begin{pmatrix}x_1&x_2\end{pmatrix}\begin{pmatrix}a_{11}&a_{12}\\a_{21}&a_{22}\end{pmatrix}\begin{pmatrix}x_1\\x_2\end{pmatrix}\\ &=a_{11}x_1^2+a_{12}x_1x_2+a_{21}x_2x_1+a_{22}x_2^2. \end{aligned} \]</div>
+<p>关键在这里：交叉项 \(x_1x_2\) 出现了<b>两次</b>，一次来自 \(a_{12}\)，一次来自 \(a_{21}\)。所以斜线位置的两个数是一对"分摊名额"的合伙人。</p>
+<p>数三的约定是：<b>二次型默认用对称矩阵</b>，即 \(a_{12}=a_{21}\)。于是 \(a_{12}x_1x_2+a_{21}x_2x_1=2a_{12}x_1x_2\)，实际系数是 2 倍。反过来说，看到式子里写着 \(2x_1x_2\)，矩阵那两个位置各写 1 就够了。</p>
+<p>把这条规则写成翻译表，做题直接照抄：</p>
+<div class="table-scroll"><table><thead><tr><th>式子里看到的项</th><th>写进 \(A\) 的哪里</th></tr></thead><tbody>
+<tr><td>\(k\,x_i^2\)</td><td>对角元 \(a_{ii}=k\)</td></tr>
+<tr><td>\(k\,x_ix_j\)（\(i\ne j\)）</td><td>斜线两位 \(a_{ij}=a_{ji}=\dfrac{k}{2}\)</td></tr>
+<tr><td>式子里没出现的</td><td>写 0</td></tr>
+</tbody></table></div>
+<p>验一遍 2022 年那道真题。\(f=3x_1^2+4x_2^2+3x_3^2+2x_1x_3\)：三个平方项给对角元 3、4、3；\(2x_1x_3\) 的系数 2 除以 2 得 1，写进 \((1,3)\) 和 \((3,1)\) 位；其余全是 0。所以</p>
+<div class="display-math">\[ A=\begin{pmatrix}3&0&1\\0&4&0\\1&0&3\end{pmatrix}. \]</div>
+<p>反过来也要会：给矩阵读式子，就是"对角元照抄当平方系数，斜线两位相加当交叉项系数"。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s10"></a>为什么可以先把 \(A\) 换成对称的</h3>
+<p>题目有时给一个不对称的矩阵 \(A\)。直接看它的二次型，会发现反对称部分根本不起作用：</p>
+<div class="display-math">\[ x^TAx=x^T\left(\frac{A+A^T}{2}\right)x. \]</div>
+<p>为什么？设 \(B\) 反对称（\(B^T=-B\)）。\(x^TBx\) 是一个数，一个数等于它自己的转置：</p>
+<div class="display-math">\[ x^TBx=(x^TBx)^T=x^TB^Tx=-x^TBx. \]</div>
+<p>左边既是 \(S\) 又是 \(-S\)，只能 \(S=0\)。而 \(A-A^T\) 恰好反对称（\((A-A^T)^T=A^T-A=-(A-A^T)\)），所以</p>
+<div class="display-math">\[ x^T(A-A^T)x=0. \]</div>
+<p>拿数字验一遍最踏实。取 \(A=\begin{pmatrix}0&2\\0&0\end{pmatrix}\)，直接算 \(x^TAx=2x_1x_2\)。它的对称部分 \((A+A^T)/2=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)，代进去还是 \(2x_1x_2\)。一模一样。</p>
+<p>这就是一条可直接用的操作规则：<b>题目给的矩阵不对称，先换成 \((A+A^T)/2\)，二次型一分不变，之后全部按对称矩阵的规矩做。</b></p>
+
+<h3><a class="heading-anchor" id="quadratic-s11"></a>三种脸：椭圆、双曲线、平行线</h3>
+<p>固定 \(f(x)=c\)，看 \(x\) 在平面上能跑出什么图形。三个例子，三种命运。</p>
+<p><b>例 1（处处为正）：</b>\(f=x_1^2+x_2^2\)，等高线 \(x_1^2+x_2^2=c\) 是一圈圈同心圆。从原点出发沿任何方向走，分数都在涨。这类"除零向量外处处为正"的二次型，叫<b>正定</b>。</p>
+<p><b>例 2（符号随方向翻转）：</b>\(f=x_1x_2\)，等高线 \(x_1x_2=c\) 是双曲线。沿 \(x_1=x_2\) 方向取正值，沿 \(x_1=-x_2\) 方向取负值，一个式子两副面孔。这类叫<b>不定</b>。</p>
+<p><b>例 3（被压扁）：</b>\(f=(x_1+x_2)^2\)，等高线是两条平行直线 \(x_1+x_2=\pm\sqrt{c}\)。在整条 \(x_1+x_2=0\) 的直线上分数恒为 0——存在非零方向拿零分。这类"处处 \(\ge0\)、但有非零方向取 0"的，叫<b>半正定</b>。</p>
+<div class="pitfall"><b>为什么"有一种方向拿零分"这么要命？</b>正定的用处是把"所有方向都为正"变成一个可以检验的矩阵条件，比如能量最小点、误差函数的凸性。一旦有一个方向能拿零分，那个方向上就不再是最小值，等高线就从封闭圈断成两条平行线。半正定和正定只差一个零特征值，结论却完全不同——第 6 节会反复回到这一点。</div>
+<p>三种脸对应三个词，右边是它们在矩阵上的来源，先记个印象，后面逐条兑现：</p>
+<div class="table-scroll"><table><thead><tr><th>等高线</th><th>名称</th><th>矩阵上的来源</th></tr></thead><tbody>
+<tr><td>封闭椭圆/圆</td><td>正定</td><td>所有特征值为正</td></tr>
+<tr><td>双曲线（两支）</td><td>不定</td><td>有正有负特征值</td></tr>
+<tr><td>平行直线（退化）</td><td>半正定（或半负定）</td><td>特征值全 \(\ge0\)，且至少一个等于 0</td></tr>
+</tbody></table></div>
+
+<h2><a class="heading-anchor" id="quadratic-s12"></a>2. 换坐标：三档力度，一件事</h2>
+<p class="lead" data-lead="quadratic-s12"><b>一句话：</b>换坐标三档：正交保长度、合同保正负号、相似保特征值。</p>
+<div class="exam-card"><span class="tag">考场题型 2</span><p><b>用配方法把二次型化成标准形、写出规范形、数出正负惯性指数。</b>填空和选择题的主力，2022-21 的前半段也是它。这一节先讲配方法，再讲正交变换，最后把合同和相似分开。</p></div>
+
+<p>为什么非换坐标不可？看 \(f=x_1^2+2x_1x_2+2x_2^2\)。它的等高线是一个斜着的椭圆。斜，是因为交叉项 \(2x_1x_2\) 把两个坐标缠在一起：想固定 \(f\) 的值，改 \(x_1\) 必须同时改 \(x_2\) 来补偿。你没法一眼看出这个椭圆有多长多扁。</p>
+<p>换一组坐标 \(x=Cy\)，把它代进去：</p>
+<div class="display-math">\[ f=x^TAx=(Cy)^TA(Cy)=y^T(C^TAC)y. \]</div>
+<p>\(f\) 的数值一个没变，但它在新坐标下的矩阵变成了</p>
+<div class="display-math">\[ B=C^TAC. \]</div>
+<p>这个式子就叫<b>合同变换</b>：存在可逆矩阵 \(C\)，使 \(B=C^TAC\)，就说 \(A\) 与 \(B\) 合同。\(C\) 必须可逆，否则换元会丢方向，\(B\) 描述的就不是原来那台计分器了。</p>
+<p>换坐标有三档力度，干的却是同一件事——把纠缠的交叉项拆开：</p>
+<div class="table-scroll"><table><thead><tr><th>档位</th><th>换法</th><th>代价</th><th>考场用在哪</th></tr></thead><tbody>
+<tr><td>配方法</td><td>\(C\) 是一串初等配方拼起来的三角形矩阵，一次消一个交叉项</td><td>不用求特征值</td><td>化标准形、化规范形、数惯性指数</td></tr>
+<tr><td>正交变换</td><td>\(C=Q\) 正交，一次转到主轴</td><td>要先求全部特征值，再做正交化</td><td>"求正交矩阵 \(Q\)"的大题模板</td></tr>
+<tr><td>规范形</td><td>再乘一个对角矩阵，把系数压成 \(\pm1\)、0</td><td>只留下符号信息</td><td>判两个二次型是否合同</td></tr>
+</tbody></table></div>
+
+<h3><a class="heading-anchor" id="quadratic-s13"></a>2.1 配方法：一次消掉一个变量（3×3 完整例题）</h3>
+<p>配方就是中学那个"凑完全平方"，只是要一路凑到底。目标：让式子里只剩平方项，没有 \(x_ix_j\)。做法固定——<b>每次挑一个变量，把它和别的变量的全部纠缠一次性处理掉，然后不再碰它</b>。</p>
+<p>例题：</p>
+<div class="display-math">\[ f=x_1^2+2x_1x_2+2x_1x_3+2x_2^2+4x_2x_3+2x_3^2. \]</div>
+<p><b>第一步，锁定含 \(x_1\) 的项。</b>它们只有三项：\(x_1^2+2x_1x_2+2x_1x_3\)。把 \(x_1\) 提出来看：</p>
+<div class="display-math">\[ x_1^2+2x_1(x_2+x_3). \]</div>
+<p>形如 \(u^2+2uv\)，补上 \(v^2\) 就成完全平方。这里 \(u=x_1,\ v=x_2+x_3\)，所以补 \((x_2+x_3)^2\)：</p>
+<div class="display-math">\[ x_1^2+2x_1(x_2+x_3)= (x_1+x_2+x_3)^2-(x_2+x_3)^2. \]</div>
+<p>把它代回 \(f\)，再把 \((x_2+x_3)^2=x_2^2+2x_2x_3+x_3^2\) 展开减掉（这一步不能跳，剩下的余项全靠它）：</p>
+<div class="display-math">\[ \begin{aligned} f&=(x_1+x_2+x_3)^2-(x_2^2+2x_2x_3+x_3^2)+2x_2^2+4x_2x_3+2x_3^2\\ &=(x_1+x_2+x_3)^2+x_2^2+2x_2x_3+x_3^2\\ &=(x_1+x_2+x_3)^2+(x_2+x_3)^2. \end{aligned} \]</div>
+<p>余项恰好又是一个完全平方。到这里已经没有交叉项，配完了。</p>
+<p><b>第二步，把换元写全。</b>记</p>
+<div class="display-math">\[ y_1=x_1+x_2+x_3,\qquad y_2=x_2+x_3,\qquad y_3=x_3. \]</div>
+<p>\(y_3\) 是随便补的：前两个式子只用到 \(x_1,x_2,x_3\) 的两个组合，还差一个自由度，必须补一个与之独立的组合，换元才可逆。补 \(y_3=x_3\) 最简单。写成矩阵：</p>
+<div class="display-math">\[ \begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}. \]</div>
+<p>这个矩阵上三角、对角全是 1，行列式为 1，可逆。<b>配方过程的每一步都是一次合同变换</b>，\(C\) 就是这种单位上三角矩阵——它记录了你"减掉了谁的多少倍"。这也解释了为什么配方结果一定与原式等价：换元可逆，方向一个没丢。</p>
+<p><b>第三步，读结论。</b>标准形</p>
+<div class="display-math">\[ f=y_1^2+y_2^2+0\cdot y_3^2. \]</div>
+<p>正平方项 2 个、负平方项 0 个、零平方项 1 个：\(p=2,\ q=0\)，秩 \(r=p+q=2\)。这是一台"两个方向往上走、一个方向持平"的计分器。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s14"></a>2.2 首项没有平方项：先换元造出一个平方</h3>
+<p>配方的前提是"有 \(x_1^2\) 可以拿来凑"。若整个式子里某个变量一次方都没出现平方，硬配就配不动。这时先做一步换元，把交叉项变出平方项。</p>
+<p>例题：</p>
+<div class="display-math">\[ f=2x_1x_2+2x_1x_3-x_2^2. \]</div>
+<p>没有 \(x_1^2\)。但 \(x_1\) 只出现在两个交叉项里，可以用"和差换元"制造平方：</p>
+<div class="display-math">\[ x_1=y_1+y_2,\qquad x_2=y_1-y_2,\qquad x_3=y_3. \]</div>
+<p>这对换元可逆（行列式 \(-2\ne0\)）：反解就是 \(y_1=\frac{x_1+x_2}{2},\ y_2=\frac{x_1-x_2}{2},\ y_3=x_3\)。</p>
+<p>逐个代入，别跳步。先算 \(2x_1x_2\)：</p>
+<div class="display-math">\[ 2(y_1+y_2)(y_1-y_2)=2(y_1^2-y_2^2). \]</div>
+<p>再算 \(-x_2^2=-(y_1-y_2)^2=-y_1^2+2y_1y_2-y_2^2\)，以及 \(2x_1x_3=2(y_1+y_2)y_3=2y_1y_3+2y_2y_3\)。三块相加：</p>
+<div class="display-math">\[ f=2y_1^2-2y_2^2-y_1^2+2y_1y_2-y_2^2+2y_1y_3+2y_2y_3 =y_1^2+2y_1y_2+2y_1y_3-3y_2^2+2y_2y_3. \]</div>
+<p>现在有 \(y_1^2\) 了，按正常流程对它配方。含 \(y_1\) 的项是 \(y_1^2+2y_1(y_2+y_3)\)，补 \((y_2+y_3)^2\)：</p>
+<div class="display-math">\[ f=(y_1+y_2+y_3)^2-(y_2+y_3)^2-3y_2^2+2y_2y_3. \]</div>
+<p>展开减掉，看余项：\(-(y_2+y_3)^2=-y_2^2-2y_2y_3-y_3^2\)，与 \(-3y_2^2+2y_2y_3\) 合并，交叉项 \(2y_2y_3\) 正好抵消：</p>
+<div class="display-math">\[ f=(y_1+y_2+y_3)^2-4y_2^2-y_3^2. \]</div>
+<p>令 \(z_1=y_1+y_2+y_3,\ z_2=2y_2,\ z_3=y_3\)，最终</p>
+<div class="display-math">\[ f=z_1^2-z_2^2-z_3^2. \]</div>
+<p>\(p=1,\ q=2\)，秩 3，不定型。\(z_2=2y_2\) 那个系数 2 只是为了让平方项系数变成 1，不影响正负——<b>规范形只关心符号，不关心系数大小</b>。</p>
+<div class="pitfall"><b>配方最容易踩的三个坑。</b><br>① 减掉 \((x_2+x_3)^2\) 时忘了把它展开再减，余项算错；<br>② 补的第三个变量与前面两个不独立，换元不可逆（比如上面若写 \(y_3=x_1+x_2+x_3=y_1\)，就废了）；<br>③ 首项没平方项还硬对着它配方。识别顺序是：先找一个带平方项的变量配方；全都没有平方项，才用和差换元。</div>
+
+<h3><a class="heading-anchor" id="quadratic-s15"></a>2.3 正交变换：一次转到主轴</h3>
+<p>配方法拆得快，但拆法不唯一——换个顺序配方，系数会变。想要一种"唯一且自带几何意义"的拆法，就得让换元矩阵 \(C\) 是正交矩阵 \(Q\)。</p>
+<p>先把正交这件事讲清楚。两个向量的<b>内积</b>是</p>
+<div class="display-math">\[ x^Ty=x_1y_1+x_2y_2+\cdots+x_ny_n. \]</div>
+<p>它是一个数。若 \(x^Ty=0\)，说 \(x\) 与 \(y\) <b>正交</b>（几何上就是垂直）。向量的<b>长度</b>是 \(\|x\|=\sqrt{x^Tx}\)。</p>
+<p>一个方阵 \(Q\) 若满足</p>
+<div class="display-math">\[ Q^TQ=I, \]</div>
+<p>就叫<b>正交矩阵</b>。把它逐列读：设 \(Q\) 的第 \(i\) 列是 \(q_i\)，则 \(Q^TQ\) 的第 \((i,j)\) 元是 \(q_i^Tq_j\)。这个矩阵等于 \(I\)，意思是</p>
+<div class="display-math">\[ q_i^Tq_j=\begin{cases}1,&i=j\\0,&i\ne j\end{cases} \]</div>
+<p>即：<b>每一列长度都是 1，任意两列互相垂直</b>。这组列就叫标准正交组。</p>
+<p>正交矩阵为什么值得单独拿出来？因为它保持内积，一步算完：</p>
+<div class="display-math">\[ (Qx)^T(Qy)=x^TQ^TQy=x^Ty. \]</div>
+<p>内积不变，长度（取 \(y=x\) 得 \(\|Qx\|^2=\|x\|^2\)）和夹角（由内积与长度决定）就都不变。它只转动坐标轴，不拉伸、不压扁。</p>
+<p>现在把这个换元代进二次型：</p>
+<div class="display-math">\[ x=Qy\quad\Longrightarrow\quad f=x^TAx=y^T(Q^TAQ)y. \]</div>
+<p>若还能做到</p>
+<div class="display-math">\[ Q^TAQ=\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n), \]</div>
+<p>交叉项就全没了，只剩一串平方项：</p>
+<div class="display-math">\[ f=\lambda_1y_1^2+\lambda_2y_2^2+\cdots+\lambda_ny_n^2. \]</div>
+<p>问题变成：<b>正交矩阵 \(Q\) 能不能把实对称矩阵 \(A\) 转成对角形？</b>答案是能。而且 \(Q\) 的列就是 \(A\) 的标准正交特征向量，对角元就是特征值——这是第 3、4 节的全部内容。</p>
+<p>为什么非要正交，别的合同变换不行吗？因为不正交的换元会把椭圆拉扁。拉扁之后你看到的"半轴比例"是假的，读出的系数也不再是特征值。正交变换是唯一一种"只看不改编"的换法。</p>
+
+<figure class="figure"><img src="../assets/svg/quadratic-form-axes.svg" alt="二次型换坐标：斜椭圆转到主轴" style="width:100%;max-width:820px">
+<figcaption>左边是原坐标下的等高线：椭圆斜着，因为交叉项让两个坐标纠缠；右边用 \(x=Qy\) 把坐标轴转到两条主轴方向，椭圆摆正，交叉项消失。两张图画的是同一条曲线，长度和夹角一点没变。<b>翻译回数学：</b>正交变换把 \(f\) 化成 \(\lambda_1y_1^2+\lambda_2y_2^2\)，等高线 \(f=c\) 变成 \(\dfrac{y_1^2}{c/\lambda_1}+\dfrac{y_2^2}{c/\lambda_2}=1\)，两个半轴长分别是 \(\sqrt{c/\lambda_1}\) 和 \(\sqrt{c/\lambda_2}\)——\(\lambda\) 越大，那个方向越"陡"，半轴越短。</figcaption></figure>
+
+<h3><a class="heading-anchor" id="quadratic-s16"></a>2.4 合同 vs 相似：只差一个位置，保的东西完全不同</h3>
+<p>前面反复出现两个式子，长得几乎一样。先把它们各自的来源说清，再拿最小例子撞一次墙。</p>
+<p><b>相似</b> \(B=P^{-1}AP\)：同一个线性操作，换一套基来写。输入坐标按 \(P\) 换，输出坐标按 \(P^{-1}\) 换回去，合起来就是同一件事的两种记法。它保的是操作本身的属性：特征值、特征多项式、迹、行列式、秩。</p>
+<p><b>合同</b> \(B=C^TAC\)：同一个二次型，换一套变量。\(x=Cy\) 代进去，左右两边各挨一次 \(C\)。于是 \(C^T\) 在左、\(C\) 在右。它保的是"分数的符号结构"：秩、正负平方项的个数、正定性。</p>
+<p>拿最小例子撞墙。取对角矩阵 \(A=\operatorname{diag}(1,2)\)，它的特征值是 1 和 2。先用相似变换折腾它，无论 \(P\) 取什么可逆矩阵，\(P^{-1}AP\) 的特征值都还是 1 和 2——这条改不动。再换合同，取 \(C=\operatorname{diag}(2,1)\)：</p>
+<div class="display-math">\[ C^TAC=\begin{pmatrix}2&0\\0&1\end{pmatrix}\begin{pmatrix}1&0\\0&2\end{pmatrix}\begin{pmatrix}2&0\\0&1\end{pmatrix}=\begin{pmatrix}4&0\\0&2\end{pmatrix}. \]</div>
+<p>特征值从 \(\{1,2\}\) 变成 \(\{4,2\}\)。一个换法连特征值都改了，另一个怎么改都不动——这就是两者的分界线。</p>
+<p>再狠一点，用非对角的 \(C\)。\(A=\begin{pmatrix}1&2\\2&1\end{pmatrix}\) 的特征值是 \(3\) 和 \(-1\)，取 \(C=\begin{pmatrix}1&1\\0&1\end{pmatrix}\)：</p>
+<div class="display-math">\[ C^TAC=\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1&2\\2&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&3\\3&6\end{pmatrix}. \]</div>
+<p>新矩阵特征值是 \(\dfrac{7\pm\sqrt{61}}{2}\)，约等于 \(7.4\) 和 \(-0.4\)。数值全变了。但"一正一负"这个格局没变——惯性被保住了。这正是合同变换的身份：它能改系数，改不了正负个数。</p>
+<p>把两本账摊开：</p>
+<div class="table-scroll"><table><thead><tr><th>换法之后</th><th>相似 \(P^{-1}AP\)</th><th>合同 \(C^TAC\)</th></tr></thead><tbody>
+<tr><td>特征值</td><td>不变</td><td>会变</td></tr>
+<tr><td>迹</td><td>不变</td><td>会变</td></tr>
+<tr><td>行列式</td><td>不变</td><td>变 \((\det C)^2\) 倍，符号不变</td></tr>
+<tr><td>秩</td><td>不变</td><td>不变</td></tr>
+<tr><td>正负平方项个数（惯性指数）</td><td>不变</td><td>不变</td></tr>
+<tr><td>正定性</td><td>不变</td><td>不变</td></tr>
+</tbody></table></div>
+<p>行列式那一行值得停一下：\(\det(C^TAC)=(\det C)^T(\det A)(\det C)=(\det C)^2\det A\)。\((\det C)^2>0\)。所以大小会变、符号不会变。"符号不变、大小可变"正好对应"惯性不变、特征值可变"。</p>
+<div class="proof-note"><b>口诀：二次型换变量用合同，线性变换换基用相似。</b>看到题目在改 \(f(x)\) 的变量（\(x=Cy\) 代进 \(x^TAx\)），就是合同；看到题目在说"同一个变换换一套坐标"（\(A\) 是变换，\(P\) 是新基），就是相似。<br><b>为什么容易混：</b>两个式子看起来只差一个符号位置，本质差别在"那对矩阵是不是互为逆"——相似的两个 \(P\) 是一对互逆的尺子（进和出），合同的两个 \(C\) 是同一支尺子的两次使用（换元后代进去，左右各挨一次）。</div>
+<p><b>一个老手也常忽略的角度：</b>正交变换让合同与相似重合。因为 \(Q^{-1}=Q^T\)，所以</p>
+<div class="display-math">\[ Q^TAQ=Q^{-1}AQ. \]</div>
+<p>同一个式子，左边读是合同，右边读是相似。这就是为什么<b>只有正交标准形的系数才等于特征值</b>——它同时站在相似和合同两个世界里，捡到了相似不变量。一般的配方法只站在合同世界。所以配方出来的系数是一堆比值，不是特征值。这一句话解释了本章最让人困惑的"为什么两种化标准形，结果不一样却都对"。</p>
+
+<h2><a class="heading-anchor" id="quadratic-s17"></a>3. 实对称矩阵为什么总能转正</h2>
+<p class="lead" data-lead="quadratic-s17"><b>一句话：</b>实对称必可正交对角化：特征值全实，特征向量可选成正交。</p>
+<div class="exam-card"><span class="tag">考场题型 1（核心）</span><p><b>求正交矩阵 \(Q\)，使 \(Q^TAQ=\Lambda\)。</b>这是线代大题的头号模板。要写出 \(Q\)，得先相信"一定有解"，还要知道 \(Q\) 的列从哪来。本节给这两件事。</p></div>
+
+<p>实对称矩阵（\(A^T=A\)）有三个特权，一个比一个强：</p>
+<ol>
+<li>特征值全是实数；</li>
+<li>不同特征值的特征向量自动互相正交；</li>
+<li>一定能正交对角化：存在正交 \(Q\) 使 \(Q^TAQ=\Lambda\)。</li>
+</ol>
+
+<p><b>特权 1 凭什么成立。</b>设 \(Av=\lambda v\)。</p>
+<p>两边左乘 \(v^*\)（\(v\) 的共轭转置：每个分量取共轭，再转成横排），得 \(v^*Av=\lambda\,v^*v\)。左边是一个数，任何数都等于自己的共轭；</p>
+<p>又因 \(A\) 实对称（\(A^*=A\)），这个数还是实数。右边 \(v^*v=\|v\|^2>0\) 也是实数。实数等于"实数 × \(\lambda\)"，\(\lambda\) 只能实。</p>
+
+<p><b>特权 2 凭什么成立。</b>设 \(Av_1=\lambda_1v_1\)，\(Av_2=\lambda_2v_2\)，且 \(\lambda_1\ne\lambda_2\)。同一个数 \(v_1^TAv_2\) 用两种算法：</p>
+<div class="display-math">\[ \begin{cases} v_1^TAv_2=v_1^T(\lambda_2v_2)=\lambda_2\,v_1^Tv_2 &\text{（先用 }Av_2=\lambda_2v_2\text{）}\\ v_1^TAv_2=(Av_1)^Tv_2=\lambda_1\,v_1^Tv_2 &\text{（用 }A^T=A\text{，把 }A\text{ 挪到 }v_1\text{ 上）} \end{cases} \]</div>
+<p>两式相减：\((\lambda_1-\lambda_2)v_1^Tv_2=0\)。因 \(\lambda_1\ne\lambda_2\)，只能 \(v_1^Tv_2=0\)。所以<b>不同特征值的特征向量不用算就垂直</b>。</p>
+
+<p><b>特权 3 怎么拼出来。</b>不同特征值之间已经垂直了，剩下的问题只在"同一个特征值内部"：那个特征空间是一整片，片里取的基不一定垂直（第 0 节见过）。第 4 节的 Gram–Schmidt 专门把这片里的歪基掰成直角。掰完之后，每个特征值都能交出足量的标准正交特征向量，凑齐 \(n\) 个，排成 \(Q\) 的列。</p>
+
+<div class="extension"><b>重根会不会缺向量？不会，理由一句话。</b>设 \(\lambda_0\) 的特征空间是 \(V\)。\(A\) 把 \(V\) 送回 \(V\)（因为 \(Av=\lambda_0v\)）。它的正交补 \(V^\perp\) 也被 \(A\) 送进自己：取 \(u\in V^\perp\)，对任意 \(v\in V\)，有 \(v^T(Au)=(Av)^Tu=\lambda_0v^Tu=0\)，所以 \(Au\perp v\)，即 \(Au\in V^\perp\)。于是 \(A\) 限制在 \(V^\perp\) 上还是一个低一维的实对称矩阵，可以照着同样的办法再找一个特征向量。一层层剥，最后凑够 \(n\) 个。这是实对称矩阵独有的：非对称矩阵的重根可能只有一条特征方向，凑不齐，就不可对角化。</div>
+
+<p>有了这 \(n\) 个标准正交特征向量 \(e_1,\ldots,e_n\)（对应 \(\lambda_1,\ldots,\lambda_n\)），把它们按列排成 \(Q\)。注意 \(AQ\) 的第 \(i\) 列是</p>
+<div class="display-math">\[ Ae_i=\lambda_ie_i, \]</div>
+<p>而 \(Q\Lambda\) 的第 \(i\) 列也正好是 \(\lambda_ie_i\)。所以 \(AQ=Q\Lambda\)。两边左乘 \(Q^T\)，用 \(Q^TQ=I\)：</p>
+<div class="display-math">\[ Q^TAQ=Q^TQ\Lambda=\Lambda. \]</div>
+<p>这就是"可以正交对角化"的全部推导。反过来也读得通：\(A=Q\Lambda Q^T\)，把 \(A\) 拆成"转过去、按主轴缩放、转回来"三步。</p>
+
+<figure class="figure"><img src="../assets/svg/quad-eigen-axes.svg" alt="特征向量方向就是椭圆的主轴" style="width:100%;max-width:880px">
+<figcaption>椭圆的两条轴，方向就是两个特征向量 \(v_1,v_2\)；两条半轴的长短由特征值定：\(\lambda\) 越大，那个方向越陡，半轴 \(1/\sqrt{\lambda}\) 越短。斜虚线是原来被交叉项纠缠的坐标轴。<b>翻译回数学：</b>"主轴"不是画出来的辅助线，是解 \((A-\lambda I)x=0\) 解出来的方向；椭圆的朝向完全由 \(A\) 的特征方向决定。</figcaption></figure>
+
+<h2><a class="heading-anchor" id="quadratic-s18"></a>4. Gram–Schmidt：把同一特征值里的歪基掰成直角</h2>
+<p class="lead" data-lead="quadratic-s18"><b>一句话：</b>同一特征值里的特征向量可能歪，用 G–S 掰成直角再放进 Q。</p>
+<div class="exam-card"><span class="tag">考场题型 1（最容易卡的一步）</span><p><b>特征值有重根时，写 \(Q\) 的那一步。</b>比如 2022-21 里 \(\lambda=4\) 是二重根，要交两个互相垂直的单位特征向量。重根内部的向量不会自动垂直，这一节给掰直程序。</p></div>
+
+<h3><a class="heading-anchor" id="quadratic-s19"></a>为什么需要它</h3>
+
+<p>先把 \(Q\) 的硬要求摆出来。\(Q\) 要正交，等价于它的 \(n\) 个列两两垂直、长度都是 1。这两个条件，特征向量不一定自动满足：</p>
+<ul>
+<li><b>不同特征值之间</b>：上一节证过了，自动垂直。不用处理。</li>
+<li><b>同一个特征值内部</b>：特征空间是一整片，你在片里随手取一组基，垂直是偶然，歪是常态。</li>
+</ul>
+<p>所以只要有重根，就要在那一小片里重新取一组"互相垂直的单位向量"。这件事有固定程序，叫<b>Gram–Schmidt 正交化</b>（施密特正交化）。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s20"></a>它做什么：歪箭头换成垂直的单位箭头，盖住的面积不变</h3>
+<p>一句话：<b>给它一组张成某个空间的基，它交出同一空间的另一组基，新的一组两两垂直、长度都是 1。</b></p>
+<p>张成不变，是关键。打个比方：两张不平行的纸片撑起一张平面，你把两张纸片都掰成互相垂直的，还是撑起原来那张平面——盖住的范围一点没变，只是姿势变正了。</p>
+<p>翻译回数学：\(\operatorname{span}\{\alpha_1,\ldots,\alpha_k\}=\operatorname{span}\{e_1,\ldots,e_k\}\)，向量个数没变，空间也没变。</p>
+<p>程序只有三步，循环执行：</p>
+<ol>
+<li><b>第一个向量直接单位化</b>：\(e_1=\dfrac{\alpha_1}{\|\alpha_1\|}\)。</li>
+<li><b>后面的向量先减掉"重复分量"</b>：第 \(k\) 个向量减去它在所有已得方向上的投影，
+<div class="display-math">\[ \beta_k=\alpha_k-\sum_{i=1}^{k-1}\bigl(\alpha_k^Te_i\bigr)e_i. \]</div>
+</li>
+<li><b>再把剩下的部分单位化</b>：\(e_k=\dfrac{\beta_k}{\|\beta_k\|}\)。</li>
+</ol>
+<p>第 2 步在干什么？\(\alpha_k^Te_i\) 是 \(\alpha_k\) 在 \(e_i\) 方向上的投影长度（一个数），乘上 \(e_i\) 就是那段"顺着 \(e_i\) 的分量"。把每个方向的分量都减掉，剩下的 \(\beta_k\) 就与前面所有 \(e_i\) 都垂直。为什么一定垂直？验一下：</p>
+<div class="display-math">\[ e_i^T\beta_k=e_i^T\alpha_k-\sum_{j<k}\bigl(\alpha_k^Te_j\bigr)\underbrace{e_i^Te_j}_{=\,0\ (i\ne j)}\;=e_i^T\alpha_k-\alpha_k^Te_i=0. \]</div>
+<p>最后一步用到 \(e_i^Te_j\) 在 \(i\ne j\) 时为 0、\(i=j\) 时为 1。减完就直，不靠运气。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s21"></a>二维：一步一步算到底</h3>
+<p>给 \(\alpha_1=(1,1)^T,\ \alpha_2=(1,0)^T\)。这两个向量不平行的，张成整个平面，但内积 \(\alpha_1^T\alpha_2=1\ne0\)，是歪的。</p>
+<p><b>第 1 步。</b>\(\|\alpha_1\|=\sqrt{1^2+1^2}=\sqrt2\)，所以</p>
+<div class="display-math">\[ e_1=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}. \]</div>
+<p><b>第 2 步。</b>先算投影系数 \(\alpha_2^Te_1=\dfrac{1\cdot1+0\cdot1}{\sqrt2}=\dfrac{1}{\sqrt2}\)。再减掉：</p>
+<div class="display-math">\[ \beta_2=\alpha_2-\bigl(\alpha_2^Te_1\bigr)e_1=\begin{pmatrix}1\\0\end{pmatrix}-\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}1\\0\end{pmatrix}-\begin{pmatrix}\tfrac12\\\\\tfrac12\end{pmatrix}=\begin{pmatrix}\tfrac12\\\\-\tfrac12\end{pmatrix}. \]</div>
+<p><b>第 3 步。</b>\(\|\beta_2\|=\sqrt{\tfrac14+\tfrac14}=\dfrac{\sqrt2}{2}\)，所以</p>
+<div class="display-math">\[ e_2=\frac{\beta_2}{\|\beta_2\|}=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}. \]</div>
+<p><b>验。</b>\(e_1^Te_2=\dfrac{1}{2}-\dfrac{1}{2}=0\)，\(\|e_1\|=\|e_2\|=1\)。成了。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s22"></a>三维：换一个例子，一步不跳</h3>
+<p>给 \(\alpha_1=(1,1,1)^T,\ \alpha_2=(1,0,1)^T,\ \alpha_3=(0,1,1)^T\)。三个向量不共面，张成整个三维空间。</p>
+<p><b>第 1 步。</b>\(\|\alpha_1\|=\sqrt3\)，</p>
+<div class="display-math">\[ e_1=\frac{1}{\sqrt3}\begin{pmatrix}1\\1\\1\end{pmatrix}. \]</div>
+<p><b>第 2 步。</b>投影系数 \(\alpha_2^Te_1=\dfrac{1+0+1}{\sqrt3}=\dfrac{2}{\sqrt3}\)，所以</p>
+<div class="display-math">\[ \beta_2=\alpha_2-\frac{2}{\sqrt3}e_1=\begin{pmatrix}1\\0\\1\end{pmatrix}-\frac23\begin{pmatrix}1\\1\\1\end{pmatrix}=\begin{pmatrix}\tfrac13\\\\-\tfrac23\\\\\tfrac13\end{pmatrix}. \]</div>
+<p>\(\|\beta_2\|=\sqrt{\tfrac19+\tfrac49+\tfrac19}=\sqrt{\tfrac69}=\dfrac{\sqrt6}{3}\)，于是</p>
+<div class="display-math">\[ e_2=\frac{\beta_2}{\|\beta_2\|}=\frac{1}{\sqrt6}\begin{pmatrix}1\\-2\\1\end{pmatrix}. \]</div>
+<p><b>第 3 步。</b>这次要减<b>两个</b>方向的投影，缺一个都会歪。先算两个系数：</p>
+<div class="display-math">\[ \alpha_3^Te_1=\frac{0+1+1}{\sqrt3}=\frac{2}{\sqrt3},\qquad \alpha_3^Te_2=\frac{0-2+1}{\sqrt6}=\frac{-1}{\sqrt6}. \]</div>
+<p>先减 \(e_1\) 那段：\(\alpha_3-\dfrac{2}{\sqrt3}e_1=\begin{pmatrix}0\\1\\1\end{pmatrix}-\dfrac23\begin{pmatrix}1\\1\\1\end{pmatrix}=\begin{pmatrix}-\tfrac23\\\\\tfrac13\\\\\tfrac13\end{pmatrix}\)。再减 \(e_2\) 那段：</p>
+<div class="display-math">\[ \beta_3=\begin{pmatrix}-\tfrac23\\\\\tfrac13\\\\\tfrac13\end{pmatrix}-\left(\frac{-1}{\sqrt6}\right)\frac{1}{\sqrt6}\begin{pmatrix}1\\-2\\1\end{pmatrix}=\begin{pmatrix}-\tfrac23\\\\\tfrac13\\\\\tfrac13\end{pmatrix}+\frac16\begin{pmatrix}1\\-2\\1\end{pmatrix}=\begin{pmatrix}-\tfrac12\\\\0\\\\\tfrac12\end{pmatrix}. \]</div>
+<p>\(\|\beta_3\|=\sqrt{\tfrac14+\tfrac14}=\dfrac{\sqrt2}{2}\)，所以</p>
+<div class="display-math">\[ e_3=\frac{1}{\sqrt2}\begin{pmatrix}-1\\0\\1\end{pmatrix}. \]</div>
+<p><b>验三对。</b>\(e_1^Te_2=\dfrac{1-2+1}{\sqrt{18}}=0\)；\(e_1^Te_3=\dfrac{-1+0+1}{\sqrt6}=0\)；\(e_2^Te_3=\dfrac{-1+0+1}{\sqrt{12}}=0\)。三列两两垂直、长度全 1，把它们排成 \(Q\)，就有 \(Q^TQ=I\)。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s23"></a>回到重根：这才叫"补齐"</h3>
+<p>回到 2022-21 那道题。\(A\) 的特征值是 \(4,4,2\)。看 \(\lambda=4\) 的特征空间：解 \((A-4I)x=0\) 得 \(x_1=x_3\)，即整张平面 \(\{(s,\,t,\,s)^T\}\)。</p>
+<p>教材式取法取的是 \((1,0,1)^T\) 和 \((0,1,0)^T\)，内积 \(1\cdot0+0\cdot1+1\cdot0=0\)，恰好垂直——运气好。</p>
+<p>换一组同样合法的基：\(\alpha_1=(1,0,1)^T,\ \alpha_2=(1,1,1)^T\)。</p>
+<p>两个都在特征空间里（\(A\alpha_2=(4,4,4)^T=4\alpha_2\)），但内积 \(1+0+1=2\ne0\)，歪的。这时就不能直接往 \(Q\) 里放，必须先掰。</p>
+<p>掰一遍。\(e_1=\dfrac{1}{\sqrt2}(1,0,1)^T\)，系数 \(\alpha_2^Te_1=\dfrac{2}{\sqrt2}=\sqrt2\)，</p>
+<div class="display-math">\[ \beta_2=(1,1,1)^T-\sqrt2\cdot\frac{1}{\sqrt2}(1,0,1)^T=(1,1,1)^T-(1,0,1)^T=(0,1,0)^T. \]</div>
+<p>\(\beta_2\) 长度已经是 1，所以 \(e_2=(0,1,0)^T\)。验：\(e_1^Te_2=0\)。回代也通：\((1,1,1)=1\cdot(1,0,1)+1\cdot(0,1,0)\)，新的一组确实张成原来那张平面。</p>
+<div class="proof-note"><b>"补齐"这个词到底补了什么。</b>它补的不是缺失的向量——向量个数一个没多，还是两个。它补的是"垂直度"：在同一个特征空间里，把任取的一组基换成一组互相垂直的单位向量。所以准确说法是"<b>同一特征值内部正交化</b>"，不是"补缺"。<br><b>为什么这件事对 \(Q\) 是刚需：</b>\(Q\) 的列必须两两垂直。重根那片平面里只给你两个名额，歪着放，\(Q^TQ\ne I\)，\(x=Qy\) 就不再保长度，后面所有结论（包括 Rayleigh 商那个最小值）全塌。</div>
+<div class="pitfall"><b>四个高频错误。</b><br>① 减投影时用 \(\alpha_i\) 而不是已经单位化的 \(e_i\) 当尺子，系数全错；<br>② 三维时只减了第一个方向就单位化，漏了第二个；<br>③ 不同特征值之间又做一次正交化——白做，它们本来就垂直；<br>④ 正交化完了忘了单位化。顺序可以换（先正交后单位化也行），但两件事都得做。</div>
+<p><b>答案不唯一，这是正常的。</b>换一种取法、换一个正交化顺序，\(Q\) 的列会变，甚至差一个负号。只要</p>
+<p>①列来自对应特征值的特征空间、</p>
+<p>②列两两标准正交、</p>
+<p>③第 \(i\) 列对应的 \(\lambda_i\) 与 \(\Lambda\) 里第 \(i\) 个对角元对上，答案就合法。考场写"取 \(Q=\cdots\)（其中之一）"即可。</p>
+
+<h2><a class="heading-anchor" id="quadratic-s24"></a>5. 标准形、规范形与惯性</h2>
+<p class="lead" data-lead="quadratic-s24"><b>一句话：</b>不管怎么换坐标，正项与负项的个数不变——这就是惯性定理。</p>
+<div class="exam-card"><span class="tag">考场题型 3</span><p><b>判断两个二次型是否合同；由规范形反推参数；数正负惯性指数。</b>纯概念题，通常和"秩"一起考。这一节把三个词钉死。</p></div>
+
+<p>先把三个名字对齐，很多混乱来自混用：</p>
+<div class="table-scroll"><table><thead><tr><th>名字</th><th>长什么样</th><th>唯一吗</th></tr></thead><tbody>
+<tr><td>标准形</td><td>只有平方项、没有交叉项：\(d_1y_1^2+\cdots+d_ry_r^2\)（\(d_i\ne0\)）</td><td>不唯一，配方顺序不同系数不同</td></tr>
+<tr><td>规范形</td><td>标准形再把系数压成 \(\pm1\)：\(y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_{p+q}^2\)</td><td>不唯一（变量可换顺序），但正负个数唯一</td></tr>
+<tr><td>惯性指数</td><td>\(p\) = 正平方项个数，\(q\) = 负平方项个数；\(r=p+q\) 是秩</td><td>唯一，是二次型本身的身份证</td></tr>
+</tbody></table></div>
+
+<p>拿一个具体二次型看"标准形不唯一，惯性唯一"。取</p>
+<div class="display-math">\[ f=x_1^2+2x_1x_2+2x_2^2,\qquad A=\begin{pmatrix}1&1\\1&2\end{pmatrix}. \]</div>
+<p>配方：\(f=(x_1+x_2)^2+x_2^2\)，标准形 \(y_1^2+y_2^2\)，\(p=2,q=0\)。</p>
+<p>用正交变换：特征方程 \((\lambda-1)(\lambda-2)-1=0\) 给出 \(\lambda=\dfrac{3\pm\sqrt5}{2}\)，两个都正，标准形 \(\dfrac{3+\sqrt5}{2}y_1^2+\dfrac{3-\sqrt5}{2}y_2^2\)。</p>
+<p>系数完全不同，\(p=2,q=0\) 一模一样。这就是<b>惯性定理</b>：</p>
+<div class="proof-note"><b>惯性定理：</b>实二次型无论用哪种可逆换元化成标准形，正平方项的个数 \(p\) 与负平方项的个数 \(q\) 都不变。</div>
+<p>为什么不变？给一个不用算的论证，只用一个概念：子空间维数。</p>
+<p>在能把 \(f\) 化成 \(\sum\lambda_iy_i^2\) 的那套坐标里，前 \(p\) 个坐标轴张成一张 \(p\) 维子空间 \(W_+\)，在它上面（除原点外）\(f>0\)。所以"存在 \(p\) 维子空间使 \(f\) 恒正"这件事成立。</p>
+<p>反过来，假设有一张维数 \(d>p\) 的子空间 \(W\)，在 \(W\) 上 \(f\) 也恒正。看 \(W\) 与后 \(n-p\) 个坐标轴张成的 \(W_-\) 的交。两边维数相加 \((n-p)+d>n\)。所以必有公共的非零向量 \(z\)。可 \(z\in W_-\)，在 \(W_-\) 上 \(f\le0\)，而 \(z\in W\) 又要求 \(f(z)>0\)——矛盾。</p>
+<p>所以"能容纳 \(f\) 恒正的子空间，最大维数"正好是 \(p\)。这个数只跟函数有关，跟你选哪套坐标无关，压根没提矩阵元素。同一个道理，\(q\) 也定死了。</p>
+<p>由此得到两条可直接用的判别规则：</p>
+<ul>
+<li><b>两个同阶实对称矩阵合同</b> \(\iff\) 它们的 \(p,q\) 分别相同（等价于"秩相同，且正惯性指数相同"）。</li>
+<li><b>只看秩相同不够。</b>反例：\(\operatorname{diag}(1,1)\) 与 \(\operatorname{diag}(1,-1)\) 秩都是 2，但一个 \(p=2\)、一个 \(p=1\)，不合同。秩只管"有几个非零方向"，惯性管"其中有几个是正的"。</li>
+</ul>
+<p>惯性这个"惯"字怎么理解？换坐标系像急刹车：车上的东西都会往前冲。但冲的方向和份额不变。二次型的正方向、负方向个数就是这样，怎么换坐标都甩不掉。</p>
+
+<h2><a class="heading-anchor" id="quadratic-s25"></a>6. 正定：碗的语言</h2>
+<p class="lead" data-lead="quadratic-s25"><b>一句话：</b>正定 = 碗朝上：特征值全正 ⟺ 顺序主子式全正。</p>
+<div class="exam-card"><span class="tag">考场题型 4（本章最高频）</span><p><b>判断一个二次型（或含参数的二次型）是否正定；求参数取值范围。</b>选择、填空、大题第二问都爱考。这一节把四种判据串成一条链，再给"考场怎么选最快"。</p></div>
+
+<h3><a class="heading-anchor" id="quadratic-s26"></a>为什么需要正定</h3>
+<p>很多问题的核心都是一句话：<b>这个量会不会在某个方向变负？</b>能量函数在某点取极小值、误差函数有唯一最小点、曲面是凸的、二次规划有最优解——都要先确认"任何方向都不往下掉"。</p>
+<p>而"任何方向"没法一个个查。正定的用途就是把这件事翻译成几个能算的矩阵条件：数几个行列式、看几个特征值。所以它不是新概念，是<b>给"处处为正"配的四个检测口</b>。</p>
+<p>定义先摆出来：设 \(A\) 是实对称矩阵，若对一切 \(x\ne0\) 都有</p>
+<div class="display-math">\[ x^TAx>0, \]</div>
+<p>就说 \(A\) 是<b>正定矩阵</b>（二次型 \(f\) 是正定的）。注意两个细节：\(x=0\) 时 \(f\) 必然为 0。所以条件只能对非零 \(x\) 提；"\(>0\)"不能放宽成"\(\ge0\)"，一放宽就变成半正定（第 1 节例 3 那种被压扁的脸）。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s27"></a>碗：为什么"处处为正"长得像一只碗</h3>
+<p>把 \(z=f(x_1,x_2)\) 画成一张曲面。正定说的是：除了原点，曲面上每个点都在 \(z=0\) 平面之上——原点是最低点，四周往上翘，就是一只碗。用水平面 \(z=c\) 去切这只碗，切口是一圈封闭椭圆；c 越大，圈越大。</p>
+<p>不定的二次型是马鞍：一个方向往上翘，另一个方向往下掉。水平面切它，切口是双曲线——有的分支在鞍前，有的在鞍后。半正定更惨：某个方向整条压平在 \(z=0\) 上，碗被压成一道槽，水平面切出一条（或两条）平行直线。</p>
+<p>所以"碗"这个说法翻译回数学，就是三句等价的话：<b>等高线是封闭椭圆 ⟺ 每个非零方向都为正 ⟺ 所有特征值为正</b>。下面把这三句接成一条链。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s28"></a>四判据是一条链，不是四张并列的卡片</h3>
+<p>教材常把它们写成"以下四条等价"，读起来像四座并列的山。其实是一条推导链，每一环都由上一环直接长出来：</p>
+<div class="display-math">\[ \underbrace{\text{所有方向 }x^TAx>0}_{\text{定义（几何）}}\ \Longleftrightarrow\ \underbrace{\lambda_i>0\ \forall i}_{\text{正交标准形}}\ \Longleftrightarrow\ \underbrace{d_k>0\ \forall k}_{\text{配方}}\ \Longleftrightarrow\ \underbrace{\Delta_k>0\ \forall k}_{\text{顺序主子式}}\ \Longleftrightarrow\ \underbrace{A=C^TC}_{\text{合同于 }I} \]</div>
+<p><b>第一环：定义 ⟺ 特征值全正。</b>实对称矩阵能正交对角化，令 \(x=Qy\)：</p>
+<div class="display-math">\[ f=x^TAx=y^T\Lambda y=\lambda_1y_1^2+\cdots+\lambda_ny_n^2. \]</div>
+<p>右边是一串"系数乘平方"，平方非负。若所有 \(\lambda_i>0\)，只要 \(y\ne0\)（等价于 \(x\ne0\)，因为 \(Q\) 可逆），至少一个 \(y_i^2>0\)，式子必为正。</p>
+<p>反过来，若某个 \(\lambda_j\le0\)，取 \(y=e_j\)（也就是 \(x=Qe_j\)，那个特征向量方向），式子恰好等于 \(\lambda_j\le0\)，立刻破功。</p>
+<p>所以"全都为正"和"特征值全正"是同一句话。</p>
+<p><b>第二环：定义 ⟺ 配方系数全正。</b>换任何一套可逆坐标 \(x=Cz\)，都能把 \(f\) 写成 \(\sum d_kz_k^2\)（第 2 节的配方法）。同样的道理：平方非负，全正 \(\iff\) 所有 \(d_k>0\)。</p>
+<p>这一环和第一环结构一模一样，只是换了个换元矩阵。</p>
+<p><b>注意：配方系数和特征值一般不是同一批数</b>（2.4 节解释过：一般合同变换不保特征值）。但它们"是不是全正"这件事必须一致——因为两者都等价于定义。这正是惯性的另一种说法。</p>
+<p><b>第三环：配方系数 ⟺ 顺序主子式。</b>这一环是本章最值钱的一座桥，下一小节单独走完。</p>
+<p><b>第四环：定义 ⟺ 合同于单位矩阵。</b>若存在可逆 \(C\) 使 \(A=C^TIC=C^TC\)，则对 \(x\ne0\)，\(Cx\ne0\)（\(C\) 可逆）。于是
+\(x^TAx=x^TC^TCx=(Cx)^T(Cx)=\|Cx\|^2>0\)。</p>
+<p>反过来，若 \(A\) 正定，配方得 \(A=LDL^T\) 且 \(D>0\)，取 \(C=\sqrt D\,L^T\)（\(\sqrt D\) 是把每个对角元开方），就有 \(A=C^TC\)。</p>
+<p>这就是"正定矩阵合同于 \(I\)"的来历，也是线性代数里"正定 = 能量可以写成某个向量长度的平方"这句话的意思。</p>
+
+<h3><a class="heading-anchor" id="quadratic-s29"></a>那座桥：配方系数 = 相邻顺序主子式之比</h3>
+<p>先定义。<b>顺序主子式</b> \(\Delta_k\) 是 \(A\) 左上角 \(k\times k\) 那块的...行列式——即取前 \(k\) 行、前 \(k\) 列围成的小矩阵的行列式。规定 \(\Delta_0=1\)。比如</p>
+<div class="display-math">\[ A=\begin{pmatrix}a&b\\b&c\end{pmatrix}:\quad \Delta_1=a,\qquad \Delta_2=ac-b^2. \]</div>
+<p><b>2×2 走一遍，看清系数从哪来。</b>把配方做到底：</p>
+<div class="display-math">\[ \begin{aligned} f&=ax_1^2+2bx_1x_2+cx_2^2=a\left(x_1+\frac{b}{a}x_2\right)^2+\left(c-\frac{b^2}{a}\right)x_2^2\\ &=d_1z_1^2+d_2z_2^2,\qquad z_1=x_1+\frac ba x_2,\ z_2=x_2. \end{aligned} \]</div>
+<p>两个系数：</p>
+<div class="display-math">\[ d_1=a=\Delta_1,\qquad d_2=c-\frac{b^2}{a}=\frac{ac-b^2}{a}=\frac{\Delta_2}{\Delta_1}. \]</div>
+<p>"相邻主子式之比"不是巧合。第一项系数就是 \(\Delta_1\)；第二项系数是"消掉 \(x_1\) 之后剩下那块"的行列式除以 \(\Delta_1\)，而剩下那块的行列式正是 \(\Delta_2\)。顺着这个结构，\(n\) 阶也有</p>
+<div class="display-math">\[ d_k=\frac{\Delta_k}{\Delta_{k-1}}\qquad(k=1,\dots,n),\qquad \Delta_k=d_1d_2\cdots d_k. \]</div>
+<p><b>凭什么一路成立？</b>因为配方等价于"消元时不换行"。对对称矩阵做高斯消元、不交换行，得到</p>
+<div class="display-math">\[ A=LDL^T, \]</div>
+<p>\(L\) 是单位下三角（对角全 1，所以 \(\det L=1\)），\(D=\operatorname{diag}(d_1,\ldots,d_n)\)，\(d_k\) 就是第 \(k\) 步的主元。取左上角 \(k\times k\) 块，它同样是 \(L_kD_kL_k^T\)，取行列式：</p>
+<div class="display-math">\[ \Delta_k=\det(L_k)\cdot(d_1\cdots d_k)\cdot\det(L_k^T)=1\cdot(d_1\cdots d_k)\cdot1. \]</div>
+<p>所以 \(\Delta_k\) 就是前 \(k\) 个主元相乘。相邻两个一除，就得到 \(d_k=\Delta_k/\Delta_{k-1}\)。全正 \(\iff\) 每个 \(\Delta_k>0\)（因为 \(\Delta_0=1>0\)，比值全正等价于分子全正）。这就是<b>西尔维斯特（Sylvester）判据</b>：实对称矩阵正定 \(\iff\) 所有顺序主子式全为正。</p>
+<p><b>3×3 数一遍，公式和特征值双验证。</b>取</p>
+<div class="display-math">\[ A=\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}. \]</div>
+<p>三个顺序主子式：\(\Delta_1=2\)；\(\Delta_2=\begin{vmatrix}2&1\\1&2\end{vmatrix}=4-1=3\)；</p>
+<div class="display-math">\[ \Delta_3=2\begin{vmatrix}2&1\\1&2\end{vmatrix}-1\begin{vmatrix}1&1\\0&2\end{vmatrix}+0=2\cdot3-1\cdot2=4. \]</div>
+<p>全正，所以正定。配方系数是 \(d_1=2,\ d_2=\dfrac{\Delta_2}{\Delta_1}=\dfrac32,\ d_3=\dfrac{\Delta_3}{\Delta_2}=\dfrac43\)，标准形</p>
+<div class="display-math">\[ f=2z_1^2+\tfrac32z_2^2+\tfrac43z_3^2. \]</div>
+<p>验一下乘法：\(2\cdot\dfrac32\cdot\dfrac43=4=\Delta_3\)，也对上"\(\Delta_n\) = 全部主元相乘 = 行列式"。另一条路，特征值是 \(2-\sqrt2,\ 2,\ 2+\sqrt2\)，三个全正，结论一致。两条路给出完全不同的三批数。但"正不正"永远同步——这就是那条链的意思。</p>
+
+<figure class="figure"><img src="../assets/svg/quad-pivot-minors.svg" alt="顺序主子式与配方系数的对应" style="width:100%;max-width:880px">
+<figcaption>左边：\(A=\begin{pmatrix}3&1\\1&2\end{pmatrix}\) 的左上角标出两级"顺序主子式"——\(\Delta_1=3\) 是左上角一个数，\(\Delta_2=5\) 是整块的行列式。右边：配方出来的两项系数 \(d_1=3\)、\(d_2=\dfrac{5}{3}\)，正好是 \(\Delta_1\) 和 \(\Delta_2/\Delta_1\)。<b>翻译回数学：</b>每配一个方，新平方项的系数就是"这块主子式 ÷ 上一块主子式"；所以"配方出来全是正项"与"顺序主子式全正"是同一件事，不用两条定理。</figcaption></figure>
+
+<h3><a class="heading-anchor" id="quadratic-s30"></a>三个例子：正定、半正定、不定</h3>
+<p><b>例 1（正定）：</b>\(f=2x_1^2+2x_1x_2+2x_2^2\)，\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)。\(\Delta_1=2>0\)，\(\Delta_2=3>0\)；特征值 \(3,1\) 全正。等高线是斜椭圆，碗。</p>
+<p><b>例 2（半正定，只差一个零）：</b>\(f=(x_1+x_2)^2\)，\(A=\begin{pmatrix}1&1\\1&1\end{pmatrix}\)。\(\Delta_1=1>0\) 但 \(\Delta_2=0\)——卡在边界上。特征值 \(2,0\)。在 \(x_1+x_2=0\) 整条线上取 0。所以不是正定，是半正定。</p>
+<p><b>例 3（不定）：</b>\(f=x_1^2+4x_1x_2+x_2^2\)，\(A=\begin{pmatrix}1&2\\2&1\end{pmatrix}\)。\(\Delta_1=1>0\)，\(\Delta_2=1-4=-3<0\)——第二个主子式翻脸。特征值 \(3,-1\)，一正一负，马鞍。</p>
+<div class="pitfall"><b>先猜一猜：对角元全为正，是不是就正定了？</b>不一定。例 3 的 \(A\) 对角元是 1 和 1，全正，但它不定。为什么？对角元只管"沿坐标轴走"时为正（\(f(1,0)=a_{11}\)），管不住"斜着走"（\(f(1,-1)=1-4+1=-2\)）。正定要求的是所有方向，包括斜的。对角元全正只是必要条件，不是充分条件。</div>
+<p>把三种脸收进一张表，考场上对号入座：</p>
+<div class="table-scroll"><table><thead><tr><th>类型</th><th>特征值</th><th>顺序主子式</th><th>等高线</th></tr></thead><tbody>
+<tr><td>正定</td><td>全 \(>0\)</td><td>全部 \(\Delta_k>0\)</td><td>封闭椭圆</td></tr>
+<tr><td>半正定</td><td>全 \(\ge0\)，且至少一个 \(=0\)</td><td>\(\Delta_n=0\)（中途可能变号）</td><td>退化：平行线/平面</td></tr>
+<tr><td>不定</td><td>有正有负</td><td>出现负的 \(\Delta_k\)，或 \(\Delta_n<0\)</td><td>双曲线</td></tr>
+<tr><td>负定</td><td>全 \(<0\)</td><td>\(\Delta_k\) 的符号交替：\((-1)^k\Delta_k>0\)</td><td>倒扣的碗（椭圆）</td></tr>
+</tbody></table></div>
+<div class="extension"><b>边界提醒：判"半正定"不能只看顺序主子式。</b>正定的判据是"顺序主子式全正"，但半正定的判据是"<b>所有</b>主子式都 \(\ge0\)"（不只左上角那串）。例 2 的 \(\Delta_2=0\) 恰好说明它不正定；要确认它是半正定，还得看别的证据（这里直接配方成 \((x_1+x_2)^2\) 最省事）。数三考半正定时，一般会给能直接配方或一眼看出零特征值的结构。</div>
+
+<h3><a class="heading-anchor" id="quadratic-s31"></a>考场怎么选最快：一张决策表</h3>
+<p>四种判据都对，选错就白算十分钟。按题目给的"料"来选：</p>
+<div class="table-scroll"><table><thead><tr><th>题目给的是什么</th><th>第一步用哪个</th><th>为什么</th></tr></thead><tbody>
+<tr><td>具体数字的 2 阶、3 阶矩阵</td><td>顺序主子式</td><td>只算两三个小行列式，加减乘，比解特征方程快得多</td></tr>
+<tr><td>含参数 \(a\) 的矩阵</td><td>顺序主子式列不等式</td><td>\(\Delta_k>0\) 直接给出 \(k\) 个不等式，解出 \(a\) 的范围，不用讨论特征值的正负</td></tr>
+<tr><td>题目已经要求"求特征值/求正交矩阵 \(Q\)"</td><td>特征值</td><td>反正要算，顺手看符号，别另起炉灶</td></tr>
+<tr><td>题目已给配方结果、或明显是平方和</td><td>看平方项系数</td><td>一眼的事</td></tr>
+<tr><td>抽象矩阵（只知道 \(A^TA=I\)、\(A\) 可逆之类）</td><td>定义，或"合同于 \(I\)"</td><td>没有数字可算，只能走结构</td></tr>
+</tbody></table></div>
+<div class="proof-note"><b>正定判定三步走（考场版）：</b><br>① 写出实对称矩阵 \(A\)（不对称先换 \((A+A^T)/2\)）；<br>② 按上表挑一个判据算出符号；<br>③ 全正 → 正定；出现 0 → 半正定（不是正定）；出现负 → 不定。含参数时，把"全正"翻译成不等式组，取交集。</div>
+
+<h2><a class="heading-anchor" id="quadratic-s32"></a>7. 完整真题：正交变换与最小值（2022 数三 21）</h2>
+<p class="lead" data-lead="quadratic-s32"><b>一句话：</b>正交变换后 f=Σλᵢyᵢ²，最值直接由最小/最大特征值读出。</p>
+<div class="exam-card"><span class="tag">2022 数学三 第 21 题（10 分）</span><p>已知二次型 \(f(x_1,x_2,x_3)=3x_1^2+4x_2^2+3x_3^2+2x_1x_3\)。求正交矩阵 \(Q\)，使正交变换 \(x=Qy\) 把 \(f\) 化为标准形，并证明 \(\min_{x\ne0}\dfrac{f(x)}{x^Tx}=2\)。</p></div>
+<p>这道题把本章前六节的工具全用上了：题型 1 的模板（求 \(Q\)）、重根的正交化（第 4 节）、正交保长度（2.3 节）、最小特征值（Rayleigh 商）。逐段拆开看它用的是什么。</p>
+<p><b>第一步，写矩阵。</b>按第 1 节的翻译表：平方项给对角元 \(3,4,3\)；\(2x_1x_3\) 的系数 2 折半，\((1,3)\) 与 \((3,1)\) 位各写 1。</p>
+<div class="display-math">\[ A=\begin{pmatrix}3&0&1\\0&4&0\\1&0&3\end{pmatrix}. \]</div>
+<p><b>第二步，解特征方程。</b>先写 \(\lambda I-A\)：</p>
+<div class="display-math">\[ \lambda I-A=\begin{pmatrix}\lambda-3&0&-1\\0&\lambda-4&0\\-1&0&\lambda-3\end{pmatrix}. \]</div>
+<p>按第 2 行展开——这一行只有中间一个非零元 \(\lambda-4\)，它的余子式是左上与右下的二阶块：</p>
+<div class="display-math">\[ \begin{aligned} \det(\lambda I-A)&=(\lambda-4)\bigl[(\lambda-3)^2-(-1)(-1)\bigr]\\ &=(\lambda-4)(\lambda^2-6\lambda+8)=(\lambda-4)^2(\lambda-2). \end{aligned} \]</div>
+<p>令它等于 0，得 \(\lambda=4\)（二重）、\(\lambda=2\)。两个 4 的来源要说清：一个是第 2 行单独贡献的 \(\lambda-4\)，另一个藏在二阶块分解出的 \((\lambda-4)\) 里。</p>
+<p><b>第三步，二重根 \(\lambda=4\) 求特征向量。</b>解 \((A-4I)x=0\)：</p>
+<div class="display-math">\[ A-4I=\begin{pmatrix}-1&0&1\\0&0&0\\1&0&-1\end{pmatrix}\ \Longrightarrow\ \begin{cases}-x_1+x_3=0\\0=0\\x_1-x_3=0\end{cases}\ \Longrightarrow\ x_3=x_1,\ x_2\ \text{自由}. \]</div>
+<p>解向量是 \(x=(x_1,x_2,x_1)^T\)，拆成系数乘基本向量：</p>
+<div class="display-math">\[ x=x_1\begin{pmatrix}1\\0\\1\end{pmatrix}+x_2\begin{pmatrix}0\\1\\0\end{pmatrix}. \]</div>
+<p>取 \(x_1=1,x_2=0\) 得 \((1,0,1)^T\)，取 \(x_1=0,x_2=1\) 得 \((0,1,0)^T\)，两个都合法。它们的内积 \(1\cdot0+0\cdot1+1\cdot0=0\)，<b>恰好垂直</b>——这题运气好，不用做 Gram–Schmidt。若换成 \((1,1,1)^T\) 这种取法就歪了，第 4 节给过完整掰法。</p>
+<p>单位化：\((1,0,1)^T\) 的长度是 \(\sqrt{1+0+1}=\sqrt2\)，除以 \(\sqrt2\) 得 \((\tfrac{1}{\sqrt2},0,\tfrac{1}{\sqrt2})^T\)；\((0,1,0)^T\) 长度已是 1，不动。二重根交出两个特征向量，正好够。</p>
+<p><b>第四步，\(\lambda=2\) 求特征向量。</b>解 \((A-2I)x=0\)：</p>
+<div class="display-math">\[ A-2I=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}\ \Longrightarrow\ \begin{cases}x_1+x_3=0\\2x_2=0\\x_1+x_3=0\end{cases}\ \Longrightarrow\ x_2=0,\ x_3=-x_1. \]</div>
+<p>只有一个自由参数：\(x=(x_1,0,-x_1)^T=x_1(1,0,-1)^T\)。取 \(x_1=1\)，长度 \(\sqrt2\)，单位化得 \((\tfrac{1}{\sqrt2},0,-\tfrac{1}{\sqrt2})^T\)。</p>
+<p><b>第五步，按特征值顺序排 \(Q\)。</b>目标 \(\Lambda=\operatorname{diag}(4,4,2)\)。所以 \(Q\) 的第 1、2 列来自 \(\lambda=4\)，第 3 列来自 \(\lambda=2\)：</p>
+<div class="display-math">\[ Q=\begin{pmatrix}\frac1{\sqrt2}&0&-\frac1{\sqrt2}\\0&1&0\\\frac1{\sqrt2}&0&\frac1{\sqrt2}\end{pmatrix},\qquad Q^TAQ=\operatorname{diag}(4,4,2). \]</div>
+<p>标准形</p>
+<div class="display-math">\[ f=4y_1^2+4y_2^2+2y_3^2. \]</div>
+<p><b>第六步，证最小值。</b>因为 \(Q\) 正交，长度不变：\(x^Tx=(Qy)^T(Qy)=y^Ty\)。于是分式变成两个平方和的比：</p>
+<div class="display-math">\[ \frac{f(x)}{x^Tx}=\frac{4y_1^2+4y_2^2+2y_3^2}{y_1^2+y_2^2+y_3^2}. \]</div>
+<p>分子每一项的系数都不低于 2，分母的系数都是 1，所以整个分式 \(\ge2\)：</p>
+<div class="display-math">\[ \frac{4y_1^2+4y_2^2+2y_3^2}{y_1^2+y_2^2+y_3^2}\ \ge\ \frac{2(y_1^2+y_2^2+y_3^2)}{y_1^2+y_2^2+y_3^2}=2. \]</div>
+<p>取 \(y=(0,0,1)^T\)（即 \(x=Qy\) 的第三个方向），分子只剩 \(2y_3^2\)，分式恰好等于 2。下界取到了，最小值是 2。</p>
+<p>这就是<b>Rayleigh 商</b>：</p>
+<div class="display-math">\[ \min_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_{\min},\qquad \max_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_{\max}. \]</div>
+<p>直觉：把 \(x\) 限制在单位球面（\(x^Tx=1\)）上，分子就是 \(f\) 的取值；单位球面上 \(f\) 的最小值当然出现在"最平缓"的主轴方向，那里系数正是最小特征值。所有 \(\lambda>0\) 时它还是"碗底最深的方向"。</p>
+<div class="proof-note"><b>这道题的作答骨架（背下来能套）：</b>① 写 \(A\)（交叉项折半）→ ② 解 \(|\lambda I-A|=0\) → ③ 逐个解 \((A-\lambda I)x=0\) → ④ 同一 \(\lambda\) 内部正交化 + 全部单位化 → ⑤ 按 \(\lambda\) 顺序排 \(Q\)，写出标准形 → ⑥ 要用最值时搬出"正交保长度 + 分子系数不低于 \(\lambda_{\min}\)"。</div>
+
+<h2><a class="heading-anchor" id="quadratic-s33"></a>8. 遇到什么题，第一步用什么（速查表）</h2>
+<p class="lead" data-lead="quadratic-s33"><b>一句话：</b>给矩阵判正定用主子式；给标准形读惯性用系数符号。</p>
+<p>这一张表是给"概念都忘得差不多、只想赶紧做题"的人用的。卡住的时候先在这里找入口，再回对应小节看理由。</p>
+<div class="table-scroll"><table class="exam-table"><thead><tr><th>题目里的信号</th><th>第一步</th><th>去哪节</th></tr></thead><tbody>
+<tr><td>"写出二次型的矩阵"</td><td>平方项进对角，交叉项系数除以 2 进斜线两位</td><td>第 1 节</td></tr>
+<tr><td>"用配方法化标准形/规范形"</td><td>挑一个带平方的变量，一次消光它的交叉项；没有平方项先和差换元</td><td>2.1、2.2</td></tr>
+<tr><td>"求正交矩阵 \(Q\) 使 \(Q^TAQ=\Lambda\)"</td><td>写 \(A\) → 解特征方程 → 逐个解 \((A-\lambda I)x=0\) → 正交化+单位化 → 按序排 \(Q\)</td><td>第 3、4 节</td></tr>
+<tr><td>"特征值有重根，要写 \(Q\)"</td><td>重根那片特征空间里取两个基，做 Gram–Schmidt</td><td>第 4 节</td></tr>
+<tr><td>"判断正定 / 求参数使正定"</td><td>数字题算顺序主子式；含参列 \(\Delta_k>0\)</td><td>第 6 节</td></tr>
+<tr><td>"证明 \(f\) 在单位球上最小值"</td><td>正交变换后分子系数最小者 = \(\lambda_{\min}\)</td><td>第 6、7 节</td></tr>
+<tr><td>"两个二次型是否合同"</td><td>各自算 \(p,q\)，相同即合同</td><td>第 5 节</td></tr>
+<tr><td>"合同还是相似"</td><td>改 \(f\) 的变量 → 合同；改变换的基 → 相似</td><td>2.4</td></tr>
+<tr><td>"求 \(f=0\) 的图形 / 等高线形状"</td><td>看特征值符号：同号椭圆，异号双曲线，有零退化</td><td>第 1、6 节</td></tr>
+</tbody></table></div>
+
+<h2><a class="heading-anchor" id="quadratic-s34"></a>9. 和另外三个主题的连接</h2>
+<div class="table-scroll"><table><thead><tr><th>和哪一主题</th><th>接口是什么</th><th>一句话</th></tr></thead><tbody>
+<tr><td>主题一（方程组与空间）</td><td>特征向量来自 \((A-\lambda I)x=0\)</td><td>主轴方向不是画出来的，是解齐次方程组解出来的；自由变量个数决定这片特征空间多宽，也决定要不要正交化。</td></tr>
+<tr><td>主题二（矩阵与变换）</td><td>正交矩阵 \(Q^TQ=I\)</td><td>正交变换是"只转向不拉伸"的变换；\(Q^TQ=I\) 翻译成"列两两垂直、长度 1"，这正是拼 \(Q\) 时的验收标准。</td></tr>
+<tr><td>主题三（不变量与结构分解）</td><td>相似保特征值，合同保惯性</td><td>主题三的相似管"换基不改操作"；本章的合同管"换元不改符号"。两章的交叉点是正交对角化——它同时是两者。</td></tr>
+</tbody></table></div>
+
+<section class="proof-ladder"><h2><a class="heading-anchor" id="quadratic-s35"></a>教回去：用三句话复述这一章</h2>
+<div class="proof-card">
+<p>合上手册，试着用自己的话说出这三句。说不出来就去对应的节，不要全章重读。</p>
+<ol>
+<li><b>它解决什么问题？</b> 二次型是矩阵装在方向上的计分器，问的是"各个方向的分数是正是负"。研究它就是换坐标把计分器转好看：配方法、正交变换、合同到规范形，三档力度一件事。</li>
+<li><b>靠什么条件？</b> 实对称矩阵才能正交对角化（特征值实、不同特征值的特征向量自动垂直、重根内部用 Gram–Schmidt 掰直）；合同保惯性不保特征值，相似保特征值；正定要求所有特征值（或所有顺序主子式）为正。</li>
+<li><b>和哪个旧概念怎么连？</b> 特征向量来自齐次方程组 \((A-\lambda I)x=0\)；正交就是 \(Q^TQ=I\) 把列变成标准正交组；\(Q^TAQ=\Lambda\) 既是一次合同（换元）又是一次相似（换基），这是"系数能等于特征值"的唯一原因。</li>
+</ol>
+<div class="qa-open"><p class="qa-q"><b>换一组数，走一遍</b></p>
+<p>二次型 \(f=x_1^2+4x_1x_2+4x_2^2\)：写出矩阵，判断是否正定，写出 \(p,q\) 和规范形。</p>
+<p><b>答：</b>交叉项系数 4 折半写 2，\(A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\)。\(\Delta_1=1>0\)，\(\Delta_2=4-4=0\)，不是正定（特征值 \(5,0\)，是半正定）。配方 \(f=(x_1+2x_2)^2\)，标准形 \(z_1^2+0z_2^2\)，\(p=1,q=0\)，秩 \(r=1\)。规范形 \(y_1^2\)。</p>
+</div>
+</div>
+</section>
+
+<h2><a class="heading-anchor" id="ex-quadratic"></a>综合例题：一个"兵马俑"矩阵，走完特征值到最值</h2>
+<p>题目：\(A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}\)，\(f(x)=x^TAx\)。</p>
+<p>（1）求特征值与特征向量；（2）求正交阵 \(Q\) 使 \(Q^TAQ=\Lambda\)；（3）判正定，写标准形的正负项个数；（4）求 \(f\) 在 \(\|x\|=1\) 上的最大值与最小值。</p>
+
+<div class="ans-open"><p class="ans-label">解答</p>
+<p>(1) \(A=J-I\)（\(J\) 全 1 矩阵），\(J\) 的特征值是 \(3,0,0\)。所以 \(A\) 的是 \(2,-1,-1\)。</p>
+<p>\(\lambda=2\)：解 \((2I-A)x=0\) 得 \(x_1=x_2=x_3\)，取 \(q_1=\frac1{\sqrt3}(1,1,1)^T\)。</p>
+<p>\(\lambda=-1\)：\((A+I)x=0\) 即 \(x_1+x_2+x_3=0\)，取 \(q_2=\frac1{\sqrt2}(1,-1,0)^T\)、\(q_3=\frac1{\sqrt6}(1,1,-2)^T\)。</p>
+<p>(2) \(Q=(q_1,q_2,q_3)\)，三列两两正交且单位，\(Q^TAQ=\mathrm{diag}(2,-1,-1)\)。</p>
+<p>(3) 标准形 \(2y_1^2-y_2^2-y_3^2\)：\(p=1\)、\(q=2\)，<b>不定</b>。</p>
+<p>验一下惯性：取 \(x=q_1\) 得 \(f=2\gt 0\)，取 \(x=q_2\) 得 \(f=-1\lt 0\)，确实有正有负。</p>
+<p>(4) \(\|x\|=1\) 时 \(f=2y_1^2-y_2^2-y_3^2\) 且 \(y_1^2+y_2^2+y_3^2=1\)。</p>
+<p>最大值 \(2\)（在 \(x=q_1\) 取到），最小值 \(-1\)（在 \(\lambda=-1\) 的特征子空间任取单位向量）。</p>
+<p><b>易错点：</b>特征值重根那一步，若随手取两个线性无关但不正交的向量塞进 \(Q\)，\(Q\) 就不是正交阵——必须 Gram–Schmidt 或直接选正交的那组。</p>
+</div>
+
+<div class="expert"><b>如果你已经会了：</b>二次型是对称双线性型的对角部分；合同变换就是换一组度量，惯性定理说"正负号个数"是合同不变量，等价于 Sylvester 惯性律。正定 = \(x^TAx\) 能当内积用，于是 \(A\) 可写成 \(C^TC\)。</div>
+
+<h2><a class="heading-anchor" id="quadratic-s36"></a>本章回收：剥掉比喻之后</h2>
+<div class="display-math">\[ \boxed{\begin{gathered}\text{二次型 }x^TAx\ \text{给每个方向打分}\ \rightarrow\ \text{换坐标消交叉项（配方/正交/合同）}\\\rightarrow\ \text{对角元符号 = 各主轴的曲率正负}\ \rightarrow\ \text{全正 = 正定 = 碗}\end{gathered}} \]</div>
+<p>三句严格的版本，考前只看这三句：</p>
+<ol>
+<li>\(f(x)=x^TAx\)，\(A\) 取对称，交叉项系数要折半；反对称部分对 \(f\) 毫无贡献。</li>
+<li>换元 \(x=Cy\) 给出合同 \(C^TAC\)，保秩和惯性；换基 \(B=P^{-1}AP\) 是相似，保特征值。正交时两者重合，所以正交标准形的系数就是特征值。</li>
+<li>正定 \(\iff\) 所有特征值 \(>0\) \(\iff\) 所有顺序主子式 \(>0\) \(\iff\) 配方系数全正 \(\iff\) 合同于 \(I\)；而 \(d_k=\Delta_k/\Delta_{k-1}\) 是串起后两条的那座桥。</li>
+</ol>
+
+<section class="proof-ladder"><h2>证明阶梯：从二次型到正定性</h2>
+<div class="proof-card"><h3>基础：为什么二次型只看对称部分</h3>
+<p>把 \(A\) 拆成对称部分和反对称部分：</p>
+<div class="display-math">\[ A=\frac{A+A^T}{2}+\frac{A-A^T}{2}. \]</div>
+<p>设 \(K^T=-K\)。\(x^TKx\) 是一个数，等于自己的转置 \(x^TK^Tx=-x^TKx\)，所以它只能是 0。于是</p>
+<div class="display-math">\[ x^TAx=x^T\frac{A+A^T}{2}x. \]</div>
+<p class="proof-note">这一步的用途：题目给不对称矩阵时，先对称化再算，结果不变，后面的合同、正定判据也才有意义（那些判据都要求对称）。</p>
+</div>
+<div class="proof-card"><h3>进阶：正定为何等价于全部特征值为正</h3>
+<p>实对称矩阵可正交对角化 \(A=Q\Lambda Q^T\)。令 \(x=Qy\)：</p>
+<div class="display-math">\[ x^TAx=y^T\Lambda y=\sum_i\lambda_iy_i^2. \]</div>
+<p>若所有 \(\lambda_i>0\)，非零 \(y\) 至少有一个平方项为正，和为正。若某个 \(\lambda_j\le0\)，取 \(y=e_j\)（对应 \(x\) 为第 \(j\) 个特征向量），式子等于 \(\lambda_j\le0\)，不正定。两个方向都验完，等价成立。</p>
+</div>
+<div class="proof-card"><h3>桥：为什么 \(d_k=\Delta_k/\Delta_{k-1}\)</h3>
+<p>对称矩阵不换行消元得 \(A=LDL^T\)，\(L\) 单位下三角，\(D=\operatorname{diag}(d_1,\ldots,d_n)\)。左上角 \(k\times k\) 块也是 \(L_kD_kL_k^T\)。所以</p>
+<div class="display-math">\[ \Delta_k=\det(L_k)\cdot(d_1\cdots d_k)\cdot\det(L_k^T)=d_1\cdots d_k. \]</div>
+<p>相邻相除得 \(d_k=\Delta_k/\Delta_{k-1}\)（约定 \(\Delta_0=1\)）。于是"每个 \(d_k>0\)"与"每个 \(\Delta_k>0\)"完全同步，Sylvester 判据成立。</p>
+<p class="proof-note">边界：消元中途若出现 \(d_k=0\)，就不能继续除。这时矩阵不正定（\(\Delta_k=0\)），须改用别的判据或配方。</p>
+</div>
+<div class="proof-card"><h3>分层例题</h3>
+<p><b>基础：</b>2×2 对称矩阵判正定——只算 \(\Delta_1=a_{11}\)、\(\Delta_2=a_{11}a_{22}-a_{12}^2\) 两个数。</p>
+<p><b>进阶：</b>含参数时先写 \(\Delta_1>0\)、\(\Delta_2>0\) 两条不等式，解交集；参数让 \(\Delta_1=0\) 时要单独讨论那一档。</p>
+<p><b>综合：</b>题目已给正交标准形，直接从特征值读正定性、惯性指数和最小特征值，不必回头算主子式。</p>
+</div>
+</section>
+
+<section class="proof-ladder"><h2>配方法工作例题（含参、含"无平方项"两种）</h2>
+<div class="proof-card"><h3>例题 1：先配 \(x_1\)，余项再配一次</h3>
+<p>\(f=x_1^2+2x_1x_2+2x_1x_3+2x_2^2+4x_2x_3+2x_3^2\)。含 \(x_1\) 的部分凑平方：</p>
+<div class="display-math">\[ f=(x_1+x_2+x_3)^2+x_2^2+2x_2x_3+x_3^2=(x_1+x_2+x_3)^2+(x_2+x_3)^2. \]</div>
+<p>令 \(y_1=x_1+x_2+x_3,\ y_2=x_2+x_3,\ y_3=x_3\)（第三个补成 \(x_3\) 以保证换元可逆，矩阵行列式为 1）。标准形 \(y_1^2+y_2^2+0y_3^2\)：\(p=2,\ q=0\)，秩 2。</p>
+</div>
+<div class="proof-card"><h3>例题 2：首项没有平方项，先和差换元</h3>
+<p>\(f=2x_1x_2+2x_1x_3-x_2^2\)。没有 \(x_1^2\)，先换元造出来：</p>
+<div class="display-math">\[ x_1=y_1+y_2,\quad x_2=y_1-y_2,\quad x_3=y_3\quad(\text{可逆，行列式 }-2). \]</div>
+<p>代入展开：</p>
+<div class="display-math">\[ f=y_1^2+2y_1y_2+2y_1y_3-3y_2^2+2y_2y_3. \]</div>
+<p>现在有 \(y_1^2\) 了，对 \(y_1\) 配方：</p>
+<div class="display-math">\[ f=(y_1+y_2+y_3)^2-(y_2+y_3)^2-3y_2^2+2y_2y_3=(y_1+y_2+y_3)^2-4y_2^2-y_3^2. \]</div>
+<p>令 \(z_1=y_1+y_2+y_3,\ z_2=2y_2,\ z_3=y_3\)，得</p>
+<div class="display-math">\[ f=z_1^2-z_2^2-z_3^2,\qquad p=1,\ q=2\ (\text{不定}). \]</div>
+<p class="proof-note">关键一步：首项无平方项时别硬配，先和差换元把交叉项变成平方项，再走正常流程。参数让某个平方系数变成 0 时，要单独分情形，不能除以它继续配。</p>
+</div>
+</section>
+
+<div class="inline-lab"><div class="inline-lab-head"><div><b>🔬 正文实验：二次型等高线和主轴</b>
+<p>打开“二次型等高线”，切换正定、不定和半正定，看等高线怎样从椭圆变成双曲线、退化成平行线；再点“特征方向”，拖动向量找那两条不拐弯的方向。</p></div>
+<a class="inline-lab-tag" href="labs.html#quad">打开实验 09</a></div>
+<div class="inline-lab-body"><svg viewBox="0 0 520 150" role="img" aria-label="二次型等高线与主轴">
+<ellipse cx="145" cy="75" rx="90" ry="38" fill="none" stroke="#0b7d78" stroke-width="4" transform="rotate(-25 145 75)"/>
+<path d="M285 35L475 115M285 115L475 35" stroke="#d47b38" stroke-width="3"/>
+<text x="65" y="140" fill="#0b7d78">斜椭圆：原坐标</text><text x="350" y="140" fill="#9a5d13">主轴：正交坐标</text></svg>
+<div class="inline-lab-readout">观察：正交变换把交叉项消掉。正定对应椭圆型，不定对应双曲线型，零特征值对应退化方向。</div></div></div>
+
+<footer class="page-footer">考研数学三 · 四主题系统版　|　图示辅助理解，定义与代数推导为准</footer></main><aside class="section-toc"><div id="tocTitle">本页目录</div><nav id="sectionLinks"></nav><div class="qa-indicator" id="formulaStatus">公式校验中…</div></aside></div><dialog id="searchDialog"><form method="dialog"><input id="globalSearch" autocomplete="off" placeholder="搜索概念、公式、考点……"><button>关闭</button></form><div id="searchResults"></div></dialog><script>window.SEARCH_INDEX=[{"theme":"guide","title":"考研数学三线性代数：四个主题看完整体系","id":"guide-s1","text":"  考研数学三线性代数：四个主题看完整体系\n\n"},{"theme":"guide","title":"这门课到底要解决什么","id":"guide-s2","text":"从左到右：一捆数（向量）→ 一张表摁一下（矩阵作用）→ 变了又没变的方向（特征向量）→ 面积放大倍数（行列式）→ 反推原因（逆矩阵）。这五幅缩略图串联起线性代数的全部主线，整本手册围绕这条链展开。 线性代数不是一堆矩阵公式，它只反复回答四个问题： 方程组能不能解、解有多少？矩阵代表什么操作、能不能撤回？换个写法之后，哪些性质不变？一个矩阵怎样描述长度、角度和各个方向上的平方量？ 本教程只保留四个主题： 方程组与空间 矩阵及其运算 不变量、特征方向与结构分解 二次型、正交与正定"},{"theme":"guide","title":"四个主题分别解决什么问题","id":"guide-s3","text":""},{"theme":"guide","title":"主题一：方程组与空间","id":"guide-s4","text":"它解决“能不能表示、能不能到达、解有多少”的问题。 Ax=b 线性表示 列空间 秩 零空间 通解"},{"theme":"guide","title":"主题二：矩阵及其运算、逆矩阵、伴随矩阵与秩","id":"guide-s5","text":"它解决“矩阵做什么、怎样复合、怎样撤回”的问题。 矩阵 乘法 单位矩阵 逆矩阵 初等矩阵 消元"},{"theme":"guide","title":"主题三：不变量、特征方向与结构分解","id":"guide-s6","text":"它解决“表示变化以后什么不变、复杂操作怎样拆开”的问题。 行列式 可逆性 伴随矩阵 特征值 相似 对角化"},{"theme":"guide","title":"主题四：二次型、正交与正定","id":"guide-s7","text":"它解决“不同方向上的平方量怎样变化、是否始终为正”的问题。 内积 正交 实对称矩阵 二次型 合同 正定"},{"theme":"guide","title":"四个主题如何互相连接","id":"guide-s8","text":"方程组出题，矩阵当语言，秩和行列式看信息丢没丢，特征值找不变的方向，二次型研究各方向的平方量。 一个矩阵题可以同时使用多种语言： 可逆 A 0 r(A)=n Ax=0 只有零解 . 这四条不是孤立的结论，是同一个事实的四种说法：信息没有丢失。"},{"theme":"guide","title":"核心关系总表","id":"guide-s9","text":"看到的问题 第一入口 继续连接 方程组有没有解 r(A)=r(A,b) 列空间、线性表示、基础解系 方程组是否唯一 r(A)=n 或 A 0 可逆矩阵、齐次方程组 一个操作能否撤回 单位矩阵与逆矩阵 初等矩阵、行列式、秩 矩阵还保留多少信息 r(A) 主元、列空间、零空间、自由度 换坐标后什么不变 相似变换 P^ -1 AP 迹、行列式、特征值、对角化 二次型是否始终为正 正定判定 特征值、顺序主子式、配方法"},{"theme":"guide","title":"每个概念都要回答的七个问题","id":"guide-s10","text":"遇到新名词，先别背定义，先问七个问题： 1. 为什么需要它？ 2. 它要解决什么具体困难？ 3. 它的最小例子是什么？ 4. 它和已经学过的对象怎么连接？ 5. 它提供了哪种计算或判断？ 6. 有没有别的工具可以替代它？ 7. 它在哪些条件下会失效？"},{"theme":"guide","title":"如何使用正文","id":"guide-s11","text":"每个主题先讲清要解决什么问题，再给定义和公式。每个核心概念都按同一个套路来： 它要解决的问题； 一个最小例子； 图形或交互观察； 严格定义； 关系网； 核心公式； 推导和证明； 完整真题； 错误边界； 与其他主题的连接。 如果从任意一个主题进入，都应该能够在主题总图中看到整个线性代数的位置。 成型路线图 ：主题一读完约拿下两成（判定与通解）；主题二读完约四成半（操作、撤回、信息量）；主题三读完约七成（不变量与特征结构）；主题四读完约九成（二次型与正定）。剩下的那一成是跨主题综"},{"theme":"guide","title":"开始使用：阅读、操作、复述、验证","id":"guide-s12","text":"想从“能不能解”进入，先读 方程组与空间 ，再到 消元实验 亲手比较无解与无穷多解。 想理解“矩阵在做什么”，先读 矩阵及其运算 ，再操作 二维变换与行列式 。 想掌握“换坐标后什么不变”，先读 不变量、特征方向与结构分解 ，再观察 特征方向 。 想弄清“为什么正定”，先读 二次型、正交与正定 ，再调整 二次型等高线 。 学完一个概念，合上书用三句话复述：它解决什么问题？靠什么条件？和哪个旧概念相连？做题时检验自己能不能独立做出来。 考研数学三 · 四主题系统版 | 图示辅助"},{"theme":"space","title":"主题一：方程组与空间","id":"space-s1","text":"配套操作： 消元与秩 ｜ 向量张成 ｜ 行列式（克拉默法则的分子）"},{"theme":"space","title":"读这一章之前：五分钟回血","id":"space-quick","text":"这一章只回答三个问题。 1. 有没有解？ 把 Ax 读成\"A 的列向量拼来拼去\"，问题就变成一句话：目标 b 在不在这些列能拼出的范围里。这个范围叫 列空间 ，记作 C(A) 。 2. 有解的话，唯一吗？ 看 零空间 N(A) ——哪些输入被 A 送成了零。只有零向量被送成零，解就唯一；有一整条线、一整张平面被送成零，解就有无穷多。 3. 无穷多解长什么样？ 一个具体解加上零空间的全部方向： x=x_0+z ， z N(A) 。这句话就是通解的全部内容。 和主题二的分工。主题"},{"theme":"space","title":"这一主题要解决什么问题","id":"space-s2","text":"线性代数最初面对的不是\"求秩\"或\"判断相关\"，而是一个非常具体的问题： 有一组线性方程，怎样判断它有没有解？如果有，解是唯一的还是有无穷多个？所有解之间有什么关系？ 把方程组写成 Ax=b 从此，行列式、矩阵、向量组、秩、列空间、零空间、基础解系、通解，全都在这同一个问题里登场。这条链上的词后面逐个讲清，现在先当地图看。 本主题的总链条是： Ax=b 线性表示 列空间 秩 零空间 通解 读完这一章，数三里方程组与向量组的选择、填空、大题第一问，你都能用这条链答完。它大约占考纲"},{"theme":"space","title":"0. 三个前置词，当场重新认一遍","id":"space-s3","text":"考场对应：不单独考，但每一道题的读题都先过这一关。 这一节专门给\"大一学过一点、现在忘光了\"的人。已经熟的可以直接跳到第 1 节。"},{"theme":"space","title":"向量：一列数就是一支从原点出发的箭头","id":"space-vec","text":"v=(3,2)^T 读作\"三、二，竖成一列\"。上标 T 是 转置 ：把横排的数竖过来，写成列。这个约定全书统一——向量默认是列，横着写的都带 T 。 它的意思不是\"两个数字\"，是\"从原点出发，横走 3、竖走 2 的那支箭头\"，箭头末端的坐标就是这两个数。 为什么非要这么看？因为方程组里的每一列都是这样一支箭头，\"解方程组\"最后会变成\"用几支箭头拼出目标箭头\"。"},{"theme":"space","title":"线性组合：沿每支箭头各走几步，最后落在哪","id":"space-comb","text":"给定两支箭头 a_1,a_2 和两个数 x_1,x_2 ， x_1a_1+x_2a_2 读作\"沿 a_1 走 x_1 步，再沿 a_2 走 x_2 步，落在终点\"。这个终点就是线性组合。系数可以是负数（朝反方向走），可以是 0（这一步不走）。 三支、四支箭头同理：每个系数对应一支箭头，各走各的步数，全部接起来，看终点落在哪。"},{"theme":"space","title":"张成：这几支箭头能把哪些点走到","id":"space-span","text":"两支不共线的箭头，不论系数怎么取，终点能铺满一整张平面——这张平面就叫这两支箭头的 张成 ，记作 span \\ a_1,a_2\\ 。 span 读作\"张成\"：所有线性组合铺出来的范围。 两支共线的箭头只能铺出一条直线；一支箭头也只能铺出一条直线（正反两个方向都算）。 这三句话是整章的几何底子： 解方程组 = 问目标点有没有被这几支箭头铺到 。铺到了就有解；只有一组系数能铺到就唯一；有无穷多组系数能铺到就无穷多解。"},{"theme":"space","title":"1. 方程组真正问的是什么","id":"space-s4","text":"一句话： 解方程就是问三件事：有没有解、有几个解、解长什么样。 考场对应：任何方程组题的第一句判词——有没有解，先看秩。 看一个方程组： x+2y=3, 2x-y=0. 当然可以老老实实消元求出 x,y ，但线性代数更关心另外三个问题：右端向量（右边那一列数）在不在系数矩阵能到达的范围内；在的话，表示它的系数唯一吗；不唯一的话，这些表示之间是什么关系。 把方程组写成矩阵形式： 1&2 2&-1 x y = 3 0 . 左边的数表叫 矩阵 ，右边的一列数叫 列向量 。把它们分别"},{"theme":"space","title":"2. 线性表示：方程组的几何语言","id":"space-s5","text":"一句话： b 能被列向量表示 ⟺ 方程组有解 ⟺ 增广矩阵不增秩。 考场对应：判断 b 能否由向量组表示、把 A 分解成两个低秩矩阵相乘。 先把箭头这套语言的三张底图看一眼。它们不是装饰，是这个主题唯一的图像依据。 向量不是一串数字的列表，而是从原点出发的一支箭头。两个数并排放，确定的是方向和长度——这是线性代数全部内容的出发点。 向量加法有两种等价路径：首尾相接，或作平行四边形对角线，两条路到达同一终点 u+v。线性组合 x₁α₁+x₂α₂ 就是把这个操作推广到任意系数。 "},{"theme":"space","title":"为什么需要线性表示？","id":"space-s6","text":"先约定一个说法：矩阵的每一列是一个 向量 ——从原点出发的一支箭头，箭头末端的坐标就是那一列的数。死盯着未知数看，容易把题目当成一堆算术；改写成\"向量能不能拼出目标\"，题目就变回几何。 把 A 按列写成 A=[a_1\\ a_2\\ \\ a_n], 则 Ax=x_1a_1+x_2a_2+ +x_na_n. 所以 Ax=b 的真正含义是： 能不能用 a_1, ,a_n 的线性组合表示 b ？ 这马上给出第一个判断： Ax=b 有解 b C(A), 其中 C(A) 表示 A 的列空间"},{"theme":"space","title":"三个向量组：能拼出、拼不出、能拼出很多种","id":"space-lin-sanli","text":"三行摆在一起，比读三段散文快。 情形 手里的箭头 目标 b 拼得出来吗 能表示，且唯一 _1=(1,1)^T,\\ _2=(1,-1)^T (3,1)^T c_1=2,\\ c_2=1 ， b=2 _1+ _2 ，系数只有这一组 不能表示 _1=(1,1)^T,\\ _2=(2,2)^T （共线） (1,0)^T 只能铺出斜率为 1 的直线， b C(A) ，无解 能表示，但无穷多 e_1=(1,0)^T,\\ e_2=(0,1)^T,\\ _3=(1,1)^T (2,3)^T 令 c"},{"theme":"space","title":"3. 零空间：唯一解和无穷多解的分界线","id":"space-s7","text":"一句话： 齐次方程有非零解 ⟺ 秩小于未知数个数；零空间维数 = n−r。 考场对应：解释\"为什么有无穷多解\"、写通解结构里的第二项。 先把马上要用的五个词说明白。 右端是零向量的方程组叫 齐次方程组 ，写成 Ax=0 ； 右端不是零向量的叫 非齐次方程组 ，就是我们一直在解的 Ax=b 。非齐次方程组随便找到的一个具体解叫 特解 ；把所有解收进一个含参数的式子、参数取遍实数就得到全部解，这个式子叫 通解 。 所有满足 Az=0 的向量 z 组成 零空间 ，记作 N(A) —"},{"theme":"space","title":"三个零空间：一个点、一条线、一个平面","id":"space-zero-sanli","text":"零空间的形状，直接决定解的个数。三种形状一排，答案一眼可见。 零空间 哪个矩阵 Ax=0 解什么 Ax=b 有几个解 只有原点 A= diag (1,2) （可逆） 只有零解 唯一 一条直线 1&-1 1&-1 x_1=x_2 ，即 span \\ (1,1)^T\\ 无穷多，一个自由参数 一整张平面 diag (1,0,0) 只要求 x_1=0 ，即 yz 平面 无穷多，两个自由参数 第二行里的 span 读作\"张成\"：这个向量的所有倍数构成的集合，就是那条直线。 diag ("},{"theme":"space","title":"4. 秩：有效独立条件的数量","id":"space-s8","text":"一句话： 秩 = 有效独立条件的个数 = 主元个数。 考场对应：几乎所有判定的第一步——先算 r(A) ，再谈别的。"},{"theme":"space","title":"为什么需要秩？","id":"space-s9","text":"矩阵的行数、列数经常虚报信息量。秩要数的是真话：这里面到底有几个互相独立的方向。 消元时，每出现一个真正的新约束（ 主元 ——每行最左边的非零数，它锁住一个未知数），秩就加一；主元的个数就是秩。 从列空间角度看： r(A)= C(A). 从方程组角度看，秩是有效独立条件的个数。 从向量组（一队排在一起的向量）角度看，秩是最多能选出多少个线性无关的向量（线性无关：不存在不全为零的系数让它们组合成零向量，第 6 节细讲）。 从几何角度看，秩是输出空间剩下的维数。 四种说法，说的是"},{"theme":"space","title":"5. 三种解的情况","id":"space-s10","text":"一句话： r=n 唯一解；r 考场对应：含参方程组的讨论题、方程组解个数题，全在这一张表里落定。 把系数矩阵 A 和右端列 b 拼成一张矩阵 (A b) ，叫 增广矩阵 ，它的秩记作 r(A,b) 。对 Ax=b ，比较 A 和增广矩阵的秩： 条件 解的情况 为什么 r(A) r(A,b) 无解 b 多带出一个列空间给不出的新方向 r(A)=r(A,b)=n 唯一解 有解，且每个变量都被主元锁住，没有自由变量 r(A)=r(A,b) n 无穷多解 有解，且有 n-r 个自由变"},{"theme":"space","title":"三个最小方程组：把表格落到实处","id":"space-sanli","text":"三种情形各给一个最小例子，看清楚判据长在什么地方。 方程组 秩 解 x+y=1,\\ x+y=2 r(A)=1,\\ r(A,b)=2 无解：左边相同、右边不同，同一个组合不可能同时等于 1 和 2 x+y=3,\\ x-y=1 r(A)=r(A,b)=2 唯一解 (2,1) ：两个方程独立，正好定两个未知数 x+y=2,\\ 2x+2y=4 r(A)=r(A,b)=1 无穷多：第二式是第一式乘 2，没提供新信息，解是整条直线 x+y=2"},{"theme":"space","title":"6. 向量组相关性是秩的另一种语言","id":"space-s11","text":"一句话： 向量组线性相关 ⟺ 它们排成的矩阵秩小于向量个数。 考场对应：\"判断相关性\"\"证明某组向量无关\"，答题第一句都写秩。 把 m 个向量 _1, , _m 排成一队，就叫 向量组 。 先弄清\"相关\"在说什么：如果组里有\"重复贡献\"——某个向量能被其余向量拼出来，或者存在一组不全为零的数让它们加起来正好抵消成零——就说它们 线性相关 。 最简单的画面是两个共线向量：短的那个就是长的拉伸出来的，它没带来新方向。这就叫相关。反过来， 线性无关 就是没有这种冗余：除了一种方式外"},{"theme":"space","title":"三个向量组：无关、相关但不共线、共线","id":"space-rel-sanli","text":"相关不等于\"两个向量共线\"。下面三行把三种程度分开。 情形 向量组 秩 为什么 线性无关 (1,0)^T,\\ (0,1)^T 2 只有 c_1=c_2=0 能让组合为零，各自有独立贡献 相关，但两两不共线 (1,0)^T,\\ (1,1)^T,\\ (2,1)^T 2 任意两个都不成比例，但第三个等于前两个相加，有重复贡献 相关，且共线 (1,2)^T,\\ (2,4)^T=2(1,2)^T 1 第二个完全是第一个的 2 倍，张成范围只有一条直线"},{"theme":"space","title":"7. 极大无关组为什么从原矩阵的主元列中选","id":"space-s12","text":"一句话： 主元列就是极大无关组——消元后只有它们撑得起秩。 考场对应：\"求极大无关组并用它表示其余向量\"的标准答法。 先给本节主角起个名字：从向量组里能挑出的、数量最多的那组线性无关向量，叫 极大无关组 。为什么\"最多\"是被唯一确定的，下面会看到。 把向量组按列组成 A ，只做初等行变换（交换两行、某行乘一个非零数、某行加上另一行的倍数——操作细节主题二细讲）得到阶梯形 R 。阶梯形就是消元后主元逐行向右错开的形状。 行变换相当于左乘可逆矩阵 P ： R=PA. 若 A 的列"},{"theme":"space","title":"8. 基础解系从哪里来","id":"space-s13","text":"一句话： 自由变量逐个取 1、其余取 0，凑出 n−r 个解就是基础解系。 考场对应：\"求 Ax=0 的基础解系\"，每年必考的计算程序。 把齐次方程组 Ax=0 化为行最简形。 看一个完整过程： A= 1&1&1 1&2&3 ，第 2 行减第 1 行得 1&1&1 0&1&2 ，再第 1 行减第 2 行，化成行最简形 1&0&-1 0&1&2 ——主元落在第 1、2 列，只有 x_3 是自由变量。这就是\"从行最简形读出自由变量\"的样子。 再把答案读出来：行最简形两行对应方程 "},{"theme":"space","title":"9. 完整真题案例：由秩和向量关系写通解","id":"space-s14","text":"一句话： 先定秩与自由元，再把特解 + 齐次通解拼起来。 考场对应：2025 数三第 21 题——给秩求参数、挑基准、把其余列表示出来。"},{"theme":"space","title":"2025 年数学三第 21 题的核心问题","id":"space-s15","text":"设 A= 1&-1&3&0&-1 -1&0&-2&-a&-1 1&1&a&2&3 的秩为 2。 先把题里的字母对上号： A 的五列依次记作 _1, , _5 ； a 是矩阵里的待定参数； , 是从五列里挑出的两个向量； G=( , ) 就是把这两个向量并排成的 3 2 矩阵； H 的每一列存的，是\"某个 _j 用 , 拼出来的系数\"。 题目要求翻译成大白话：先定出参数 a ，再从五列里挑出两个真正独立的当基准，最后把其余三列都用这两个基准表示出来—— A=GH 这个等式说的就"},{"theme":"space","title":"这道题要解决的目标","id":"space-s16","text":"这题不只是求参数，实际在做三件事： 用秩条件找出参数； 从全部列向量中找出真正独立的方向； 用这两个独立方向重新表示全部列向量。"},{"theme":"space","title":"第一步，利用秩为 2","id":"space-s17","text":"秩为 2，说明 A 里不存在任何一个非零的 3 3 子式—— 子式 就是从矩阵里挑几行几列围成的小行列式，若某个三阶子式非零，秩至少是 3。所以所有三阶子式都必须等于 0。这就给了关于 a 的方程。随便挑一组含 a 的列来列：取第 1、2、4 列组成的三阶子式： 1&-1&0 -1&0&-a 1&1&2 =0. 展开可得 2a-2=0, 因此 a=1."},{"theme":"space","title":"第二步，选取极大无关组","id":"space-s18","text":"代入 a=1 ，看前两列 = 1 -1 1 , = -1 0 1 它们为什么无关？两列不成比例——不存在数 k 让 =k ，只有零组合能拼出零向量。秩的意思是\"最多能挑几个无关向量\"，秩 = 2，前两列已经凑满这个上限。所以它们就是极大无关组，不必再检验其余列。"},{"theme":"space","title":"第三步，表示其余列","id":"space-s19","text":"为什么其余每一列都能用 , 表示？这正是极大无关组的定义性质：原向量组里每个向量都能被极大无关组线性表示。逐列求系数： _3=2 - , _4= + , _5= +2 . 因此 G= 1&-1 -1&0 1&1 , H= 1&0&2&1&1 0&1&-1&1&2 . H 的第 j 列就是 _j 的系数：第 1、2 列对应 , 自己，系数自然是 (1,0) 和 (0,1) 。所以 A=GH. 这就是\"用两个基准重新表示全部列\"的矩阵写法。"},{"theme":"space","title":"这道题连接了哪些概念","id":"space-s20","text":"这道题同时使用了： 秩 子式 线性无关 极大无关组 线性表示 矩阵分解 . 只把它当\"求参数题\"做，就看不到它和整个主题的关系。"},{"theme":"space","title":"10. 本主题与其他三个主题的连接","id":"space-s21","text":"一句话： 秩是四个主题共用的那一个数。 考场对应：跨主题综合题的第一句串联——秩、零空间是后面全部概念的地基。"},{"theme":"space","title":"与矩阵和线性变换的连接","id":"space-s22","text":"解方程组 Ax=b ，就是反着用矩阵：已知输出 b ，找输入 x 。"},{"theme":"space","title":"与不变量和结构分解的连接","id":"space-s23","text":"秩和行列式都可以判断矩阵是否丢失信息。特征值进一步寻找操作中的特殊方向。"},{"theme":"space","title":"与二次型的连接","id":"space-s24","text":"实对称矩阵的特征向量，给出二次型的正交坐标轴。正定性要判断的还是：所有非零方向上，输出是不是都为正。"},{"theme":"space","title":"本主题回收：剥掉比喻之后","id":"space-s25","text":"方程组与空间主题只需要牢牢记住一条大链： Ax=b 线性表示 列空间 秩 零空间 基础解系 通解 三句严格版本：解存在 ⟺ r(A)=r(A,b) ；解唯一 ⟺ 该秩等于列数 n ；无穷多解的自由度 = n-r(A)= N(A) 。 行列式管\"方阵能不能唯一解\"，秩管\"一般情形能不能解、自由度有多少\"，向量组则是同一件事的空间说法。 教回去——用三句话复述这一章 合上手册，试着回答： 它解决什么问题？ Ax=b 在问 b 能不能由 A 的列拼出来——这是一个空间归属问题，不是"},{"theme":"matrix","title":"主题二：矩阵及其运算、逆矩阵、伴随矩阵与秩","id":"matrix-s1","text":"配套操作： 网格变形 ｜ 消元与初等变换 ｜ 行最简形"},{"theme":"matrix","title":"读这一章之前：五分钟回血","id":"matrix-quick","text":"这一章只回答四个问题。四问一条线，从\"怎么写\"到\"还剩多少\"。 1. 一个操作怎么记成一张表？ 把两支标准基向量各送到哪，写进两列。表就记完了——所有输入的输出去向由线性性自动决定。 2. 两个操作连起来怎么记？ 矩阵乘法。右边先上场，左边后上场。所以 AB 和 BA 一般不同。 3. 一个操作能不能撤回？ 看它有没有把不同输入压成同一个输出。能撤回的叫可逆，撤回的那个操作叫逆矩阵；把\"最小的一次动作\"写成乘法，就是初等矩阵。 4. 撤不回时，还剩多少信息？ 秩。它是输出还剩"},{"theme":"matrix","title":"本章地图","id":"matrix-s2","text":"这一章解决四个问题。矩阵怎么表示一个操作？多个操作怎么连续执行？什么时候能撤回？一个操作保留了多少输入信息？ 矩阵运算、逆矩阵、伴随矩阵、秩，考研里全是这四个问题的不同说法。下面两张图是这一章的地图：一张讲初等矩阵从哪来，一张讲这些概念围成几层。 单位矩阵是所有初等矩阵的母体。对 I 做一次初等变换，分别得到交换型、倍乘型、倍加型三类初等矩阵。每类的行列式、逆矩阵和转置关系各不相同，但都从同一个 I 出发。 从内到外约束越来越少：正定 ⊂ 半正定 ⊂ 实对称 ⊂ 可对角化 ⊂"},{"theme":"matrix","title":"0. 三个前置词，当场重新认一遍","id":"matrix-s3a","text":"考场对应：不单独考，但每一道矩阵题的读题都先过这一关。 这一节给\"矩阵课学过、现在只记得加减乘\"的人。"},{"theme":"matrix","title":"标准基：两支\"只动一个坐标\"的箭头","id":"matrix-std","text":"平面里的 e_1=(1,0)^T 是\"横走 1、竖走 0\"， e_2=(0,1)^T 是\"横走 0、竖走 1\"。任意向量都能用它们拼出来： x= x_1 x_2 =x_1e_1+x_2e_2. 三维里就是 e_1,e_2,e_3 三支，各管一个坐标。"},{"theme":"matrix","title":"线性：保持加法与数乘的操作","id":"matrix-lin","text":"一个操作 T 若满足 T(u+v)=T(u)+T(v) 、 T(ku)=kT(u) ，就叫 线性操作 。这两条合起来等价于一句话：线性操作把\"组合\"送成\"组合的组合\"。 它的用处在这里：只要你知道了 T(e_1),T(e_2) ，任意 x 的像就自动算出来了， T(x)=T(x_1e_1+x_2e_2)=x_1T(e_1)+x_2T(e_2). 这就是\"矩阵只要记两列\"的全部理由。"},{"theme":"matrix","title":"可逆：每个输出只对应一个输入","id":"matrix-inv0","text":"撤回的前提是\"没有两个输入挤到同一个输出\"。这一章后面给可逆配了五种等价说法，现在只需要记住这一句： 能撤回 = 信息没丢 。"},{"theme":"matrix","title":"1. 矩阵不是数字表，而是操作的记录","id":"matrix-s3","text":"一句话： 矩阵不是数字表，是一串操作的压缩记录。 考场对应：\"写出这个线性变换的矩阵\"\"矩阵的两列是什么意思\"——这一节是全部矩阵题的入口。 例 1：一般的线性操作。 把平面上的向量 x= x_1 x_2 变成 T(x)= x_1+2x_2 x_1-x_2 . 这个操作可以写成 T(x)= 1&2 1&-1 x_1 x_2 . 记 A= 1&2 1&-1 , 就得到 T(x)=Ax. 矩阵的两列，就是它作用在两个标准基向量上的结果。标准基向量 e_1=(1,0)^T 、 e_"},{"theme":"matrix","title":"1.1 矩阵乘向量的列向量解释","id":"matrix-s4","text":"若 A=[a_1\\ a_2\\ \\ a_n], x= x_1 x_2 x_n , 则 Ax=x_1a_1+x_2a_2+ +x_na_n. 这一个公式，讲清了三个考研概念。 Ax=b 是判断 b 能否由 a_1, ,a_n 线性表示； A 的列空间是所有可能的输出； Ax=0 的解组成零空间，是被操作送到零向量的输入方向。 这三个词分别在主题一讲透了，这里只需要认出它们是同一个乘法公式的三种读法。 先猜一猜：单位矩阵 I 和任意方阵 A 满足 IA=AI 。那是不是所有对角矩阵"},{"theme":"matrix","title":"2. 矩阵乘法是连续执行操作","id":"matrix-s5","text":"一句话： AB 是先做 B 再做 A：右乘先动、左乘后动，顺序不可换。 考场对应： AB 与 BA 的比较、 AX=B 按列拆、复合操作的顺序。 设 B 先作用于 x ，再由 A 作用于结果。连续操作写成 x B Bx A A(Bx). 因此复合操作的矩阵是 AB ： (AB)x=A(Bx). 乘法顺序就是操作顺序：右边的矩阵先上场，左边的后上场。 这解释了为什么一般有 AB BA. 先拉伸再旋转，和先旋转再拉伸，结果通常不一样。 矩阵乘法满足结合律： (AB)C=A(BC)"},{"theme":"matrix","title":"2.1 矩阵乘法的三种读法","id":"matrix-s6","text":"同一个乘积 C=AB 有三种读法，考研里全都常考。三种读法不是三个公式，是同一件事的三个提问方式，选哪个看题目在问什么。 读法 写法 什么时候用它 按元素 c_ ij = _ k=1 ^ n a_ ik b_ kj 直接算乘积、算 trace、算具体数字 按列 AB=[Ab_1\\ \\ Ab_p] AX=B 按列拆成多个 Ax=b_j ；讲列向量组的线性表示 按行 AB 的第 i 行 = r_i^TB 理解左乘矩阵、行变换、行空间的传递 按列读有一个几何画面：乘积 AB 的第 "},{"theme":"matrix","title":"3. 单位矩阵与逆矩阵：唯一\"什么都没做\"和它的撤回","id":"matrix-s7","text":"一句话： 逆矩阵就是撤回：A 做完再用 A⁻¹ 退回原样，撤回只有一次机会（|A|≠0）。 考场对应：求逆、证逆矩阵恒等式、\"可逆的五种说法\"这类判断题。"},{"theme":"matrix","title":"3.1 为什么需要单位矩阵？","id":"matrix-s8","text":"要谈\"撤回\"，得先有个\"什么都不做\"的参照物。单位矩阵就是它。 单位矩阵 I_n 满足 I_nx=x. 所以它是乘法里的\"中立元\"： I_mA=A, AI_n=A. 下标在提醒维数要对得上： A 是 m n ，左乘的 I 管 m 行，右乘的管 n 列。 单位矩阵不只是个记号，它是判断\"能不能撤回\"的标尺。如果某个矩阵操作 A 可以撤回，就应该存在另一个操作 B ，使得 BA=I. 对方阵而言，左撤回和右撤回一致，于是写成 B=A^ -1 . 单位矩阵具有一组基础性质： I_n"},{"theme":"matrix","title":"3.2 逆矩阵就是撤回操作","id":"matrix-s11","text":"做完操作常常要还原输入。逆矩阵回答的就是：能不能撤回？怎么撤回？ 三个最小例子 平面上的点用两个数表示：横坐标 x ，纵坐标 y 。下面连续做三个操作，看矩阵怎么记、撤回怎么写。 例 1：纵坐标加 3 倍横坐标。 (x,y) (x,\\,y+3x). 新坐标怎么算： 新横坐标 &=1 x+0 y, 新纵坐标 &=3 x+1 y. 系数抄进矩阵， (x,y) 竖成列向量： E= 1&0 3&1 , E x y = x y+3x . 矩阵的每一行就是一条\"新坐标公式\"——行看系数，"},{"theme":"matrix","title":"三个最小例子","id":"matrix-s12","text":"平面上的点用两个数表示：横坐标 ，纵坐标 。下面连续做三个操作，看矩阵怎么记、撤回怎么写。 例 1：纵坐标加 3 倍横坐标。 新坐标怎么算： 系数抄进矩阵， 竖成列向量： 矩阵的每一行就是一条\"新坐标公式\"——行看系数，列看基向量的像。 撤回：纵坐标减 3 倍横坐标。 抄成矩阵，记操作后的点 ： 例 2：横坐标乘 2。 撤回：横坐标除以 2。 这里 能出现，是因为 2 不为零。若换成乘 0，就撤不回了——这就是例 3。 例 3：纵坐标直接清零——撤不回。 不管原来的 是多少，输出都是 ：不同的输入挤到同一个输出，撤回不存在。这就是\"有些矩阵不可逆\"的原因。"},{"theme":"matrix","title":"3.3 可逆的五种说法","id":"matrix-s14","text":"可逆性的核心是信息是否被保留。拉伸、压缩、旋转和剪切仍然能区分不同输入，知道输出后可以沿相反操作回到输入。如果一个平面被压成一条线，同一条压缩方向上的无数个点挤到同一个输出，撤回就不可能了。 同一件事，五个方向各说一遍。 说法 意思 做题时用在哪 函数：一一对应 每个输出只对应一个输入 理解概念 方程组：每个 b 都让 Ax=b 有唯一解 右端随便给都能反解 AX=B 、讨论解 零空间：只有零向量被送成零 没有\"白加不改变输出\"的方向 判齐次方程只有零解 秩： r(A)=n "},{"theme":"matrix","title":"3.4 逆矩阵怎么求：三种路","id":"matrix-s16","text":"三种常用表达，结果一样，选哪个看题目给了什么结构： 初等行变换法： [A I] [I A^ -1 ] ，最能体现撤回过程（第 5 节给完整例子）； 伴随矩阵法： A^ -1 =A^*/ A ，适合理论推导和低阶矩阵； 解矩阵方程法：通过 AX=I 或 XA=I 直接求出。 若 A,B 可逆，则 (AB)^ -1 =B^ -1 A^ -1 . 验证很直接： (B^ -1 A^ -1 )(AB) =B^ -1 (A^ -1 A)B =B^ -1 IB =I. 撤销连续操作要倒着来"},{"theme":"matrix","title":"3.5 伴随矩阵：逆矩阵的行列式版本","id":"matrix-s39","text":"考场对应： AA^*=|A|I 、 r(A^*) 三分法、由 |A^*| 反求 |A| 。 设 A^* 是 A 的伴随矩阵——它的元素由代数余子式\"转置\"拼成： A^* 的第 (i,j) 元等于 A 的第 (j,i) 位置的代数余子式（行列号对调）。 代数余子式 是划掉某一行某一列后剩下的小行列式，再按位置补一个正负号。 例如 A= a&b c&d 时， A^*= d&-b -c&a ——对角互换、副对角变号，就是二阶伴随的全部内容。 代数余子式展开给出核心恒等式： AA^*"},{"theme":"matrix","title":"4. 初等矩阵：把每个基本动作写成一次乘法","id":"matrix-s20","text":"一句话： 初等矩阵 = 对 I 做一次同样行变换；左乘它，等于执行那个动作。 考场对应：\"左乘 P 相当于做什么\"、给变换反求 P、 PAQ 型构造。"},{"theme":"matrix","title":"为什么需要初等矩阵？","id":"matrix-s21","text":"消元不是一步做完的，是一连串小动作：换行、某行乘一个数、某行加上另一行的倍数。这些小动作能不能也写成矩阵？能——对单位矩阵 I 做一次初等变换，得到的矩阵就代表那一次动作。"},{"theme":"matrix","title":"三类初等变换","id":"matrix-s22","text":"对矩阵做 初等行变换 ，只有三种动作： 交换两行（记 r_i r_j ）； 某行乘一个非零常数（记 kr_i ）； 某行加上另一行的 k 倍（记 r_i+kr_j ）。 把同样的动作作用在列上，就是 初等列变换 。只允许前两种、不许第三种时叫\"倍乘与交换\"，允许全部三种时叫\"一般初等变换\"——考研里说\"初等变换\"默认包含三类。 把三类动作分别对 I 做一次，得到三类初等矩阵。以三阶为例： E_ 12 = 0&1&0 1&0&0 0&0&1 ( 交换第 1、2 行 ), E_2"},{"theme":"matrix","title":"左乘管行，右乘管列","id":"matrix-s23","text":"同一类初等矩阵，放在左边就变换行，放在右边就变换列。这是整个主题里最需要形成肌肉记忆的一条规则： 左乘 = 行变换 , 右乘 = 列变换 . 道理在维数上： E 是 m m 时能和 m n 的 A 左乘，它重排的是 A 的 m 行；要动列，就得把 E 放到右边、取 n 阶。 这条规则解释了一大批考研题：给出 P 、 Q ，问 PAQ 相当于对 A 做了什么——先左乘做行，再右乘做列，两个动作各管一维，互不干扰。 左乘初等矩阵只重排 A 的行（右图上方横向箭头标出行被替换），右"},{"theme":"matrix","title":"初等矩阵的性质：五联表","id":"matrix-s24","text":"三类初等矩阵的逆、行列式、转置各有规律。一张表记全，考场直接查。 类型 记号 逆矩阵 行列式 转置 交换两行 E_ ij E_ ij ^ -1 =E_ ij （自己就是自己的逆） |E_ ij |=-1 E_ ij ^T=E_ ij 某行乘 k 0 E_i(k) E_i(k)^ -1 =E_i(1/k) |E_i(k)|=k E_i(k)^T=E_i(k) 某行加另一行 k 倍 E_ ij (k) E_ ij (k)^ -1 =E_ ij (-k) |E_ ij (k)|=1"},{"theme":"matrix","title":"初等矩阵能解决哪些问题","id":"matrix-s25","text":"消元过程的矩阵化表达； 求逆矩阵：把一串初等矩阵连乘成 A^ -1 ； 讨论矩阵等价与秩； 解矩阵方程； 构造满秩分解与合同变换； 解释行列式的性质； 化阶梯形、行最简形； 推导分块矩阵的初等变换。 看到这些词，先想到\"左乘管行、右乘管列\"，再想\"每一步都可逆吗\"。"},{"theme":"matrix","title":"5. 用初等矩阵求逆：把撤回过程记下来","id":"matrix-s26","text":"一句话： [A|I] 行变换成 [I|A⁻¹]：左边变 I 的那套动作，右边替你记下来。 考场对应：\"用初等行变换求 A^ -1 \"——三步走完的标准答法。 若 E_kE_ k-1 E_1A=I, 则 A^ -1 =E_kE_ k-1 E_1. 这句话就是求逆的原理：把 A 一步步消成 I 的那串动作记录下来，倒着拼起来就是撤回操作。 操作上不必单独记这串矩阵，把 I 贴在 A 右边一起动就行： [A I] [I A^ -1 ]. 理由：左边每次动作都用同一个初等矩阵左乘，右"},{"theme":"matrix","title":"6. 常见特殊矩阵：认出结构，少算一半","id":"matrix-s41","text":"一句话： 对角、三角、正交、对称各有一条省算捷径：先认结构再动手。 考场对应：给 A^2=A 、 A^k=O 、 A^2=I 一类条件，反求行列式、秩或参数。 很多题给的矩阵不是随便一张表，而是某个特殊结构。认出结构，后面的计算立刻缩短。 结构 定义 看到它先想什么 特征值被圈定在 幂等 A^2=A 投影， A^k=A 全部一样 只有 0 和 1 幂零 A^k=O （某 k 成立） 所有特征值为 0， |A|=0 ，必不可逆 只有 0 对合 A^2=I 自己做自己的逆， A^"},{"theme":"matrix","title":"7. 秩：一个操作保留了多少信息","id":"matrix-s43","text":"一句话： 秩是操作把空间压扁之后，还剩几个独立方向。 考场对应： r(A) 、 r(AB) 、 r(A^*) 、含参秩——所有判定的起点。"},{"theme":"matrix","title":"为什么需要秩？","id":"matrix-s44","text":"从 A 的两列看： A=[a_1\\ a_2], Ax 能到达的所有点都在 C(A) 中。 C(A) 的维数，就是 A 保留了多少输出方向。 例如 A= 1&2 2&4 , 两列共线，所以 C(A) 只是一条直线， r(A)=1 。矩阵 A 把 R^2 压成了一条直线。 r(A)= C(A). 秩的三种说法： 从列看：线性无关列的最大个数； 从行看：线性无关行的最大个数； 从结构看：去掉零行后的非零行数。 三者相等，所以\"行秩 = 列秩 = 秩\"不是三个定理，是一个数。 零空间"},{"theme":"matrix","title":"8. 完整真题：初等矩阵方程（2024 数三选择 6）","id":"matrix-s49","text":"一句话： 初等矩阵方程先化成 E 的乘积，再逐项比较两边。 考场对应：给初等矩阵、给变换后的结果，反求原矩阵。"},{"theme":"matrix","title":"题目与答案","id":"matrix-s50","text":"设 A 为三阶矩阵， P= 1&0&0 0&1&0 1&0&1 , 若 P^TAP^2= a+2c&0&c 0&b&0 2c&0&c , 则 A 为（答案 C）： ll A. c&0&0 0&a&0 0&0&b & B. b&0&0 0&c&0 0&0&a \\ 10pt] C. a&0&0 0&b&0 0&0&c & D. c&0&0 0&b&0 0&0&a"},{"theme":"matrix","title":"先把字母和操作对上号","id":"matrix-s51","text":"题目给三样东西：矩阵 P ；等式左边 P^TAP^2 ；右边那个含 a,b,c 的矩阵，下文简称 M 。题目在问：把这两步变换倒着撤回去， A 是什么。 P 是什么操作？看形状：对角线上全是 1，只有左下角多一个 1，写成 P=I+e_3e_1^T （ e_3e_1^T 是\"只有第 3 行第 1 列是 1、其余全 0\"的矩阵）。左乘它， PX=X+e_3(e_1^TX), 括号里 e_1^TX 取出 X 的第 1 行，所以效果是\"第 3 行加上第 1 行\"。 由此把三个因子逐"},{"theme":"matrix","title":"为什么不硬算","id":"matrix-s52","text":"P^TAP^2 是三次矩阵乘法，每个元素三项相加，算得慢还看不出门道。初等矩阵的乘法本质是行列操作，看到它就翻译成动作。"},{"theme":"matrix","title":"倒着撤回去","id":"matrix-s53","text":"由 M=P^TAP^2 ，两边左乘 (P^T)^ -1 、右乘 P^ -2 ： A=(P^T)^ -1 MP^ -2 . 撤销的顺序和做的时候相反：做的时候先列后行，撤的时候先撤行再撤列。注意 (P^T)^ -1 =I-e_1e_3^T （因为 (I+e_1e_3^T)(I-e_1e_3^T)=I ，交叉项是 O ）， P^ -2 =I-2e_3e_1^T 。 第一步， M 的第 1 行减去第 3 行： (a+2c)-2c=a ， c-c=0 ，得 a&0&0 0&b&0 2"},{"theme":"matrix","title":"这题真正考什么","id":"matrix-s54","text":"考的是一条链：初等矩阵 → 左行右列 → 逆操作 → 矩阵方程。四个词各占一步，缺哪一步都做不下去。 两个高频错法：把 P 和 P^T 的行列方向搞反；把撤销顺序照抄成\"先列后行\"。记住一句—— 做的时候先列后行，撤的时候先拆行再拆列 ，因为乘法里最后写的因子最先执行。"},{"theme":"matrix","title":"9. 考研题里矩阵运算的识别顺序","id":"matrix-s56","text":"一句话： 先看能不能并成一次乘法，再决定用逆、用初等、还是用秩。 考场对应：综合题的起手式——先分类，再算。 矩阵题的信息通常藏在条件句里。先按下面的顺序问一遍，题就分好类了。 题面出现什么 第一反应 给 P,Q 和 PAQ 左行右列，两边各撤一次 给 A^2=A 、 A^k=O 、 A^2=I 特殊结构，特征值被圈定 给 AA^*=|A|I 或 A^* 取行列式或比秩 给 AX=B 、 XA=B 按列拆，或两边乘逆 给 r(A)=r 和列关系 满秩分解 A=GH 问\"能否由"},{"theme":"matrix","title":"本章回收：把比喻剥掉","id":"matrix-s58","text":"矩阵是操作，乘法是复合，逆矩阵是撤回，初等矩阵是最小动作，伴随矩阵是逆的行列式版本，秩是信息保留量。 三句话的严格版本： AB 表示先 B 后 A ； A 可逆 ⟺ |A| 0 ⟺ r(A)=n ； n= C(A)+ N(A) 。 所有矩阵题都在问：这个操作是什么？能不能撤？撤完损失了什么？ 教回去——三句话复述这一章 合上手册，答这三问： 它解决什么问题？ 把\"对向量做的一次操作\"记成一张表，并判断这个操作能不能撤回。 靠什么条件？ 可逆看行列式不为零、秩满、零空间只有零；"},{"theme":"structure","title":"主题三：不变量、特征方向与结构分解","id":"structure-s1","text":"配套操作： 行列式面积 ｜ 特征方向 ｜ 相似与对角化"},{"theme":"structure","title":"读这一章之前：五分钟回血","id":"structure-quick","text":"这一章只回答三个问题。 换了写法之后，什么数没变？ 行列式、迹、特征值——它们记的是操作本身的性质，不随坐标改变。 能不能把复杂操作拆成几个简单方向？ 找到\"被作用后不拐弯\"的方向（特征向量），就能把 A 写成对角形，高次幂和递推都变成普通数的计算。 几种\"换写法\"最容易混？ 初等变换 PAQ 只保秩；相似 P^ -1 AP 保特征值；合同 P^TAP 保惯性指数。三个式子长得像，保的东西完全不同。 和主题二的分工。 主题二把矩阵当\"操作\"讲：怎么复合、怎么撤回、留下多少信息"},{"theme":"structure","title":"这一主题要解决什么问题","id":"structure-s2","text":"同一个矩阵可以被行变换、换坐标或写成别的形式。问题是： 表示变了以后，哪些性质还是真的？复杂操作能不能换一种方式，变成更容易计算的结构？ 这一章把行列式、伴随矩阵、迹、特征值、相似、对角化、高次幂串成一条线。 行列式 可逆性 伴随矩阵 特征值 相似 对角化 矩阵世界：从内到外约束越来越少。正定 ⊂ 半正定 ⊂ 实对称 ⊂ 可对角化 ⊂ 可逆。正交矩阵和幂等矩阵是独立分支，它们都处于可逆层内。I 和 O 是两个极端的核心。"},{"theme":"structure","title":"1. 行列式先解决“是否压扁”","id":"structure-s3","text":"一句话： 行列式 = 有向体积倍率；为 0 就是压扁，压扁就不可逆。 考场对应：算 |A| 、含参数行列式、由 |A| 判断可逆。"},{"theme":"structure","title":"为什么需要行列式？","id":"structure-s4","text":"面对一个方阵，想快速知道：它有没有把空间压扁？方程组能不能唯一解？求逆、消元都太费事，行列式给一个数值信号就够了。"},{"theme":"structure","title":"行列式是什么？","id":"structure-s5","text":"二维矩阵把单位正方形变成平行四边形。新图形的有向面积是原来的多少倍，这个倍数就是行列式。 A 它先回答一个问题：信息有没有被压扁。 A 0 ：面积或体积没有被压成零，可以撤回； A=0 ：空间被压到低维，至少有一个方向丢失，不能撤回。 所以： A 0 A 可逆 r(A)=n. 行列式从 1.08 连续变化到 0.38 再到 0：单位正方形对应的平行四边形面积持续缩小，到 det=0 时彻底塌缩成一条线。量变连续发生，到 0 那一刻，质变——矩阵不再可逆，信息永久丢失。 左图："},{"theme":"structure","title":"行列式和其他概念是什么关系？","id":"structure-s6","text":"行列式把几个主题接在一起： A 0 A^ -1 存在 r(A)=n Ax=0 只有零解 . 它还满足： A= _i _i, (A^*)= (A)^ n-1 . 因此行列式同时连接可逆性、秩、伴随矩阵、齐次方程组和特征值。"},{"theme":"structure","title":"行列式有没有替代方法？","id":"structure-s7","text":"只判可逆的话，秩或齐次方程组也能做；题目要算体积倍率、特征值之积、伴随矩阵或参数行列式时，行列式是最短的路。"},{"theme":"structure","title":"2. 行列式公式不是孤立规则","id":"structure-s8","text":"一句话： 每条展开规则都能从多重线性 + 反对称推出来，不是孤立口诀。 考场对应： |kA| 、 |A^*| 、 |AB| 这类纯性质题。"},{"theme":"structure","title":"必须掌握的行列式公式","id":"structure-s9","text":"对 n 阶方阵 A,B ： (AB)= A B, (A^T)= A. (kA)=k^n A, (A^ -1 )= 1 A . 若 A 是三角矩阵或对角矩阵： A=a_ 11 a_ 22 a_ nn . 若一行或一列全为零、两行或两列相同、两行或两列成比例，则： A=0. 按第 i 行展开： A= _ j=1 ^ n a_ ij A_ ij , 其中 M_ ij 是去掉第 i 行第 j 列后剩下的小行列式（叫 余子式 ）， A_ ij =(-1)^ i+j M_ ij 是代数余"},{"theme":"structure","title":"3. 伴随矩阵把行列式接到逆矩阵","id":"structure-s10","text":"一句话： A* 是代数余子式转置；A⁻¹=A*/|A|，所以 |A|≠0 才有逆。 考场对应：已知 AA^*=cI 、或给出 r(A^*) 反推 A 的阶与秩。 代数余子式展开给出： AA^*=A^*A= (A)I. 如果 A 0 ，就得到： A^ -1 = A^* A . 因此伴随矩阵是“用行列式语言写出的逆矩阵”。 若 A 是 n 阶矩阵： (A^*)= (A)^ n-1 . 伴随矩阵的秩三分法为： r(A^*)= n,&r(A)=n, 1,&r(A)=n-1, 0,&r"},{"theme":"structure","title":"4. 迹和行列式是特征值的总账","id":"structure-s11","text":"一句话： 迹 = 特征值和，行列式 = 特征值积，两条总账。 考场对应：求特征值与特征向量（几乎年年出现，分值稳定）。 不同结构的矩阵，特征值在复平面上的位置各不相同。单位矩阵的 λ=1 是最特殊的情形，向外依次放宽约束：正交矩阵 |λ|=1，正定矩阵 λ 0，实对称矩阵 λ∈ℝ，可逆矩阵 λ≠0。幂等和幂零是两个特殊分支。"},{"theme":"structure","title":"为什么需要特征值？","id":"structure-s12","text":"一般向量被矩阵作用后都会拐弯。我们想找不拐弯的特殊方向——在这些方向上，复杂操作就退化成一个数乘。 网格被矩阵扭弯后，大多数方向都会偏转。但有两条特殊方向（红色虚线），沿这个方向的箭头只被拉长或压短，方向丝毫未变——对应特征值 λ=0.68 和 λ=2.62。这两条线就是特征方向。 先猜一猜：一个矩阵把每个向量都改变了方向，那它有没有特征向量？…… 旋转矩阵 0&-1 1&0 把每个非零实向量都转了90°，没有实特征向量——特征方程 ^2+1=0 无实数根。所以特征向量不是\""},{"theme":"structure","title":"特征值和特征向量是什么？","id":"structure-s13","text":"特征值来自问题： 哪些非零方向经过 A 以后不改变方向，只改变倍数？ Ax= x, x 0. 特征方程是： ( I-A)=0. 左边的多项式 ( I-A) 就叫 特征多项式 ——它的根正是特征值。 若 A 有 n 个特征值，按代数重数（重根重复计数）计算： tr (A)= _1+ + _n, A= _1 _n. 这里 tr (A) 读作\"迹\"，就是 A 对角线元素之和 a_ 11 +a_ 22 + +a_ nn （主题二见过）； A 是行列式。行列式记录特征值的乘积，迹记录特"},{"theme":"structure","title":"三个矩阵的特征值：互异、重根、没有实根","id":"structure-eig-sanli","text":"例 1（互异特征值）： diag (1,2,3) 的特征值是 1、2、3，各不相同——每个特征方向上的伸缩倍数都不同。 例 2（重根）： diag (2,2,3) 的特征值是 2（二重）、3—— =2 对应的不止一个方向，是整个 xy 平面。 例 3（反例：旋转矩阵没有实特征值）： R= 0&-1 1&0 把每个向量都转 90°，特征方程 ^2+1=0 没有实数根——不是所有矩阵都有实特征方向，实对称矩阵能保证有，是它的特权。"},{"theme":"structure","title":"一个完整例子：从特征值解出特征向量","id":"structure-eigvec","text":"取 A= 1&2 0&3 ，特征值是 1 和 3（特征方程 ( -1)( -3)=0 ）。 求 =1 的特征向量：解 (A-I)x=0 ，即 0&2 0&2 x_1 x_2 =0 ，得 x_2=0 ，取 v_1=(1,0)^T 。 求 =3 的： (A-3I)x=0 即 -2&2 0&0 x=0 ，得 x_1=x_2 ，取 v_2=(1,1)^T 。 流程固定：特征值 → 解 ( I-A)x=0 → 得特征向量。"},{"theme":"structure","title":"完整计算示范：3 阶矩阵求特征值与特征向量","id":"structure-eig3","text":"取 A= 1&2&1 0&3&1 0&0&2 。 第一步求特征值：它是上三角矩阵，特征值直接在对角线上——1、3、2（验证：特征方程 ( -1)( -3)( -2)=0 ）。 第二步逐个解特征向量，流程都是解 ( I-A)x=0 ： =1 ： (A-I)x=0 化简后只剩 x_3=0,\\ 2x_2+x_3=0 ，取 v_1=(1,0,0)^T 。 =2 ： (A-2I)x=0 给出 x_2+x_3=0,\\ -x_1+2x_2+x_3=0 ，令 x_3=1 得 v_2=(-1,"},{"theme":"structure","title":"5. 相似：同一个操作换一套坐标","id":"structure-s14","text":"一句话： 相似 = 同一个变换换一套坐标，特征值不变。 考场对应：判断两个矩阵是否相似、用相似解释两个矩阵为什么“看着不同其实是同一个”。"},{"theme":"structure","title":"为什么需要相似变换？","id":"structure-s15","text":"同一个操作换一套坐标以后，矩阵元素会改变。我们需要区分“操作真的变了”和“只是描述方式变了”。"},{"theme":"structure","title":"相似是什么？","id":"structure-s16","text":"若 B=P^ -1 AP, 那么 A 和 B 描述的是同一个线性操作，只是使用了不同的坐标系。 相似保持： 特征多项式； 特征值； 迹； 行列式； 秩。 为什么这些量不变？若 Av= v ，两边左乘 P^ -1 ： B(P^ -1 v)=P^ -1 AP(P^ -1 v)=P^ -1 Av= (P^ -1 v) ——特征值原样保留，只是特征向量换了坐标写法。行列式、迹、秩同理：它们都是\"操作本身\"的属性，与坐标选择无关。 相似不表示元素相同，也不等于初等变换。 左边用标准基描"},{"theme":"structure","title":"相似和初等变换能互相替代吗？","id":"structure-s17","text":"不能。初等变换是左右各乘一个可逆矩阵，保的是秩。相似变换必须写成 P^ -1 AP ：同一个操作换坐标，保的是特征结构。二次型的合同变换 P^TAP 又是另一件事。 矩阵可对角化，说明存在一组由特征向量组成的基，使得 A=P P^ -1 . 在这套坐标里，复杂操作变成各个特征方向上各自独立的伸缩。 式子里 P 的每一列是一个特征向量， = diag ( _1, , _n) 是对角矩阵——对角线上依次摆着特征值、其余位置全是 0； diag ( ) 是\"以括号里这些数为对角元的"},{"theme":"structure","title":"6. 对角化为什么能算高次幂","id":"structure-s18","text":"例 1（互异特征值，必可对角化）： diag (1,2,3) 本身已是对角形；即使不是对角阵，只要三个特征值互不相同，特征向量自动线性无关，就能对角化。 例 2（重根但几何重数够）： 2&0&0 0&2&0 0&0&3 特征值 2 是二重根。但 =2 的特征空间是整个 xy 平面（几何重数——该特征值对应的特征向量里最多能挑几个线性无关的——是 2，等于代数重数 2），照样可对角化——它本身就是对角形。 例 3（反例：重根几何重数不足）： J= 2&1 0&2 特征值只有 2"},{"theme":"structure","title":"三个矩阵：能不能对角化","id":"structure-sanli","text":"例 1（互异特征值，必可对角化）： 本身已是对角形；即使不是对角阵，只要三个特征值互不相同，特征向量自动线性无关，就能对角化。 例 2（重根但几何重数够）： 特征值 2 是二重根，但 的特征空间是整个 平面（几何重数——该特征值对应的特征向量里最多能挑几个线性无关的——是 2，等于代数重数 2），照样可对角化——它本身就是对角形。 例 3（反例：重根几何重数不足）： 特征值只有 2（二重根），但 只解出一条特征方向，几何重数 1\u003c代数重数 2， 不能对角化 ——这就是 Jordan 块的形状。"},{"theme":"structure","title":"7. 完整真题案例：伴随矩阵与迹","id":"structure-s19","text":"一句话： 伴随 + 迹 + 行列式三件套：先定 |A| 与 tr(A)。 考场对应：初等变换 → 反解出 A^ -1 → 取迹（2022 数三填空 15）。"},{"theme":"structure","title":"2022 年数学三填空第 15 题","id":"structure-s20","text":"设 A 为 3 阶矩阵，交换 A 的第 2 行和第 3 行，再将第 2 列的 -1 倍加到第 1 列，得到 B= -2&1&-1 1&-1&0 -1&0&0 . 求 tr (A^ -1 )."},{"theme":"structure","title":"目标识别","id":"structure-s21","text":"题目是把 A 做初等行、列变换得到 B 。但问的是 A^ -1 的迹——注意， 题目从头到尾没给 A 本身 ，只给了变换规则和结果 B 。所以思路是：把变换写成矩阵方程，反解出 A^ -1 的表达式，再取迹。 tr 就是\"对角线元素相加\"（主题二 §4）。所以最后只需要 A^ -1 的三个对角元。 把文字翻译成矩阵。 两条规则各对应一个初等矩阵： \"交换第 2、3 行\"是行变换，行变换 = 左乘初等矩阵： P_1= 1&0&0 0&0&1 0&1&0 , 读法：左乘 P_1 "},{"theme":"structure","title":"这道题的系统关系","id":"structure-s22","text":"初等矩阵 左行右列 撤回顺序 逆矩阵 迹 . 这不是孤立的求迹题，是矩阵变换和不变量两章的交叉点。"},{"theme":"structure","title":"8. 矩阵多项式的快速判断","id":"structure-s23","text":"一句话： f(A) 的特征值是 f(λ)；要它为零矩阵，看 f 是否被最小多项式整除。 考场对应：由 A^2+A=2I 之类方程圈定特征值的可能取值。 若 Ax= x ，则： A^kx= ^kx, f(A)x=f( )x. 例如： A^2+A=2I 作用到特征向量上，得到： ^2+ =2. 所以 =1 或 =-2. 这一步只圈定特征值的可能取值。能不能对角化，还得看特征向量够不够（几何重数）。"},{"theme":"structure","title":"三个矩阵多项式：验证、圈定、反例","id":"structure-poly-sanli","text":"例 1（矩阵方程验证）： A= diag (1,2) ，算 A^2-3A+2I= diag (1,4)- diag (3,6)+ diag (2,2)=O ——特征值 1、2 恰好都是 ^2-3 +2=0 的根。 例 2（由矩阵方程圈定特征值）： 若 A^2=A （幂等），特征向量上 ^2= 。所以特征值只能是 0 或 1。 例 3（反例提醒：不能开方）： A^2=I 推出 = 1 。但 推不出 A= I —— S= 0&1 1&0 满足 S^2=I 却不是 I 。矩阵方程只"},{"theme":"structure","title":"9. 本主题与其他三个主题的连接","id":"structure-s24","text":"考场对应：跨主题综合题，题干里同时出现秩、特征值、二次型。"},{"theme":"structure","title":"与方程组和空间","id":"structure-s25","text":"秩和行列式都能判断方程组的唯一性。零特征值说明矩阵不可逆，说明齐次方程组存在非零解。"},{"theme":"structure","title":"与矩阵变换","id":"structure-s26","text":"初等变换改变表示但保持秩，行列式按规则变化。相似变换改变坐标但保持特征结构。"},{"theme":"structure","title":"与二次型","id":"structure-s27","text":"实对称矩阵可以正交对角化，特征值成为二次型标准形（把二次型化成平方项和的形式，主题四细讲）中的平方项系数。 如果你已经会了： |A| 是体积倍率、 tr A 是散度，两者都是特征值的和与积；相似不变量只有这些对称函数。Cayley–Hamilton 说 A 满足自己的特征多项式，于是高次幂总能降到 n-1 次——这是 A^k 能算快的根。"},{"theme":"structure","title":"本主题回收","id":"structure-s28","text":"教回去——用三句话复述这一章 合上手册，试着回答： 它解决什么问题？ 换了坐标或换了写法之后，哪些量不变？行列式（面积倍率）、迹（特征值之和）、特征值本身——这些是操作本身的固有属性，与坐标无关。 靠什么条件？ 相似要求 P 可逆；实对称矩阵才能正交对角化；特征值为正才是正定；有 n 个独立特征向量才能对角化。 和哪个旧概念怎么连？ 特征值是 det(λI−A)=0 的根；迹=特征值之和；行列式=特征值之积；相似保持所有这些量。 换一组数，走一遍同样的路 已知三阶矩阵 A 的"},{"theme":"quadratic","title":"主题四：二次型、正交与正定","id":"quadratic-s1","text":"配套操作： 二次型等高线 ｜ 特征方向"},{"theme":"quadratic","title":"读这一章之前：五分钟回血","id":"quadratic-s2","text":"这一章只回答三个问题。 这个二次型长什么样？ 它给每个方向 x 打一个分 f(x)=x^TAx 。分数随方向变，等高线只有三张脸：封闭椭圆、双曲线、退化成的平行线。 能不能把它转到好看的姿势？ 换坐标。三种换法是同一件事的三档力度：配方法（一次消一个交叉项）、正交变换（一次转到主轴）、合同到规范形（系数只剩 1 和 0）。 转完能读出什么？ 对角元的正负号。全正，就叫正定，几何上是一个碗。 它站在主题三的肩膀上。 主题三讲\"同一个矩阵换一套基，什么不变\"，用的是 P^ -1 "},{"theme":"quadratic","title":"0. 三个前置词，当场重新认一遍","id":"quadratic-s3","text":"这一节专门给\"主题三没吃透\"的人。你已经熟的可以跳过去，不熟的在这里花五分钟把地基补上——本章后面每隔一段就要用它。"},{"theme":"quadratic","title":"特征值、特征向量：让 Av 只伸缩、不转向","id":"quadratic-s4","text":"大多数向量被 A 作用一次以后会拐弯。有一类特殊方向不拐弯，只被拉长或压短： Av= v, v 0. 读法： v 是那个不拐弯的方向， 是它被放大的倍数。 v 叫 特征向量 ， 叫 特征值 。 可以是负数（方向反过来），也可以是 0（这个方向被压没了）。 看一个能一眼验算的例子。 A= 2&0 0&3 把横坐标拉 2 倍、纵坐标拉 3 倍。取 v=(1,0)^T ： Av= 2&0 0&3 1 0 = 2 0 =2v. 方向没变，倍数 2。取 v=(0,1)^T 得 Av=3"},{"theme":"quadratic","title":"特征空间：同一个 λ 的整片方向","id":"quadratic-s5","text":"把某个 代回 (A- I)x=0 去解，得到的全部解（再补上零向量）叫这个特征值的 特征空间 。它通常不是一条线，而是一整片。 例子。 A= 2&0&0 0&2&0 0&0&3 。 =2 的特征空间是整个 xy 平面：平面上任何向量 v=(v_1,v_2,0)^T 都满足 Av=2v ，方向全都不拐。 这个\"整片\"是后面一切麻烦的源头。你在这张平面里随便取两个不共线的向量，都合法。取 v_1=(1,0,0)^T 、 v_2=(0,1,0)^T ，内积是 0，互相垂直，很漂亮。"},{"theme":"quadratic","title":"张成、线性无关、基","id":"quadratic-s6","text":"三个词，一句话一个： 张成 （记作 span ）：这一组向量的所有线性组合能盖住的范围。 线性无关 ：组里没有任何一个能被其余几个拼出来，没有冗余。 基 ：既能张成整个空间、又线性无关的一组向量。这组向量的个数就叫这个空间的维数。 平面里 (1,0)^T,(0,1)^T 是一组基； (1,0)^T,(1,1)^T 也是一组基。两组基张成的是同一张平面，只是第二组是歪的。这句话本章要用三次： 换基不换空间 。"},{"theme":"quadratic","title":"1. 二次型：矩阵装在方向上的计分器","id":"quadratic-s7","text":"一句话： 二次型是装在方向上的计分器：xᵀAx 给每个方向打分。 考场题型 1 已知二次型写矩阵，或已知标准形反求 f 、反求 A 。 这类题只考\"多项式 ↔ 矩阵\"的来回翻译，本节把翻译规则写成一张表。"},{"theme":"quadratic","title":"为什么需要二次型","id":"quadratic-s8","text":"线性函数 f(x)=a_1x_1+a_2x_2 只会按比例放大输出，画出来是一张斜平面，没有\"最低点\"，也没有\"弯曲\"。可长度、能量、误差、曲面形状这些量都带平方： f(x_1,x_2)=x_1^2+2x_1x_2+2x_2^2. 它不是线性的。把向量放大两倍，函数值放大四倍（ f(2x)=4f(x) ）。所以这个函数只关心 方向 ，不太关心长度——长度只负责把分数按平方放大。 代几个数感受一下\"按方向打分\"： f(1,0)=1, f(0,1)=2, f(1,1)=1+2+2"},{"theme":"quadratic","title":"xTAx 怎么把六项压进三个数","id":"quadratic-s9","text":"把 x^TAx 完整展开，一个元素都不许漏： x^TAx&= x_1&x_2 a_ 11 &a_ 12 a_ 21 &a_ 22 x_1 x_2 &=a_ 11 x_1^2+a_ 12 x_1x_2+a_ 21 x_2x_1+a_ 22 x_2^2. 关键在这里：交叉项 x_1x_2 出现了 两次 ，一次来自 a_ 12 ，一次来自 a_ 21 。所以斜线位置的两个数是一对\"分摊名额\"的合伙人。 数三的约定是： 二次型默认用对称矩阵 ，即 a_ 12 =a_ 21 。于是 a"},{"theme":"quadratic","title":"为什么可以先把 A 换成对称的","id":"quadratic-s10","text":"题目有时给一个不对称的矩阵 A 。直接看它的二次型，会发现反对称部分根本不起作用： x^TAx=x^T ( A+A^T 2 )x. 为什么？设 B 反对称（ B^T=-B ）。 x^TBx 是一个数，一个数等于它自己的转置： x^TBx=(x^TBx)^T=x^TB^Tx=-x^TBx. 左边既是 S 又是 -S ，只能 S=0 。而 A-A^T 恰好反对称（ (A-A^T)^T=A^T-A=-(A-A^T) ），所以 x^T(A-A^T)x=0. 拿数字验一遍最踏实。取 A"},{"theme":"quadratic","title":"三种脸：椭圆、双曲线、平行线","id":"quadratic-s11","text":"固定 f(x)=c ，看 x 在平面上能跑出什么图形。三个例子，三种命运。 例 1（处处为正）： f=x_1^2+x_2^2 ，等高线 x_1^2+x_2^2=c 是一圈圈同心圆。从原点出发沿任何方向走，分数都在涨。这类\"除零向量外处处为正\"的二次型，叫 正定 。 例 2（符号随方向翻转）： f=x_1x_2 ，等高线 x_1x_2=c 是双曲线。沿 x_1=x_2 方向取正值，沿 x_1=-x_2 方向取负值，一个式子两副面孔。这类叫 不定 。 例 3（被压扁）： f=(x"},{"theme":"quadratic","title":"2. 换坐标：三档力度，一件事","id":"quadratic-s12","text":"一句话： 换坐标三档：正交保长度、合同保正负号、相似保特征值。 考场题型 2 用配方法把二次型化成标准形、写出规范形、数出正负惯性指数。 填空和选择题的主力，2022-21 的前半段也是它。这一节先讲配方法，再讲正交变换，最后把合同和相似分开。 为什么非换坐标不可？看 f=x_1^2+2x_1x_2+2x_2^2 。它的等高线是一个斜着的椭圆。斜，是因为交叉项 2x_1x_2 把两个坐标缠在一起：想固定 f 的值，改 x_1 必须同时改 x_2 来补偿。你没法一眼看出这个椭圆"},{"theme":"quadratic","title":"2.1 配方法：一次消掉一个变量（3×3 完整例题）","id":"quadratic-s13","text":"配方就是中学那个\"凑完全平方\"，只是要一路凑到底。目标：让式子里只剩平方项，没有 x_ix_j 。做法固定—— 每次挑一个变量，把它和别的变量的全部纠缠一次性处理掉，然后不再碰它 。 例题： f=x_1^2+2x_1x_2+2x_1x_3+2x_2^2+4x_2x_3+2x_3^2. 第一步，锁定含 x_1 的项。 它们只有三项： x_1^2+2x_1x_2+2x_1x_3 。把 x_1 提出来看： x_1^2+2x_1(x_2+x_3). 形如 u^2+2uv ，补上 v^"},{"theme":"quadratic","title":"2.2 首项没有平方项：先换元造出一个平方","id":"quadratic-s14","text":"配方的前提是\"有 x_1^2 可以拿来凑\"。若整个式子里某个变量一次方都没出现平方，硬配就配不动。这时先做一步换元，把交叉项变出平方项。 例题： f=2x_1x_2+2x_1x_3-x_2^2. 没有 x_1^2 。但 x_1 只出现在两个交叉项里，可以用\"和差换元\"制造平方： x_1=y_1+y_2, x_2=y_1-y_2, x_3=y_3. 这对换元可逆（行列式 -2 0 ）：反解就是 y_1= x_1+x_2 2 ,\\ y_2= x_1-x_2 2 ,\\ y_3=x_"},{"theme":"quadratic","title":"2.3 正交变换：一次转到主轴","id":"quadratic-s15","text":"配方法拆得快，但拆法不唯一——换个顺序配方，系数会变。想要一种\"唯一且自带几何意义\"的拆法，就得让换元矩阵 C 是正交矩阵 Q 。 先把正交这件事讲清楚。两个向量的 内积 是 x^Ty=x_1y_1+x_2y_2+ +x_ny_n. 它是一个数。若 x^Ty=0 ，说 x 与 y 正交 （几何上就是垂直）。向量的 长度 是 \\|x\\|= x^Tx 。 一个方阵 Q 若满足 Q^TQ=I, 就叫 正交矩阵 。把它逐列读：设 Q 的第 i 列是 q_i ，则 Q^TQ 的第 (i"},{"theme":"quadratic","title":"2.4 合同 vs 相似：只差一个位置，保的东西完全不同","id":"quadratic-s16","text":"前面反复出现两个式子，长得几乎一样。先把它们各自的来源说清，再拿最小例子撞一次墙。 相似 B=P^ -1 AP ：同一个线性操作，换一套基来写。输入坐标按 P 换，输出坐标按 P^ -1 换回去，合起来就是同一件事的两种记法。它保的是操作本身的属性：特征值、特征多项式、迹、行列式、秩。 合同 B=C^TAC ：同一个二次型，换一套变量。 x=Cy 代进去，左右两边各挨一次 C 。于是 C^T 在左、 C 在右。它保的是\"分数的符号结构\"：秩、正负平方项的个数、正定性。 拿最小"},{"theme":"quadratic","title":"3. 实对称矩阵为什么总能转正","id":"quadratic-s17","text":"一句话： 实对称必可正交对角化：特征值全实，特征向量可选成正交。 考场题型 1（核心） 求正交矩阵 Q ，使 Q^TAQ= 。 这是线代大题的头号模板。要写出 Q ，得先相信\"一定有解\"，还要知道 Q 的列从哪来。本节给这两件事。 实对称矩阵（ A^T=A ）有三个特权，一个比一个强： 特征值全是实数； 不同特征值的特征向量自动互相正交； 一定能正交对角化：存在正交 Q 使 Q^TAQ= 。 特权 1 凭什么成立。 设 Av= v 。 两边左乘 v^* （ v 的共轭转置：每"},{"theme":"quadratic","title":"4. Gram–Schmidt：把同一特征值里的歪基掰成直角","id":"quadratic-s18","text":"一句话： 同一特征值里的特征向量可能歪，用 G–S 掰成直角再放进 Q。 考场题型 1（最容易卡的一步） 特征值有重根时，写 Q 的那一步。 比如 2022-21 里 =4 是二重根，要交两个互相垂直的单位特征向量。重根内部的向量不会自动垂直，这一节给掰直程序。"},{"theme":"quadratic","title":"为什么需要它","id":"quadratic-s19","text":"先把 Q 的硬要求摆出来。 Q 要正交，等价于它的 n 个列两两垂直、长度都是 1。这两个条件，特征向量不一定自动满足： 不同特征值之间 ：上一节证过了，自动垂直。不用处理。 同一个特征值内部 ：特征空间是一整片，你在片里随手取一组基，垂直是偶然，歪是常态。 所以只要有重根，就要在那一小片里重新取一组\"互相垂直的单位向量\"。这件事有固定程序，叫 Gram–Schmidt 正交化 （施密特正交化）。"},{"theme":"quadratic","title":"它做什么：歪箭头换成垂直的单位箭头，盖住的面积不变","id":"quadratic-s20","text":"一句话： 给它一组张成某个空间的基，它交出同一空间的另一组基，新的一组两两垂直、长度都是 1。 张成不变，是关键。打个比方：两张不平行的纸片撑起一张平面，你把两张纸片都掰成互相垂直的，还是撑起原来那张平面——盖住的范围一点没变，只是姿势变正了。 翻译回数学： span \\ _1, , _k\\ = span \\ e_1, ,e_k\\ ，向量个数没变，空间也没变。 程序只有三步，循环执行： 第一个向量直接单位化 ： e_1= _1 \\| _1\\| 。 后面的向量先减掉\"重复分量\""},{"theme":"quadratic","title":"二维：一步一步算到底","id":"quadratic-s21","text":"给 _1=(1,1)^T,\\ _2=(1,0)^T 。这两个向量不平行的，张成整个平面，但内积 _1^T _2=1 0 ，是歪的。 第 1 步。 \\| _1\\|= 1^2+1^2 = 2 ，所以 e_1= 1 2 1 1 . 第 2 步。 先算投影系数 _2^Te_1= 1 1+0 1 2 = 1 2 。再减掉： _2= _2- ( _2^Te_1 )e_1= 1 0 - 1 2 1 2 1 1 = 1 0 - 12 12 = 12 - 12 . 第 3 步。 \\| _2\\|"},{"theme":"quadratic","title":"三维：换一个例子，一步不跳","id":"quadratic-s22","text":"给 _1=(1,1,1)^T,\\ _2=(1,0,1)^T,\\ _3=(0,1,1)^T 。三个向量不共面，张成整个三维空间。 第 1 步。 \\| _1\\|= 3 ， e_1= 1 3 1 1 1 . 第 2 步。 投影系数 _2^Te_1= 1+0+1 3 = 2 3 ，所以 _2= _2- 2 3 e_1= 1 0 1 - 23 1 1 1 = 13 - 23 13 . \\| _2\\|= 19+ 49+ 19 = 69 = 6 3 ，于是 e_2= _2 \\| _2\\| "},{"theme":"quadratic","title":"回到重根：这才叫\"补齐\"","id":"quadratic-s23","text":"回到 2022-21 那道题。 A 的特征值是 4,4,2 。看 =4 的特征空间：解 (A-4I)x=0 得 x_1=x_3 ，即整张平面 \\ (s,\\,t,\\,s)^T\\ 。 教材式取法取的是 (1,0,1)^T 和 (0,1,0)^T ，内积 1 0+0 1+1 0=0 ，恰好垂直——运气好。 换一组同样合法的基： _1=(1,0,1)^T,\\ _2=(1,1,1)^T 。 两个都在特征空间里（ A _2=(4,4,4)^T=4 _2 ），但内积 1+0+1=2 0 ，"},{"theme":"quadratic","title":"5. 标准形、规范形与惯性","id":"quadratic-s24","text":"一句话： 不管怎么换坐标，正项与负项的个数不变——这就是惯性定理。 考场题型 3 判断两个二次型是否合同；由规范形反推参数；数正负惯性指数。 纯概念题，通常和\"秩\"一起考。这一节把三个词钉死。 先把三个名字对齐，很多混乱来自混用： 名字 长什么样 唯一吗 标准形 只有平方项、没有交叉项： d_1y_1^2+ +d_ry_r^2 （ d_i 0 ） 不唯一，配方顺序不同系数不同 规范形 标准形再把系数压成 1 ： y_1^2+ +y_p^2-y_ p+1 ^2- -y_ p+q"},{"theme":"quadratic","title":"6. 正定：碗的语言","id":"quadratic-s25","text":"一句话： 正定 = 碗朝上：特征值全正 ⟺ 顺序主子式全正。 考场题型 4（本章最高频） 判断一个二次型（或含参数的二次型）是否正定；求参数取值范围。 选择、填空、大题第二问都爱考。这一节把四种判据串成一条链，再给\"考场怎么选最快\"。"},{"theme":"quadratic","title":"为什么需要正定","id":"quadratic-s26","text":"很多问题的核心都是一句话： 这个量会不会在某个方向变负？ 能量函数在某点取极小值、误差函数有唯一最小点、曲面是凸的、二次规划有最优解——都要先确认\"任何方向都不往下掉\"。 而\"任何方向\"没法一个个查。正定的用途就是把这件事翻译成几个能算的矩阵条件：数几个行列式、看几个特征值。所以它不是新概念，是 给\"处处为正\"配的四个检测口 。 定义先摆出来：设 A 是实对称矩阵，若对一切 x 0 都有 x^TAx>0, 就说 A 是 正定矩阵 （二次型 f 是正定的）。注意两个细节： x="},{"theme":"quadratic","title":"碗：为什么\"处处为正\"长得像一只碗","id":"quadratic-s27","text":"把 z=f(x_1,x_2) 画成一张曲面。正定说的是：除了原点，曲面上每个点都在 z=0 平面之上——原点是最低点，四周往上翘，就是一只碗。用水平面 z=c 去切这只碗，切口是一圈封闭椭圆；c 越大，圈越大。 不定的二次型是马鞍：一个方向往上翘，另一个方向往下掉。水平面切它，切口是双曲线——有的分支在鞍前，有的在鞍后。半正定更惨：某个方向整条压平在 z=0 上，碗被压成一道槽，水平面切出一条（或两条）平行直线。 所以\"碗\"这个说法翻译回数学，就是三句等价的话： 等高线是封闭"},{"theme":"quadratic","title":"四判据是一条链，不是四张并列的卡片","id":"quadratic-s28","text":"教材常把它们写成\"以下四条等价\"，读起来像四座并列的山。其实是一条推导链，每一环都由上一环直接长出来： 所有方向 x^TAx>0 _ 定义（几何） \\ \\ _i>0\\ i _ 正交标准形 \\ \\ d_k>0\\ k _ 配方 \\ \\ _k>0\\ k _ 顺序主子式 \\ \\ A=C^TC _ 合同于 I 第一环：定义 ⟺ 特征值全正。 实对称矩阵能正交对角化，令 x=Qy ： f=x^TAx=y^T y= _1y_1^2+ + _ny_n^2. 右边是一串\"系数乘平方\"，平方非负"},{"theme":"quadratic","title":"那座桥：配方系数 = 相邻顺序主子式之比","id":"quadratic-s29","text":"先定义。 顺序主子式 _k 是 A 左上角 k k 那块的...行列式——即取前 k 行、前 k 列围成的小矩阵的行列式。规定 _0=1 。比如 A= a&b b&c : _1=a, _2=ac-b^2. 2×2 走一遍，看清系数从哪来。 把配方做到底： f&=ax_1^2+2bx_1x_2+cx_2^2=a (x_1+ b a x_2 )^2+ (c- b^2 a )x_2^2 &=d_1z_1^2+d_2z_2^2, z_1=x_1+ ba x_2,\\ z_2=x_2. "},{"theme":"quadratic","title":"三个例子：正定、半正定、不定","id":"quadratic-s30","text":"例 1（正定）： f=2x_1^2+2x_1x_2+2x_2^2 ， A= 2&1 1&2 。 _1=2>0 ， _2=3>0 ；特征值 3,1 全正。等高线是斜椭圆，碗。 例 2（半正定，只差一个零）： f=(x_1+x_2)^2 ， A= 1&1 1&1 。 _1=1>0 但 _2=0 ——卡在边界上。特征值 2,0 。在 x_1+x_2=0 整条线上取 0。所以不是正定，是半正定。 例 3（不定）： f=x_1^2+4x_1x_2+x_2^2 ， A= 1&2 2&1 "},{"theme":"quadratic","title":"考场怎么选最快：一张决策表","id":"quadratic-s31","text":"四种判据都对，选错就白算十分钟。按题目给的\"料\"来选： 题目给的是什么 第一步用哪个 为什么 具体数字的 2 阶、3 阶矩阵 顺序主子式 只算两三个小行列式，加减乘，比解特征方程快得多 含参数 a 的矩阵 顺序主子式列不等式 _k>0 直接给出 k 个不等式，解出 a 的范围，不用讨论特征值的正负 题目已经要求\"求特征值/求正交矩阵 Q \" 特征值 反正要算，顺手看符号，别另起炉灶 题目已给配方结果、或明显是平方和 看平方项系数 一眼的事 抽象矩阵（只知道 A^TA=I 、 "},{"theme":"quadratic","title":"7. 完整真题：正交变换与最小值（2022 数三 21）","id":"quadratic-s32","text":"一句话： 正交变换后 f=Σλᵢyᵢ²，最值直接由最小/最大特征值读出。 2022 数学三 第 21 题（10 分） 已知二次型 f(x_1,x_2,x_3)=3x_1^2+4x_2^2+3x_3^2+2x_1x_3 。求正交矩阵 Q ，使正交变换 x=Qy 把 f 化为标准形，并证明 _ x 0 f(x) x^Tx =2 。 这道题把本章前六节的工具全用上了：题型 1 的模板（求 Q ）、重根的正交化（第 4 节）、正交保长度（2.3 节）、最小特征值（Rayleigh 商"},{"theme":"quadratic","title":"8. 遇到什么题，第一步用什么（速查表）","id":"quadratic-s33","text":"一句话： 给矩阵判正定用主子式；给标准形读惯性用系数符号。 这一张表是给\"概念都忘得差不多、只想赶紧做题\"的人用的。卡住的时候先在这里找入口，再回对应小节看理由。 题目里的信号 第一步 去哪节 \"写出二次型的矩阵\" 平方项进对角，交叉项系数除以 2 进斜线两位 第 1 节 \"用配方法化标准形/规范形\" 挑一个带平方的变量，一次消光它的交叉项；没有平方项先和差换元 2.1、2.2 \"求正交矩阵 Q 使 Q^TAQ= \" 写 A → 解特征方程 → 逐个解 (A- I)x=0 →"},{"theme":"quadratic","title":"9. 和另外三个主题的连接","id":"quadratic-s34","text":"和哪一主题 接口是什么 一句话 主题一（方程组与空间） 特征向量来自 (A- I)x=0 主轴方向不是画出来的，是解齐次方程组解出来的；自由变量个数决定这片特征空间多宽，也决定要不要正交化。 主题二（矩阵与变换） 正交矩阵 Q^TQ=I 正交变换是\"只转向不拉伸\"的变换； Q^TQ=I 翻译成\"列两两垂直、长度 1\"，这正是拼 Q 时的验收标准。 主题三（不变量与结构分解） 相似保特征值，合同保惯性 主题三的相似管\"换基不改操作\"；本章的合同管\"换元不改符号\"。两章的交叉点是"},{"theme":"quadratic","title":"教回去：用三句话复述这一章","id":"quadratic-s35","text":"合上手册，试着用自己的话说出这三句。说不出来就去对应的节，不要全章重读。 它解决什么问题？ 二次型是矩阵装在方向上的计分器，问的是\"各个方向的分数是正是负\"。研究它就是换坐标把计分器转好看：配方法、正交变换、合同到规范形，三档力度一件事。 靠什么条件？ 实对称矩阵才能正交对角化（特征值实、不同特征值的特征向量自动垂直、重根内部用 Gram–Schmidt 掰直）；合同保惯性不保特征值，相似保特征值；正定要求所有特征值（或所有顺序主子式）为正。 和哪个旧概念怎么连？ 特征向量来"},{"theme":"quadratic","title":"本章回收：剥掉比喻之后","id":"quadratic-s36","text":"二次型 x^TAx\\ 给每个方向打分 \\ \\ 换坐标消交叉项（配方/正交/合同） \\ 对角元符号 = 各主轴的曲率正负 \\ \\ 全正 = 正定 = 碗 三句严格的版本，考前只看这三句： f(x)=x^TAx ， A 取对称，交叉项系数要折半；反对称部分对 f 毫无贡献。 换元 x=Cy 给出合同 C^TAC ，保秩和惯性；换基 B=P^ -1 AP 是相似，保特征值。正交时两者重合，所以正交标准形的系数就是特征值。 正定 所有特征值 >0 所有顺序主子式 >0 配方系数全正 "}];</script><script src="../assets/js/desktop.js"></script><script>document.querySelectorAll('.display-math').forEach(el=>el.setAttribute('tabindex','0'));</script><script>const m=document.getElementById('bookToc'),f=document.getElementById('tocFab'),k=document.getElementById('tocMask');function tog(o){var open=o===undefined?!m.classList.contains('open'):o;m.classList.toggle('open',open);if(k)k.classList.toggle('on',open);}document.querySelectorAll('main.book h1,main.book h2,main.book h3').forEach((h,i)=>{if(!h.id)h.id='toc-sec-'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName.toLowerCase();m.appendChild(a);});if(f)f.onclick=()=>tog();if(k)k.onclick=()=>tog(false);m.addEventListener('click',e=>{if(e.target.tagName==='A')tog(false)});addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});const links=[...m.querySelectorAll('a')],heads=[...document.querySelectorAll('main.book h1,main.book h2,main.book h3')];if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-12% 0px -72% 0px'});heads.forEach(h=>io.observe(h));}</script></body></html>
+
+
+

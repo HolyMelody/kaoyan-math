@@ -1,0 +1,301 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>矩阵及其运算、逆矩阵、伴随矩阵与秩</title><link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css'><script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js'></script><script defer src='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js'></script><style>:root{--ink:#202a35;--navy:#183953;--teal:#0b7d78;--paper:#fff;--bg:#eef2f5;--line:#d9e2e9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.95 Georgia,'Songti SC','Noto Serif CJK SC',serif}.book{max-width:860px;margin:0 auto;background:var(--paper);min-height:100vh;padding:58px 74px 100px;box-shadow:0 0 28px #18395312}.eyebrow{color:var(--teal);font:700 13px/1.4 system-ui,sans-serif;letter-spacing:.12em}h1{font-size:34px;line-height:1.3;color:var(--navy);margin:14px 0 18px}h2{font-size:26px;line-height:1.4;color:var(--navy);border-bottom:2px solid var(--teal);padding-bottom:8px;margin:52px 0 18px}h3{font-size:21px;color:var(--navy);margin:34px 0 12px}p{margin:13px 0}strong{color:var(--navy)}.display-math{background:#f7fafb;border:1px solid var(--line);border-left:4px solid var(--teal);padding:15px 18px;margin:20px 0;overflow:auto;text-align:center}table{border-collapse:collapse;width:100%;margin:22px 0;font-family:system-ui,'Microsoft YaHei',sans-serif;font-size:15px}th{background:var(--navy);color:#fff;text-align:left}th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top}tr:nth-child(even){background:#f7fafb}ul{padding-left:28px}li{margin:6px 0}pre{background:#192b39;color:#e8f0f4;border-radius:8px;padding:16px;overflow:auto;font:14px/1.65 Consolas,monospace}.katex{font-size:1.02em}@media(max-width:680px){body{font-size:16px}.book{padding:34px 20px 70px}h1{font-size:28px}h2{font-size:23px}h3{font-size:19px}}</style></head><body><main class='book'><div class='eyebrow'>考研数学三 · 线性代数</div><h1>主题一：方程组与空间</h1>
+<h2>这一主题要解决什么问题</h2>
+<p>线性代数最初面对的不是“求秩”或“判断相关”，而是一个非常具体的问题：</p>
+<p>&gt; 有一组线性方程，怎样判断它有没有解？如果有，解是唯一的还是有无穷多个？所有解之间有什么关系？</p>
+<p>把方程组写成</p>
+<div class="display-math">\[
+Ax=b
+\]</div>
+<p>以后，行列式、矩阵、向量组、秩、列空间、零空间和基础解系都会在同一个问题中出现。</p>
+<p>本主题的总链条是：</p>
+<div class="display-math">\[
+Ax=b
+\rightarrow
+\text{线性表示}
+\rightarrow
+\text{列空间}
+\rightarrow
+\text{秩}
+\rightarrow
+\text{零空间}
+\rightarrow
+\text{通解}
+\]</div>
+<p>读完本主题，读者应该能用这条链解释数学三中所有方程组和向量组题。</p>
+<h2>1. 方程组真正问的是什么</h2>
+<p>看一个方程组：</p>
+<div class="display-math">\[
+\begin{cases}
+x+2y=3,\\
+2x-y=0.
+\end{cases}
+\]</div>
+<p>它当然可以通过消元求 \(x,y\)。但线性代数更关心三个问题：</p>
+<p>1. 右端向量是否在系数矩阵能够到达的范围内； 2. 如果能够到达，表示系数是否唯一； 3. 如果不唯一，所有表示之间如何互相联系。</p>
+<p>把方程组写成矩阵形式：</p>
+<div class="display-math">\[
+\begin{pmatrix}
+1&2\\
+2&-1
+\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
+=
+\begin{pmatrix}3\\0\end{pmatrix}.
+\]</div>
+<p>记</p>
+<div class="display-math">\[
+A=
+\begin{pmatrix}
+1&2\\
+2&-1
+\end{pmatrix},
+\qquad
+b=
+\begin{pmatrix}3\\0\end{pmatrix},
+\]</div>
+<p>就得到 \(Ax=b\)。</p>
+<h2>2. 线性表示是方程组的几何语言</h2>
+<p>把 \(A\) 按列写成</p>
+<div class="display-math">\[
+A=[a_1\ a_2\ \cdots\ a_n],
+\]</div>
+<p>则</p>
+<div class="display-math">\[
+Ax=x_1a_1+x_2a_2+\cdots+x_na_n.
+\]</div>
+<p>所以 \(Ax=b\) 的真正含义是：</p>
+<p>&gt; 能不能用 \(a_1,\ldots,a_n\) 的线性组合表示 \(b\)？</p>
+<p>这马上给出第一个判断：</p>
+<div class="display-math">\[
+Ax=b\text{ 有解}
+\Longleftrightarrow
+b\in C(A),
+\]</div>
+<p>其中 \(C(A)\) 表示 \(A\) 的列空间。</p>
+<p>列空间就是所有可能的输出：</p>
+<div class="display-math">\[
+C(A)=\{Ax:x\in\mathbb R^n\}.
+\]</div>
+<p>因此，方程组的“有无解”不是一个孤立的计算结果，而是一个空间归属问题。</p>
+<h2>3. 为什么会有唯一解和无穷多解</h2>
+<p>假设 \(Ax=b\) 已经有一个解 \(x_0\)。</p>
+<p>如果 \(z\) 满足</p>
+<div class="display-math">\[
+Az=0,
+\]</div>
+<p>那么</p>
+<div class="display-math">\[
+A(x_0+z)=Ax_0+Az=b.
+\]</div>
+<p>所以 \(x_0+z\) 也是 \(Ax=b\) 的解。</p>
+<p>反过来，如果 \(x_1,x_2\) 都是 \(Ax=b\) 的解，则</p>
+<div class="display-math">\[
+A(x_1-x_2)=Ax_1-Ax_2=b-b=0.
+\]</div>
+<p>因此两个非齐次解之间的差一定属于齐次方程组 \(Ax=0\) 的解空间。</p>
+<p>这说明非齐次方程组的所有解都可以写成：</p>
+<div class="display-math">\[
+\boxed{\text{非齐次通解}=\text{一个特解}+\text{齐次通解}}
+\]</div>
+<p>齐次通解来自零空间。零空间越大，非齐次方程组的自由度越多。</p>
+<h2>4. 秩是“有效独立条件”的数量</h2>
+<p>在消元过程中，真正提供新约束的行叫主元行，主元个数就是秩。</p>
+<p>从列空间角度看：</p>
+<div class="display-math">\[
+r(A)=\dim C(A).
+\]</div>
+<p>从方程组角度看，秩是有效独立条件的个数。</p>
+<p>从向量组角度看，秩是最多能选出多少个线性无关的向量。</p>
+<p>从几何角度看，秩是输出空间剩下的维数。</p>
+<p>这四个说法描述同一个数。</p>
+<p>若 \(A\) 有 \(n\) 列，则</p>
+<div class="display-math">\[
+\dim N(A)=n-r(A).
+\]</div>
+<p>这就是秩—零度定理。它说明：</p>
+<ul><li>\(r(A)\) 决定被保留下来的输出维数；</li><li>\(n-r(A)\) 决定被抹掉的输入自由度；</li><li>自由变量的个数就是 \(n-r(A)\)。</li></ul>
+<h2>5. 三种解的情况</h2>
+<p>对 \(Ax=b\)，比较系数矩阵和增广矩阵的秩：</p>
+<div class="display-math">\[
+\begin{array}{c|c}
+\text{条件}&\text{解的情况}\\
+\hline
+r(A)\ne r(A,b)&\text{无解}\\
+r(A)=r(A,b)=n&\text{唯一解}\\
+r(A)=r(A,b)<n&\text{无穷多解}
+\end{array}
+\]</div>
+<p>这个表必须理解，而不是只背。</p>
+<ul><li>秩不同，说明右端 \(b\) 增加了一个原来列空间无法产生的新方向，所以无解；</li><li>秩相同，说明 \(b\) 在列空间中，所以有解；</li><li>秩等于未知数个数，所有变量都被确定，所以唯一；</li><li>秩小于未知数个数，存在自由变量，所以无穷多解。</li></ul>
+<h2>6. 向量组相关性是秩的另一种语言</h2>
+<p>向量组 \(\alpha_1,\ldots,\alpha_m\) 线性相关，意思是存在不全为零的系数，使</p>
+<div class="display-math">\[
+c_1\alpha_1+\cdots+c_m\alpha_m=0.
+\]</div>
+<p>把它们按列组成矩阵</p>
+<div class="display-math">\[
+A=(\alpha_1,\ldots,\alpha_m),
+\]</div>
+<p>上式就是</p>
+<div class="display-math">\[
+Ac=0.
+\]</div>
+<p>因此：</p>
+<div class="display-math">\[
+\alpha_1,\ldots,\alpha_m\text{ 线性相关}
+\Longleftrightarrow
+Ac=0\text{ 有非零解}
+\Longleftrightarrow
+r(A)<m.
+\]</div>
+<p>线性无关则对应：</p>
+<div class="display-math">\[
+r(A)=m.
+\]</div>
+<p>这里的 \(m\) 是向量个数，不是向量的维数。这是考研题中最容易混淆的比较对象。</p>
+<h2>7. 极大无关组为什么从原矩阵的主元列中选</h2>
+<p>把向量组按列组成 \(A\)，只做初等行变换得到阶梯形 \(R\)。</p>
+<p>行变换相当于左乘可逆矩阵 \(P\)：</p>
+<div class="display-math">\[
+R=PA.
+\]</div>
+<p>若 \(A\) 的列之间有关系</p>
+<div class="display-math">\[
+c_1a_1+\cdots+c_ma_m=0,
+\]</div>
+<p>则</p>
+<div class="display-math">\[
+c_1Pa_1+\cdots+c_mPa_m=P0=0.
+\]</div>
+<p>所以行变换保留列向量之间的线性关系。</p>
+<p>但是，行变换会改变列向量本身的具体坐标。因此：</p>
+<ul><li>主元列的位置从阶梯形中确定；</li><li>极大无关组必须回到原矩阵中取对应列；</li><li>其余列的表示系数可以从行最简形中读取。</li></ul>
+<p>这解释了“主元列取原列，系数从最简形读”这一考研操作规则。</p>
+<h2>8. 基础解系从哪里来</h2>
+<p>把齐次方程组 \(Ax=0\) 化为最简阶梯形。</p>
+<p>若有 \(n-r(A)\) 个自由变量，就分别让一个自由变量取 1，其余自由变量取 0，得到</p>
+<div class="display-math">\[
+\eta_1,\eta_2,\ldots,\eta_{n-r}.
+\]</div>
+<p>它们线性无关，并且任何齐次解都能写成</p>
+<div class="display-math">\[
+x=k_1\eta_1+\cdots+k_{n-r}\eta_{n-r}.
+\]</div>
+<p>这组向量就是基础解系。</p>
+<p>它的本质不是一组需要死记的特殊答案，而是零空间的一组基。</p>
+<h2>9. 完整真题案例：由秩和向量关系写通解</h2>
+<h3>2025 年数学三第 21 题的核心问题</h3>
+<p>设</p>
+<div class="display-math">\[
+A=
+\begin{pmatrix}
+1&-1&3&0&-1\\
+-1&0&-2&-a&-1\\
+1&1&a&2&3
+\end{pmatrix}
+\]</div>
+<p>的秩为 2。</p>
+<p>题目要求：</p>
+<p>1. 求 \(a\)； 2. 求列向量组的一个极大线性无关组 \(\alpha,\beta\)； 3. 求 \(H\)，使 \(A=GH\)，其中 \(G=(\alpha,\beta)\)。</p>
+<h3>这道题要解决的目标</h3>
+<p>它不是单纯求一个参数，而是在做三件事：</p>
+<ul><li>用秩条件找出参数；</li><li>从全部列向量中找出真正独立的方向；</li><li>用这两个独立方向重新表示全部列向量。</li></ul>
+<h3>第一步，利用秩为 2</h3>
+<p>秩为 2，说明所有三阶子式都为零。取前两列和前三行组成的三阶子式：</p>
+<div class="display-math">\[
+\begin{vmatrix}
+1&-1&3\\
+-1&0&-2\\
+1&1&a
+\end{vmatrix}=0.
+\]</div>
+<p>展开可得</p>
+<div class="display-math">\[
+2a-2=0,
+\]</div>
+<p>因此</p>
+<div class="display-math">\[
+a=1.
+\]</div>
+<h3>第二步，选取极大无关组</h3>
+<p>代入 \(a=1\)，前两列</p>
+<div class="display-math">\[
+\alpha=
+\begin{pmatrix}1\\-1\\1\end{pmatrix},
+\qquad
+\beta=
+\begin{pmatrix}-1\\0\\1\end{pmatrix}
+\]</div>
+<p>线性无关。</p>
+<p>题设已经给出整体秩为 2，所以它们构成极大线性无关组。</p>
+<h3>第三步，表示其余列</h3>
+<p>逐列表示：</p>
+<div class="display-math">\[
+\alpha_3=-\alpha+\beta,
+\qquad
+\alpha_4=\alpha+\beta,
+\qquad
+\alpha_5=\alpha+2\beta.
+\]</div>
+<p>因此</p>
+<div class="display-math">\[
+G=
+\begin{pmatrix}
+1&-1\\
+-1&0\\
+1&1
+\end{pmatrix},
+\qquad
+H=
+\begin{pmatrix}
+1&0&-1&1&1\\
+0&1&1&1&2
+\end{pmatrix}.
+\]</div>
+<p>最终：</p>
+<div class="display-math">\[
+A=GH.
+\]</div>
+<h3>这道题连接了哪些概念</h3>
+<p>这道题同时使用了：</p>
+<div class="display-math">\[
+\text{秩}
+\rightarrow
+\text{子式}
+\rightarrow
+\text{线性无关}
+\rightarrow
+\text{极大无关组}
+\rightarrow
+\text{线性表示}
+\rightarrow
+\text{矩阵分解}.
+\]</div>
+<p>如果只把它看成一道“求参数的大题”，就会漏掉它与整个方程组和空间主题的关系。</p>
+<h2>10. 本主题与其他三个主题的连接</h2>
+<h3>与矩阵和线性变换的连接</h3>
+<p>方程组 \(Ax=b\) 是矩阵操作的逆问题。求解方程组，就是寻找一个输入，使矩阵操作到达目标。</p>
+<h3>与不变量和结构分解的连接</h3>
+<p>秩和行列式都可以判断矩阵是否丢失信息。特征值进一步寻找操作中的特殊方向。</p>
+<h3>与二次型的连接</h3>
+<p>实对称矩阵的特征向量提供二次型的正交坐标轴。正定性最终仍然要判断所有非零方向上的输出符号。</p>
+<h2>本主题回收</h2>
+<p>方程组与空间主题只需要牢牢记住一条大链：</p>
+<div class="display-math">\[
+\boxed{
+Ax=b
+\rightarrow
+\text{线性表示}
+\rightarrow
+\text{列空间}
+\rightarrow
+\text{秩}
+\rightarrow
+\text{零空间}
+\rightarrow
+\text{基础解系}
+\rightarrow
+\text{通解}
+}
+\]</div>
+<p>行列式负责判断方阵是否能唯一解决问题，秩负责判断一般情况下能否解决以及自由度有多少，向量组是同一件事的空间语言。</p></main><script>window.addEventListener('load',function(){if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}});</script></body></html>

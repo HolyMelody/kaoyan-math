@@ -1,0 +1,158 @@
+<section class="book-section" id="guide"><h1><a class="heading-anchor" id="guide-s1"></a>考研数学三概率论：先看清考试，再看清体系</h1>
+<h2><a class="heading-anchor" id="guide-s2"></a>考试形态：分值、题型与真题骨架</h2>
+<p>考研数学满分 150 分，概率论与数理统计合计约占 <strong>33 分</strong>（大纲占比 22%，150×22%＝33；历年实际落在 30–35 分区间）。</p>
+<p>它不是一门"送分题多"的科目——选择题爱在概念辨析上下手，解答题固定考一到两道大题，丢一步往往全题崩盘。</p>
+<div class="display-math">\[
+10\times5+6\times5+6\times12=50+30+72=150
+\]</div>
+<p class="small">依次为选择、填空、解答：50 + 30 + 72 = 150 分。</p>
+<div class="table-scroll"><table class="t"><thead><tr><th>题型</th><th>题量×分值</th><th>概率论常见位置</th><th>出题特点</th></tr></thead><tbody>
+<tr><td>选择题</td><td>10 题 × 5 分（2021 年起）</td><td>2021 年起在第 8、9、10 题；2016–2020 在第 7、8 题</td><td>概念辨析：独立/不相关、分布识别、抽样分布自由度</td></tr>
+<tr><td>填空题</td><td>6 题 × 5 分</td><td>2021 年起固定第 16 题（2016–2020 在第 14 题）</td><td>一题多考点：条件概率+协方差、容斥+独立混合计算</td></tr>
+<tr><td>解答题</td><td>6 题 × 12 分（2021 年起）</td><td>2021 年起第 22 题；2016–2020 为第 22、23 两题</td><td>函数分布或参数估计二选一，是全卷压轴区</td></tr>
+</tbody></table></div>
+<p class="small">表内题量按 2021 年起的 22 题试卷列；2016–2020 为 23 题试卷：选择 8 题 × 4 分、填空 6 题 × 4 分、解答 9 题共 94 分。两代卷子的概率分值都在 33 分上下，位次差别才是要记的（2016–2020 填空第 14 题、解答 22+23；2021 年起填空第 16 题、解答 22）。</p>
+<p><b>真题骨架（2016–2026）：</b>2016–2020 年为 23 题试卷，概率占解答第 22、23 两道；2021 年起缩为 22 题，概率只占解答第 22 一道。</p>
+<p>近十一年解答大题呈明显轮换——<strong>函数分布类</strong>（求分布函数/密度、期望、概率）与<strong>参数估计类</strong>（矩估计、最大似然、无偏性）交替出现。掌握这两条主线，就掌握了解答题的一半以上分值。</p>
+<div class="table-scroll"><table class="t"><thead><tr><th>年份段</th><th>解答题位次</th><th>题型模式</th><th>典型考点</th></tr></thead><tbody>
+<tr><td>2016–2020</td><td>第 22、23 题两道</td><td>22 题偏函数分布/区域概率，23 题偏参数估计</td><td>次序统计量、无偏修正、MLE</td></tr>
+<tr><td>2021–2026</td><td>第 22 题一道</td><td>函数分布 ↔ 参数估计轮换</td><td>分段函数分布、全概率、泊松结构；矩/MLE、无偏与有效</td></tr>
+</tbody></table></div>
+<p class="small">真题频次速览（2016–2026 按「考点」计，一道题可计多个考点，故合计大于真题总数 55）：期望/方差/协方差约 15 题、函数分布与分布函数约 12 题、常见分布识别约 10 题、公理化概率与条件概率约 9 题、矩估计/MLE 约 8 题、独立与不相关辨析约 6 题、抽样分布约 5 题、无偏/有效约 4 题；大数定律与中心极限定理合计约 2 题，泊松近似约 1 题。→ 本手册重心：一维函数分布 + 数字特征 + 二维连续型 + 参数估计，极限定理保底即可。</p>
+<div class="eg"><b>先押四个反直觉：每条都能当场验算</b>
+<p><b>① 概率 \(1\) 不等于必然发生。</b>在 \((0,1)\) 上均匀取一点，令 \(A=\)“取到的不是 \(0.5\)”。</p>
+<p>\(P(A)=1\)，可结果完全可以就是 \(0.5\)——\(A\) 没发生。概率 \(1\) 说的是“落在 \(0.5\) 这一个点的机会是零面积”，不是“不可能落到那里”。</p>
+<p><b>② 概率 \(0\) 不等于不可能发生。</b>同一个试验里 \(B=\)“取到 \(0.5\)”，\(P(B)=0\)。但它确实能发生。所以“概率为零”只表示面积为零，不表示这个结果不存在。</p>
+<p>连续型随机变量 \(P(X=a)=0\) 对每个 \(a\) 都成立，原因就在这里。</p>
+<p><b>③ 独立不等于互斥。</b>掷一枚硬币，\(A=\)“正面”、\(B=\)“反面”，各是 \(\frac12\)。</p>
+<p>互斥要求 \(P(AB)=0\)；若还独立，就要 \(P(AB)=\frac12\times\frac12=\frac14\)。\(0\neq\frac14\)，两者不可能同时成立。互斥是“有你没我”，独立是“互不打听”。</p>
+<p><b>④ 大数定律不是“补偿”。</b>连抛十次都是正面，第十一次正面概率仍是 \(\frac12\)。频率回到 \(\frac12\)，靠的是后面成千上万次把前面的偏差稀释掉，不是硬币“记得”自己欠了几个反面。</p>
+<p>押“该出反面了”，是把赌徒谬误当成了定理。</p>
+</div>
+
+<h2><a class="heading-anchor" id="guide-s2b"></a>先修语言层：概率的最小工具箱</h2>
+<p>后面四个主干主题全部用概率语言写成（第五个主题就是要后置的「事件与概率」）。但你不需要先啃完整的"事件与概率"章——下面五件事就是全部弹药，读完本页就能开始主题一：</p>
+<div class="table-scroll"><table class="t"><thead><tr><th>工具</th><th>一句话</th><th>考场上干什么</th></tr></thead><tbody>
+<tr><td>样本空间与事件</td><td>一次试验所有可能结果的集合叫样本空间 \(\Omega\)，事件就是 \(\Omega\) 的子集</td><td>把题目翻译成集合语言</td></tr>
+<tr><td>概率公理</td><td>三条：概率非负、\(P(\Omega)=1\)、可列可加</td><td>所有概率计算的合法性来源，选择题辨析靠它</td></tr>
+<tr><td>条件概率</td><td>\(P(A\mid B)=\dfrac{P(AB)}{P(B)}\)：已知 B 发生后，样本空间缩到 B 里重新算</td><td>"已知……求……"类题目的唯一入口，全概率/贝叶斯/条件分布都靠它</td></tr>
+<tr><td>独立性</td><td>\(P(AB)=P(A)P(B)\)：B 的发生不改变 A 的可能性</td><td>判断两事件/两变量是否独立，独立⇒乘法拆开</td></tr>
+<tr><td>全概率与贝叶斯（预告）</td><td>把复杂事件按"原因"分层求和；贝叶斯是把条件概率倒过来更新</td><td>主题五的压轴工具，先知道名字即可</td></tr>
+</tbody></table></div>
+<p class="small">这五件事的完整推导、古典概型/几何概型、贝叶斯完整算例都在<a href="#calc">主题五·概率计算专题</a>——它被放在最后不是因为不重要，而是因为它是一袋相对独立的解题技巧：主干章节读完、系统成型之后再回来拿，收益更大。现在只要记住上表，往下走。</p>
+<h2><a class="heading-anchor" id="guide-s3"></a>五主题地图：每个主题解决什么</h2>
+<p>本手册把全部内容装进五个主题，外加本导读（表中「真题频次」按主题粗略归类，一道题可跨两个主题，故合计不等于真题总数 55）。</p>
+<p>下表是全局地图，点"页内章节"可直接跳到对应正文；点"电脑互动"进入 desktop 端同名页面（含交互实验入口）。</p>
+<div class="table-scroll"><table class="t"><thead><tr><th>#</th><th>主题</th><th>一句话定位</th><th>真题频次</th><th>入口</th></tr></thead><tbody>
+<tr><td>一</td><td>随机变量与分布</td><td>随机结果用什么规则取值：分布函数、分布律/密度、六大常见分布、函数分布；再上二维联合/边缘/条件分布、独立性</td><td>约 12 题（重心）</td><td><a href="#dist">页内 #dist</a> · <a href="../desktop/dist.html">电脑端</a></td></tr>
+<tr><td>二</td><td>数字特征</td><td>用几个数字概括分布：期望、方差、矩、协方差、相关系数</td><td>约 15 题（最高频）</td><td><a href="#moment">页内 #moment</a> · <a href="../desktop/moment.html">电脑端</a></td></tr>
+<tr><td>三</td><td>极限定理</td><td>大量重复会发生什么：切比雪夫、大数定律、中心极限定理</td><td>约 2 题</td><td><a href="#limit">页内 #limit</a> · <a href="../desktop/limit.html">电脑端</a></td></tr>
+<tr><td>四</td><td>数理统计</td><td>样本反推总体：三大抽样分布、矩估计、最大似然、无偏性</td><td>约 12 题</td><td><a href="#stats">页内 #stats</a> · <a href="../desktop/stats.html">电脑端</a></td></tr>
+<tr><td>五</td><td>概率计算专题</td><td>事件发生可能性怎么算：公理、古典/几何概型、条件概率、全概率/贝叶斯、独立性深入</td><td>约 9 题</td><td><a href="#calc">页内 #calc</a> · <a href="../desktop/calc.html">电脑端</a></td></tr>
+</tbody></table></div>
+<h3><a class="heading-anchor" id="guide-s4"></a>主题一：随机变量与分布</h3>
+<p>它解决"随机结果用什么规则取值"的问题，是全书的地基和重心。</p>
+<p>内部分两部分：<strong>Part A 一维</strong>——分布函数是主角，离散型看分布律、连续型看密度，六大常见分布是必须背熟的"人物卡"，函数分布是解答题的主力题型；<strong>Part B 多维</strong>——联合分布决定边缘分布，边缘加独立才能还原联合，二维均匀与二维正态是两大主角。真题约 12 题。详见<a href="#dist">页内主题一</a>。</p>
+<div class="display-math">\[
+\begin{gathered}\text{随机变量}\rightarrow\text{分布函数 }F(x)\\\rightarrow\text{分布律/密度 }f(x)\rightarrow\text{常见分布}\\\rightarrow\text{函数的分布}\\[2pt]\text{（Part B）联合}\rightarrow\text{边缘}\rightarrow\text{条件}\\\rightarrow\text{独立性}\rightarrow\text{二维均匀/正态}\end{gathered}
+\]</div>
+<h3><a class="heading-anchor" id="guide-s5"></a>主题二：数字特征</h3>
+<p>它解决"用几个数字概括一个分布"的问题。</p>
+<p>期望（记作 \(E(X)\)，读作 X 的期望）是分布的重心、方差 \(D(X)\)（X 的方差）是散布程度、协方差与相关系数度量两个变量的联动。</p>
+<p>独立、不相关、正交三兄弟的关系是选择题重灾区，也是全书最高频考点（约 15 题）。详见<a href="#moment">页内主题二</a>。</p>
+<div class="display-math">\[
+\begin{gathered}E(X)\rightarrow D(X)\rightarrow E(X^2)\text{ 与矩}\\\rightarrow\operatorname{Cov}(X,Y)\rightarrow\rho(X,Y)\end{gathered}
+\]</div>
+<h3><a class="heading-anchor" id="guide-s6"></a>主题三：极限定理</h3>
+<p>它解决"大量重复时会发生什么"的问题。切比雪夫不等式给保底界、大数定律说频率与平均收敛到期望、中心极限定理说和的分布趋于正态。</p>
+<p>真题直接命题约 2 题，但它是理解"频率稳定于概率"和统计推断的理论地基，不能跳。详见<a href="#limit">页内主题三</a>。</p>
+<div class="display-math">\[
+\begin{gathered}\text{切比雪夫不等式}\rightarrow\text{大数定律}\\\rightarrow\text{中心极限定理}\rightarrow\Phi(x)\text{ 查表}\end{gathered}
+\]</div>
+<h3><a class="heading-anchor" id="guide-s7"></a>主题四：数理统计</h3>
+<p>它解决"拿到样本怎么反推总体"的问题。</p>
+<p>样本均值与样本方差的分布（三大分布 \(\chi^2\)、\(t\)、\(F\)，分别读作卡方分布、t 分布、F 分布）是工具，矩估计和最大似然估计是两大算法，无偏性是评分标准。</p>
+<p>真题约 12 题，解答大题的主战场。详见<a href="#stats">页内主题四</a>。</p>
+<div class="display-math">\[
+\begin{gathered}\text{总体与样本}\rightarrow\text{统计量}\rightarrow\text{抽样分布}\\\rightarrow\text{矩估计}\rightarrow\text{最大似然估计}\rightarrow\text{无偏性}\end{gathered}
+\]</div>
+<h3><a class="heading-anchor" id="guide-s8"></a>主题五：概率计算专题</h3>
+<p>它解决"事件发生的可能性怎么算"的问题。</p>
+<p>古典概型、几何概型、条件概率、全概率公式、贝叶斯公式、独立性——概率论的全部计数与更新思想都在这里。真题约 9 题，主要出现在选择题前段与条件概率型填空。</p>
+<p>它被放在最后是刻意的：先把分布→特征→统计的主干学完、系统成型，再回来拿这袋解题技巧，串联感最强。详见<a href="#calc">页内主题五</a>。</p>
+<div class="display-math">\[
+\begin{gathered}\text{样本空间}\rightarrow\text{事件运算}\rightarrow\text{概率公理化}\\\rightarrow\text{条件概率}\rightarrow\text{全概率/贝叶斯}\rightarrow\text{独立性}\end{gathered}
+\]</div>
+<h2><a class="heading-anchor" id="guide-s9"></a>多切入点：按你的兴趣进门</h2>
+<p>不必从头读到尾。按你现在的状态选一个入口，读完对应部分再回主线：</p>
+<div class="table-scroll"><table class="t"><thead><tr><th>你的状态</th><th>从这里切入</th><th>读完能拿下什么</th></tr></thead><tbody>
+<tr><td>零基础，想系统学</td><td>导读语言层 → 主题一 Part A → 主题二 → 主题三 → 主题四</td><td>考研概率论约 80% 的分</td></tr>
+<tr><td>只想拿解答大题分（函数分布/估计）</td><td>主题一（分布函数+函数分布）→ 主题二 → 主题四</td><td>解答题两条主线全覆盖</td></tr>
+<tr><td>只想搞懂贝叶斯/条件概率</td><td>导读语言层 → 主题五 §5–6</td><td>"已知…求…"类题目全通</td></tr>
+<tr><td>选择填空要提分（概念辨析）</td><td>主题二 §3（独立/不相关/正交）+ 主题五 §9 易错点</td><td>最高频陷阱全部排雷</td></tr>
+<tr><td>考前一周只想背公式</td><td><a href="../精华版/index.html">公式精华版</a></td><td>全部公式+易错点速查</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="guide-s10"></a>成型路线图：读到哪算"成型"</h2>
+<div class="eg" data-eg="guide-s10"><b>先看一万次</b>
+<p>抛一枚硬币，没人能预测下一次；抛 \(10000\) 次，正面频率落在 \(0.49\sim0.51\) 的概率约 \(0.95\)（频率的标准差是 \(\frac{0.5}{100}=0.005\)，\(\pm2\) 倍标准差就是 \(95\%\)）。</p>
+<p>——单次不可预测，大量重复就露出确定的规律。这本书就是把这种规律写成能算的式子。</p><p><b>换结构：</b>同样一枚硬币，抛 10 次可能七正三反、频率 \(0.7\)；把 1 万次换成 100 次，波动放大 10 倍——规律的"可见度"由次数决定，不由硬币决定。</p>
+<p><b>边界：</b>抛 10 次可能 7 次正面、频率 0.7——小样本里规律根本看不见。规律不是"每次都准"，是"次数一多，偏差被压住"。</p>
+</div>
+
+<p>沿主线读，每个主题结束都有一个明确的"系统成型点"——到了那里，你已经能独立做这部分的题：</p>
+<ol>
+<li><b>导读语言层</b>（本页上方）：5 分钟拿到全部弹药，可以直接跳进主题一。</li>
+<li><b>主题一 Part A（约 40%）</b>：分布函数+六大常见分布+函数分布——会求分布、会算概率，选择填空的分布类题已能拿。</li>
+<li><b>主题一 Part B + 主题二（约 70%）</b>：多维分布+期望方差协方差——"先求分布再求矩"的解答题主干打通，系统初步成型。</li>
+<li><b>主题三 + 主题四（约 90%）</b>：极限定理保底 + 统计推断——解答大题两条主线（函数分布/参数估计）全部覆盖。</li>
+<li><b>主题五（100%）</b>：概率计算专题——古典/几何概型、全概率/贝叶斯、独立性深化。系统已成型，这里是回来补齐"事件怎么算"这袋技巧；学到这里会回收一个彩蛋：二项分布、泊松分布正是伯努利试验概型的加权和。</li>
+</ol>
+<p>枝节内容（n 维随机变量、矩母函数收敛性等）在各章内用灰色小字标注"可先跳"，主干不受影响。</p>
+<h2><a class="heading-anchor" id="guide-s10"></a>这门课到底要解决什么</h2>
+<p>线性代数研究确定的世界：给定输入，输出唯一。概率论研究不确定的世界：同一个试验，结果每次可能不同，唯一能确定的是<strong>规律本身</strong>——哪些结果容易出现、平均表现如何、大量重复之后会稳定到什么。</p>
+<p>考研数学三的概率论与数理统计，只反复回答六类问题：</p>
+<p>一个事件发生的可能性有多大？随机结果用什么规则取值？两个随机结果怎样互相影响？怎样用几个数字概括一个分布？大量重复时频率会怎样靠近概率？拿到一堆样本数据，怎样反推背后的规律？</p>
+<p>五个主题只保留考纲内的内容。每个名词第一次出现时都会当场解释，不需要预习任何教材。</p>
+<h2><a class="heading-anchor" id="guide-s11"></a>数三红线：这本书不写什么</h2>
+<p>概率论最容易踩的坑之一是<strong>学过头</strong>。数学一有、数学三没有的内容，本手册一律不写或只给一句提醒：</p>
+<div class="table-scroll"><table class="t"><thead><tr><th>内容</th><th>数三是否考</th><th>本手册处理</th></tr></thead><tbody><tr><td>假设检验（显著性检验、两类错误）</td><td>不考</td><td>不出现</td></tr><tr><td>区间估计、置信区间</td><td>不考</td><td>不出现</td></tr><tr><td>特征函数</td><td>不考</td><td>至多一句话提及</td></tr><tr><td>矩母函数 \(M_X(t)=E(e^{tX})\)</td><td>不在大纲</td><td>只作一行注：存在时可逐阶求导得各阶矩，正文不展开</td></tr><tr><td>矩估计、最大似然估计</td><td>考</td><td>重点</td></tr><tr><td>估计量无偏性</td><td>考（有效性/一致性为了解级）</td><td>无偏性重点，均方误差会算</td></tr><tr><td>泊松定理（二项→泊松近似）</td><td>考</td><td>重点</td></tr></tbody></table></div>
+<h2><a class="heading-anchor" id="guide-s12"></a>学习路线：建议的五步走</h2>
+<p>概率论的知识链条有严格先后：后面的主题大量调用前面的结论。建议按下面的顺序推进，每一步都对应真题中的具体题位：</p>
+<ol>
+<li><b>第 0 步 · 语言层</b>（本页上方"先修语言层"）：样本空间、概率公理、条件概率、独立性各一句话。5 分钟拿到全部弹药，不需要读完整的事件概率章。</li>
+<li><b>第 1 步 · 分布（一维 + 多维）</b>（<a href="#dist">页内 #dist</a>）：分布函数、分布律/密度、六大常见分布、函数分布；再上二维联合/边缘/条件分布、二维均匀与正态。函数分布是解答题的固定题眼，必须练到"看到 \(Z=g(X,Y)\) 就知道用分布函数法"。</li>
+<li><b>第 2 步 · 数字特征</b>（<a href="#moment">#moment</a>）：期望、方差、矩、协方差、相关系数。频次最高（约 15 题），且与分布深度绑定——多数题是"先求分布再求期望/方差"。独立⇒不相关、二维正态例外这两条必须形成条件反射。<b>读完这步，系统已成型约 70%。</b></li>
+<li><b>第 3 步 · 极限定理</b>（<a href="#limit">#limit</a>）：切比雪夫、大数定律、中心极限定理与 \(\Phi(x)\) 查表。直接命题少，但它解释了"为什么频率趋于概率"，也是统计部分的理论背景。</li>
+<li><b>第 4 步 · 数理统计</b>（<a href="#stats">#stats</a>）：总体与样本、三大抽样分布、矩估计、最大似然估计、无偏性。解答大题主战场，必须放在分布和数字特征之后学——它调用了前面所有工具（分布函数、期望方差、独立性）。<b>读完这步，系统约 90%。</b></li>
+<li><b>第 5 步 · 概率计算专题</b>（<a href="#calc">#calc</a>）：古典概型、几何概型、条件概率、全概率与贝叶斯、独立性深化。系统已成型后回来拿这袋技巧，串联感最强——学到这里会回收：二项/泊松分布正是伯努利试验概型的加权和。</li>
+</ol>
+<p>为什么不能跳序：估计题要用期望和方差判断无偏性；函数分布题要用边缘分布和条件分布；条件概率题要回到独立性的定义验证。倒着学会反复返工。</p>
+<h2><a class="heading-anchor" id="guide-s13"></a>三端关系：这本手册怎么用</h2>
+<p>手册分三端，各有分工：</p>
+<div class="table-scroll"><table class="t"><thead><tr><th>端</th><th>定位</th><th>适合做什么</th></tr></thead><tbody>
+<tr><td>mobile（本页）</td><td>静态阅读版</td><td>通勤、睡前按主题顺序读；公式完整渲染，结构与桌面端一致</td></tr>
+<tr><td>desktop 互动版</td><td>同内容 + 交互实验室</td><td>亲手拖参数看分布变化、跑蒙特卡洛模拟验证大数定律与中心极限定理；入口见 <a href="../desktop/index.html">电脑互动版首页</a> 与 <a href="../desktop/labs.html">交互实验室</a></td></tr>
+<tr><td>精华版</td><td>公式速查表</td><td>考前一周只背公式时用；入口 <a href="../精华版/index.html">公式精华版</a></td></tr>
+</tbody></table></div>
+<p>推荐用法：<strong>mobile 通读建立体系 → desktop 动手验证直觉 → 精华版考前查漏</strong>。</p>
+<p>实验室里与概率论直接相关的入口包括：<a href="../desktop/labs.html#bayes">条件概率更新实验</a>、<a href="../desktop/labs.html#dist">分布密度对比</a>、<a href="../desktop/labs.html#joint">联合分布散点</a>、<a href="../desktop/labs.html#joint">协方差与相关系数</a>、<a href="../desktop/labs.html#clt">中心极限定理抽样</a>、<a href="../desktop/labs.html">最大似然估计</a>。</p>
+<h2><a class="heading-anchor" id="guide-s14"></a>五个主题如何互相连接</h2>
+<p>概率是地基，分布是语言，数字特征是摘要，极限定理是"重复实验"的收敛保证，统计是把概率倒过来用——从样本猜总体。做题时一条链经常同时出现：</p>
+<div class="display-math">\[
+\begin{gathered}\text{独立}\Longrightarrow\text{不相关}\Longrightarrow\operatorname{Cov}=0\Longrightarrow\rho=0\\\text{独立}\Longrightarrow f(x,y)=f_X(x)f_Y(y)\\\text{矩母函数存在}\Longrightarrow\text{各阶矩存在}\end{gathered}
+\]</div>
+<h2><a class="heading-anchor" id="guide-s15"></a>核心关系总表</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>看到的问题</th><th>第一入口</th><th>继续连接</th></tr></thead><tbody><tr><td>事件发生的可能性</td><td>古典/几何概型、概率公理</td><td>条件概率、全概率、贝叶斯</td></tr><tr><td>结果怎么取值</td><td>分布函数 F(x)</td><td>分布律、密度、常见分布</td></tr><tr><td>两个变量有没有关系</td><td>联合分布=边缘乘积？</td><td>独立、不相关、二维正态例外</td></tr><tr><td>用几个数概括分布</td><td>期望 E(X)</td><td>方差、协方差、相关系数、矩</td></tr><tr><td>重复很多次会怎样</td><td>大数定律</td><td>中心极限定理、Φ 查表</td></tr><tr><td>样本反推总体</td><td>矩估计/最大似然</td><td>无偏性、三大抽样分布</td></tr></tbody></table></div>
+<h2><a class="heading-anchor" id="guide-s16"></a>概率论特有的写法约定</h2>
+<p>概率论有几条"记号即含义"的规矩，第一次出现时手册会当场对号：</p>
+<ul><li><strong>大小写敏感</strong>：\(P(A)\) 是事件概率，\(p(x)\) 或 \(f(x)\) 是密度/分布律——同一个字母大小写不同，含义完全不同；</li><li><strong>三大函数别混</strong>：分布函数 \(F(x)=P(X\le x)\) 是累积概率，密度 \(f(x)\) 是"瞬时速率"，分布律 \(p_k=P(X=x_k)\) 只对离散型有；</li><li><strong>条件概率是缩圈</strong>：\(P(A\mid B)=P(AB)/P(B)\)，分母换成"B 已经发生"的新世界；</li><li><strong>独立≠不相关</strong>：独立是更强的条件，反过来只有二维正态这一条例外成立；</li><li><strong>期望存在≠一切矩存在</strong>：高阶矩要求更强的可积性。</li></ul>
+<h2><a class="heading-anchor" id="guide-s17"></a>每个概念都要回答的七个问题</h2>
+<p>遇到新名词，先别背定义，先问七个问题：</p>
+<p>1. 为什么需要它？2. 它要解决什么具体困难？3. 它的最小例子是什么？4. 它和已经学过的对象怎么连接？5. 它提供了哪种计算或判断？6. 有没有别的工具可以替代它？7. 它在哪些条件下会失效？</p>
+<h2><a class="heading-anchor" id="guide-s18"></a>正文的结构与真题入口</h2>
+<p>每个主题先讲清要解决什么问题，再给定义和公式。每个核心概念都按同一个套路来：</p>
+<ul><li>它要解决的问题；</li><li>一个最小例子；</li><li>图形或交互观察；</li><li>严格定义；</li><li>关系网；</li><li>核心公式；</li><li>推导和证明；</li><li>完整真题；</li><li>错误边界（反例）；</li><li>与其他主题的连接。</li></ul>
+<p>概率论的反直觉结论格外多——独立不等于不相关、条件概率会"更新"直觉、密度存在不代表期望存在——手册对这类结论会先让你押答案再揭晓，并配一个具体反例。</p>
+<p>五个主题的入口与配套实验：</p>
+<ul><li>想理解"分布是什么"，先读<a href="#dist">随机变量与分布</a>（Part A 一维打底、Part B 多维进阶），再到 <a href="../desktop/labs.html#dist">分布密度对比实验</a>看六大分布形状、<a href="../desktop/labs.html#joint">联合分布散点实验</a>看二维结构。</li><li>想掌握"几个数字概括分布"，先读<a href="#moment">数字特征</a>，再对比 <a href="../desktop/labs.html#joint">协方差与相关系数实验</a>。</li><li>想看"重复实验的收敛"，先读<a href="#limit">极限定理</a>，再跑 <a href="../desktop/labs.html#clt">中心极限定理抽样实验</a>。</li><li>想学"样本反推总体"，先读<a href="#stats">数理统计</a>，再操作 <a href="../desktop/labs.html">最大似然估计实验</a>。</li><li>想从"事件怎么算"进入（建议放到最后读），先读<a href="#calc">概率计算专题</a>，再到 <a href="../desktop/labs.html#cond">条件概率更新实验</a>、<a href="../desktop/labs.html#bayes">贝叶斯收敛实验</a>、<a href="../desktop/labs.html#count">古典概型计数实验</a>亲手验证。</li></ul>
+<p>学完一个概念，合上书用三句话复述：它解决什么问题？靠什么条件？和哪个旧概念相连？做题时检验自己能不能独立做出来。</p></section>

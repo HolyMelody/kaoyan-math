@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线代公式精华版｜考研数学三</title>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script defer src="../vendor/katex/katex.min.js"></script>
+<script defer src="../vendor/katex/auto-render.min.js"></script>
+<style>
+/* ===== 纸质风格：对齐 mobile 版 book.css / mobile-book.css ===== */
+:root{
+ --ink:#202a35; --navy:#103452; --teal:#0b7d78; --paper:#f7f8f4;
+ --bg:#dfe4df; --line:#d9e2e9; --soft:#eef1ea; --warn:#c0563f;
+ --muted:#5b6d7e; --shadow:0 10px 34px rgba(16,52,82,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+ background:var(--bg);
+ background-image:radial-gradient(1200px 500px at 50% -10%,#eef1ec 0%,#dfe4df 60%);
+ font:16px/1.9 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+ -webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:26px auto;background:var(--paper);
+ padding:46px 54px 80px;min-height:calc(100vh - 60px);
+ box-shadow:var(--shadow);border-radius:6px}
+
+/* ===== 头部 ===== */
+header.hero{margin:-46px -54px 30px;padding:38px 54px 30px;color:#fff;
+ background:linear-gradient(120deg,#103452,#0b7d78);border-radius:6px 6px 0 0;position:relative}
+header.hero h1{margin:0 0 6px;font-family:"YouYuan","幼圆","Microsoft YaHei","PingFang SC",sans-serif;
+ font-size:1.9rem;letter-spacing:.08em;font-weight:700}
+header.hero .sub{opacity:.88;font-size:.9rem}
+header.hero .badges{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+header.hero .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+ padding:3px 12px;border-radius:999px;font-size:.76rem}
+
+/* ===== 吸顶目录 ===== */
+.stickynav{position:sticky;top:0;z-index:50;background:rgba(247,248,244,.94);
+ backdrop-filter:blur(8px);margin:0 -54px 8px;padding:9px 54px;
+ border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.stickynav::-webkit-scrollbar{display:none}
+.stickynav a{display:inline-block;color:var(--muted);text-decoration:none;font-size:.8rem;
+ padding:4px 11px;border-radius:999px;margin-right:4px;transition:.15s}
+.stickynav a:hover{background:var(--soft);color:var(--teal)}
+
+/* ===== 章节标题：左侧色条（mobile 同款） ===== */
+h2{font-size:1.3rem;margin:44px 0 16px;padding:10px 0 10px 16px;color:var(--navy);
+ border-left:5px solid var(--teal);background:linear-gradient(90deg,var(--soft),transparent 70%);
+ border-radius:0 8px 8px 0;page-break-after:avoid;letter-spacing:.04em}
+h2 .no{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;
+ border-radius:7px;background:var(--teal);color:#fff;font-size:.8rem;margin-right:12px;
+ vertical-align:-4px;font-family:Consolas,monospace}
+h3{font-size:1.05rem;margin:28px 0 10px;color:var(--navy);
+ border-left:4px solid var(--teal);padding-left:12px;page-break-after:avoid}
+p{margin:9px 0}
+ol,ul{padding-left:26px}
+li{margin:6px 0}
+li::marker{color:var(--teal)}
+b,strong{color:var(--navy)}
+code{background:#eef4f6;padding:1px 5px;border-radius:4px;font:13.5px/1.5 Consolas,monospace;color:#0a5f5b}
+a{color:var(--teal)}
+
+/* ===== 表格：navy 表头 + 斑马纹（book.css 同款） ===== */
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;line-height:1.7;
+ background:#fff;border:1px solid var(--line)}
+th{background:#33475c;color:#fff;text-align:left;font-weight:600;white-space:nowrap;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:8px 11px;vertical-align:top}
+tbody tr:nth-child(even){background:var(--soft)}
+tbody tr:hover td{background:#e2ead9}
+td:first-child{font-weight:600;color:var(--navy)}
+
+/* ===== 公式块：稿纸感 ===== */
+.box{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--teal);
+ padding:13px 17px;margin:16px 0;border-radius:0 8px 8px 0}
+.key{background:#f2f7ff;border-left:4px solid #4a6fa5;padding:14px 18px;margin:16px 0;
+ border-radius:0 8px 8px 0;text-align:center}
+.note{background:#fdf0ea;border-left:4px solid var(--warn);padding:11px 15px;margin:14px 0;
+ border-radius:0 8px 8px 0;font-size:.92rem}
+.display-math{background:#eef2ee;border:1px solid var(--line);border-left:4px solid var(--teal);
+ padding:13px 16px;margin:16px 0;overflow-x:auto;text-align:center;border-radius:0 7px 7px 0}
+.katex{font-size:1.03em}
+.badge2{display:inline-block;background:var(--teal);color:#fff;font-size:.72rem;
+ padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:2px}
+footer{margin-top:50px;padding-top:16px;border-top:1px dashed var(--line);
+ color:var(--muted);font-size:.82rem;text-align:center}
+
+/* ===== 打印 ===== */
+@media print{
+ body{background:#fff;font-size:11pt}
+ main{max-width:none;margin:0;padding:0;background:#fff;box-shadow:none;border-radius:0}
+ header.hero{margin:0;padding:14px 0;color:#000;background:none!important}
+ header.hero h1{color:#000;font-size:16pt}
+ header.hero .badges{display:none}
+ .stickynav,.toc{display:none}
+ h2{background:none!important;color:#000;border-left:4px solid #999}
+ h2 .no{background:#999;color:#fff}
+ h3{page-break-after:avoid}
+ table{page-break-inside:auto}
+ tr,td,th{page-break-inside:avoid}
+ .box,.key,.note,.display-math{page-break-inside:avoid}
+ a{color:#000;text-decoration:none}
+}
+@media (max-width:640px){
+ main{margin:0;padding:34px 18px 60px;border-radius:0;min-height:auto}
+ header.hero{margin:-34px -18px 24px;padding:30px 20px 24px}
+ .stickynav{margin:0 -18px;padding:8px 18px}
+ table{font-size:.85rem}
+ th,td{padding:6px 7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <h1>线代公式精华版</h1>
+ <div class="sub">考研数学三 · 做题翻性质 · 考前背公式 · 二级公式关系总表</div>
+ <div class="badges"><span class="badge">手机单列</span><span class="badge">打印即 PDF</span><span class="badge">292 条公式</span><span class="badge">配套满分手册</span></div>
+</header>
+
+<nav class="stickynav">
+ <a href="#s0">符号</a><a href="#s1">行列式</a><a href="#s2">矩阵运算</a>
+ <a href="#s3">秩</a><a href="#s4">方程组·向量</a><a href="#s5">特征值</a>
+ <a href="#s6">相似对角化</a><a href="#s7">二次型正定</a>
+ <a href="#s8">关系总表</a><a href="#s9">易错点</a>
+</nav>
+
+<h2 id="s0"><span class="no">00</span>符号速查</h2>
+<p style="color:var(--muted);font-size:.9rem;margin-top:-6px">先扫一遍符号，后面所有表格都能看懂。</p>
+<table>
+<tr><th>符号</th><th>读法 / 含义</th></tr>
+<tr><td>\(A^T\)</td><td>转置：行列互换。\((1,0)^T\) 表示把横排的数竖过来写成列向量</td></tr>
+<tr><td>\(\det A\) 或 \(|A|\)</td><td>行列式，一个数；方阵才有</td></tr>
+<tr><td>\(A^{-1}\)</td><td>逆矩阵，满足 \(AA^{-1}=A^{-1}A=I\)</td></tr>
+<tr><td>\(A^*\)</td><td>伴随矩阵：第 \((i,j)\) 元 = 第 \((j,i)\) 位代数余子式</td></tr>
+<tr><td>\(r(A)\)</td><td>秩：最高阶非零子式的阶数 = 行秩 = 列秩</td></tr>
+<tr><td>\(\dim V\)</td><td>维数：空间里最多能取几个线性无关向量</td></tr>
+<tr><td>\(C(A)\)</td><td>列空间 \(\{Ax:x\in\mathbb R^n\}\)：\(A\) 所有可能的输出</td></tr>
+<tr><td>\(N(A)\)</td><td>零空间 \(\{x:Ax=0\}\)：被压到原点的输入方向</td></tr>
+<tr><td>\(\operatorname{span}\{v_1,\ldots\}\)</td><td>张成：这些向量的所有线性组合构成的集合</td></tr>
+<tr><td>\(\operatorname{tr}(A)\)</td><td>迹：对角线元素之和 \(a_{11}+\cdots+a_{nn}\)</td></tr>
+<tr><td>\(\operatorname{diag}(a_1,\ldots,a_n)\)</td><td>以括号内数字为对角元的对角矩阵</td></tr>
+<tr><td>\(\Lambda\)</td><td>对角矩阵（对角化时装特征值）</td></tr>
+<tr><td>\(\|v\|\)</td><td>向量长度 \(\sqrt{v^Tv}\)；单位化 = 除以长度</td></tr>
+<tr><td>\(x^Ty\)</td><td>内积；\(x^Ty=0\) 称两向量正交</td></tr>
+<tr><td>\(f(x)=x^TAx\)</td><td>二次型，\(A\) 取对称矩阵</td></tr>
+<tr><td>\(\in\)</td><td>属于；\(\mathbb R^n\) = 所有 \(n\) 维实数组成的列向量集合</td></tr>
+<tr><td>\(E_{ij}\)</td><td>仅 \((i,j)\) 位为 1、其余全 0 的矩阵</td></tr>
+<tr><td>\(I\)</td><td>单位矩阵（有时写 \(E\)）；\(O\) 零矩阵</td></tr>
+</table>

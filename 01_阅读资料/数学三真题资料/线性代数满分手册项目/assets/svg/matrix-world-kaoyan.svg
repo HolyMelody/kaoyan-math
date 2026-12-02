@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <rect width="900" height="620" fill="#f7fafb" rx="12"/>
+
+  <!-- 标题 -->
+  <text x="450" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#103452">矩阵世界（考研数学三版）</text>
+  <text x="450" y="53" text-anchor="middle" font-size="12.5" fill="#5b6d7e">从内到外：约束越来越少，结构越来越一般</text>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- 层1：最外层 —— 所有方阵（虚线框） -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <ellipse cx="430" cy="320" rx="400" ry="240" fill="none" stroke="#b0bec5" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <!-- 标注放左上角，远离密集区 -->
+  <text x="58" y="108" font-size="13" font-weight="600" fill="#b0bec5">所有方阵</text>
+  <!-- 奇异区域（方阵中不可逆的部分，处于可逆层外侧） -->
+  <text x="750" y="145" font-size="12" fill="#c0563f">奇异矩阵区</text>
+  <text x="750" y="162" font-size="11" fill="#c0563f">det = 0</text>
+  <text x="750" y="177" font-size="11" fill="#c0563f">∃λ = 0</text>
+  <!-- 引导线：从标注指向可逆层右侧空白区 -->
+  <line x1="748" y1="156" x2="700" y2="210" stroke="#c0563f" stroke-width="1" stroke-dasharray="4,3" opacity="0.6"/>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- 层2：可逆矩阵 -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <ellipse cx="410" cy="325" rx="315" ry="195" fill="#fff5f8" stroke="#c0563f" stroke-width="2"/>
+  <!-- 标注放左上弧边 -->
+  <text x="118" y="163" font-size="13" font-weight="700" fill="#c0563f">可逆矩阵</text>
+  <text x="118" y="180" font-size="11" fill="#c0563f">det ≠ 0，r = n</text>
+  <text x="118" y="195" font-size="11" fill="#c0563f">所有 λ ≠ 0</text>
+  <line x1="195" y1="175" x2="165" y2="175" stroke="#c0563f" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- 层3：可对角化 -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <ellipse cx="408" cy="328" rx="250" ry="158" fill="#fff8f0" stroke="#e67e22" stroke-width="1.8"/>
+  <!-- 标注放左侧，拉出椭圆外 -->
+  <text x="68" y="230" font-size="12.5" font-weight="700" fill="#e67e22">可对角化</text>
+  <text x="68" y="246" font-size="11" fill="#e67e22">A = PΛP⁻¹</text>
+  <text x="68" y="261" font-size="11" fill="#e67e22">n 个独立特征向量</text>
+  <line x1="160" y1="246" x2="175" y2="246" stroke="#e67e22" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- 正交矩阵（可逆层内独立分支，右侧） -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <ellipse cx="660" cy="295" rx="75" ry="52" fill="#e3f2fd" stroke="#1876ae" stroke-width="1.8"/>
+  <text x="660" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1876ae">正交矩阵</text>
+  <text x="660" y="295" text-anchor="middle" font-size="11" fill="#1876ae">QᵀQ = I</text>
+  <text x="660" y="311" text-anchor="middle" font-size="11" fill="#1876ae">|λ| = 1，保长度</text>
+
+  <!-- 幂等矩阵（可逆层内独立分支，左侧） -->
+  <ellipse cx="175" cy="380" rx="78" ry="50" fill="#f3e5f5" stroke="#8e44ad" stroke-width="1.8"/>
+  <text x="175" y="367" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8e44ad">幂等（投影）</text>
+  <text x="175" y="384" text-anchor="middle" font-size="11" fill="#8e44ad">P² = P</text>
+  <text x="175" y="399" text-anchor="middle" font-size="11" fill="#8e44ad">λ = 0 或 1</text>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- 层4：实对称 -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <ellipse cx="408" cy="332" rx="183" ry="118" fill="#fff3e0" stroke="#f39c12" stroke-width="1.8"/>
+  <!-- 标注放右侧弧边外 -->
+  <text x="618" y="358" font-size="12.5" font-weight="700" fill="#f39c12">实对称  S = Sᵀ</text>
+  <text x="618" y="374" font-size="11" fill="#f39c12">所有 λ ∈ ℝ</text>
+  <text x="618" y="389" font-size="11" fill="#f39c12">必可正交对角化</text>
+  <line x1="590" y1="374" x2="610" y2="374" stroke="#f39c12" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- 层5：半正定 -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <ellipse cx="412" cy="338" rx="128" ry="82" fill="#e8f5e9" stroke="#27ae60" stroke-width="1.8"/>
+  <!-- 标注放下方 -->
+  <text x="412" y="455" text-anchor="middle" font-size="12.5" font-weight="700" fill="#27ae60">半正定</text>
+  <text x="412" y="470" text-anchor="middle" font-size="11" fill="#27ae60">所有 λ ≥ 0　　xᵀSx ≥ 0</text>
+  <line x1="412" y1="420" x2="412" y2="445" stroke="#27ae60" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- 层6：正定 -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <ellipse cx="430" cy="328" rx="72" ry="46" fill="#c8e6c9" stroke="#1b7e44" stroke-width="2.2"/>
+  <!-- 标注在椭圆内部（足够大） -->
+  <text x="430" y="318" text-anchor="middle" font-size="13" font-weight="700" fill="#1b7e44">正定</text>
+  <text x="430" y="334" text-anchor="middle" font-size="11" fill="#1b7e44">所有 λ &gt; 0</text>
+  <text x="430" y="349" text-anchor="middle" font-size="10.5" fill="#1b7e44">xᵀSx &gt; 0</text>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- I 和 O（最核心的两个对象） -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- I 在正定层内右侧 -->
+  <circle cx="472" cy="318" r="20" fill="#103452"/>
+  <text x="472" y="324" text-anchor="middle" font-size="14" font-weight="700" fill="white">I</text>
+  <text x="472" y="354" text-anchor="middle" font-size="10" fill="#103452">单位矩阵</text>
+  <!-- O 在半正定但非正定区 -->
+  <circle cx="316" cy="338" r="20" fill="#5b6d7e"/>
+  <text x="316" y="344" text-anchor="middle" font-size="14" font-weight="700" fill="white">O</text>
+  <text x="316" y="374" text-anchor="middle" font-size="10" fill="#5b6d7e">零矩阵</text>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- 层级指引箭头（右侧竖向） -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <line x1="850" y1="140" x2="850" y2="420" stroke="#b0bec5" stroke-width="1.5" marker-end="url(#arr-gray)"/>
+  <text x="862" y="145" font-size="10.5" fill="#b0bec5">一般</text>
+  <text x="862" y="420" font-size="10.5" fill="#103452">特殊</text>
+  <text x="855" y="285" font-size="10" fill="#b0bec5" transform="rotate(90,855,285)">约束增加 →</text>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <!-- 底部等价链 -->
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <rect x="30" y="496" width="840" height="52" rx="8" fill="#103452"/>
+  <text x="450" y="516" text-anchor="middle" font-size="12.5" font-weight="700" fill="white">核心等价链：det≠0 ⟺ 可逆 ⟺ r=n ⟺ Ax=0 只有零解 ⟺ 所有 λ≠0</text>
+  <text x="450" y="536" text-anchor="middle" font-size="11" fill="#a8c4d8">实对称：λ全实数，不同λ对应特征向量正交，必可正交对角化　·　正定：λ全正 ⟺ 顺序主子式全正</text>
+
+  <!-- 图例标注 -->
+  <text x="30" y="485" font-size="11" fill="#5b6d7e">注：正交矩阵和幂等矩阵是可逆层内的独立分支，与实对称层没有包含关系</text>
+
+  <defs>
+    <marker id="arr-gray" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#b0bec5"/>
+    </marker>
+  </defs>
+</svg>

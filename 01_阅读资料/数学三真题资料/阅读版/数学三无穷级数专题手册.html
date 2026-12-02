@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三 · 无穷级数专题手册（本质版）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --paper:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --red:#c1121f; --red-soft:#fdecec; --navy:#15324f; --navy-soft:#e8eff6;
+    --amber:#a8600a; --amber-soft:#fdf1e0; --green:#0f7355; --green-soft:#e5f4ee;
+    --purple:#6b3fa0; --purple-soft:#f0e9f8;
+    --line:#e2e6ea; --shadow:0 2px 12px rgba(20,40,70,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .katex{font-size:1.02em;position:relative}
+  .banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 45%,#6b3fa0 100%);
+    color:#fff;padding:36px 20px 32px;position:relative;overflow:hidden}
+  .banner .in{max-width:1000px;margin:auto;position:relative;z-index:1}
+  .banner h1{margin:0 0 6px;font-size:28px;letter-spacing:1px;font-weight:800}
+  .banner .sub{font-size:14.5px;opacity:.9}
+  .banner .metaline{margin-top:12px;font-size:13px;opacity:.88}
+  .banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{max-width:1000px;margin:auto;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+  .nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:7px;white-space:nowrap;font-weight:600}
+  .nav a:hover{background:var(--navy-soft)}
+  .nav .spacer{flex:1}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 70px}
+  h2{font-size:22px;margin:44px 0 4px;padding-bottom:9px;border-bottom:3px solid var(--purple);
+    color:var(--navy);font-weight:800;scroll-margin-top:60px}
+  h2 .no{color:var(--purple);margin-right:9px}
+  h2 .star{font-size:14px;color:var(--amber);margin-left:8px;letter-spacing:2px}
+  h3{font-size:16.5px;margin:26px 0 10px;color:var(--navy);padding-left:11px;
+    border-left:4px solid var(--amber);scroll-margin-top:60px}
+  h4{font-size:15px;margin:20px 0 8px;color:var(--navy)}
+  .lead{color:var(--sub);font-size:13.5px;margin:4px 0 14px}
+  .fml{background:#fbfaf7;border:1px dashed #d3ccbc;border-radius:9px;
+    padding:9px 14px;margin:10px 0;overflow-x:auto;text-align:center}
+  .fml .katex{font-size:1.06em}
+  .steps ol{margin:6px 0;padding-left:24px}
+  .steps li{margin:6px 0;font-size:14px}
+  .note{border-left:4px solid var(--navy);background:var(--navy-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .tip{border-left:4px solid var(--green);background:var(--green-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-weight:700;white-space:nowrap}
+  td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#f7f9fb}
+  .tblwrap{overflow-x:auto;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper);margin:12px 0}
+  td.ctr{text-align:center}
+  td.stars{color:var(--amber);letter-spacing:1px;white-space:nowrap}
+  td.sno{font-weight:800;color:var(--navy);white-space:nowrap}
+  td.kpn{font-weight:700;color:var(--navy)}
+  .kstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px;
+    padding:6px 10px;background:#f2f6fb;border:1px solid #dde6ef;border-radius:8px;font-size:12px}
+  .kstat .klabel{font-weight:800;color:var(--navy);letter-spacing:1px}
+  .kb{background:#fff;border:1px solid #d5dde5;border-radius:5px;padding:1px 7px;color:#3c4956;font-weight:600}
+  .kb-hot{background:var(--red-soft);border-color:#eec6c9;color:var(--red)}
+  .kb-press{background:var(--purple-soft);border-color:#dcc8ef;color:var(--purple)}
+  .kx{color:var(--sub)}
+  .qbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+  .qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .qt{background:#eef2f6;border:1px solid #d9e1e8;border-radius:5px;padding:1px 8px;font-size:12px;font-weight:700;color:#3c4956}
+  .qt-y{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .qt-press{background:var(--purple-soft);border-color:#dcc8ef;color:var(--purple)}
+  .qt-kp{background:var(--red-soft);border-color:#eec6c9;color:var(--red)}
+  .qt-x{background:var(--amber-soft);border-color:#ecd3ae;color:var(--amber)}
+  .qcross{border-left:4px solid var(--amber);background:var(--amber-soft);
+    padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0;font-size:13px}
+  .qstem{background:#fbfaf7;border:1px solid #e6e2d8;border-radius:9px;padding:10px 14px;font-size:14.5px}
+  .qstem .opt{margin-top:5px}
+  .qrow{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;margin-top:9px;font-size:13.8px}
+  .qk{font-weight:800;color:var(--navy);white-space:nowrap}
+  .qk-sol{color:var(--green)}
+  .qv{color:#33404f}
+  .qans{margin-top:9px;background:var(--green-soft);border:1px solid #cfe6dc;border-radius:8px;padding:7px 12px;font-size:13.8px}
+  .qrow-pit .qv{color:#8a3324}
+  .lmap{border-left:4px solid var(--purple);background:var(--purple-soft);padding:8px 13px;border-radius:0 8px 8px 0;margin:4px 0 10px;font-size:13px;color:#4a2d70}
+  .flowmap{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;margin:14px 0}
+  .fl-title{font-weight:800;color:var(--navy);font-size:14px;margin:4px 0 10px}
+  .fl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fl-node{background:var(--navy-soft);border:1px solid #c7d6e5;border-radius:9px;padding:6px 12px;font-size:12.8px;font-weight:700;color:var(--navy);text-align:center;line-height:1.5}
+  .fl-node i{font-weight:400;color:var(--sub);font-style:normal;font-size:11.5px}
+  .fl-arrow{color:var(--purple);font-weight:800;font-size:16px}
+  .fl-tag{margin-top:8px;font-size:12.5px;color:var(--sub)}
+  .fl-tag a{color:var(--purple);text-decoration:none;font-weight:700;margin-right:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){
+    body{font-size:14.5px}
+    .banner h1{font-size:23px}
+    .grid2{grid-template-columns:1fr}
+    .nav .in{padding:8px 12px}
+    .qrow{grid-template-columns:1fr;gap:2px}
+    .wrap{padding:0 12px 60px}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner"><div class="in">
+  <h1>数学三 · 无穷级数专题手册（本质版）</h1>
+  <div class="sub">一个本质，一条主线 —— 不背公式，只记“衰减速度”和“无穷次多项式”，40 年 53 道真题全纳入</div>
+  <div class="metaline">
+    <span>40 年 53 题 · 39/40 年有题</span><span>级数=极限 → 判敛=比衰减 → 幂级数=无穷多项式</span>
+    <span>每题：一句话本质 + 精解 + 答案 + 易错</span>
+  </div>
+</div></div>
+
+<div class="nav"><div class="in">
+  <a href="#top">首页</a><a href="#s1">主线</a><a href="#s2">判敛</a>
+  <a href="#s3">概念</a><a href="#s4">幂级数</a><a href="#s5">考前</a>
+  <span class="spacer"></span>
+  <a href="公式速记手册.html">公式速记</a>
+  <a href="高数突击手册.html">高数突击</a>
+</div></div>
+
+<div class="wrap" id="top">
+
+<h2 id="s1"><span class="no">一</span>全章只有一条主线</h2>
+<p class="lead">这一章看起来公式多，其实所有内容都挂在一条线上。先记住这条线，后面每个考点你都知道自己站在哪。</p>
+
+<div class="flowmap">
+<div class="fl-title">① 级数是什么 —— “无穷个数的和”没有天然意义，必须先退一步</div>
+<div class="fl-row"><span class="fl-node">无穷求和<br><i>没有意义</i></span><span class="fl-arrow">→</span><span class="fl-node">部分和 S<sub>N</sub><br><i>先加有限项</i></span><span class="fl-arrow">→</span><span class="fl-node">取极限<br><i>S<sub>N</sub> 有极限=收敛</i></span></div>
+<div class="fl-title" style="margin-top:14px">② 判敛是什么 —— 不想真的算极限，只问“通项衰减够不够快”</div>
+<div class="fl-row"><span class="fl-node">两把尺子<br><i>几何级数 / p 级数</i></span><span class="fl-arrow">→</span><span class="fl-node">三个动作<br><i>抓主部·比值·根值</i></span><span class="fl-arrow">→</span><span class="fl-node">交错级数<br><i>正负抵消帮大忙</i></span><span class="fl-arrow">→</span><span class="fl-node">绝对/条件<br><i>底子硬 vs 纸老虎</i></span></div>
+<div class="fl-title" style="margin-top:14px">③ 幂级数是什么 —— 多项式推到无穷次（双向：折叠成函数 ⇄ 把函数拆开）</div>
+<div class="fl-row"><span class="fl-node">收敛域<br><i>定义域</i></span><span class="fl-arrow">⇄</span><span class="fl-node">和函数<br><i>折叠</i></span><span class="fl-arrow">⇄</span><span class="fl-node">展开<br><i>拆开</i></span><span class="fl-arrow">→</span><span class="fl-node">求和<br><i>代值收尾</i></span></div>
+</div>
+
+<div class="note"><b>一句话总纲：</b>级数 = 部分和数列的极限；判敛 = 比衰减速度；幂级数 = 函数的多项式化身（求和与展开是同一条路的两头）。<b>背下这三句，等于背下了全章的目录。</b></div>
+
+<!-- ============ 判敛 ============ -->
+<h2 id="s2"><span class="no">二</span>判敛：全部秘密是“衰减速度” <span class="star">★★★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">主考 18 题</span><span class="kb">另作整合 16 题</span><span class="kx">必考 · 客观题主场</span></div>
+<div class="lmap">📍 主线位置：第二站。先回答 $1+\frac12+\frac13+\cdots$ 为什么爆炸，而 $1+\frac12+\frac14+\cdots$ 不爆炸——不是项数多，是<b>每一项变小的速度够不够快</b>。</div>
+
+<h3>2.1 两把尺子（全章唯一要背死的两条）</h3>
+<div class="fml">
+$$\text{几何级数 }\sum q^n:\ |q|<1\ \text{收敛（指数级衰减）};\qquad p\text{ 级数 }\sum\frac1{n^p}:\ p>1\ \text{收敛（多项式衰减）}$$
+</div>
+<p>$\sum\frac1n$（$p=1$，调和级数）就是那条<b>生死分界线</b>：衰减得比它快才可能收敛，跟它一样慢或更慢就发散。任何判敛题，最后都是拿通项跟这两把尺子比。</p>
+
+<h3>2.2 三个动作（都是“比衰减速度”）</h3>
+<div class="steps"><ol>
+<li><b>抓主部（解决 80% 选择题）</b>：把通项等价替换成 $\frac{c}{n^p}$，$p>1$ 敛、$p\le1$ 散。例：$\sqrt n\sin\frac1{n^\alpha}\sim\frac{1}{n^{\alpha-\frac12}}$。</li>
+<li><b>比值法（看到 $n!$、$a^n$）</b>：算 $\rho=\lim\frac{u_{n+1}}{u_n}$。$\rho<1$ 说明衰减得比几何级数还猛，收敛；$\rho=1$ 时尺子失灵，退回第 1 步。</li>
+<li><b>根值法（看到 $n$ 次方）</b>：$\lim\sqrt[n]{u_n}$，标准与比值法一样——本质是问“平均衰减率”。</li>
+</ol></div>
+
+<h3>2.3 交错级数：正负抵消帮大忙</h3>
+<p>$1-\frac12+\frac13-\cdots$ 每项的绝对值衰减得并不够快（调和级数的速度），但<b>正负交替让部分和来回摆、越摆越近</b>。所以只要通项（取正）<b>单调递减</b>且<b>趋于 0</b>，就收敛（莱布尼茨判别法，只记这两个条件）。</p>
+
+<h3>2.4 绝对 vs 条件：底子硬 vs 纸老虎</h3>
+<div class="fml">
+$$\sum|u_n|\ \text{收敛}\Rightarrow\text{绝对收敛（底子硬）};\qquad \sum u_n\ \text{收敛但}\sum|u_n|\ \text{发散}\Rightarrow\text{条件收敛（纸老虎）}$$
+</div>
+<p><b>判法一句话：先给通项加绝对值判正项，再回看原级数。</b>两个高频跳板：① 绝对收敛 ⇒ 收敛；② 收敛 ⇒ 通项有界（通项趋于 0，必有界）。推理题里“绝对收敛项 × 有界项 = 绝对收敛”。</p>
+
+<h3>2.5 判敛决策树（三秒出答案）</h3>
+<div class="tip"><ol style="margin:6px 0;padding-left:22px">
+<li>通项不趋于 0？<b>直接发散</b>（必要条件，第一道闸门）。</li>
+<li>通项趋于 0：看形态——含 $n!$、$a^n$ 用<b>比值</b>；含 $n$ 次方用<b>根值</b>；其他<b>抓主部找 p</b>。</li>
+<li>有 $(-1)^n$？<b>交错</b>：单调减 + 趋于 0 就收敛；再取绝对值决定“绝对还是条件”。</li>
+</ol></div>
+
+<h3>真题精讲 · 判敛（10 题）</h3>
+
+<div class="qbox" id="q2020-17">
+<div class="qmeta"><span class="qt qt-y">2020 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">几何级数与 p 级数</span></div>
+<div class="qstem">设函数 $y=f(x)$ 满足 $y''+2y'+5y=0$，$f(0)=1$，$f'(0)=-1$。（I）求 $f(x)$ 的表达式；（II）设 $a_n=\int_n^{+\infty}f(x)\,dx$，求 $\sum\limits_{n=1}^{\infty}a_n$。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">先解二阶常系数方程定出 $f$，再把级数通项写成反常积分、用原函数化出 $a_n$ 的显式，最后认出等比级数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（I）特征方程 $\lambda^2+2\lambda+5=0$，$\lambda=-1\pm2i$，通解 $f(x)=e^{-x}(C_1\cos2x+C_2\sin2x)$。由 $f(0)=C_1=1$，$f'(0)=-C_1+2C_2=-1$ 得 $C_2=0$，故 $f(x)=e^{-x}\cos2x$。（II）$\int e^{-x}\cos2x\,dx=\frac15(2\sin2x-\cos2x)e^{-x}+C$，因 $n$ 为正整数有 $\cos2n=1,\sin2n=0$，故 $a_n=\frac15e^{-n}$。于是 $\sum a_n=\frac15\sum e^{-n}=\frac15\cdot\frac{e^{-1}}{1-e^{-1}}=\frac{1}{5(e-1)}$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=e^{-x}\cos2x$；$\sum\limits_{n=1}^{\infty}a_n=\frac{1}{5(e-1)}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">把 $\sum e^{-n}$ 的首项当成 $1$，结果差一个因子 $e$。</span></div>
+</div>
+
+<div class="qbox" id="q2020-14">
+<div class="qmeta"><span class="qt qt-y">2020 · 填14</span><span class="qt">填空题</span><span class="qt qt-kp">几何级数与 p 级数</span></div>
+<div class="qstem">设随机变量 $X$ 的概率分布为 $P\{X=k\}=\frac{1}{2^k},\ k=1,2,3,\cdots$，$Y$ 表示 $X$ 被 $3$ 除的余数，则 $E(Y)=$ ______</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">按 $X$ 模 3 的余数分类求和，得到三个公比为 $\frac18$ 的几何级数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$P\{Y=1\}=\sum\limits_{k=0}^{\infty}\frac{1}{2^{3k+1}}=\frac12\cdot\frac{1}{1-\frac18}=\frac47$；$P\{Y=2\}=\sum\limits_{k=0}^{\infty}\frac{1}{2^{3k+2}}=\frac14\cdot\frac{8}{7}=\frac27$；$P\{Y=0\}=\sum\limits_{k=1}^{\infty}\frac{1}{2^{3k}}=\frac18\cdot\frac{8}{7}=\frac17$。故 $E(Y)=0\cdot\frac17+1\cdot\frac47+2\cdot\frac27=\frac87$。</span></div>
+<div class="qans"><b>答案</b>　$\frac{8}{7}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">把 $Y$ 的取值写成 $1,2,0$ 却按 $1,2,3$ 求和；误以为 $E(Y)=E(X)/3$。</span></div>
+</div>
+
+<div class="qbox" id="q2019-18">
+<div class="qmeta"><span class="qt qt-y">2019 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">几何级数与 p 级数</span></div>
+<div class="qstem">求曲线 $y=e^{-x}\sin x\ (x\ge0)$ 与 $x$ 轴之间图形的面积。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">面积为 $\int|y|dx$，按 $\sin x$ 的零点分段写成级数，再用等比级数求和。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">曲线在 $[n\pi,(n+1)\pi]$ 上的面积 $\int_{n\pi}^{(n+1)\pi}e^{-x}|\sin x|dx$，故 $S=\sum_{n=0}^{\infty}(-1)^n\int_{n\pi}^{(n+1)\pi}e^{-x}\sin x\,dx$。由 $\int e^{-x}\sin xdx=-\frac12e^{-x}(\sin x+\cos x)$ 得每段积分 $=\frac{(-1)^n}{2}\left[e^{-n\pi}+e^{-(n+1)\pi}\right]$，故 $S=\frac12\sum_{n=0}^{\infty}\left(e^{-n\pi}+e^{-(n+1)\pi}\right)=\frac12\cdot\frac{1+e^{-\pi}}{1-e^{-\pi}}=\frac{e^{\pi}+1}{2(e^{\pi}-1)}$。</span></div>
+<div class="qans"><b>答案</b>　$\frac{e^{\pi}+1}{2(e^{\pi}-1)}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">直接算 $\int_0^{+\infty}e^{-x}\sin xdx=\frac12$ 当作面积（没取绝对值，正负相消）。</span></div>
+</div>
+
+<div class="qbox" id="q2015-4">
+<div class="qmeta"><span class="qt qt-y">2015 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">正项级数判别法</span></div>
+<div class="qstem">下列级数中发散的是（　）<div class="opt"><b>A.</b> $\sum_{n=1}^{\infty}\frac{n}{3^n}.$</div><div class="opt"><b>B.</b> $\sum_{n=1}^{\infty}\frac{1}{\sqrt{n}}\ln\left(1+\frac{1}{n}\right).$</div><div class="opt"><b>C.</b> $\sum_{n=2}^{\infty}\frac{(-1)^n+1}{\ln n}.$</div><div class="opt"><b>D.</b> $\sum_{n=1}^{\infty}\frac{n!}{n^n}.$</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">含 $3^n$、$n!$、$n^n$ 用比值法；含 $\ln(1+\frac1n)$ 抓主部；C 项 $(-1)^n+1\ge0$ 是“伪装成交错的正项级数”。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">A：比值 $\rho=\frac13<1$，收敛。B：通项 $\sim\frac{1}{n\sqrt n}$（$p=\frac32>1$），收敛。C：$n$ 为偶数时通项为 $\frac{2}{\ln n}$，而 $\sum_{n=2}^{\infty}\frac{(-1)^n+1}{\ln n}=\sum_{m=1}^{\infty}\frac{2}{\ln(2m)}$，由 $\ln(2m)<2m$ 得 $\frac{2}{\ln(2m)}>\frac1m$，比较发散。D：比值 $\rho=e^{-1}<1$，收敛。故选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">把 C 误当莱布尼茨型交错级数——$(-1)^n+1\ge0$，通项非负。</span></div>
+</div>
+
+<div class="qbox" id="q2013-4">
+<div class="qmeta"><span class="qt qt-y">2013 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">正项级数判别法</span></div>
+<div class="qstem">设 $\{a_n\}$ 为正项数列，下列选项正确的是（　　）<div class="opt"><b>A.</b> 若 $a_n \gt a_{n + 1}$，则 $\sum_{n = 1}^{\infty}(-1)^{n - 1}a_n$ 收敛</div><div class="opt"><b>B.</b> 若 $\sum_{n = 1}^{\infty}(-1)^{n - 1}a_n$ 收敛，则 $a_n \gt a_{n + 1}$</div><div class="opt"><b>C.</b> 若 $\sum_{n = 1}^{\infty}a_n$ 收敛，则存在常数 $p \gt 1$，使 $\lim_{n \to \infty} n^p a_n$ 存在</div><div class="opt"><b>D.</b> 若存在常数 $p \gt 1$，使 $\lim_{n \to \infty} n^p a_n$ 存在，则 $\sum_{n = 1}^{\infty}a_n$ 收敛</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">D 是“与 $\frac1{n^p}$ 同阶或更小 ⇒ 收敛”的极限比较法正向结论；A/B/C 各找反例：单调减不代表趋于 0、收敛不代表单调、收敛通项不必与任何 $\frac1{n^p}$ 同阶。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$p>1$ 时 $\sum\frac1{n^p}$ 收敛；若 $\lim n^p a_n$ 存在（极限 $c\ge0$），则 $c>0$ 时 $a_n$ 与 $\frac1{n^p}$ 同阶、$c=0$ 时从某项起 $a_n\le\frac1{n^p}$，故 $\sum a_n$ 收敛，选 D。反例：A 取 $a_n=1+\frac1n$（递减但不趋于 0）；B 取 $a_n=\frac{2+(-1)^n}{n^3}$（绝对收敛但不单调）；C 取 $a_n=\frac{1}{n\ln^2 n}$（收敛但 $n^p a_n\to+\infty$）。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">误记“收敛正项级数的通项必与某个 $\frac1{n^p}(p>1)$ 同阶”；仅单调递减不能保证交错级数收敛。</span></div>
+</div>
+
+<div class="qbox" id="q2005-9">
+<div class="qmeta"><span class="qt qt-y">2005 · 选9</span><span class="qt">选择题</span><span class="qt qt-kp">交错级数与莱布尼茨判别法</span></div>
+<div class="qstem">设 $a_n\gt 0,\ n=1,2,\cdots$，若 $\sum\limits_{n=1}^{\infty}a_n$ 发散，$\sum\limits_{n=1}^{\infty}(-1)^{n-1}a_n$ 收敛，则下列结论正确的是（  ）<div class="opt"><b>A.</b> $\sum\limits_{n=1}^{\infty}a_{2n-1}$ 收敛，$\sum\limits_{n=1}^{\infty}a_{2n}$ 发散</div><div class="opt"><b>B.</b> $\sum\limits_{n=1}^{\infty}a_{2n}$ 收敛，$\sum\limits_{n=1}^{\infty}a_{2n-1}$ 发散</div><div class="opt"><b>C.</b> $\sum\limits_{n=1}^{\infty}(a_{2n-1}+a_{2n})$ 收敛</div><div class="opt"><b>D.</b> $\sum\limits_{n=1}^{\infty}(a_{2n-1}-a_{2n})$ 收敛</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">用 $a_n=\frac1n$ 一把反例排除 A/B/C；D 的部分和正是收敛交错级数部分和的偶子列。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">取 $a_n=\frac1n$：$\sum a_n$ 发散，$\sum(-1)^{n-1}a_n$ 收敛，但 $\sum a_{2n-1}$ 与 $\sum a_{2n}$ 均发散，排除 A、B；且 $\sum(a_{2n-1}+a_{2n})=\sum a_n$ 发散，排除 C。故选 D。事实上 $\sum(a_{2n-1}-a_{2n})$ 的部分和为 $S_{2n}=\sum_{k=1}^{2n}(-1)^{k-1}a_k$，是收敛级数部分和的子列。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">误以为正项级数发散时某个子级数可能收敛——正项级数的奇数项、偶数项子级数必同时发散。</span></div>
+</div>
+
+<div class="qbox" id="q1997-15">
+<div class="qmeta"><span class="qt qt-y">1997 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">几何级数与 p 级数</span></div>
+<div class="qstem">从点 $P_1(1,0)$ 作 $x$ 轴的垂线，交抛物线 $y=x^2$ 于点 $Q_1(1,1)$；再从 $Q_1$ 作这条抛物线的切线与 $x$ 轴交于 $P_2$，然后又从 $P_2$ 作 $x$ 轴的垂线，交抛物线于点 $Q_2$，依次重复上述过程得到一系列的点 $P_1,Q_1;P_2,Q_2;\cdots;P_n,Q_n;\cdots$。(1) 求 $\overline{OP_n}$；(2) 求级数 $\overline{Q_1P_1}+\overline{Q_2P_2}+\cdots+\overline{Q_nP_n}+\cdots$ 的和。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">把几何作图翻译成递推 $a_{n+1}=a_n/2$（切线横截距减半），再把线段长写成等比数列求和。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">(1) 设 $P_n$ 横坐标为 $a_n$，切线 $y-a^2=2a(x-a)$ 与 $x$ 轴交点横坐标为 $a/2$，故 $a_{n+1}=\frac12 a_n$，$a_n=\frac{1}{2^{n-1}}$。(2) $Q_n=(a_n,a_n^2)$，故 $\overline{Q_nP_n}=a_n^2=\frac{1}{4^{n-1}}$，$\sum_{n=1}^\infty\overline{Q_nP_n}=\sum_{n=1}^\infty\frac{1}{4^{n-1}}=\frac{1}{1-\frac14}=\frac43$。</span></div>
+<div class="qans"><b>答案</b>　(1) $\overline{OP_n}=\frac{1}{2^{n-1}}$；(2) $\frac{4}{3}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">误把 $\overline{Q_nP_n}$ 当成 $a_n$（实际是 $a_n^2$）。</span></div>
+</div>
+
+<div class="qbox" id="q1993-3">
+<div class="qmeta"><span class="qt qt-y">1993 · 填3</span><span class="qt">填空题</span><span class="qt qt-kp">几何级数与 p 级数</span></div>
+<div class="qstem">级数 $\sum\limits_{n=0}^{\infty}\dfrac{(\ln 3)^{n}}{2^{n}}$ 的和为______。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">识别 $\frac{(\ln3)^n}{2^n}=(\frac{\ln3}{2})^n$ 是公比 $q=\frac{\ln3}{2}$ 的等比级数，验证 $|q|<1$ 后套求和公式。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">公比 $q=\frac{\ln 3}{2}$，$|q|<1$，故 $\sum_{n=0}^{\infty}\frac{(\ln 3)^{n}}{2^{n}}=\frac{1}{1-\frac{\ln 3}{2}}=\frac{2}{2-\ln 3}$。</span></div>
+<div class="qans"><b>答案</b>　$\dfrac{2}{2-\ln 3}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">把公比误写成 $\ln\frac32$ 或把级数误当 p 级数。</span></div>
+</div>
+
+<div class="qbox" id="q1989-15">
+<div class="qmeta"><span class="qt qt-y">1989 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">几何级数与 p 级数</span></div>
+<div class="qstem">已知函数 $f(x)=\begin{cases}x,& 0\le x\le1,\\ 2-x,& 1\lt x\le2,\end{cases}$ 计算：（1）$S_0=\int_0^2 f(x)e^{-x}\,\mathrm{d}x$；（2）$S_1=\int_2^4 f(x-2)e^{-x}\,\mathrm{d}x$；（3）$S_n=\int_{2n}^{2n+2}f(x-2n)e^{-x}\,\mathrm{d}x$（$n=2,3,\cdots$）；（4）$S=\sum_{n=0}^{\infty}S_n$。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">先算基准积分 $S_0$，再用平移换元发现每个 $S_n$ 都是 $S_0$ 的 $e^{-2n}$ 倍，化为等比级数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）分段积分：$\int_0^1 xe^{-x}dx=1-2e^{-1}$，$\int_1^2(2-x)e^{-x}dx=e^{-2}$，故 $S_0=1-2e^{-1}+e^{-2}=(1-e^{-1})^2$。（2）令 $t=x-2$，$S_1=\int_0^2 f(t)e^{-t-2}dt=S_0e^{-2}$。（3）同理 $S_n=S_0e^{-2n}$。（4）$S=S_0\sum_{n=0}^{\infty}(e^{-2})^n=\frac{S_0}{1-e^{-2}}=\frac{e-1}{e+1}$。</span></div>
+<div class="qans"><b>答案</b>　$S_0=(1-e^{-1})^2$；$S_n=S_0e^{-2n}$；$S=\frac{e-1}{e+1}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">分段用错表达式（$1<x\le2$ 段应用 $2-x$）；分部积分符号出错。</span></div>
+</div>
+
+<div class="qbox" id="q1988-14">
+<div class="qmeta"><span class="qt qt-y">1988 · 解14</span><span class="qt">解答题</span><span class="qt qt-kp">正项级数判别法</span></div>
+<div class="qstem">讨论级数 $\sum_{n=1}^{\infty}\frac{(n+1)!}{n^{n+1}}$ 的敛散性。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">通项含阶乘与幂 $n^{n+1}$，相邻项之比可大量约简，用比值判别法。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$u_n=\frac{(n+1)!}{n^{n+1}}>0$，$\frac{u_{n+1}}{u_n}=\frac{n+2}{n+1}\cdot\frac{1}{(1+\frac1n)^{n+1}}\to\frac{1}{e}<1$，故级数收敛。</span></div>
+<div class="qans"><b>答案</b>　收敛</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\lim(1+\frac1n)^{n+1}=e$ 别配错指数；比值法极限等于 1 时失效，本题 $\frac1e<1$ 结论明确。</span></div>
+</div>
+
+<h3>真题精讲 · 绝对收敛与条件收敛（8 题）</h3>
+
+<div class="qbox" id="q2025-3">
+<div class="qmeta"><span class="qt qt-y">2025 · 选3</span><span class="qt">选择题</span><span class="qt qt-kp">绝对收敛与条件收敛</span></div>
+<div class="qstem">已知 $k$ 为常数，则级数 $\sum_{n=1}^{\infty}(-1)^{n}\left[\frac{1}{n}-\ln\left(1+\frac{k}{n^{2}}\right)\right]$（　）<div class="opt"><b>A.</b> 绝对收敛</div><div class="opt"><b>B.</b> 条件收敛</div><div class="opt"><b>C.</b> 发散</div><div class="opt"><b>D.</b> 敛散性与 $k$ 的取值相关</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">拆项：$\frac{(-1)^n}{n}$（条件收敛）减去一个小量（绝对收敛）。拆项比整体判单调性聪明得多，绕开对 $k$ 的讨论。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">原式 $=\sum\frac{(-1)^n}{n}-\sum(-1)^n\ln(1+\frac{k}{n^2})$。前者是交错调和级数，条件收敛；后者因 $|\ln(1+\frac{k}{n^2})|\sim\frac{|k|}{n^2}$ 而绝对收敛。两个收敛级数之差收敛。又通项绝对值 $\sim\frac1n$，绝对值级数发散，故原级数条件收敛，与 $k$ 无关。选 B。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">把 $\ln(1+\frac{k}{n^2})$ 当成通项主部（真正主部是 $\frac1n$）；误以为需要讨论 $k$ 的符号。</span></div>
+</div>
+
+<div class="qbox" id="q2023-4">
+<div class="qmeta"><span class="qt qt-y">2023 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">绝对收敛与条件收敛</span></div>
+<div class="qstem">已知 $a_n\lt b_n\ (n=1,2,\cdots)$。若级数 $\sum\limits_{n=1}^{\infty}a_n$ 与 $\sum\limits_{n=1}^{\infty}b_n$ 均收敛，则“$\sum\limits_{n=1}^{\infty}a_n$ 绝对收敛”是“$\sum\limits_{n=1}^{\infty}b_n$ 绝对收敛”的<div class="opt"><b>A.</b> 充分必要条件</div><div class="opt"><b>B.</b> 充分不必要条件</div><div class="opt"><b>C.</b> 必要不充分条件</div><div class="opt"><b>D.</b> 既不充分也不必要条件</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">抓住“差级数”这座桥：$b_n-a_n>0$ 使差级数是正项收敛、自动绝对收敛，于是绝对收敛性可在两列之间双向搬运。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $a_n<b_n$ 知 $b_n-a_n>0$，故 $\sum(b_n-a_n)$ 是收敛的正项级数，从而绝对收敛。若 $\sum a_n$ 绝对收敛，则 $\sum b_n=\sum a_n+\sum(b_n-a_n)$ 绝对收敛；反之亦然。故为充分必要条件，选 A。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">以为单侧不等式 $a_n<b_n$ 下绝对收敛性无法传递；忽略 $\sum(b_n-a_n)$ 是正项级数这一关键。</span></div>
+</div>
+
+<div class="qbox" id="q2019-4">
+<div class="qmeta"><span class="qt qt-y">2019 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">绝对收敛与条件收敛</span></div>
+<div class="qstem">若 $\sum_{n=1}^{\infty}nu_n$ 绝对收敛，$\sum_{n=1}^{\infty}\frac{v_n}{n}$ 条件收敛，则（　）<div class="opt"><b>A.</b> $\sum_{n=1}^{\infty}u_nv_n$ 条件收敛</div><div class="opt"><b>B.</b> $\sum_{n=1}^{\infty}u_nv_n$ 绝对收敛</div><div class="opt"><b>C.</b> $\sum_{n=1}^{\infty}(u_n+v_n)$ 收敛</div><div class="opt"><b>D.</b> $\sum_{n=1}^{\infty}(u_n+v_n)$ 发散</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">把待判通项拆成“绝对收敛项 × 有界因子”，用比较判别法把绝对收敛性转移过去——这就是“硬底子 × 有界 = 硬底子”。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\sum nu_n$ 绝对收敛 ⇒ $n|u_n|\to0$，$\{|nu_n|\}$ 有界；$\sum\frac{v_n}{n}$ 收敛 ⇒ $\frac{v_n}{n}\to0$，故 $|\frac{v_n}{n}|\le K$。于是 $|u_nv_n|=|nu_n|\cdot|\frac{v_n}{n}|\le K|nu_n|$，由比较判别法 $\sum|u_nv_n|$ 收敛，即 $\sum u_nv_n$ 绝对收敛，选 B。C、D 不必然：取 $v_n=(-1)^n$，$\sum(u_n+v_n)$ 敛散随 $u_n$ 选取而变。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">条件收敛不提供绝对收敛——$\sum\frac{v_n}{n}$ 条件收敛推不出 $\sum\frac{|v_n|}{n}$ 收敛。</span></div>
+</div>
+
+<div class="qbox" id="q2016-4">
+<div class="qmeta"><span class="qt qt-y">2016 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">绝对收敛与条件收敛</span></div>
+<div class="qstem">级数 $\sum_{n=1}^{\infty}\left(\frac{1}{\sqrt{n}}-\frac{1}{\sqrt{n+1}}\right)\sin(n+k)$（$k$ 为常数）（　）<div class="opt"><b>A.</b> 绝对收敛.</div><div class="opt"><b>B.</b> 条件收敛.</div><div class="opt"><b>C.</b> 发散.</div><div class="opt"><b>D.</b> 收敛性与 $k$ 有关.</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">把 $|\sin(n+k)|\le1$ 剥离出去：正项级数 $\sum(\frac1{\sqrt n}-\frac1{\sqrt{n+1}})$ 部分和裂项相消趋于 1，收敛；乘有界因子仍收敛。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\left|\left(\frac{1}{\sqrt{n}}-\frac{1}{\sqrt{n+1}}\right)\sin(n+k)\right|\le\frac{1}{\sqrt{n}}-\frac{1}{\sqrt{n+1}}$，而 $\sum\left(\frac{1}{\sqrt{n}}-\frac{1}{\sqrt{n+1}}\right)$ 的前 $n$ 项和 $=1-\frac{1}{\sqrt{n+1}}\to1$，收敛。由比较判别法原级数绝对收敛，与 $k$ 无关。选 A。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">把 $\sum(\frac1{\sqrt n}-\frac1{\sqrt{n+1}})$ 与调和级数 $\sum\frac1{\sqrt n}$ 混淆，误判发散——两个发散项相减可能收敛。</span></div>
+</div>
+
+<div class="qbox" id="q2012-4">
+<div class="qmeta"><span class="qt qt-y">2012 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">绝对收敛与条件收敛</span></div>
+<div class="qstem">已知级数 $\sum_{n=1}^{\infty}(-1)^n\sqrt{n}\sin\frac{1}{n^{\alpha}}$ 绝对收敛，级数 $\sum_{n=1}^{\infty}\frac{(-1)^n}{n^{2-\alpha}}$ 条件收敛，则（　）<div class="opt"><b>A.</b> $0\lt\alpha\le\frac{1}{2}$</div><div class="opt"><b>B.</b> $\frac{1}{2}\lt\alpha\le 1$</div><div class="opt"><b>C.</b> $1\lt\alpha\le\frac{3}{2}$</div><div class="opt"><b>D.</b> $\frac{3}{2}\lt\alpha\lt 2$</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">把两个“收敛类型”翻译成 $\alpha$ 的不等式再求交集：绝对收敛给 $\alpha-\frac12>1$，条件收敛给 $0<2-\alpha\le1$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">第一个级数取绝对值后通项 $\sqrt n\sin\frac1{n^\alpha}\sim\frac{1}{n^{\alpha-\frac12}}$，绝对收敛要求 $\alpha-\frac12>1$，即 $\alpha>\frac32$。第二个是交错 p 级数 $\sum\frac{(-1)^n}{n^{2-\alpha}}$，条件收敛当且仅当 $0<2-\alpha\le1$，即 $1\le\alpha<2$。交集为 $\frac32<\alpha<2$，选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\alpha=2$ 时 $2-\alpha=0$，通项 $(-1)^n$ 不趋于 0，发散；$\alpha=\frac32$ 时 $\sum\frac1n$ 发散，左端不能取等号。</span></div>
+</div>
+
+<div class="qbox" id="q1994-7">
+<div class="qmeta"><span class="qt qt-y">1994 · 选7</span><span class="qt">选择题</span><span class="qt qt-kp">绝对收敛与条件收敛</span></div>
+<div class="qstem">设常数 $\lambda \gt 0$，而级数 $\sum\limits_{n=1}^{\infty} a_{n}^{2}$ 收敛，则级数 $\sum\limits_{n=1}^{\infty} (-1)^{n} \dfrac{|a_{n}|}{\sqrt{n^{2} + \lambda}}$（　　）<div class="opt"><b>A.</b> 发散</div><div class="opt"><b>B.</b> 条件收敛</div><div class="opt"><b>C.</b> 绝对收敛</div><div class="opt"><b>D.</b> 敛散性与 $\lambda$ 有关</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">用均值不等式 $ab\le\frac12(a^2+b^2)$ 把通项控制为 $\frac12a_n^2+\frac{1}{2n^2}$，恰好用上已知收敛的两个级数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\left|\frac{|a_n|}{\sqrt{n^2+\lambda}}\right|\le\frac12 a_n^2+\frac{1}{2(n^2+\lambda)}<\frac12 a_n^2+\frac{1}{2n^2}$。因 $\sum a_n^2$ 收敛、$\sum\frac1{n^2}$（$p=2$）收敛，由比较判别法原级数绝对收敛，选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">只用 $\frac1n$ 放缩得到 $\sum\frac{|a_n|}{n}$ 后无法利用 $\sum a_n^2$ 收敛的条件。</span></div>
+</div>
+
+<div class="qbox" id="q1991-7">
+<div class="qmeta"><span class="qt qt-y">1991 · 选7</span><span class="qt">选择题</span><span class="qt qt-kp">绝对收敛与条件收敛</span></div>
+<div class="qstem">设 $0\leq a_{n}\lt \frac{1}{n}$（$n=1,2,\cdots$），则下列级数中肯定收敛的是（　）<div class="opt"><b>A.</b> $\sum_{n=1}^{\infty}a_{n}$.</div><div class="opt"><b>B.</b> $\sum_{n=1}^{\infty}(-1)^{n}a_{n}$.</div><div class="opt"><b>C.</b> $\sum_{n=1}^{\infty}\sqrt{a_{n}}$.</div><div class="opt"><b>D.</b> $\sum_{n=1}^{\infty}(-1)^{n}a_{n}^{2}$.</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">逐项看谁的通项能被收敛级数控制：只有 $a_n^2<\frac1{n^2}$ 被 p 级数控制。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$|(-1)^n a_n^2|=a_n^2<\frac1{n^2}$，由比较判别法 $\sum(-1)^n a_n^2$ 绝对收敛，D 正确。反例：$a_n=\frac1{2n}$ 使 A、C 发散；$a_{2n-1}=0,a_{2n}=\frac1{4n}$ 使 B 发散。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$a_n<\frac1n$ 太弱，既不能保证 $\sum a_n$ 收敛，也不能保证交错级数收敛（无单调性保证）；开根号相当于 p 值减半。</span></div>
+</div>
+
+<div class="qbox" id="q1988-15">
+<div class="qmeta"><span class="qt qt-y">1988 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">绝对收敛与条件收敛</span></div>
+<div class="qstem">已知级数 $\sum_{n=1}^{\infty}a_{n}^{2}$ 与 $\sum_{n=1}^{\infty}b_{n}^{2}$ 都收敛，试证明级数 $\sum_{n=1}^{\infty}a_{n}b_{n}$ 绝对收敛。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">用基本不等式 $|a_nb_n|\le\frac12(a_n^2+b_n^2)$ 把乘积搭桥到已知收敛的两个级数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因 $\sum a_n^2$、$\sum b_n^2$ 收敛，故 $\sum\frac12(a_n^2+b_n^2)$ 收敛。对每个 $n$ 有 $|a_nb_n|\le\frac12(a_n^2+b_n^2)$，由比较判别法 $\sum|a_nb_n|$ 收敛，即 $\sum a_nb_n$ 绝对收敛。</span></div>
+<div class="qans"><b>答案</b>　绝对收敛（证毕）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">要证绝对收敛须对 $|a_nb_n|$ 作比较；$\sum a_nb_n$ 本身不一定是正项级数，不能直接套比较判别法。</span></div>
+</div>
+
+<!-- ============ 概念 ============ -->
+<h2 id="s3"><span class="no">三</span>概念与性质：有限运算律在无穷里的“失效点” <span class="star">★★★★☆</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">主考 7 题</span><span class="kb">另作整合 6 题</span><span class="kx">高频 · 概念选择题</span></div>
+<div class="lmap">📍 主线位置：第一站的定义站。概念题全考“有限加法的运算律在无穷里哪里失效”——不考计算，考逻辑边界。</div>
+
+<h3>3.1 定义就是一切</h3>
+<div class="fml">
+$$\sum u_n\ \text{收敛}\iff S_N=\sum_{n=1}^{N}u_n\ \text{有极限};\qquad \text{收敛}\Rightarrow u_n\to0\ \text{（必要不充分）}$$
+</div>
+<p>讨论 $S_{2k}$、$S_{2k+1}$ 子列极限是判断抽象级数的正规武器；<b>“加括号”就是取部分和的子列</b>。</p>
+
+<h3>3.2 四大陷阱（真题全部落在这四类）</h3>
+<div class="steps"><ol>
+<li><b>必要条件反用</b>：$u_n\to0$ 推不出收敛——凡“若 $u_n\to0$ 则收敛”必错；</li>
+<li><b>加括号不可逆</b>：收敛级数加括号仍收敛；但加括号后收敛推不出原级数收敛（$1-1+1-1+\cdots$ 就是反例）；</li>
+<li><b>组合运算</b>：收敛 + 收敛 = 收敛（线性安全）；发散 + 发散 = 不确定（可能相消）；收敛 + 发散 = 发散；</li>
+<li><b>比较法只对正项（或绝对收敛）</b>：一般级数不能直接“大收小必收”。</li>
+</ol></div>
+<div class="note"><b>造反例小抄（概念题是“找反例”竞赛）：</b>$\sum\frac{(-1)^n}{\sqrt n}$（条件收敛）、$\sum\frac1n$（发散）、$\sum\frac{(-1)^n}{n}$（条件收敛但平方后绝对收敛）、$u_n=(-1)^n$（加括号后收敛、本身发散）。</div>
+
+<h3>真题精讲（7 题）</h3>
+
+<div class="qbox" id="q2017-4">
+<div class="qmeta"><span class="qt qt-y">2017 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">常数项级数的概念与性质</span></div>
+<div class="qstem">若级数 $\sum_{n=2}^{\infty}\left[\sin\dfrac{1}{n}-k\ln\left(1-\dfrac{1}{n}\right)\right]$ 收敛，则 $k=$（ ）<div class="opt"><b>A.</b> $1$</div><div class="opt"><b>B.</b> $2$</div><div class="opt"><b>C.</b> $-1$</div><div class="opt"><b>D.</b> $-2$</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">把通项展开到二阶：一阶项系数必须为零才可能收敛——收敛通项不能残留 $\frac1n$ 的主部。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\sin\frac1n=\frac1n+o(\frac1{n^2})$，$k\ln(1-\frac1n)=-\frac{k}{n}-\frac{k}{2n^2}+o(\frac1{n^2})$，故通项 $=\frac{1+k}{n}+\frac{k}{2n^2}+o(\frac1{n^2})$。级数收敛须 $1+k=0$，故 $k=-1$。选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$k\ln(1-\frac1n)$ 本身为负，它贡献的一阶项是 $+\frac{k}{n}$，符号易错。</span></div>
+</div>
+
+<div class="qbox" id="q2011-3">
+<div class="qmeta"><span class="qt qt-y">2011 · 选3</span><span class="qt">选择题</span><span class="qt qt-kp">常数项级数的概念与性质</span></div>
+<div class="qstem">设 $\{u_n\}$ 是数列，则下列命题正确的是（　　）<div class="opt"><b>A.</b> 若 $\sum_{n=1}^{\infty} u_n$ 收敛，则 $\sum_{n=1}^{\infty}\left(u_{2n-1} + u_{2n}\right)$ 收敛.</div><div class="opt"><b>B.</b> 若 $\sum_{n=1}^{\infty}\left(u_{2n-1} + u_{2n}\right)$ 收敛，则 $\sum_{n=1}^{\infty} u_n$ 收敛.</div><div class="opt"><b>C.</b> 若 $\sum_{n=1}^{\infty} u_n$ 收敛，则 $\sum_{n=1}^{\infty}\left(u_{2n-1} - u_{2n}\right)$ 收敛.</div><div class="opt"><b>D.</b> 若 $\sum_{n=1}^{\infty}\left(u_{2n-1} - u_{2n}\right)$ 收敛，则 $\sum_{n=1}^{\infty} u_n$ 收敛.</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">A 是“收敛级数加括号仍收敛”；B、C、D 用具体反例排除。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\sum(u_{2n-1}+u_{2n})$ 正是 $\sum u_n$ 按相邻两项加括号所得，故 A 正确。B 取 $u_n=(-1)^n$：括号级数 $=\sum0$ 收敛，但 $\sum u_n$ 发散；C 取 $u_n=\frac{(-1)^{n-1}}{n}$：$\sum u_n$ 收敛，但 $\sum(u_{2n-1}-u_{2n})=\sum\frac1n$ 发散；D 取 $u_n=1$。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">误认为加括号与去括号等价；括号级数收敛只保证部分和偶子列收敛，奇偶子列极限未必相同。</span></div>
+</div>
+
+<div class="qbox" id="q2006-9">
+<div class="qmeta"><span class="qt qt-y">2006 · 选9</span><span class="qt">选择题</span><span class="qt qt-kp">常数项级数的概念与性质</span></div>
+<div class="qstem">若级数 $\sum\limits_{n=1}^{\infty}a_n$ 收敛，则级数（　）<div class="opt"><b>A.</b> $\sum\limits_{n=1}^{\infty}|a_n|$ 收敛</div><div class="opt"><b>B.</b> $\sum\limits_{n=1}^{\infty}(-1)^na_n$ 收敛</div><div class="opt"><b>C.</b> $\sum\limits_{n=1}^{\infty}a_na_{n+1}$ 收敛</div><div class="opt"><b>D.</b> $\sum\limits_{n=1}^{\infty}\dfrac{a_n+a_{n+1}}{2}$ 收敛</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">正面用线性性质证 D，再用一个条件收敛的统一反例排除 A、B、C。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\sum a_n$ 收敛 ⇒ $\sum a_{n+1}$ 收敛 ⇒ $\sum\frac{a_n+a_{n+1}}2$ 收敛，选 D。反例 $a_n=\frac{(-1)^n}{\sqrt n}$：$\sum a_n$ 收敛，但 $\sum|a_n|=\sum\frac1{\sqrt n}$ 发散、$\sum(-1)^na_n=\sum\frac1{\sqrt n}$ 发散、$a_na_{n+1}=-\frac1{\sqrt{n(n+1)}}\sim-\frac1n$ 发散。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">误以为收敛必绝对收敛；误判 $a_na_{n+1}$ 的敛散性。</span></div>
+</div>
+
+<div class="qbox" id="q2004-10">
+<div class="qmeta"><span class="qt qt-y">2004 · 选10</span><span class="qt">选择题</span><span class="qt qt-kp">常数项级数的概念与性质</span></div>
+<div class="qstem">设有以下命题：① 若 $\sum\limits_{n=1}^{\infty}(u_{2n-1}+u_{2n})$ 收敛，则 $\sum\limits_{n=1}^{\infty}u_{n}$ 收敛；② 若 $\sum\limits_{n=1}^{\infty}u_{n}$ 收敛，则 $\sum\limits_{n=1}^{\infty}u_{n+100}$ 收敛；③ 若 $\lim\limits_{n\to\infty}\dfrac{u_{n+1}}{u_{n}}\gt1$，则 $\sum\limits_{n=1}^{\infty}u_{n}$ 发散；④ 若 $\sum\limits_{n=1}^{\infty}(u_{n}+v_{n})$ 收敛，则 $\sum\limits_{n=1}^{\infty}u_{n},\sum\limits_{n=1}^{\infty}v_{n}$ 都收敛。则以上命题中正确的是（　）<div class="opt"><b>A.</b> ①②</div><div class="opt"><b>B.</b> ②③</div><div class="opt"><b>C.</b> ③④</div><div class="opt"><b>D.</b> ①④</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">逐一判断：①加括号不可逆；②去有限项不改敛散；③比值 >1 ⇒ 通项不趋于 0；④和收敛推不出各自收敛。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">①错：取 $u_n=(-1)^n$，括号级数 $\sum0$ 收敛但 $\sum u_n$ 发散。②对：改变有限项不改变收敛性。③对：$\lim\frac{u_{n+1}}{u_n}>1$ 说明 $u_n\not\to0$，违反必要条件。④错：取 $u_n=\frac1n,v_n=-\frac1n$。故②③正确，选 B。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">误认为去掉前 100 项会改变敛散性；误认为和收敛能推出各自收敛。</span></div>
+</div>
+
+<div class="qbox" id="q2003-9">
+<div class="qmeta"><span class="qt qt-y">2003 · 选9</span><span class="qt">选择题</span><span class="qt qt-kp">常数项级数的概念与性质</span></div>
+<div class="qstem">设 $p_{n}=\dfrac{a_{n}+|a_{n}|}{2}$，$q_{n}=\dfrac{a_{n}-|a_{n}|}{2}$，$n=1,2,\cdots$，则下列命题正确的是（　　）<div class="opt"><b>A.</b> 若 $\sum\limits_{n=1}^{\infty}a_{n}$ 条件收敛，则 $\sum\limits_{n=1}^{\infty}p_{n}$ 与 $\sum\limits_{n=1}^{\infty}q_{n}$ 都收敛。</div><div class="opt"><b>B.</b> 若 $\sum\limits_{n=1}^{\infty}a_{n}$ 绝对收敛，则 $\sum\limits_{n=1}^{\infty}p_{n}$ 与 $\sum\limits_{n=1}^{\infty}q_{n}$ 都收敛。</div><div class="opt"><b>C.</b> 若 $\sum\limits_{n=1}^{\infty}a_{n}$ 条件收敛，则 $\sum\limits_{n=1}^{\infty}p_{n}$ 与 $\sum\limits_{n=1}^{\infty}q_{n}$ 的敛散性都不定。</div><div class="opt"><b>D.</b> 若 $\sum\limits_{n=1}^{\infty}a_{n}$ 绝对收敛，则 $\sum\limits_{n=1}^{\infty}p_{n}$ 与 $\sum\limits_{n=1}^{\infty}q_{n}$ 的敛散性都不定。</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">$p_n,q_n$ 是 $a_n$ 与 $|a_n|$ 的线性组合；绝对收敛时 $|a_n|$ 也收敛，线性运算保收敛。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">若 $\sum a_n$ 绝对收敛，即 $\sum|a_n|$ 收敛，则 $\sum a_n$ 也收敛。由 $p_n=\frac{a_n+|a_n|}2$、$q_n=\frac{a_n-|a_n|}2$ 及收敛级数的线性性质，$\sum p_n$ 与 $\sum q_n$ 都收敛，选 B。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">误认为条件收敛时 $\sum p_n,\sum q_n$ 敛散不定——实际上此时二者必都发散。</span></div>
+</div>
+
+<div class="qbox" id="q1996-7">
+<div class="qmeta"><span class="qt qt-y">1996 · 选7</span><span class="qt">选择题</span><span class="qt qt-kp">常数项级数的概念与性质</span></div>
+<div class="qstem">下述各选项正确的是（　）<div class="opt"><b>A.</b> 若 $\sum_{n=1}^{\infty}u_n^2$ 和 $\sum_{n=1}^{\infty}v_n^2$ 都收敛，则 $\sum_{n=1}^{\infty}(u_n+v_n)^2$ 收敛.</div><div class="opt"><b>B.</b> 若 $\sum_{n=1}^{\infty}|u_nv_n|$ 收敛，则 $\sum_{n=1}^{\infty}u_n^2$ 与 $\sum_{n=1}^{\infty}v_n^2$ 都收敛.</div><div class="opt"><b>C.</b> 若正项级数 $\sum_{n=1}^{\infty}u_n$ 发散，则 $u_n\geq\frac{1}{n}$.</div><div class="opt"><b>D.</b> 若级数 $\sum_{n=1}^{\infty}u_n$ 收敛，且 $u_n\geq v_n\ (n=1,2,\cdots)$，则级数 $\sum_{n=1}^{\infty}v_n$ 也收敛.</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">用平方和展开加比较判别法证 A；其余三个各构造反例。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\sum u_n^2$、$\sum v_n^2$ 收敛 ⇒ $\sum(u_n^2+v_n^2)$ 收敛；由 $|2u_nv_n|\le u_n^2+v_n^2$ 知 $\sum2u_nv_n$ 收敛；故 $\sum(u_n+v_n)^2$ 收敛，选 A。反例：B 取 $u_n=\frac1{n^2},v_n=1$；C 取 $u_n=\frac1n-\frac1{n^2}$（发散但 $u_n<\frac1n$）；D 取 $u_n=\frac{(-1)^{n-1}}n,v_n=-\frac1n$。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">比较判别法只适用于正项（或绝对收敛）级数，D 中 $v_n$ 可能为负，不能直接套。</span></div>
+</div>
+
+<div class="qbox" id="q1987-3">
+<div class="qmeta"><span class="qt qt-y">1987 · 判3</span><span class="qt">判断题</span><span class="qt qt-kp">常数项级数的概念与性质</span></div>
+<div class="qstem">判断下列命题是否正确：若级数 $\sum_{n=1}^{\infty} a_n$ 与 $\sum_{n=1}^{\infty} b_n$ 均发散，则级数 $\sum_{n=1}^{\infty} (a_n + b_n)$ 必发散．</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">含“必”字的命题只需举一个反例：两个发散级数的通项相加可能相互抵消。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">反例：取 $a_n=1$，$b_n=-1$，则 $\sum a_n$、$\sum b_n$ 均发散，但 $a_n+b_n=0$，$\sum(a_n+b_n)$ 收敛于 0。故命题不正确。</span></div>
+<div class="qans"><b>答案</b>　×</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">不要由“收敛 + 收敛 = 收敛”想当然推广到发散：发散 + 发散的敛散性不确定。</span></div>
+</div>
+
+<!-- ============ 幂级数 ============ -->
+<h2 id="s4"><span class="no">四</span>幂级数：无穷次多项式 <span class="star">★★★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">主考 28 题</span><span class="kb kb-press">压轴 ×5</span><span class="kx">必考 · 大题主力</span></div>
+<div class="lmap">📍 主线位置：第三站。幂级数 $\sum a_nx^n$ 就是把多项式推到无穷次——所以它“像多项式一样听话”，但只能在收敛域内。</div>
+
+<h3>4.1 收敛域 = 这个“无穷多项式”的定义域</h3>
+<div class="fml">
+$$\text{不缺项标准形：}R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|\ \Rightarrow\ \text{开区间}(-R,R)\ \xrightarrow{\text{端点单独判}}\ \text{收敛域}$$
+</div>
+<p>三个必记动作：① <b>缺项级数</b>（如 $\sum x^{2n}$）不许套上式——把 $x$ 当参数直接用比值法；② 端点 $x=\pm R$ 处变成数项级数，回用第 2 章判敛；③ 答案必须写成区间，<b>开闭看端点</b>（填空题的得分点）。</p>
+
+<h3>4.2 和函数：把多项式“折叠”成函数（四步法）</h3>
+<div class="steps"><ol>
+<li><b>求收敛域</b>——先定活动范围；</li>
+<li><b>认形态</b>——<b>分母带 n → 先求导消 n；分子带 n → 先积分消 n</b>；含 $2n$/$2n+1$ 下标先对齐；</li>
+<li><b>化基准</b>——凑成 $\sum x^n=\frac1{1-x}$ 或已知展开；</li>
+<li><b>还原收尾</b>——求导/积分回去，用 $S(0)$ 定常数，$x=0$ 处 $\frac1x$ 型表达式与端点值<b>单独补定义</b>。</li>
+</ol></div>
+<div class="fml">
+$$\sum_{n=0}^{\infty}x^n=\frac{1}{1-x}\ (|x|<1),\qquad \sum_{n=1}^{\infty}nx^{n-1}=\frac{1}{(1-x)^2},\qquad \sum_{n=1}^{\infty}\frac{x^n}{n}=-\ln(1-x)\ ([-1,1))$$
+</div>
+
+<h3>4.3 展开：所有展开式只有三个源头（三大阵营）</h3>
+<p class="lead">书上十几条展开式看着像十几条要背的公式，其实只有 <b>3 个源头</b>。其余全是从这三个源头做换元、加减、求导、积分变出来的。把“亲戚关系”理清，考场上就不会张冠李戴——这正是 2023 年第 13 题那种题的关键。</p>
+
+<div class="flowmap">
+<div class="fl-title">三大阵营：谁是谁的“亲爹”</div>
+<div class="fl-row"><span class="fl-node">阵营一<br><i>e<sup>x</sup> · sin x · cos x</i></span><span class="fl-arrow">←</span><span class="fl-node">泰勒公式<br><i>现场算各阶导数</i></span></div>
+<div class="fl-row" style="margin-top:8px"><span class="fl-node">阵营二<br><i>ln(1+x) · arctan x</i></span><span class="fl-arrow">←</span><span class="fl-node">等比级数 1/(1−x)<br><i>逐项积分得到</i></span></div>
+<div class="fl-row" style="margin-top:8px"><span class="fl-node">阵营三<br><i>各种复合函数</i></span><span class="fl-arrow">←</span><span class="fl-node">换元 · 加减 · 除以 x<br><i>从上面五条拼出来</i></span></div>
+</div>
+
+<div class="note"><b>必须先破的错觉：</b>很多人把 $\ln(1+x)$ 当成“$e^x$ 的亲戚”去硬背，这是错的。$e^x,\sin x,\cos x$ 是用泰勒公式<b>算</b>出来的；$\ln(1+x),\arctan x$ 是把等比级数<b>积分</b>出来的。两条完全不同的来路，只是长得像。</div>
+
+<h4 style="margin:20px 0 8px;color:#1a4d8f">阵营一：“神仙三兄弟”——用泰勒公式现场算</h4>
+<p>泰勒公式的一般形状只有一条：</p>
+<div class="fml">$$f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n\quad\Longrightarrow\quad \text{只要会算 }f\text{ 在 }0\text{ 处的各阶导数，就能写出展开}$$</div>
+<div class="steps"><ol>
+<li><b>$e^x$：</b>它的任意阶导数还是 $e^x$，在 $0$ 处全等于 $1$，所以系数全是 $\frac1{n!}$：<br>$$e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots=\sum_{n=0}^{\infty}\frac{x^n}{n!}$$</li>
+<li><b>$\sin x$：</b>导数按 $\sin\to\cos\to-\sin\to-\cos$ 循环，在 $0$ 处依次是 $0,1,0,-1,\dots$，偶数阶全为 $0$，只剩奇次项：<br>$$\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)!}$$</li>
+<li><b>$\cos x$：</b>导数按 $\cos\to-\sin\to-\cos\to\sin$ 循环，在 $0$ 处依次是 $1,0,-1,0,\dots$，奇数阶全为 $0$，只剩偶次项：<br>$$\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!}$$</li>
+</ol></div>
+<div class="tip"><b>为什么 sin 只剩奇次、cos 只剩偶次？</b>不用死记：$\sin x$ 是奇函数（$f(-x)=-f(x)$），展开式里只能有奇次幂；$\cos x$ 是偶函数，只能有偶次幂。<b>奇偶性一眼就能定下哪些项为零</b>，这是最快记忆法。</div>
+
+<h4 style="margin:20px 0 8px;color:#1a4d8f">阵营二：“等比积分两兄弟”——从 $\frac1{1-x}$ 积出来</h4>
+<p>源头只有一条等比级数（$|x|\lt 1$）：</p>
+<div class="fml">$$\frac{1}{1-x}=1+x+x^2+x^3+\cdots=\sum_{n=0}^{\infty}x^n$$</div>
+<div class="steps"><ol>
+<li><b>推 $\ln(1+x)$：</b>把 $x$ 换成 $-x$ 得 $\dfrac{1}{1+x}=1-x+x^2-x^3+\cdots$，再<b>逐项从 $0$ 积分到 $x$</b>：<br>$$\int_0^x\frac{dt}{1+t}=\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+\cdots=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}x^n\quad(-1\lt x\le1)$$</li>
+<li><b>推 $\arctan x$：</b>把 $x$ 换成 $x^2$ 得 $\dfrac{1}{1+x^2}=1-x^2+x^4-x^6+\cdots$，同样逐项积分：<br>$$\int_0^x\frac{dt}{1+t^2}=\arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}-\cdots=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{2n+1}\quad(-1\le x\le1)$$</li>
+</ol></div>
+<div class="tip"><b>一句话记住来路：</b>看到 $\ln(1+\ast)$ 就想到“对 $\frac{1}{1+\ast}$ 积分”；看到 $\arctan$ 就想到“对 $\frac{1}{1+\ast^2}$ 积分”。分母的幂次就是被积函数，积分后幂次加一、系数变 $\frac1{\text{幂次}}$。收敛域端点要单独验：$x=1$ 时 $\ln$ 那列交错收敛、$x=-1$ 时发散。</div>
+
+<h4 style="margin:20px 0 8px;color:#1a4d8f">阵营三：“变形金刚”——三种拼凑动作</h4>
+<div class="steps"><ol>
+<li><b>换元：</b>把母式里的 $x$ 整体替换。$e^{-x^2}$ 是把 $e^x$ 的 $x$ 换成 $-x^2$；$\ln(1+2x)$ 是把 $\ln(1+x)$ 的 $x$ 换成 $2x$（收敛域也随之变成 $-1\lt2x\le1$，即 $-\frac12\lt x\le\frac12$）。</li>
+<li><b>除以 $x$（或乘 $x$）：</b>$\dfrac{\sin x}{x}=1-\dfrac{x^2}{3!}+\dfrac{x^4}{5!}-\cdots$——先展开 $\sin x$，再整体除以 $x$，$x=0$ 处用极限值 $1$ 补上。</li>
+<li><b>加减组合：</b>把两条展开式相加或相减，靠<b>奇偶项相消</b>得到新级数——这正是 2023-13 的做法，下面专门讲。</li>
+</ol></div>
+
+<h4 style="margin:20px 0 8px;color:#1a4d8f">重点技巧：奇偶项分离（2023-13 就是它）</h4>
+<p>把 $e^x$ 和 $e^{-x}$ 写在一起看：</p>
+<div class="fml">$$e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},\qquad e^{-x}=\sum_{n=0}^{\infty}\frac{(-x)^n}{n!}=\sum_{n=0}^{\infty}\frac{(-1)^n x^n}{n!}$$</div>
+<p>逐项<b>相加</b>时，奇次项（$n$ 为奇数）系数 $1+(-1)=0$ 全部抵消，偶次项系数 $1+1=2$ 加倍：</p>
+<div class="fml">$$e^x+e^{-x}=2\left(1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots\right)=2\sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}\quad\Longrightarrow\quad \frac{e^x+e^{-x}}{2}=\sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}=\mathrm{ch}\,x$$</div>
+<p>逐项<b>相减</b>时反过来，偶次项抵消、奇次项加倍：</p>
+<div class="fml">$$\frac{e^x-e^{-x}}{2}=x+\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots=\sum_{n=0}^{\infty}\frac{x^{2n+1}}{(2n+1)!}=\mathrm{sh}\,x$$</div>
+<div class="note"><b>反过来用（考试方向）：</b>题目给你一个<b>只有偶次幂</b>的级数（如 $\sum\frac{x^{2n}}{(2n)!}$），就立刻想到“偶次项 = 某函数与其关于 $-x$ 的镜像相加的一半”，即 $\frac{f(x)+f(-x)}2$；只有奇次幂则是 $\frac{f(x)-f(-x)}2$。认出这一层，2023-13 那种填空就是秒填。$\mathrm{ch}\,x,\mathrm{sh}\,x$ 叫双曲余弦、双曲正弦，<b>本质就是这两条组合，不必当新公式背</b>。</div>
+
+<div class="tip"><b>动手三板斧（做题顺序）：</b>① 先看是不是五个母式之一或其换元；② 遇到 $\ln$、$\arctan$ 想“等比积分”；③ 遇到只有奇次或偶次的怪级数，想“$f(x)\pm f(-x)$ 奇偶分离”。两个展开相加减时，收敛域取<b>交集</b>。</div>
+
+<h3>4.4 数项级数求和：构造幂级数代值</h3>
+<p>看到 $\sum a_nc^n$ 类常数项级数，令 $S(x)=\sum a_nx^n$ 求出和函数，再代 $x=c$（须在收敛域内）。本质就是四步法的“最后一步单独当题考”。</p>
+
+<h3>真题精讲 · 收敛域（6 题）</h3>
+
+
+
+<div class="qbox" id="q2020-4">
+<div class="qmeta"><span class="qt qt-y">2020 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span></div>
+<div class="qstem">设幂级数 $\sum\limits_{n=1}^{\infty}na_n(x-2)^n$ 的收敛区间为 $(-2,6)$，则 $\sum\limits_{n=1}^{\infty}a_n(x+1)^{2n}$ 的收敛区间为（　）<div class="opt"><b>A.</b> $(-2,6)$</div><div class="opt"><b>B.</b> $(-3,1)$</div><div class="opt"><b>C.</b> $(-5,3)$</div><div class="opt"><b>D.</b> $(-17,15)$</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">把 $(x+1)^{2n}$ 整体看作 $u=(x+1)^2$ 的幂级数；逐项求导不改半径。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $\sum na_n(x-2)^n$ 收敛区间 $(-2,6)$ 知半径 $R=4$，即 $\sum na_nu^n$ 在 $|u|<4$ 收敛；逐项求导不改半径，故 $\sum a_nu^n$ 半径也是 4。令 $u=(x+1)^2$，$(x+1)^2<4\Leftrightarrow|x+1|<2$，即 $-3<x<1$，选 B。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">平方要开方：把 $|x+1|^2<4$ 误写成 $|x+1|<4$，得到 $(-5,3)$。</span></div>
+</div>
+
+<div class="qbox" id="q2009-11">
+<div class="qmeta"><span class="qt qt-y">2009 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span></div>
+<div class="qstem">幂级数 $\displaystyle\sum_{n=1}^{\infty}\frac{e^{n}-(-1)^{n}}{n^{2}}x^{n}$ 的收敛半径为________。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">抓主导项：忽略有界的 $(-1)^n$ 与低阶 $n^2$，主导项是 $e^n$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$a_n=\frac{e^n-(-1)^n}{n^2}>0$，$\lim|\frac{a_{n+1}}{a_n}|=e$，故收敛半径 $R=\frac1e$。</span></div>
+<div class="qans"><b>答案</b>　$\dfrac{1}{e}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">把 $(-1)^n$ 误当作影响半径的因子；把 $n^2$ 吸收进半径。</span></div>
+</div>
+
+<div class="qbox" id="q1992-2">
+<div class="qmeta"><span class="qt qt-y">1992 · 填2</span><span class="qt">填空题</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span></div>
+<div class="qstem">级数 $\sum\limits_{n=1}^{\infty}\frac{(x-2)^{2n}}{n4^{n}}$ 的收敛域为______。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">缺项级数不套公式，直接比值法：$\frac{(x-2)^2}{4}<1$，端点单独验。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $x\neq2$ 时，后项比前项绝对值 $\to\frac{(x-2)^2}{4}$，故 $\frac{(x-2)^2}{4}<1$ 即 $0<x<4$ 时绝对收敛；$x=0,4$ 时级数为 $\sum\frac1n$ 发散。收敛域为 $(0,4)$。</span></div>
+<div class="qans"><b>答案</b>　$(0,4)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">端点处是调和级数，发散，收敛域必须是开区间；写成 $[0,4]$ 是典型错误。</span></div>
+</div>
+
+<div class="qbox" id="q1990-13">
+<div class="qmeta"><span class="qt qt-y">1990 · 解13</span><span class="qt">解答题</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span></div>
+<div class="qstem">求级数 $\sum\limits_{n=1}^{\infty}\dfrac{(x-3)^{n}}{n^{2}}$ 的收敛域.</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">系数比求半径，两端点分别验：$x=2$ 交错、$x=4$ 正项，都是 $\sum\frac1{n^2}$ 型收敛。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$a_n=\frac1{n^2}$，$\lim|\frac{a_{n+1}}{a_n}|=1$，半径 $R=1$，开区间 $2<x<4$。$x=2$ 时 $\sum\frac{(-1)^n}{n^2}$、$x=4$ 时 $\sum\frac1{n^2}$，都收敛。故收敛域 $[2,4]$。</span></div>
+<div class="qans"><b>答案</b>　$[2,4]$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">只写收敛区间 $(2,4)$ 不检验端点。</span></div>
+</div>
+
+<div class="qbox" id="q1989-2">
+<div class="qmeta"><span class="qt qt-y">1989 · 填2</span><span class="qt">填空题</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span></div>
+<div class="qstem">幂级数 $\sum_{n=0}^{\infty}\frac{x^n}{\sqrt{n+1}}$ 的收敛域是______。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">$x=1$ 是 $p=\frac12$ 发散；$x=-1$ 是交错（单调减趋于 0）收敛。端点决定开闭。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$R=\lim\frac{\sqrt{n+2}}{\sqrt{n+1}}=1$。$x=1$：$\sum\frac1{\sqrt{n+1}}$（$p=\frac12\le1$）发散；$x=-1$：$\sum\frac{(-1)^n}{\sqrt{n+1}}$ 交错收敛。故收敛域 $[-1,1)$。</span></div>
+<div class="qans"><b>答案</b>　$[-1,1)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">误认为 $x=-1$ 时也发散（实为交错级数条件收敛）。</span></div>
+</div>
+
+<div class="qbox" id="q2002-7">
+<div class="qmeta"><span class="qt qt-y">2002 · 选7</span><span class="qt">选择题</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span></div>
+<div class="qstem">（原考题有误）设幂级数 $\sum\limits_{n=1}^{\infty}a_nx^n$ 与 $\sum\limits_{n=1}^{\infty}b_nx^n$ 的收敛半径分别为 $\dfrac{\sqrt{5}}{3}$ 与 $\dfrac{1}{3}$，则幂级数 $\sum\limits_{n=1}^{\infty}\dfrac{a_n^2}{b_n^2}x^n$ 的收敛半径为（　）<div class="opt"><b>A.</b> $5$。</div><div class="opt"><b>B.</b> $\dfrac{\sqrt{5}}{3}$。</div><div class="opt"><b>C.</b> $\dfrac{1}{3}$。</div><div class="opt"><b>D.</b> $\dfrac{1}{5}$。</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">收敛半径只给上极限，不足以保证 $\sqrt[n]{|a_n|}$ 的极限存在——原题条件不充分，不必纠结。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">原卷已注明“原考题有误”。若另加“$\lim\sqrt[n]{|a_n|}$、$\lim\sqrt[n]{|b_n|}$ 存在”的条件，则 $\lim\sqrt[n]{|a_n^2/b_n^2|}=\frac{(3/\sqrt5)^2}{3^2}=\frac15$，半径为 5；但一般情形不能确定唯一答案。</span></div>
+<div class="qans"><b>答案</b>　原题条件不足，不能确定唯一收敛半径</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">仅由收敛半径不能保证 $\sqrt[n]{|a_n|}$ 的极限存在。</span></div>
+</div>
+
+<h3>真题精讲 · 和函数大题（14 题）</h3>
+
+<div class="qbox" id="q2022-20">
+<div class="qmeta"><span class="qt qt-y">2022 · 解20</span><span class="qt">解答题</span><span class="qt qt-press">压轴</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">求幂级数 $\sum_{n=0}^{\infty}\frac{(-4)^n+1}{4^n(2n+1)}x^{2n}$ 的收敛域及和函数 $S(x)$。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">缺项级数把 $x$ 当参数用比值法；求和拆成两项，各自“先乘 x、再求导、再积分”回到 $\arctan$ 与对数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$u_n=\frac{(-4)^n+1}{4^n(2n+1)}x^{2n}$，$|\frac{u_{n+1}}{u_n}|\to x^2$，故 $|x|<1$ 收敛、$|x|>1$ 发散，$R=1$。$x=\pm1$ 时级数化为 $\sum\frac{(-1)^n}{2n+1}+\sum\frac{1}{4^n(2n+1)}$，两数项级数都收敛，故收敛域 $[-1,1]$。求和：$S=S_1+S_2$，其中 $S_1=\sum\frac{(-1)^n}{2n+1}x^{2n}$，$S_2=\sum\frac{x^{2n}}{4^n(2n+1)}$。$(xS_1)'=\sum(-1)^nx^{2n}=\frac1{1+x^2}$ ⇒ $S_1=\frac{\arctan x}{x}$；$(xS_2)'=\sum\frac{x^{2n}}{4^n}=\frac1{2-x}+\frac1{2+x}$ ⇒ $S_2=\frac1x\ln\frac{2+x}{2-x}$（$x\neq0$）。$S(0)=2$。</span></div>
+<div class="qans"><b>答案</b>　收敛域 $[-1,1]$；$S(x)=\begin{cases}\frac{\arctan x}{x}+\frac1x\ln\frac{2+x}{2-x},&x\in[-1,0)\cup(0,1],\\2,&x=0\end{cases}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">半径算成 2（把 $x^{2n}$ 当 $x^n$）；$x=0$ 处忘记补定义 $S(0)=2$。</span></div>
+</div>
+
+<div class="qbox" id="q2021-20">
+<div class="qmeta"><span class="qt qt-y">2021 · 解20</span><span class="qt">解答题</span><span class="qt qt-press">压轴</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">设 $n$ 为正整数，$y=y_n(x)$ 是微分方程 $xy'-(n+1)y=0$ 的满足条件 $y_n(1)=\frac{1}{n(n+1)}$ 的解。（Ⅰ）求 $y_n(x)$；（Ⅱ）求级数 $\sum\limits_{n=1}^{\infty}y_n(x)$ 的收敛域及和函数。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">先解含参数 $n$ 的方程得 $y_n$，再把 $n$ 当求和指标；端点用“和函数连续 + 单侧极限”定值。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）$y'-\frac{n+1}{x}y=0$，分离变量得 $y=Cx^{n+1}$，由 $y_n(1)=\frac1{n(n+1)}$ 得 $y_n(x)=\frac{x^{n+1}}{n(n+1)}$。（Ⅱ）$\sum\frac{x^{n+1}}{n(n+1)}$ 半径 $R=1$；$x=\pm1$ 时 $\sum\frac1{n(n+1)}$ 收敛，故收敛域 $[-1,1]$。当 $|x|<1$：$S(x)=\sum\frac{x^{n+1}}n-\sum\frac{x^{n+1}}{n+1}=x\sum\frac{x^n}n-[-\ln(1-x)-x]=(1-x)\ln(1-x)+x$。$S(1)=\lim_{x\to1^-}S(x)=1$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$y_n(x)=\dfrac{x^{n+1}}{n(n+1)}$；（Ⅱ）收敛域 $[-1,1]$，$S(x)=\begin{cases}(1-x)\ln(1-x)+x,&x\in[-1,1),\\1,&x=1\end{cases}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">漏掉端点 $x=\pm1$；直接写 $S(1)=(1-1)\ln0+1$，把 $\ln(1-x)$ 在 $x=1$ 的发散形式当有限值。</span></div>
+</div>
+
+<div class="qbox" id="q2017-19">
+<div class="qmeta"><span class="qt qt-y">2017 · 解19</span><span class="qt">解答题</span><span class="qt qt-press">压轴</span><span class="qt qt-kp">幂级数的性质</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">若 $a_0=1$，$a_1=0$，$a_{n+1}=\dfrac{1}{n+1}(na_n+a_{n-1})$ $(n=1,2,3,\cdots)$，$S(x)$ 为幂级数 $\sum_{n=0}^{\infty}a_nx^{n}$ 的和函数。（Ⅰ）证明 $\sum_{n=0}^{\infty}a_nx^{n}$ 的收敛半径不小于 1；（Ⅱ）证明 $(1-x)S'(x)-xS(x)=0$ $(x\in(-1,1))$，并求 $S(x)$ 的表达式。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">用“系数有界 + 与几何级数比较”证 $R\ge1$（回避比值极限可能不存在）；把递推式整体搬进幂级数比系数，得微分方程。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）归纳得 $0\le a_{n+1}\le1$，于是 $|a_nx^n|\le|x|^n$，$|x|<1$ 时绝对收敛，故 $R\ge1$。（Ⅱ）$S'(x)=\sum_{n=0}^{\infty}(n+1)a_{n+1}x^n$，$(1-x)S'(x)-xS(x)=a_1+\sum_{n=1}^{\infty}[(n+1)a_{n+1}-na_n-a_{n-1}]x^n=0$。解 $\frac{S'}S=\frac{x}{1-x}$ 得 $S=\frac{Ce^{-x}}{1-x}$；$S(0)=a_0=1$ ⇒ $C=1$，故 $S(x)=\frac{e^{-x}}{1-x}$，$x\in(-1,1)$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$R\ge1$；（Ⅱ）$S(x)=\dfrac{e^{-x}}{1-x}$，$x\in(-1,1)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">直接对 $a_n$ 求比值极限（未必存在）；解方程漏常数 $C$ 或不用 $S(0)=1$ 定 $C$。</span></div>
+</div>
+
+<div class="qbox" id="q2016-19">
+<div class="qmeta"><span class="qt qt-y">2016 · 解19</span><span class="qt">解答题</span><span class="qt qt-press">压轴</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">求幂级数 $\sum_{n=0}^{\infty}\frac{x^{2n+2}}{(n+1)(2n+1)}$ 的收敛域及和函数。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">分母有两个 n 因子 → 连续求导两次化为几何级数，再积分两次还原；端点 $S(\pm1)=2\ln2$ 靠连续性补值。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$|\frac{u_{n+1}}{u_n}|\to x^2$，$|x|<1$ 收敛；$x=\pm1$ 时 $\sum\frac1{(n+1)(2n+1)}$ 与 $\frac1{n^2}$ 同阶收敛，收敛域 $[-1,1]$。$S(x)=\sum\frac{x^{2n+2}}{(n+1)(2n+1)}$，$S'(x)=2\sum\frac{x^{2n+1}}{2n+1}$，$S''(x)=2\sum x^{2n}=\frac2{1-x^2}$。由 $S'(0)=S(0)=0$：$S'(x)=\ln\frac{1+x}{1-x}$，$S(x)=(1+x)\ln(1+x)+(1-x)\ln(1-x)$；端点 $S(\pm1)=\lim S(x)=2\ln2$。</span></div>
+<div class="qans"><b>答案</b>　收敛域 $[-1,1]$；$S(x)=\begin{cases}(1+x)\ln(1+x)+(1-x)\ln(1-x), & x\in(-1,1),\\ 2\ln 2, & x=\pm1.\end{cases}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">逐项求导系数写错：$S'(x)$ 应为 $2\sum\frac{x^{2n+1}}{2n+1}$；端点直接代 $\ln(1-x)$ 得 $-\infty$ 误判发散。</span></div>
+</div>
+
+<div class="qbox" id="q2014-18">
+<div class="qmeta"><span class="qt qt-y">2014 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">（本题满分 10 分）求幂级数 $\sum_{n=0}^{\infty} (n + 1)(n + 3)x^n$ 的收敛域及和函数。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">系数是 n 的二次式 → 先逐项积分降次化等比，再求导还原。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\lim|\frac{a_{n+1}}{a_n}|=1$，$R=1$；$x=\pm1$ 时通项不趋于 0，发散，收敛域 $(-1,1)$。逐项积分：$\int_0^xS(t)dt=\sum(n+3)x^{n+1}=\sum(n+2)x^{n+1}+\sum x^{n+1}$，其中 $\sum(n+2)x^{n+1}=(\frac{x^2}{1-x})'=\frac{2x-x^2}{(1-x)^2}$，$\sum x^{n+1}=\frac{x}{1-x}$。求导还原：$S(x)=(\frac{2x-x^2}{(1-x)^2})'+(\frac{x}{1-x})'=\frac{3-x}{(1-x)^3}$。</span></div>
+<div class="qans"><b>答案</b>　收敛域 $(-1,1)$，$S(x)=\frac{3-x}{(1-x)^3}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">两端通项不趋于 0 均发散，收敛域是开区间；最终是 $(1-x)^3$ 不是 $(1-x)^2$。</span></div>
+</div>
+
+<div class="qbox" id="q2006-19">
+<div class="qmeta"><span class="qt qt-y">2006 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">幂级数的收敛半径与收敛域</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">求幂级数 $\sum\limits_{n=1}^{\infty}\dfrac{(-1)^{n-1}x^{2n+1}}{n(2n-1)}$ 的收敛域及和函数 $S(x)$.</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">先提因子 $x$，再两次求导化 $\frac2{1+x^2}$，积分两次还原。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$|\frac{u_{n+1}}{u_n}|\to x^2$，$R=1$；$x=\pm1$ 时绝对收敛，收敛域 $[-1,1]$。$S(x)=x\sum\frac{(-1)^{n-1}x^{2n}}{n(2n-1)}=xf(x)$，$f''(x)=2\sum(-1)^{n-1}x^{2n-2}=\frac2{1+x^2}$，$f'(0)=0$ ⇒ $f'(x)=2\arctan x$；$f(0)=0$ ⇒ $f(x)=2x\arctan x-\ln(1+x^2)$。故 $S(x)=2x\arctan x-x\ln(1+x^2)$。</span></div>
+<div class="qans"><b>答案</b>　收敛域 $[-1,1]$；$S(x)=2x\arctan x-x\ln(1+x^2)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">端点 $x=\pm1$ 必须单独检验；积分还原后漏乘外面的因子 $x$。</span></div>
+</div>
+
+<div class="qbox" id="q2005-18">
+<div class="qmeta"><span class="qt qt-y">2005 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">求幂级数 $\sum\limits_{n=1}^{\infty}\left(\dfrac{1}{2n+1}-1\right)x^{2n}$ 在区间 $(-1,1)$ 内的和函数 $S(x)$.</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">拆成 $S_1-S_2$；对 $S_1$ 先乘 $x$ 再求导化等比，积分回去。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$S=S_1-S_2$，$S_2=\sum x^{2n}=\frac{x^2}{1-x^2}$。$xS_1=\sum\frac{x^{2n+1}}{2n+1}$，$(xS_1)'=\sum x^{2n}=\frac{x^2}{1-x^2}$，故 $xS_1=\int_0^x\frac{t^2}{1-t^2}dt=-x+\frac12\ln\frac{1+x}{1-x}$，$S_1=-1+\frac1{2x}\ln\frac{1+x}{1-x}$（$x\neq0$）。故 $S(x)=\frac1{2x}\ln\frac{1+x}{1-x}-\frac1{1-x^2}$（$0<|x|<1$），$S(0)=0$。</span></div>
+<div class="qans"><b>答案</b>　$S(x)=\begin{cases}\dfrac{1}{2x}\ln\dfrac{1+x}{1-x}-\dfrac{1}{1-x^2},&0\lt|x|\lt1,\\0,&x=0.\end{cases}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">忘记 $x=0$ 处单独讨论；漏积分常数。</span></div>
+</div>
+
+<div class="qbox" id="q2004-19">
+<div class="qmeta"><span class="qt qt-y">2004 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">幂级数的性质</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">设级数 $\dfrac{x^{4}}{2\times4}+\dfrac{x^{6}}{2\times4\times6}+\dfrac{x^{8}}{2\times4\times6\times8}+\cdots\ (-\infty\lt x\lt+\infty)$ 的和函数为 $S(x)$。求：（Ⅰ）$S(x)$ 所满足的一阶微分方程；（Ⅱ）$S(x)$ 的表达式。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">把相邻项关系转化为微分方程：求导后提出因子 $x$ 并认出 $S(x)$ 本身。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）$S(0)=0$。$S'(x)=\frac{x^3}2+\frac{x^5}{2\times4}+\cdots=x(\frac{x^2}2+S(x))$，即 $y'=xy+\frac{x^3}2,\ y(0)=0$。（Ⅱ）一阶线性方程通解 $y=e^{x^2/2}[\int\frac{x^3}2e^{-x^2/2}dx+C]=-\frac{x^2}2-1+Ce^{x^2/2}$；$y(0)=0$ ⇒ $C=1$，故 $S(x)=e^{x^2/2}-1-\frac{x^2}2$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$y'=xy+\dfrac{x^{3}}{2},\ y(0)=0$；（Ⅱ）$S(x)=e^{\frac{x^{2}}{2}}-1-\dfrac{x^{2}}{2}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">求导后下标错位漏掉 $\frac{x^3}2$；忽略初始条件 $S(0)=0$。</span></div>
+</div>
+
+<div class="qbox" id="q2003-16">
+<div class="qmeta"><span class="qt qt-y">2003 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">求幂级数 $1+\sum\limits_{n=1}^{\infty}(-1)^{n}\dfrac{x^{2n}}{2n}$（$|x|\lt 1$）的和函数 $f(x)$ 及其极值。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">先逐项求导化等比，再积分还原；常数项 $f(0)=1$ 别丢。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$f'(x)=\sum(-1)^nx^{2n-1}=-\frac{x}{1+x^2}$。积分：$f(x)-f(0)=-\frac12\ln(1+x^2)$，$f(0)=1$ ⇒ $f(x)=1-\frac12\ln(1+x^2)$。令 $f'(x)=0$ 得唯一驻点 $x=0$；$f''(0)=-1<0$，极大值 $f(0)=1$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=1-\dfrac{1}{2}\ln(1+x^{2})$；在 $x=0$ 处极大值 $1$，无极小值</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">忘记常数项 $f(0)=1$，误答 $-\frac12\ln(1+x^2)$；等比求和符号写反。</span></div>
+</div>
+
+<div class="qbox" id="q2002-15">
+<div class="qmeta"><span class="qt qt-y">2002 · 解15</span><span class="qt">解答题</span><span class="qt qt-press">压轴</span><span class="qt qt-kp">幂级数的性质</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">(1) 验证函数 $y(x)=1+\dfrac{x^{3}}{3!}+\dfrac{x^{6}}{6!}+\cdots+\dfrac{x^{3n}}{(3n)!}+\cdots$ 满足微分方程 $y''+y'+y=\mathrm{e}^{x}$；(2) 利用 (1) 的结果求幂级数 $\sum\limits_{n=0}^{\infty}\dfrac{x^{3n}}{(3n)!}$ 的和函数。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">把级数看作初值问题 $y''+y'+y=e^x,\ y(0)=1,\ y'(0)=0$ 的解，用解的唯一性求和函数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">(1) 逐项求导得 $y''+y'+y=1+\sum_{m=1}^{\infty}\frac{x^m}{m!}=e^x$，且 $y(0)=1,y'(0)=0$。(2) 特征方程 $\lambda^2+\lambda+1=0$，根 $-\frac12\pm\frac{\sqrt3}2i$；设特解 $y^*=ce^x$，代入得 $c=\frac13$。由初值定 $C_1=\frac23,C_2=0$。故和函数 $=\frac23e^{-x/2}\cos\frac{\sqrt3}2x+\frac13e^x$。</span></div>
+<div class="qans"><b>答案</b>　$\dfrac{2}{3}\mathrm{e}^{-x/2}\cos\dfrac{\sqrt{3}}{2}x+\dfrac{1}{3}\mathrm{e}^{x}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">逐项求导后求和指标从 $n=1$ 开始，别漏常数项 1；初值 $y(0)=1,y'(0)=0$ 必须写对。</span></div>
+</div>
+
+<div class="qbox" id="q2001-16">
+<div class="qmeta"><span class="qt qt-y">2001 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">已知 $f_n(x)$ 满足 $f_n'(x)=f_n(x)+x^{n-1}e^x$（$n$ 为正整数），且 $f_n(1)=\dfrac en$，求函数项级数 $\sum\limits_{n=1}^{\infty}f_n(x)$ 之和。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">先解每项的 ODE 得 $f_n$ 显式，把级数化为 $e^x\sum\frac{x^n}{n}$，再求和函数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$f_n'-f_n=x^{n-1}e^x$ 通解 $f_n=e^x(\int x^{n-1}dx+C)=e^x(\frac{x^n}n+C)$；由 $f_n(1)=\frac en$ 得 $C=0$。故 $\sum f_n(x)=e^x\sum\frac{x^n}n$。$\sum\frac{x^n}n$ 逐项求导得 $\frac1{1-x}$，积分为 $-\ln(1-x)$（$x\in[-1,1)$）。级数和 $=-e^x\ln(1-x)$。</span></div>
+<div class="qans"><b>答案</b>　$-e^x\ln(1-x),\quad x\in[-1,1)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">漏用初始条件定 $C=0$；$x=1$ 发散、$x=-1$ 收敛，定义域为 $[-1,1)$。</span></div>
+</div>
+
+<div class="qbox" id="q2000-15">
+<div class="qmeta"><span class="qt qt-y">2000 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">设 $I_n=\int_0^{\frac{\pi}{4}}\sin^n x\cos x\,dx,\ n=0,1,2,\cdots$，求 $\sum_{n=0}^{\infty}I_n$。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">先算出 $I_n$ 通项，识别为幂级数在 $x=\frac{\sqrt2}2$ 处的值，求和函数后代值。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$I_n=\int_0^{\pi/4}\sin^nx\,d(\sin x)=\frac1{n+1}(\frac{\sqrt2}2)^{n+1}$。$S(x)=\sum\frac{x^{n+1}}{n+1}$，$S'(x)=\sum x^n=\frac1{1-x}$，$S(x)=-\ln(1-x)$。代 $x=\frac{\sqrt2}2$：$\sum I_n=-\ln(1-\frac{\sqrt2}2)=\ln(2+\sqrt2)$。</span></div>
+<div class="qans"><b>答案</b>　$\ln(2+\sqrt{2})$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">忘记验证 $x=\frac{\sqrt2}2$ 在收敛区间内；漏掉 $I_n$ 中的 $\frac1{n+1}$。</span></div>
+</div>
+
+<div class="qbox" id="q1999-2">
+<div class="qmeta"><span class="qt qt-y">1999 · 填2</span><span class="qt">填空题</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">$\sum_{n=1}^{\infty} n\left(\frac{1}{2}\right)^{n-1}=$______。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">构造 $S(x)=\sum nx^{n-1}=\frac1{(1-x)^2}$，代 $x=\frac12$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$S(x)=\sum_{n=1}^{\infty}nx^{n-1}$，逐项积分 $\int_0^xS(t)dt=\sum x^n=\frac{x}{1-x}$，故 $S(x)=(\frac{x}{1-x})'=\frac1{(1-x)^2}$。代 $x=\frac12$ 得 $4$。</span></div>
+<div class="qans"><b>答案</b>　4</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">幂次是 $n-1$；若误按 $\sum n(\frac12)^n$ 算会得 2。</span></div>
+</div>
+
+<div class="qbox" id="q2015-22">
+<div class="qmeta"><span class="qt qt-y">2015 · 解22</span><span class="qt">解答题</span><span class="qt qt-press">压轴</span><span class="qt qt-kp">负二项分布</span><span class="qt qt-x">工具：幂级数求和</span></div>
+<div class="qcross">交叉压轴：主考数字特征，幂级数求和是关键工具——“级数 × 概率”的标本。</div>
+<div class="qstem">设随机变量 $X$ 的概率密度为 $f(x)=\begin{cases}2^{-x}\ln 2, & x\gt 0,\\ 0, & x\le 0,\end{cases}$ 对 $X$ 进行独立重复观测，直到第 2 个大于 3 的观测值出现时停止，记 $Y$ 为观测次数。（Ⅰ）求 $Y$ 的概率分布；（Ⅱ）求 $E(Y)$.</div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）$P\{X>3\}=\int_3^{+\infty}2^{-x}\ln2\,dx=2^{-3}=\frac18$。$P\{Y=k\}=(k-1)(\frac78)^{k-2}(\frac18)^2$，$k=2,3,\cdots$。（Ⅱ）$E(Y)=\sum_{k=2}^{\infty}k(k-1)(\frac78)^{k-2}(\frac18)^2=(\frac18)^2(\sum_{k=2}^{\infty}x^k)''|_{x=7/8}=(\frac18)^2\cdot\frac2{(1-x)^3}|_{x=7/8}=16$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$P\{Y=k\}=(k-1)(\frac78)^{k-2}(\frac18)^2$；（Ⅱ）$E(Y)=16$</div>
+</div>
+
+<h3>真题精讲 · 函数展开成幂级数（7 题）</h3>
+
+<div class="qbox" id="q2023-13">
+<div class="qmeta"><span class="qt qt-y">2023 · 填13</span><span class="qt">填空题</span><span class="qt qt-kp">幂级数的和函数</span></div>
+<div class="qstem">$\sum\limits_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}=$______</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">级数里<b>只有偶次幂</b> → 立刻想到 4.3 的“奇偶项分离” $\frac{f(x)+f(-x)}2$。分母是 $(2n)!$，正对应 $e^x$ 展开的 $n!$——所以取 $f(x)=e^x$，把它的奇次项消掉即可。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">写出 $e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}$，$e^{-x}=\sum_{n=0}^{\infty}\frac{(-x)^n}{n!}=\sum_{n=0}^{\infty}\frac{(-1)^n x^n}{n!}$。两式相加：奇次项系数 $1+(-1)=0$ 全部抵消，偶次项（$n=2k$）系数 $1+1=2$ 加倍，得 $e^x+e^{-x}=2\sum_{k=0}^{\infty}\frac{x^{2k}}{(2k)!}$。两边除以 2：$\sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}=\frac{e^x+e^{-x}}{2}=\mathrm{ch}\,x$，收敛域为全体实数。</span></div>
+<div class="qans"><b>答案</b>　$\frac{e^x+e^{-x}}{2}$（即 $\mathrm{ch}\,x$）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">① 写成 $\frac{e^x-e^{-x}}{2}$——那是奇次项级数 $\sum\frac{x^{2n+1}}{(2n+1)!}=\mathrm{sh}\,x$；② 相加后忘记除以 2；③ 看到 $(2n)!$ 想去硬算泰勒系数——认出“$e^x$ 的偶次部分”才是秒做的关键。</span></div>
+</div>
+
+
+
+<div class="qbox" id="q2026-17">
+<div class="qmeta"><span class="qt qt-y">2026 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">初等函数的幂级数展开</span></div>
+<div class="qstem">已知函数 $f(x)$ 满足 $f(x)=\frac{1}{(2-x)^{2}}-\int_0^1f(x)dx$，将 $f(x)$ 展开成 $x$ 的幂级数。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">定积分是常数，记为 A，两边积分解出 A；把 $\frac1{(2-x)^2}$ 看成 $\frac1{2-x}$ 的导数，先展开几何级数再逐项求导。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $A=\int_0^1f(x)dx$，则 $f(x)=\frac1{(2-x)^2}-A$。两边在 $[0,1]$ 积分：$A=\int_0^1\frac{dx}{(2-x)^2}-A=\frac12-A$，故 $A=\frac14$。由 $\frac1{2-x}=\frac12\sum_{n=0}^{\infty}(\frac x2)^n$ 求导得 $\frac1{(2-x)^2}=\sum_{n=1}^{\infty}\frac{n}{2^{n+1}}x^{n-1}$。故 $f(x)=\sum_{n=1}^{\infty}\frac{n}{2^{n+1}}x^{n-1}-\frac14$；$n=1$ 项为 $\frac14$ 与 $-\frac14$ 相消，得 $f(x)=\sum_{n=1}^{\infty}\frac{n+1}{2^{n+2}}x^{n}$。收敛域：$|\frac x2|<1$ 即 $|x|<2$，$x=\pm2$ 通项不趋于 0，故 $(-2,2)$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=\sum_{n=1}^{\infty}\frac{n+1}{2^{n+2}}x^{n},\ x\in(-2,2)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">把 $\int_0^1\frac{dx}{(2-x)^2}$ 算成 $\ln$ 型（它是幂函数积分，结果 $\frac12$）；展开后不检验端点。</span></div>
+</div>
+
+<div class="qbox" id="q2024-4">
+<div class="qmeta"><span class="qt qt-y">2024 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">初等函数的幂级数展开</span></div>
+<div class="qstem">设幂级数 $\sum\limits_{n=0}^{\infty}a_nx^n$ 的和函数为 $\ln(2+x)$，则 $\sum\limits_{n=0}^{\infty}na_{2n}=$（　）<div class="opt"><b>A.</b> $-\frac{1}{6}$</div><div class="opt"><b>B.</b> $-\frac{1}{3}$</div><div class="opt"><b>C.</b> $\frac{1}{6}$</div><div class="opt"><b>D.</b> $\frac{1}{3}$</div></div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">拆成 $\ln2+\ln(1+\frac x2)$，读出全部系数，只保留偶数下标求和。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\ln(2+x)=\ln2+\ln(1+\frac x2)=\ln2+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}(\frac x2)^n$，故 $a_n=\frac{(-1)^{n-1}}{n2^n}\ (n\ge1)$，$a_{2n}=\frac{(-1)^{2n-1}}{2n\cdot4^n}=-\frac1{2n\cdot4^n}$。于是 $\sum_{n=0}^{\infty}na_{2n}=-\frac12\sum_{n=1}^{\infty}\frac1{4^n}=-\frac12\cdot\frac{1/4}{1-1/4}=-\frac16$。选 A。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">漏掉 $\frac1{2^n}$ 因子；把 $a_{2n}$ 符号判成 $(-1)^{2n}=1$，结果差一个负号。</span></div>
+</div>
+
+<div class="qbox" id="q2018-18">
+<div class="qmeta"><span class="qt qt-y">2018 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">初等函数的幂级数展开</span></div>
+<div class="qstem">已知 $\cos 2x-\frac{1}{(1+x)^{2}}=\sum\limits_{n=0}^{\infty}a_nx^{n}$（$-1\lt x\lt 1$），求 $a_n$。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">拆成两个已知 Maclaurin 展开之差，用展开的唯一性逐项比较系数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\cos2x=\sum\frac{(-1)^n4^n}{(2n)!}x^{2n}$；$\frac1{(1+x)^2}=-(\frac1{1+x})'=-\sum_{n=0}^{\infty}(-1)^{n+1}(n+1)x^n$。故 $a_{2n}=\frac{(-1)^n4^n}{(2n)!}-(2n+1)$，$a_{2n+1}=2n+2$。</span></div>
+<div class="qans"><b>答案</b>　$a_{2k}=\frac{(-1)^{k}4^{k}}{(2k)!}-(2k+1)$，$a_{2k+1}=2k+2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\cos2x$ 系数是 $4^n$（由 $(2x)^{2n}$）不是 $2^n$；奇数项只来自 $\frac1{(1+x)^2}$。</span></div>
+</div>
+
+<div class="qbox" id="q2007-20">
+<div class="qmeta"><span class="qt qt-y">2007 · 解20</span><span class="qt">解答题</span><span class="qt qt-kp">初等函数的幂级数展开</span></div>
+<div class="qstem">将函数 $f(x)=\frac{1}{x^2-3x-4}$ 展开成 $x-1$ 的幂级数，并指出其收敛区间。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">部分分式分解后凑成 $\frac1{1-q}$，展开中心平移到 $x=1$，收敛域取两部分之交。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$f(x)=\frac15(\frac1{x-4}-\frac1{x+1})=\frac15[\frac1{(x-1)-3}-\frac1{(x-1)+2}]$。$\frac1{(x-1)-3}=-\frac13\frac1{1-\frac{x-1}3}=-\frac13\sum(\frac{x-1}3)^n$（$|x-1|<3$）；$\frac1{(x-1)+2}=\frac12\frac1{1+\frac{x-1}2}=\frac12\sum(-\frac{x-1}2)^n$（$|x-1|<2$）。合并：$f(x)=-\frac15\sum(\frac1{3^{n+1}}+\frac{(-1)^n}{2^{n+1}})(x-1)^n$，取交集 $|x-1|<2$ 即 $(-1,3)$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=-\frac15\sum_{n=0}^{\infty}\left(\frac{1}{3^{n+1}}+\frac{(-1)^n}{2^{n+1}}\right)(x-1)^n$，收敛区间 $(-1,3)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\frac1{(x-1)-3}$ 的负号容易漏掉；收敛区间取交集不是并集。</span></div>
+</div>
+
+<div class="qbox" id="q1995-13">
+<div class="qmeta"><span class="qt qt-y">1995 · 解13</span><span class="qt">解答题</span><span class="qt qt-kp">初等函数的幂级数展开</span></div>
+<div class="qstem">将函数 $y=\ln\left(1-x-2x^{2}\right)$ 展成 $x$ 的幂级数，并指出其收敛区间。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">因式分解 $(1-2x)(1+x)$，用 $\ln(1+u)$ 标准展开分别代 $u=x$ 与 $u=-2x$，收敛域取交。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\ln(1-x-2x^2)=\ln(1-2x)+\ln(1+x)$。$\ln(1+x)$ 收敛域 $(-1,1)$，$\ln(1-2x)$ 收敛域 $(-\frac12,\frac12)$，取交 $(-\frac12,\frac12)$。合并系数得 $\sum_{n=1}^{\infty}\frac{(-1)^{n+1}-2^n}{n}x^n$。</span></div>
+<div class="qans"><b>答案</b>　$\ln\left(1-x-2x^{2}\right)=\sum_{n=1}^{\infty}\dfrac{(-1)^{n+1}-2^{n}}{n}x^{n}$，收敛区间 $\left(-\dfrac{1}{2},\dfrac{1}{2}\right)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">拆项时漏负号：$\ln(1-2x)=-\sum\frac{2^n}nx^n$；收敛域误写成并集。</span></div>
+</div>
+
+<div class="qbox" id="q1987-16">
+<div class="qmeta"><span class="qt qt-y">1987 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">初等函数的幂级数展开</span></div>
+<div class="qstem">将函数 $f(x) = \dfrac{1}{x^2 - 3x + 2}$ 展开成 $x$ 的幂级数，并指出收敛区间．</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">裂项拆成两个标准几何级数之差，分别展开逐项相减；收敛区间取交。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$f(x)=\frac1{(x-2)(x-1)}=\frac1{1-x}-\frac1{2-x}=\frac1{1-x}-\frac12\cdot\frac1{1-x/2}=\sum_{n=0}^{\infty}x^n-\frac12\sum_{n=0}^{\infty}\frac1{2^n}x^n=\sum_{n=0}^{\infty}(1-\frac1{2^{n+1}})x^n$，收敛区间 $(-1,1)\cap(-2,2)=(-1,1)$。代入 $x=0$ 验证：$f(0)=\frac12$。</span></div>
+<div class="qans"><b>答案</b>　$f(x) = \sum\limits_{n=0}^{\infty} \left(1 - \dfrac{1}{2^{n+1}}\right) x^n$，收敛区间 $(-1, 1)$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">裂项符号可用 $x=0$ 代入检验：加号版给出 $\frac32$，与 $f(0)=\frac12$ 矛盾。</span></div>
+</div>
+
+<h3>真题精讲 · 数项级数求和（2 题）</h3>
+
+<div class="qbox" id="q2008-19">
+<div class="qmeta"><span class="qt qt-y">2008 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">数项级数求和</span></div>
+<div class="qstem">设银行存款的年利率为 $r=0.05$，并依年复利计算。某基金希望通过存款 $A$ 万元实现第一年提取 19 万元，第二年提取 28 万元，…，第 $n$ 年提取 $(10+9n)$ 万元，并能按此规律一直提取下去，问 $A$ 至少应为多少万元？</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">永续提款折成现值求和；用 $\sum nx^n=\frac{x}{(1-x)^2}$ 代 $x=\frac{20}{21}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">第 $n$ 年提款现值 $A_n=(10+9n)(1.05)^{-n}$，$A=10\sum(1.05)^{-n}+9\sum n(1.05)^{-n}=200+9S(\frac{20}{21})$，其中 $S(x)=\sum nx^n=x(\frac x{1-x})'=\frac{x}{(1-x)^2}$，$S(\frac{20}{21})=420$，故 $A=200+9\times420=3980$（万元）。</span></div>
+<div class="qans"><b>答案</b>　$3980$ 万元</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">提款从第 1 年开始，现值指数是 $n$ 不是 $n-1$。</span></div>
+</div>
+
+<div class="qbox" id="q1998-15">
+<div class="qmeta"><span class="qt qt-y">1998 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">数项级数求和</span></div>
+<div class="qstem">设有两条抛物线 $y=nx^2+\frac{1}{n}$ 和 $y=(n+1)x^2+\frac{1}{n+1}$，记它们交点的横坐标的绝对值为 $a_n$。(1) 求所围图形面积 $S_n$；(2) 求 $\sum_{n=1}^{\infty}\frac{S_n}{a_n}$。</div>
+<div class="qrow q-idearow"><span class="qk">思路</span><span class="qv">求交点得 $a_n$，算面积后 $\frac{S_n}{a_n}$ 化为裂项相消级数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$x^2=\frac1n-\frac1{n+1}=\frac1{n(n+1)}$，$a_n=\frac1{\sqrt{n(n+1)}}$。$S_n=2\int_0^{a_n}[\frac1{n(n+1)}-x^2]dx=\frac43a_n^3$。故 $\frac{S_n}{a_n}=\frac43a_n^2=\frac4{3n(n+1)}=\frac43(\frac1n-\frac1{n+1})$，$\sum\frac{S_n}{a_n}=\frac43$。</span></div>
+<div class="qans"><b>答案</b>　(1) $S_n=\frac{4}{3n(n+1)\sqrt{n(n+1)}}$；(2) $\frac{4}{3}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">面积积分忘记对称因子 2；把 $a_n$ 误写成 $\frac1{n(n+1)}$ 漏掉根号。</span></div>
+</div>
+
+<!-- ============ 结论清单 ============ -->
+<h2 id="s5"><span class="no">五</span>结论清单：每一条都用最简单的方法推一遍 <span class="star">★★★★★</span></h2>
+<div class="kstat"><span class="klabel">用法</span><span class="kb kb-hot">30 条结论</span><span class="kb">每条 = 一句话结论 + 一句推理</span><span class="kx">做一题遇到一个新结论，就回到这里认领它</span></div>
+<div class="lmap">📍 为什么“每做一题都能遇到新结论”？因为级数题大量使用<b>“收敛级数的代数运算”</b>：加、减、乘常数、取绝对值。这些结论不是新知识，全都能从一个源头推出来——<b>把级数写成部分和的极限，然后用极限的四则运算</b>。这一节就是给你这个源头。</div>
+
+<div class="note"><b>唯一的推理机器（记住这一句，下面 30 条全是它的化身）：</b><br>
+级数 $\sum u_n$ 收敛，就是说部分和 $S_N=u_1+\cdots+u_N$ 有极限 $S$。<b>有限加法的四则运算可以原样搬给极限</b>：$\lim(A_N\pm B_N)=\lim A_N\pm\lim B_N$、$\lim cA_N=c\lim A_N$。级数几乎所有“性质结论”，都是把这句话翻译成级数语言而已。</div>
+
+<h3>5.1 运算律组：收敛级数的加、减、数乘（截图里的公式 1、2、3）</h3>
+<div class="tblwrap"><table>
+<thead><tr><th style="width:32%">结论</th><th style="width:44%">最简推理（从部分和出发）</th><th>典型题</th></tr></thead>
+<tbody>
+<tr><td><b>① 收敛级数可逐项相加减</b><br>$\sum b_n-\sum a_n=\sum(b_n-a_n)$</td><td>$\sum b_n=B$、$\sum a_n=A$ 收敛 ⇒ 部分和差 $B_N-A_N\to B-A$；而 $B_N-A_N=\sum_{n=1}^N(b_n-a_n)$，所以新级数收敛且和 $=B-A$。<b>就是极限的减法</b>。</td><td>2023-4（差级数搭桥）</td></tr>
+<tr><td><b>② 收敛级数可逐项乘常数</b><br>$\sum ca_n=c\sum a_n$</td><td>部分和 $cS_N\to cS$，极限的数乘。</td><td>1994-7、1988-15</td></tr>
+<tr><td><b>③ 两个收敛级数之和（差）收敛</b><br>$\sum(u_n\pm v_n)=\sum u_n\pm\sum v_n$</td><td>①②合起来。<b>注意：必须是“两个都收敛”</b>，一个收敛一个发散 ⇒ 和发散（否则反解出发散的那个也收敛，矛盾）。</td><td>2006-9（D 选项）</td></tr>
+<tr><td><b>④ 正项级数收敛必绝对收敛</b></td><td>正项级数 $a_n>0$，所以 $|a_n|=a_n$，于是 $\sum|a_n|$ 就是 $\sum a_n$ 本身——它当然收敛。<b>结论几乎是一句废话，只是“正项”换了个说法</b>。</td><td>1991-7、2013-4</td></tr>
+<tr><td><b>⑤ 两个绝对收敛级数之和（差）仍绝对收敛</b></td><td>由 $|a_n\pm b_n|\le|a_n|+|b_n|$，而 $\sum|a_n|+\sum|b_n|$ 收敛，比较判别法 ⇒ $\sum|a_n\pm b_n|$ 收敛。<b>一把绝对值三角不等式就够</b>。</td><td>2023-4、2019-4</td></tr>
+<tr><td><b>⑥ 绝对收敛 ⇒ 收敛</b></td><td>$0\le a_n+|a_n|\le2|a_n|$，$\sum|a_n|$ 收敛 ⇒ $\sum(a_n+|a_n|)$ 收敛（比较）；减去收敛的 $\sum|a_n|$，得 $\sum a_n$ 收敛。<b>用①⑤</b>。</td><td>全章通用</td></tr>
+<tr><td><b>⑦ 绝对收敛 × 有界 ⇒ 绝对收敛</b></td><td>$|a_nb_n|=|a_n|\cdot|b_n|\le M|a_n|$，比较判别法。<b>有界因子压不住发散，但压得住收敛</b>。</td><td>2019-4、2016-4</td></tr>
+</tbody></table></div>
+
+<h3>5.2 必要条件组</h3>
+<div class="tblwrap"><table>
+<thead><tr><th style="width:32%">结论</th><th style="width:44%">最简推理</th><th>典型题</th></tr></thead>
+<tbody>
+<tr><td><b>⑧ 收敛 ⇒ 通项趋于 0</b>（必要不充分）</td><td>$u_n=S_n-S_{n-1}\to S-S=0$。<b>反过来不行</b>：$\sum\frac1n$ 通项趋于 0 却发散。</td><td>2004-10③、2017-4</td></tr>
+<tr><td><b>⑨ 通项不趋于 0 ⇒ 发散</b></td><td>⑧的逆否命题。选择题第一道闸门。</td><td>2014-18 端点</td></tr>
+<tr><td><b>⑩ 收敛 ⇒ 通项有界</b></td><td>任何收敛数列都有界（$\{u_n\}$ 只是个数列）。<b>这是⑦里“有界因子”的来源</b>。</td><td>2019-4</td></tr>
+</tbody></table></div>
+
+<h3>5.3 结构组：加括号、去有限项、重排（概念题雷区）</h3>
+<div class="tblwrap"><table>
+<thead><tr><th style="width:32%">结论</th><th style="width:44%">最简推理</th><th>典型题</th></tr></thead>
+<tbody>
+<tr><td><b>⑪ 去掉、添上、改变有限项不改敛散性</b></td><td>前 $N$ 项之和只是个常数 $C$，部分和 $S_n=C+(\text{尾和})$，加常数不改变极限是否存在。<b>级数只看 n→∞ 的尾巴</b>。</td><td>2004-10②</td></tr>
+<tr><td><b>⑫ 收敛级数任意加括号仍收敛，和不变</b></td><td>加括号后的部分和是原部分和数列的<b>子列</b>；子列与原数列极限相同。</td><td>2011-3 A</td></tr>
+<tr><td><b>⑬ 加括号后收敛 ⇏ 原级数收敛</b></td><td>反例 $1-1+1-1+\cdots$：加括号 $(1-1)+(1-1)+\cdots=0$，原级数部分和在 0、1 间跳。<b>子列收敛不代表全列收敛</b>。</td><td>2011-3 B</td></tr>
+<tr><td><b>⑭ 绝对收敛可任意重排；条件收敛重排可变和</b></td><td>绝对收敛时正部、负部两个正项级数都收敛，重排不改变总和；条件收敛时正部、负部各自发散，靠“抵消顺序”凑和，顺序一变和就变。</td><td>概念题背景</td></tr>
+<tr><td><b>⑮ 发散 + 发散 = 不确定</b></td><td>反例 $a_n=1$、$b_n=-1$，两级数都发散，但 $a_n+b_n=0$ 收敛。<b>和收敛是“额外信息”，不能反推</b>。</td><td>1987-3</td></tr>
+</tbody></table></div>
+
+<h3>5.4 判别法组：本质是“跟谁比”</h3>
+<div class="tblwrap"><table>
+<thead><tr><th style="width:32%">结论</th><th style="width:44%">最简推理</th><th>典型题</th></tr></thead>
+<tbody>
+<tr><td><b>⑯ p 级数：$\sum\frac1{n^p}$，$p>1$ 收敛、$p\le1$ 发散</b></td><td>和积分比：$\int_1^\infty\frac{dx}{x^p}$ 在 $p>1$ 时 $=\frac1{p-1}$ 有限，$p\le1$ 时趋于无穷。<b>把矩形面积夹在曲线下面</b>。</td><td>1989-2、2020-14</td></tr>
+<tr><td><b>⑰ 几何级数 $\sum q^n$：$|q|<1$ 收敛，和 $\frac1{1-q}$</b></td><td>部分和 $S_N=\frac{1-q^{N+1}}{1-q}$，$|q|<1$ 时 $q^{N+1}\to0$。<b>唯一能“算出和”的级数，所有求和题都往它身上凑</b>。</td><td>1993-3、2019-18</td></tr>
+<tr><td><b>⑱ 比较判别法：$0\le u_n\le v_n$，$\sum v_n$ 收敛 ⇒ $\sum u_n$ 收敛</b></td><td>部分和 $U_N\le V_N\le\sum v_n$，正项级数的部分和单调递增又有上界 ⇒ 收敛。<b>“大收小必收”，一把尺子</b>。</td><td>1994-7、1991-7</td></tr>
+<tr><td><b>⑲ 极限形式：$u_n\sim v_n$（比值→非零常数）⇒ 同敛散</b></td><td>比值→c 说明从某项起 $u_n$ 夹在 $\frac c2 v_n$ 与 $\frac{3c}2v_n$ 之间，回到⑱。<b>抓主部 $u_n\sim\frac{c}{n^p}$ 就用这条</b>。</td><td>2015-4 B、2012-4</td></tr>
+<tr><td><b>⑳ 比值法：$\rho=\lim\frac{u_{n+1}}{u_n}<1$ 收敛，$>1$ 发散</b></td><td>$\rho<1$ 时从某项起 $u_{n+1}\le ru_n$（$\rho<r<1$），递推得 $u_n\le u_Nr^{n-N}$，与几何级数比；$>1$ 时通项递增不趋于 0。<b>本质是跟几何级数比衰减率</b>。</td><td>1988-14、2015-4</td></tr>
+<tr><td><b>㉑ 根值法：$\lim\sqrt[n]{u_n}=\rho<1$ 收敛，$>1$ 发散</b></td><td>同理：$u_n\le r^n$，与几何级数比。<b>看到 $n$ 次方用它</b>。</td><td>2026-17 端点</td></tr>
+<tr><td><b>㉒ 莱布尼茨：交错级数 $u_n$ 单调减且趋于 0 ⇒ 收敛</b></td><td>部分和 $S_{2k}$ 单调增、$S_{2k+1}$ 单调减，且 $S_{2k+1}-S_{2k}=u_{2k+1}\to0$，两个子列夹到同一极限。<b>正负抵消把“慢衰减”救活了</b>。</td><td>1989-2、2005-9</td></tr>
+</tbody></table></div>
+
+<h3>5.5 幂级数组：半径、逐项运算、和函数</h3>
+<div class="tblwrap"><table>
+<thead><tr><th style="width:32%">结论</th><th style="width:44%">最简推理</th><th>典型题</th></tr></thead>
+<tbody>
+<tr><td><b>㉓ 收敛区间 $(a,b)$ 的半径 $R=\frac{b-a}{2}$</b></td><td>收敛域以中心对称，$b-a$ 是全长，一半即半径。</td><td>2020-4</td></tr>
+<tr><td><b>㉔ $\sum a_nu^n$ 与 $\sum na_nu^n$ 半径相同</b></td><td>逐项求导（乘 n）不改半径：系数多一个 n，开 n 次方后 $n^{1/n}\to1$，根值不变。<b>求导、积分都不改半径</b>。</td><td>2020-4</td></tr>
+<tr><td><b>㉕ 幂级数在收敛区间内可逐项求导、逐项积分</b></td><td>在 $|x|<R$ 内级数一致收敛，可与极限交换运算次序；半径不变，<b>但端点可能变化</b>。</td><td>2016-19、2022-20</td></tr>
+<tr><td><b>㉖ 缺项级数不许套 $R=\lim|\frac{a_n}{a_{n+1}}|$</b></td><td>公式要求每一幂次都有系数；$\sum x^{2n}$ 缺奇次项，直接对通项用比值法得 $\rho(x)=x^2$。</td><td>1992-2、2022-20</td></tr>
+<tr><td><b>㉗ 端点要单独判</b></td><td>比值/根值法在端点给出 $\rho=1$ 失效，必须把 $x=\pm R$ 代进去当数项级数判。<b>开区间变收敛域就差这一步</b>。</td><td>1989-2、1990-13</td></tr>
+<tr><td><b>㉘ 和函数在端点用连续性补值</b></td><td>端点级数收敛 + 域内和函数连续 ⇒ 端点值 $=$ 单侧极限。别把 $\ln(1-x)$ 在 $x=1$ 的 $-\infty$ 当有限值。</td><td>2016-19、2021-20</td></tr>
+</tbody></table></div>
+
+<h3>5.6 常用和（把级数折叠成函数）</h3>
+<div class="tblwrap"><table>
+<thead><tr><th style="width:32%">结论</th><th style="width:44%">最简推理</th><th>典型题</th></tr></thead>
+<tbody>
+<tr><td><b>㉙ $\sum_{n=1}^{\infty}nx^{n-1}=\frac1{(1-x)^2}$</b></td><td>对 $\sum x^n=\frac1{1-x}$ 两边求导即得。<b>所有“系数带 n”的求和题都从这来</b>。</td><td>1999-2、2008-19</td></tr>
+<tr><td><b>㉚ $\sum_{n=1}^{\infty}\frac{x^n}{n}=-\ln(1-x)$</b></td><td>对 $\sum x^{n-1}=\frac1{1-x}$ 两边从 0 到 x 积分即得。<b>所有“分母带 n”的求和题都从这来</b>。</td><td>2001-16、2000-15</td></tr>
+</tbody></table></div>
+
+<div class="tip"><b>怎么记这 30 条：</b>不要一条条背。按“推理机器”归成四堆——<b>①极限的四则运算</b>（第 1—7 条）、<b>②部分和的定义与子列</b>（第 8—15 条）、<b>③跟几何级数/p 级数比</b>（第 16—22 条）、<b>④对 $\frac1{1-x}$ 求导或积分</b>（第 23—30 条）。每堆只要认准那一个动作，结论自己就推出来了。</div>
+
+<h2 id="s6"><span class="no">六</span>考前速记：只背这几句</h2>
+<div class="tip"><ol style="margin:6px 0;padding-left:22px">
+<li><b>总纲三句</b>：级数 = 部分和的极限；判敛 = 比衰减速度；幂级数 = 函数的多项式化身。</li>
+<li><b>判敛先找 p</b>：$u_n\sim\frac{c}{n^p}$，$p>1$ 敛；含 $n!$/$a^n$ 用比值；含 $n$ 次方用根值；$\rho=1$ 退回比较。</li>
+<li><b>绝对/条件三段论</b>：先加绝对值判正项 → 绝对；再莱布尼茨 → 条件；两头不占 → 发散。</li>
+<li><b>性质题回到部分和</b>：加、减、数乘是极限四则运算；加括号是取子列；有限项只是常数。</li>
+<li><b>幂级数四步法</b>：收敛域 → 认形态（分母带 n 求导 / 分子带 n 积分）→ 化 $\frac1{1-x}$ → 还原 + $S(0)$ 定常数 + 端点补值。</li>
+<li><b>30 条结论归四堆</b>：极限四则运算 / 部分和与子列 / 比几何与 p 级数 / 对 $\frac1{1-x}$ 求导积分（见第五章）。</li>
+</ol></div>
+
+<div style="text-align:center;color:var(--sub);font-size:12.5px;padding:20px 0">
+  无穷级数专题手册 · 本质版 · 40 年 53 题全纳入；结论清单来源：真题公式族统计（主题“级数收敛判别与幂级数”，覆盖 2016—2026）
+</div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:"$$",right:"$$",display:true},
+      {left:"$",right:"$",display:false}
+    ],throwOnError:false});
+  }
+});
+</script>
+
+<style id="st-style">
+#st-bar{position:fixed;left:16px;bottom:16px;z-index:9998;background:#15324f;color:#fff;
+  border-radius:12px;padding:10px 12px;box-shadow:0 6px 20px rgba(10,30,60,.35);
+  font-size:12px;font-family:inherit;max-width:280px}
+#st-bar .st-row{display:flex;gap:6px;align-items:center;margin:3px 0;flex-wrap:wrap}
+#st-bar button{cursor:pointer;border:none;border-radius:7px;padding:4px 10px;font-size:12px;
+  font-weight:700;background:rgba(255,255,255,.14);color:#fff}
+#st-bar button:hover{background:rgba(255,255,255,.26)}
+#st-bar button.st-active{background:#c1121f}
+#st-bar button.st-warn{background:rgba(255,255,255,.08)}
+#st-count{font-weight:700;white-space:nowrap}
+.st-credit{color:rgba(255,255,255,.55);font-size:10.5px;margin-left:auto}
+.st-markwrap{display:inline-block;margin-left:8px}
+.st-mark{display:inline-flex;gap:4px;vertical-align:middle}
+.st-mark button{cursor:pointer;border:1px solid #cfd8e0;background:#fff;border-radius:6px;
+  padding:1px 7px;font-size:11px;font-weight:700;color:#5b6675}
+.st-mark .st-yes.st-on{background:#0f7355;color:#fff;border-color:#0f7355}
+.st-mark .st-no.st-on{background:#c1121f;color:#fff;border-color:#c1121f}
+.st-card.st-known{box-shadow:0 0 0 2px #0f7355 inset;border-radius:12px}
+.st-card.st-unknown{box-shadow:0 0 0 2px #c1121f inset;border-radius:12px}
+.st-reveal{display:none;cursor:pointer;border:1px dashed #8fa3b8;background:#eef3f8;color:#15324f;
+  border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:700;margin:8px 0}
+.st-reveal:hover{background:#e2ebf4}
+body.st-exam .st-reveal{display:inline-block}
+body.st-exam .st-ans:not(.st-open){display:none}
+body.st-filter .st-card.st-known{display:none}
+@media print{ #st-bar,.st-reveal,.st-markwrap{display:none!important} body.st-exam .st-ans{display:block!important} }
+</style>
+<script id="st-cfg">window.ST_CFG={"name": "级数专题手册-本质版", "cards": [{"sel": ".qbox", "keySel": ".qt-y"}], "headSel": ".qbox > .qmeta", "answers": [".q-idearow", ".q-solrow", ".qans"]};</script>
+<script id="st-engine">/* 自测模式引擎 v1 */
+(function () {
+  "use strict";
+  var CFG = window.ST_CFG || {};
+  var NAME = CFG.name || document.title || "manual";
+  var LS = "stkv3:" + NAME + ":";
+  var LS_MODE = "stmode3:" + NAME;
+  function $(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setItem(k, v) { try { if (v === null) localStorage.removeItem(LS + k); else localStorage.setItem(LS + k, v); } catch (e) {} }
+  function getItem(k) { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }
+  function getMode() { try { return localStorage.getItem(LS_MODE) || "off"; } catch (e) { return "off"; } }
+  function setMode(v) { try { localStorage.setItem(LS_MODE, v); } catch (e) {} }
+  var cards = [];
+  (CFG.cards || []).forEach(function (c) {
+    $(c.sel).forEach(function (el, i) {
+      var key = null;
+      if (c.keySel) { var kn = el.querySelector(c.keySel); if (kn) key = (kn.textContent || "").trim().replace(/\s+/g, " "); }
+      if (!key && el.id) key = el.id;
+      if (!key) key = (c.prefix || "card") + "-" + i;
+      el.classList.add("st-card"); el.setAttribute("data-stk", key);
+      cards.push({ el: el, key: key });
+    });
+  });
+  (CFG.answers || []).forEach(function (sel) { $(sel).forEach(function (el) { el.classList.add("st-ans"); }); });
+  var ansAll = $(".st-ans");
+  ansAll.forEach(function (el) {
+    if (el.previousElementSibling && el.previousElementSibling.classList && el.previousElementSibling.classList.contains("st-reveal")) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "st-reveal"; btn.textContent = "👁 先自己写，再看解答";
+    btn.addEventListener("click", function () {
+      var open = el.classList.toggle("st-open");
+      btn.textContent = open ? "▲ 收起解答" : "👁 先自己写，再看解答";
+    });
+    el.parentNode.insertBefore(btn, el);
+  });
+  function applyMark(card) {
+    var v = getItem(card.key);
+    card.el.classList.remove("st-known", "st-unknown");
+    if (v === "1") card.el.classList.add("st-known");
+    else if (v === "0") card.el.classList.add("st-unknown");
+    var w = card.el.querySelector(".st-mark");
+    if (w) {
+      w.setAttribute("data-v", v === null ? "" : v);
+      var b1 = w.querySelector(".st-yes"), b0 = w.querySelector(".st-no");
+      if (b1 && b0) { b1.classList.toggle("st-on", v === "1"); b0.classList.toggle("st-on", v === "0"); }
+    }
+  }
+  var heads = CFG.headSel ? $(CFG.headSel) : [];
+  cards.forEach(function (card) {
+    var el = card.el, h = null, dist = 1e9;
+    heads.forEach(function (hd) {
+      if (el.contains(hd)) { var d = 0, p = hd; while (p && p !== el) { p = p.parentElement; d++; } if (d < dist) { dist = d; h = hd; } }
+    });
+    if (!h) h = el;
+    var wrap = h.querySelector(".st-markwrap");
+    if (!wrap) {
+      wrap = document.createElement("span"); wrap.className = "st-markwrap";
+      wrap.innerHTML = '<span class="st-mark"><button type="button" class="st-yes" title="标记为已掌握">✓ 会</button><button type="button" class="st-no" title="标记为没掌握">✗ 没会</button></span>';
+      if (h === el) el.insertBefore(wrap, el.firstChild); else h.appendChild(wrap);
+      wrap.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t.classList.contains("st-yes") && !t.classList.contains("st-no")) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var v = t.classList.contains("st-yes") ? "1" : "0";
+        var cur = getItem(card.key);
+        setItem(card.key, cur === v ? null : v);
+        applyMark(card); refreshCount();
+      });
+    }
+    applyMark(card);
+  });
+  var bar = document.createElement("div");
+  bar.id = "st-bar";
+  bar.innerHTML = '<div class="st-row"><button type="button" id="st-exam">考试模式：关</button><button type="button" id="st-filter">只看未掌握：关</button></div>' +
+    '<div class="st-row"><span id="st-count">统计中…</span></div>' +
+    '<div class="st-row"><button type="button" id="st-reset" class="st-warn">重置标记</button><span class="st-credit">自测引擎</span></div>';
+  document.body.appendChild(bar);
+  function refreshCount() {
+    var y = 0, n = 0;
+    cards.forEach(function (c) { var v = getItem(c.key); if (v === "1") y++; else if (v === "0") n++; });
+    document.getElementById("st-count").textContent = "✓ 会 " + y + " · ✗ 没会 " + n + " / 共 " + cards.length + " 卡";
+  }
+  function getFilter() { return document.body.classList.contains("st-filter"); }
+  function setExam(on) {
+    document.body.classList.toggle("st-exam", on);
+    document.getElementById("st-exam").textContent = "考试模式：" + (on ? "开" : "关");
+    document.getElementById("st-exam").classList.toggle("st-active", on);
+    setMode((on ? "exam" : "noexam") + (getFilter() ? "+filter" : ""));
+  }
+  function setFilter(on) {
+    document.body.classList.toggle("st-filter", on);
+    document.getElementById("st-filter").textContent = "只看未掌握：" + (on ? "开" : "关");
+    document.getElementById("st-filter").classList.toggle("st-active", on);
+    setMode((document.body.classList.contains("st-exam") ? "exam" : "noexam") + (on ? "+filter" : ""));
+  }
+  document.getElementById("st-exam").addEventListener("click", function () { setExam(!document.body.classList.contains("st-exam")); });
+  document.getElementById("st-filter").addEventListener("click", function () { setFilter(!getFilter()); });
+  document.getElementById("st-reset").addEventListener("click", function () {
+    if (!window.confirm("确定清除本手册全部" + cards.length + "条掌握度标记？")) return;
+    cards.forEach(function (c) { setItem(c.key, null); applyMark(c); }); refreshCount();
+  });
+  var mode = getMode();
+  if (mode.indexOf("exam") === 0) setExam(true); else if (CFG.examDefault) setExam(true);
+  if (mode.indexOf("filter") >= 0) setFilter(true);
+  refreshCount();
+})();
+</script>
+
+</body>
+</html>

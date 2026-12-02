@@ -1,0 +1,259 @@
+<section class="book-section" id="joint"><h1><a class="heading-anchor" id="joint-s1"></a>主题三：多维随机变量</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html#joint">联合分布散点</a>｜<a href="../desktop/labs.html#joint">边缘分布还原实验</a></blockquote>
+<h2><a class="heading-anchor" id="joint-s2"></a>这一主题要解决什么问题</h2>
+<p>身高和体重、两台机器的寿命、数学和英语两门成绩——随机结果几乎从不单独出现，而是成对、成组地一起被观测。一个变量的分布只回答"它自己取什么值"，回答不了"两个变量一起取什么值"。</p>
+<blockquote>已知每个人的身高分布和体重分布，能不能推出"身高 170cm 且体重 60kg"的概率？</blockquote>
+<p>不能。两个边缘分布只给出"各自的范围"，联合分布才给出"搭配关系"。最经典的反例：设 \(X,Y\) 都只取 0 和 1，且各自取 0、1 的概率都是 \(1/2\)。</p>
+<p>下表给出两种完全不同的联合分布律，但边缘分布完全相同：</p>
+<div class="table-scroll"><table class="t"><thead><tr><th>联合分布 A（独立）</th><th>\(Y=0\)</th><th>\(Y=1\)</th><th>行和</th></tr></thead><tbody>
+<tr><td>\(X=0\)</td><td>\(1/4\)</td><td>\(1/4\)</td><td>\(1/2\)</td></tr>
+<tr><td>\(X=1\)</td><td>\(1/4\)</td><td>\(1/4\)</td><td>\(1/2\)</td></tr>
+<tr><td>列和</td><td>\(1/2\)</td><td>\(1/2\)</td><td></td></tr>
+</tbody></table></div>
+<div class="table-scroll"><table class="t"><thead><tr><th>联合分布 B（\(X=Y\)）</th><th>\(Y=0\)</th><th>\(Y=1\)</th><th>行和</th></tr></thead><tbody>
+<tr><td>\(X=0\)</td><td>\(1/2\)</td><td>\(0\)</td><td>\(1/2\)</td></tr>
+<tr><td>\(X=1\)</td><td>\(0\)</td><td>\(1/2\)</td><td>\(1/2\)</td></tr>
+<tr><td>列和</td><td>\(1/2\)</td><td>\(1/2\)</td><td></td></tr>
+</tbody></table></div>
+<p class="small">两表的行和、列和（即边缘分布）一模一样。但 A 中 \(P(X=0,Y=0)=1/4\)，B 中同一格是 \(1/2\)。<strong>边缘分布不能还原联合分布</strong>——除非额外知道两者独立，此时联合分布才等于两个边缘的乘积。这个"信息单向流动"是本主题的第一课，也是后面所有判定的出发点。</p>
+<p>本主题的总链条是：</p>
+<div class="display-math">\[
+\begin{gathered}\text{联合分布 }F(x,y)\text{ / }f(x,y)\rightarrow\text{边缘分布 }f_X,f_Y\\\rightarrow\text{条件分布 }f_{Y\mid X}\rightarrow\text{独立性判定}\\\rightarrow\text{二维均匀/正态}\rightarrow\text{函数分布 }Z=g(X,Y)\end{gathered}
+\]</div>
+<h2><a class="heading-anchor" id="joint-s3"></a>1. 联合分布函数：二维版的累积概率</h2>
+<p class="lead" data-lead="joint-s3"><b>一句话：</b>二维 F 是矩形区域的累积；边缘就是把另一个变量放到 +∞。</p>
+<p>二维随机变量 \((X,Y)\) 的<b>联合分布函数</b>定义为</p>
+<div class="display-math">\[F(x,y)=P(X\le x,\;Y\le y),\qquad x,y\in\mathbb R.\]</div>
+<p>它的含义是"\(X\) 不超过 \(x\) 且 \(Y\) 不超过 \(y\)"这一矩形区域的累积概率。</p>
+<p>把一维的 \(F(x)=P(X\le x)\) 想成从左往右的累积，二维就是从左下角 \((x,y)\) 往右上角铺开累积。它满足四条性质：对每个变量分别单调不减；\(F(-\infty,y)=F(x,-\infty)=0\)，\(F(+\infty,+\infty)=1\)；对任意矩形 \(x_1\lt x_2,\ y_1\lt y_2\)，有矩形概率公式</p>
+<div class="display-math">\[P(x_1\lt X\le x_2,\;y_1\lt Y\le y_2)=F(x_2,y_2)-F(x_1,y_2)-F(x_2,y_1)+F(x_1,y_1)\ge 0.\]</div>
+<p>这就是二维容斥：右下角加左上角减两个"异色角"，右端点用 \(\le\)、左端点用 \(\lt\) 保证区间不重不漏。</p>
+<p>\(F\) 对每个变量右连续，且在适当条件下二阶混合偏导给出联合密度：\(f(x,y)=\dfrac{\partial^2 F}{\partial x\,\partial y}\)。</p>
+<div class="card">
+<div class="fline"><b>约定</b><span class="formula">联合密度统一记 \(f(x,y)\)，边缘密度记 \(f_X(x),f_Y(y)\)，条件密度记 \(f_{Y\mid X}(y\mid x)\)。大写 \(F\) 是分布函数，小写 \(f\) 是密度/分布律——沿用一维记号约定。</span></div>
+</div>
+<h2><a class="heading-anchor" id="joint-s4"></a>2. 二维离散型：表格里的概率</h2>
+<p class="lead" data-lead="joint-s4"><b>一句话：</b>二维离散就是一张表：行和是 X 的，列和是 Y 的，格子除以总和。</p>
+<p>若 \(X\) 取 \(x_1,\ldots,x_m\)，\(Y\) 取 \(y_1,\ldots,y_n\)，联合分布用<b>联合分布律</b>描述：\(p_{ij}=P(X=x_i,Y=y_j)\)，排成 \(m\times n\) 的表格，所有格子非负且总和为 1。</p>
+<p><b>边缘分布律</b>就是"行和"和"列和"：\(X\) 取 \(x_i\) 的概率不管 \(Y\) 取什么都算上，即</p>
+<div class="display-math">\[p_{i\cdot}=P(X=x_i)=\sum_{j=1}^n p_{ij},\qquad p_{\cdot j}=P(Y=y_j)=\sum_{i=1}^m p_{ij}.\]</div>
+<p><b>条件分布律</b>是把表格缩到某一行或某一列再归一：已知 \(Y=y_j\) 时，\(X=x_i\) 的条件概率</p>
+<div class="display-math">\[p_{i\mid j}=P(X=x_i\mid Y=y_j)=\frac{p_{ij}}{p_{\cdot j}},\qquad p_{\cdot j}\gt 0.\]</div>
+<p>它本质就是第 5 节（主题一）条件概率在二维离散情形的落地：分母换成"\(Y=y_j\) 已发生"的世界。</p>
+<p><b>例 1（正常，边缘=行列和）：</b>设联合分布律为 \(P(X=0,Y=0)=0.2,\ P(X=0,Y=1)=0.3,\ P(X=1,Y=0)=0.1,\ P(X=1,Y=1)=0.4\)。</p>
+<p>则 \(P(X=0)=0.5\)、\(P(Y=1)=0.7\)；已知 \(Y=1\) 时 \(P(X=0\mid Y=1)=0.3/(0.3+0.4)=3/7\)。要点：先加总得到边缘，再除以列和得到条件，两步不能颠倒。</p>
+<h2><a class="heading-anchor" id="joint-s5"></a>3. 二维连续型：密度、边缘与条件</h2>
+<p class="lead" data-lead="joint-s5"><b>一句话：</b>密度是面上的高度；边缘积掉一个方向，条件是在一条线上重新归一。</p>
+<p>连续型的联合信息载体是<b>联合密度</b> \(f(x,y)\)，它满足 \(f(x,y)\ge 0\) 且在全平面上积分为 1：</p>
+<div class="display-math">\[\iint_{\mathbb R^2}f(x,y)\,dx\,dy=1.\]</div>
+<p>\((X,Y)\) 落在平面区域 \(D\) 内的概率就是密度在该区域上的二重积分：</p>
+<div class="display-math">\[P\bigl((X,Y)\in D\bigr)=\iint_D f(x,y)\,dx\,dy.\]</div>
+<p><b>边缘密度</b>：要还原出 \(X\) 自己的密度，把 \(y\) 从 \(-\infty\) 到 \(+\infty\) 全积掉（对 \(Y\) 积分），\(y\) 的取值被"边缘化"掉：</p>
+<div class="display-math">\[f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy,\qquad f_Y(y)=\int_{-\infty}^{+\infty}f(x,y)\,dx.\]</div>
+<p><b>条件密度</b>：已知 \(Y=y\) 时 \(X\) 的密度，就是联合密度除以边缘密度再归一：</p>
+<div class="display-math">\[f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)},\qquad f_Y(y)\gt 0.\]</div>
+<p>这和离散情形 \(p_{ij}/p_{\cdot j}\) 完全同构：分子是"联合的贡献"，分母是"条件世界的总质量"。</p>
+<p><b>例 2（变式，边缘密度计算）：</b>设 \(f(x,y)=c\,e^{-(x+y)}\)（\(x\gt 0,\ y\gt 0\)），先由归一性定常数：\(1=c\int_0^\infty e^{-x}dx\int_0^\infty e^{-y}dy=c\)，故 \(c=1\)。</p>
+<p>边缘密度 \(f_X(x)=\int_0^\infty e^{-(x+y)}dy=e^{-x}\)（\(x\gt 0\)）——恰好是 \(E(1)\)。要点：常数由规范性定，边缘密度的积分限由<b>支撑区域</b>决定，不是机械地 \(-\infty\) 到 \(+\infty\)。</p>
+<figure class="figure"><svg viewBox="0 0 700 285" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="二维联合密度的支撑形状：矩形可独立，圆盘不可独立">
+<text x="160" y="24" text-anchor="middle" font-size="14" fill="#103452">矩形支撑 + 常数密度 ⇒ X,Y 独立</text>
+<text x="540" y="24" text-anchor="middle" font-size="14" fill="#103452">圆盘支撑 ⇒ 不可能独立</text>
+<line x1="70" y1="215" x2="255" y2="215" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mJ1)"/>
+<line x1="85" y1="220" x2="85" y2="45" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mJ1)"/>
+<defs><marker id="mJ1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5b6d7e"/></marker></defs>
+<rect x="85" y="75" width="140" height="140" fill="#f6d9b8" fill-opacity="0.6" stroke="#b45309" stroke-width="2"/>
+<text x="155" y="150" text-anchor="middle" font-size="13" fill="#92400e">f(x,y) = 1 常数</text>
+<path d="M155 75 Q 200 40 240 75" fill="none" stroke="#0b7d78" stroke-width="1.4" marker-end="url(#mJ1)"/>
+<text x="228" y="52" font-size="11" fill="#0b7d78">对 x 积分 → f_Y(y)</text>
+<path d="M225 145 L255 145" stroke="#0b7d78" stroke-width="1.4" marker-end="url(#mJ1)"/>
+<text x="262" y="140" font-size="11" fill="#0b7d78">对 y 积分 → f_X(x)</text>
+<text x="155" y="238" text-anchor="middle" font-size="12" fill="#5b6d7e">边缘密度 = 把另一变量「积掉」；矩形上 f=f_X·f_Y</text>
+<line x1="455" y1="145" x2="625" y2="145" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mJ1)"/>
+<line x1="540" y1="220" x2="540" y2="60" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mJ1)"/>
+<circle cx="540" cy="140" r="75" fill="#dbe9f2" fill-opacity="0.7" stroke="#4a6fa5" stroke-width="2"/>
+<circle cx="540" cy="140" r="45" fill="none" stroke="#4a6fa5" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="540" y="145" text-anchor="middle" font-size="13" fill="#1d4e79">f(x,y) = 1/π 常数</text>
+<text x="540" y="162" text-anchor="middle" font-size="11" fill="#1d4e79">支撑 = 单位圆盘</text>
+<text x="540" y="238" text-anchor="middle" font-size="12" fill="#5b6d7e">边缘是半椭圆而非矩形乘积 ⇒ f ≠ f_X·f_Y</text>
+</svg><figcaption>二维连续分布的「联合密度」在平面区域上积分为 1；把 y 从 −∞ 积到 +∞ 就得到边缘密度 f_X(x)。支撑形状是独立性的试金石：矩形+常数密度可分解，圆盘等非矩形支撑必不独立。</figcaption></figure>
+<h2><a class="heading-anchor" id="joint-s6"></a>4. 独立性：联合=边缘乘积</h2>
+<p class="lead" data-lead="joint-s6"><b>一句话：</b>独立就是联合等于两个边缘相乘；落在区域上，就是矩形能拆成两条边。</p>
+<p>二维随机变量 \((X,Y)\) 称为<b>相互独立</b>，若对任意 \(x,y\) 都有</p>
+<div class="display-math">\[F(x,y)=F_X(x)F_Y(y),\qquad\text{等价地}\qquad f(x,y)=f_X(x)f_Y(y)\]</div>
+<div class="display-math">\[\bigl(\text{离散型：}p_{ij}=p_{i\cdot}\,p_{\cdot j}\text{ 对所有 }i,j\bigr).\]</div>
+<p>分布函数版本说"矩形概率拆成两个一维概率之积"，密度版本说"联合密度处处等于两个边缘密度之积"。两者等价，因为 \(F_X(x)=F(x,+\infty)\) 本身就是联合信息的"投影"。</p>
+<p>独立的含义与事件独立同构：知道 \(X\) 的取值不改变 \(Y\) 的分布。验证方法只有一个——<b>逐点（逐格）检验乘积关系</b>，不能只凭"看起来无关"断言。两个快速判据：</p>
+<ul><li><b>离散型</b>：把联合分布律表与"行边缘×列边缘"的乘积表逐格对比，全部相等才独立；</li><li><b>连续型</b>：若联合密度的支撑区域不是矩形（如三角形、圆域），则必不独立——因为边缘密度的支撑是各自的投影区间，乘积支撑是矩形，形状都对不上。</li></ul>
+<div class="pitfall"><b>易错：</b>事件独立 \(\ne\) 随机变量独立。\(P(AB)=P(A)P(B)\) 只对那两个特定事件成立，不代表 \(X,Y\) 的联合密度处处分解。2022 年数三选择第 10 题正是考这个：事件 \(\{\max\{X,Y\}=2\}\) 与 \(\{\min\{X,Y\}=1\}\) 独立，但 \(X,Y\) 并不独立（协方差非零）。</div>
+<p><b>二维均匀分布与二维正态分布</b>是两大主角，细节在桌面版展开，这里先立结论：</p>
+<div class="display-math">\[
+\begin{gathered}
+(X,Y)\text{ 在矩形 }D\text{ 上均匀}\Rightarrow X,Y\text{ 独立}\\
+(X,Y)\sim N(\rho=0)\iff X,Y\text{ 独立}
+\end{gathered}
+\]</div>
+<p>正态情形里 \(\rho\) 就是相关系数（主题四细讲），"不相关即独立"在一般分布下不成立、在二维正态下成立——这是选择题的经典陷阱，也是正态分布在概率论里"性格特殊"的根源。</p>
+<h2><a class="heading-anchor" id="joint-s7"></a>5. 数字特征预告：乘积期望与协方差</h2>
+<p class="lead" data-lead="joint-s7"><b>一句话：</b>只有 E(XY)≠E(X)E(Y) 才有联动；协方差量的就是这个差。</p>
+<p>本节先把两个关键记号立起来，性质推导留给下一主题：</p>
+<div class="display-math">\[
+\begin{gathered}
+E(XY)=\iint xy\,f(x,y)\,dx\,dy=\sum_{i,j}x_iy_jp_{ij}\\
+\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)
+\end{gathered}
+\]</div>
+<p>记住两条即用结论：<b>独立时</b> \(E(XY)=E(X)E(Y)\)，协方差为 0；<b>不独立时</b> \(E(XY)\) 必须老实对联合分布积分，不能拆成期望之积。</p>
+<p>相关系数
+\[
+\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)D(Y)}}\in[-1,1]
+\]
+把协方差标准化，详细性质（双线性性、\(\rho=\pm1\) 的几何意义、独立/不相关/正交关系）见 <a href="#moment">主题四：数字特征</a>。</p>
+<h2><a class="heading-anchor" id="joint-s8"></a>6. 函数的分布：二维变量变换的总纲</h2>
+<p class="lead" data-lead="joint-s8"><b>一句话：</b>求 Z=g(X,Y) 只有两条路：分布函数法（先累积再求导）、换元法（雅可比）。</p>
+<p>数三解答题的头号模板是：给 \((X,Y)\) 的联合分布，求 \(Z=g(X,Y)\) 的分布。总纲只有一句——<b>先写分布函数，再求导</b>：</p>
+<div class="display-math">\[
+\begin{gathered}
+F_Z(z)=P\bigl(g(X,Y)\le z\bigr)=\iint_{g(x,y)\le z}f(x,y)\,dx\,dy\\
+f_Z(z)=F_Z'(z)
+\end{gathered}
+\]</div>
+<p>核心动作是把不等式 \(g(x,y)\le z\) 在平面上"画出来"，确定积分区域，再算二重积分。几类高频变换各有固定套路：</p>
+<h3>6.1 和的分布：卷积</h3>
+<p>当 \(X,Y\) 独立时，\(Z=X+Y\) 的密度是卷积：</p>
+<div class="display-math">\[f_Z(z)=\int_{-\infty}^{+\infty}f_X(x)\,f_Y(z-x)\,dx.\]</div>
+<p>推导只需注意 \(\{X+Y\le z\}\) 是直线 \(x+y=z\) 下方区域，对 \(y\) 积分时换元 \(u=x+y\)。独立性是前提——被积函数里用的是乘积密度而非联合密度 \(f(x,y)\)。</p>
+<h3>6.2 最大值与最小值</h3>
+<p>对独立的 \(X,Y\)，事件翻译直接给出分布函数（记 \(F_X,F_Y\) 为一维分布函数）：</p>
+<div class="display-math">\[
+\begin{gathered}
+F_{\max}(z)=F_X(z)F_Y(z)\\
+F_{\min}(z)=1-\bigl[1-F_X(z)\bigr]\bigl[1-F_Y(z)\bigr]
+\end{gathered}
+\]</div>
+<p>对 \(n\) 个独立同分布变量，\(F_{\max}(z)=F(z)^n\)、\(F_{\min}(z)=1-\bigl[1-F(z)\bigr]^n\)——这正是次序统计量 \(X_{(n)},X_{(1)}\) 的分布，2016/2024/2026 解答题反复使用，求导即得密度 \(f_{X_{(n)}}=nF^{n-1}f\)。</p>
+<div class="pitfall"><b>易错：</b>max/min 操作的是<b>分布函数</b>不是密度——不能把密度相乘。"全都不超过 \(z\)"和"至少一个不超过 \(z\)"是事件语言，天然对应 \(F\) 的乘积与补集。</div>
+<h3>6.3 几何概型型变换（数三特色）</h3>
+<p>当 \((X,Y)\) 在平面区域 \(D\) 上均匀分布时，联合密度是常数 \(f=1/S_D\)（\(S_D\) 为 \(D\) 的面积）。于是任何事件概率都退化为<b>面积之比</b>，函数分布变成"面积分割"问题：</p>
+<div class="display-math">\[F_Z(z)=P\bigl(g(X,Y)\le z\bigr)=\frac{S\bigl(\{(x,y)\in D:\,g(x,y)\le z\}\bigr)}{S_D}.\]</div>
+<p><b>例 3（正常，单位正方形上 \(Z=X+Y\)）：</b>设 \((X,Y)\) 在 \([0,1]^2\) 上均匀分布，求 \(Z=X+Y\) 的分布。</p>
+<p>\(D\) 面积为 1。\(0\le z\le 1\) 时，\(\{x+y\le z\}\cap D\) 是直角边为 \(z\) 的等腰直角三角形，面积 \(z^2/2\)，故 \(F_Z(z)=z^2/2\)；\(1\le z\le 2\) 时用补集，对称得 \(F_Z(z)=1-(2-z)^2/2\)。求导：</p>
+<div class="display-math">\[f_Z(z)=\begin{cases}z,&0\lt z\lt 1,\\2-z,&1\lt z\lt 2,\\0,&\text{其他},\end{cases}\]</div>
+<p>即三角分布。</p>
+<p>同法可得 \(Z_{\max}=\max\{X,Y\}\) 满足 \(F=z^2\)（\(0\le z\le 1\)）、\(Z_{\min}=\min\{X,Y\}\) 满足 \(F=1-(1-z)^2\)——全部化为面积计算，无需二重积分。</p>
+<p><b>例 4（变式，含参边界）：</b>把上例区域换成三角形 \(D=\{x\gt 0,\ y\gt 0,\ x+y\lt 1\}\)，面积 \(1/2\)，密度为 2。</p>
+<p>求 \(Z=X+Y\) 的分布：\(\{x+y\le z\}\cap D\) 仍是边长为 \(z\) 的小三角形，面积 \(z^2/2\)（\(0\le z\le 1\)），故 \(F_Z(z)=z^2\)，\(f_Z(z)=2z\)。要点：支撑形状变了，密度常数和截获区域面积都要重算，不能照抄上一题的系数。</p>
+<p><b>例 5（反例，联合不能由边缘还原）：</b>回到本节引子的两个表格：A、B 的边缘分布完全相同。但 \(P(X=0,Y=0)\) 分别是 \(1/4\) 与 \(1/2\)。</p>
+<p>若只给你两个边缘分布律，联合分布有无穷多种可能——只有补上"独立"这一条，联合才唯一确定为乘积形式。连续型同理：给定 \(f_X,f_Y\)，必须再声明独立，才能断言 \(f(x,y)=f_X(x)f_Y(y)\)。</p>
+<div class="card">
+<div class="fline"><b>分布函数法三步</b><span class="formula">① 写 \(F_Z(z)=P(g(X,Y)\le z)\) 并确定积分/面积区域；② 分段讨论 \(z\) 的取值范围（端点由支撑决定）；③ 对 \(F_Z\) 求导得 \(f_Z\)，检验归一性。</span></div>
+</div>
+<figure class="figure"><svg viewBox="0 0 700 265" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="max与min分布函数的几何解释：单位正方形上的面积">
+<text x="155" y="24" text-anchor="middle" font-size="14" fill="#103452">max{X,Y} ≤ z ⇔ 点落在 [0,z]² 内</text>
+<text x="505" y="24" text-anchor="middle" font-size="14" fill="#103452">min{X,Y} &gt; z ⇔ 点落在 [z,1]² 内</text>
+<line x1="75" y1="205" x2="240" y2="205" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mJ2)"/>
+<line x1="80" y1="210" x2="80" y2="45" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mJ2)"/>
+<defs><marker id="mJ2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5b6d7e"/></marker></defs>
+<rect x="80" y="55" width="150" height="150" fill="#fff" stroke="#8a9aa8" stroke-width="1.6"/>
+<rect x="80" y="115" width="90" height="90" fill="#f6d9b8" fill-opacity="0.75" stroke="#b45309" stroke-width="1.6"/>
+<line x1="170" y1="55" x2="170" y2="205" stroke="#92400e" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="80" y1="115" x2="230" y2="115" stroke="#92400e" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="240" y="120" font-size="11" fill="#92400e">x=z</text>
+<text x="160" y="48" font-size="11" fill="#92400e">y=z</text>
+<text x="125" y="170" text-anchor="middle" font-size="13" fill="#92400e" font-weight="bold">F_max(z)=z²=0.36</text>
+<text x="155" y="222" text-anchor="middle" font-size="12" fill="#5b6d7e">「全都不超过 z」：两个条件同时成立 → 面积相乘</text>
+<line x1="425" y1="205" x2="590" y2="205" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mJ2)"/>
+<line x1="430" y1="210" x2="430" y2="45" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mJ2)"/>
+<rect x="430" y="55" width="150" height="150" fill="#fff" stroke="#8a9aa8" stroke-width="1.6"/>
+<rect x="520" y="55" width="60" height="60" fill="#dbe9f2" fill-opacity="0.8" stroke="#4a6fa5" stroke-width="1.6"/>
+<line x1="520" y1="55" x2="520" y2="205" stroke="#4a6fa5" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="430" y1="115" x2="580" y2="115" stroke="#4a6fa5" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="590" y="120" font-size="11" fill="#4a6fa5">x=z</text>
+<text x="510" y="48" font-size="11" fill="#4a6fa5">y=z</text>
+<text x="550" y="92" text-anchor="middle" font-size="12" fill="#1d4e79" font-weight="bold">P(min&gt;z)=(1−z)²</text>
+<text x="505" y="222" text-anchor="middle" font-size="12" fill="#5b6d7e">「至少一个不超过 z」取补：F_min=1−(1−z)²</text>
+</svg><figcaption>max/min 公式的几何本质是「事件翻译成区域」：max≤z 是左下小正方形（面积 z²），min>z 是右上小正方形（面积 (1−z)²）——所以操作的是分布函数 F 而不是密度 f。</figcaption></figure>
+<h2><a class="heading-anchor" id="joint-s9"></a>7. 本节真题精讲</h2>
+<div class="exam-card"><span class="tag">2016 数三 · 解答第 22 题 · 完整真题</span>
+<p><b>题目：</b>设二维随机变量 \((X,Y)\) 在区域 \(D=\{(x,y)\mid 0\lt x\lt 1,\ x^2\lt y\lt\sqrt{x}\}\) 上服从均匀分布，令 \(U=\begin{cases}1,&X\le Y,\\0,&X\gt Y.\end{cases}\)（Ⅰ）写出 \((X,Y)\) 的概率密度；</p>
+<p>（Ⅱ）问 \(U\) 与 \(X\) 是否相互独立？说明理由；（Ⅲ）求 \(Z=U+X\) 的分布函数 \(F(z)\)。</p>
+
+<p><b>考点标签：</b>joint.distribution（二维均匀密度）+ joint.independence（联合事件概率检验）+ joint.function_distribution（离散×连续混合型函数分布）。</p>
+<p><b>方法标签：</b>几何化：事件概率→平面区域→二重积分；独立性用定义验证不猜；分布函数法分段讨论。</p>
+<p><b>完整解答：</b>（Ⅰ）\(D\) 的面积为</p>
+<div class="display-math">\[S_D=\int_0^1\bigl(\sqrt{x}-x^2\bigr)dx=\frac{2}{3}-\frac{1}{3}=\frac{1}{3},\]</div>
+<p>均匀分布密度为常数 \(f(x,y)=1/S_D=3\)（\((x,y)\in D\)），其他处为 0。</p>
+<p>（Ⅱ）当 \(0\lt t\lt 1\) 时，\(\{U\le 0,X\le t\}=\{X\gt Y,\ X\le t\}\) 对应区域 \(0\lt x\lt t,\ x^2\lt y\lt x\)，于是</p>
+<div class="display-math">\[P\{U\le 0,X\le t\}=\int_0^t dx\int_{x^2}^{x}3\,dy=\int_0^t 3(x-x^2)\,dx=\frac{3}{2}t^2-t^3.\]</div>
+<p>边缘概率：\(P\{U\le 0\}=P\{X\gt Y\}\) 是区域 \(D\) 中 \(y\lt x\) 的部分，由对称性/直接积分得 \(1/2\)；</p>
+<div class="display-math">\[P\{X\le t\}=\int_0^t dx\int_{x^2}^{\sqrt{x}}3\,dy=2t^{3/2}-t^3.\]</div>
+<p>检验乘积：\(P\{U\le 0\}P\{X\le t\}=\frac12\bigl(2t^{3/2}-t^3\bigr)=t^{3/2}-\frac12t^3\)，与上面 \(\frac32t^2-t^3\) 在 \(0\lt t\lt 1\) 内不相等（如 \(t\to 0^+\) 两者阶不同），故 <b>\(U\) 与 \(X\) 不独立</b>。</p>
+<p>关键：不独立的证明只需找到一个 \(t\) 使等式失败，不必验证所有点。</p>
+<p>（Ⅲ）\(Z=U+X\)：\(U\) 只取 0、1，\(X\in(0,1)\)，故 \(Z\in(0,2)\) 且是离散+连续混合型。</p>
+<div class="display-math">\[F(z)=\begin{cases}0,&z\lt 0,\\[2mm]\dfrac{3}{2}z^2-z^3,&0\le z\lt 1,\\[3mm]\dfrac{1}{2}+2(z-1)^{3/2}-\dfrac{3}{2}(z-1)^2,&1\le z\lt 2,\\[3mm]1,&z\ge 2.\end{cases}\]</div>
+<p>各段推导：\(0\le z\lt 1\) 时 \(\{U+X\le z\}=\{U=0,\ X\le z\}\)（\(U=1\) 要求 \(X\le z-1\lt 0\) 不可能），概率即（Ⅱ）中 \(t=z\) 的积分；</p>
+<p>\(1\le z\lt 2\) 时拆成 \(\{U=0,X\le 1\}\cup\{U=1,X\le z-1\}\)，第一块概率为 \(P\{U=0\}=1/2\)，第二块把 \(x\) 的积分上限换成 \(z-1\)、下限仍为曲线 \(y=x^2\) 到 \(\sqrt{x}\)，得 \(\int_0^{z-1}3(\sqrt{x}-x)\,dx=2(z-1)^{3/2}-\frac32(z-1)^2\)；</p>
+<p>\(z\ge 2\) 时 \(U+X\le 2\) 几乎必然。</p>
+
+<p><b>解后反思：</b>本题是"均匀分布+区域几何化"的标准三板斧：密度常数化→事件翻译成子区域→独立性用定义验算。</p>
+<p>混合型 \(Z=U+X\) 的分布函数要按 \(U\) 的取值分类讨论，每段对应一个平面区域，绝不能套连续型卷积公式——\(U\) 是离散的，卷积不适用。</p>
+<p><b>易错边界：</b></p>
+<p>① 密度常数必须由区域面积归一，写成 3 而非 \(1/3\)；</p>
+<p>② 独立性验证时边缘概率 \(P\{X\le t\}\) 的积分限是 \(y\) 从 \(x^2\) 到 \(\sqrt{x}\)，与 \(P\{U\le0,X\le t\}\) 的上限 \(y=x\) 不同，混用即错；</p>
+<p>③ 分段点 \(z=1\) 是 \(U\) 跳变与 \(X\) 上界的交汇处，漏掉 \(z\ge 2\) 段等于分布函数不趋于 1。</p>
+
+<p><b>变式训练：</b>若把 \(U\) 改为 \(U=\mathbf 1_{\{X\gt Y\}}\)（即题中 \(U\) 的补），则 \(P\{U=1\}=1/2\)，\(Z=U+X\) 的分布函数各段系数互换角色；</p>
+<p>再试 \(W=X-Y\)（连续型差），其分布函数为 \(P(X-Y\le w)\) 对应直线 \(y=x-w\) 下方区域面积比，建议独立完成并检验 \(F_W(-\infty)=0\)、\(F_W(+\infty)=1\)。</p>
+
+</div>
+<div class="exam-card"><span class="tag">2020 数三 · 解答第 22 题 · 完整真题</span>
+<p><b>题目：</b>设二维随机变量 \((X,Y)\) 在区域 \(D=\{(x,y)\mid 0\lt y\lt\sqrt{1-x^2}\}\)（上半单位圆）上服从均匀分布，令 \(Z_1=\mathbf 1_{\{X-Y\gt 0\}}\)、\(Z_2=\mathbf 1_{\{X+Y\gt 0\}}\)。</p>
+<p>（Ⅰ）求 \((Z_1,Z_2)\) 的概率分布；（Ⅱ）求 \(Z_1\) 与 \(Z_2\) 的相关系数。</p>
+<p><b>考点标签：</b>joint.distribution（区域均匀→0-1 联合分布律）+ joint.region_prob（面积比）+ moment.covariance（协方差/相关系数预演）。</p>
+<p><b>方法标签：</b>几何概型化：概率=面积比；0-1 变量联合分布由"半圆被两条直线分割"的四块面积确定；相关系数用 \(E(Z_1Z_2)-E(Z_1)E(Z_2)\) 标准化。</p>
+<p><b>完整解答：</b>\(D\) 是上半单位圆，面积 \(S_D=\pi/2\)，均匀分布下概率=面积比。</p>
+<p>用极坐标看直线 \(y=x\)（即 \(\theta=\pi/4\)）与 \(y=-x\)（即 \(\theta=3\pi/4\)）把半圆分成三块扇形：</p>
+<div class="display-math">\[
+\begin{gathered}
+P\{Z_1=1\}=P\{X\gt Y\}=\frac{\pi/8}{\pi/2}=\frac14\\
+P\{Z_2=1\}=P\{X+Y\gt 0\}=\frac{3\pi/8}{\pi/2}=\frac34
+\end{gathered}
+\]</div>
+<p>又 \(\{X\gt Y\}\subset\{X+Y\gt 0\}\)（支撑 \(D\) 内 \(y\gt 0\)，故 \(x\gt y\gt 0\) 时必有 \(x+y\gt 0\)；边界测度为零可忽略），故</p>
+<div class="display-math">\[
+\begin{gathered}
+P\{Z_1=1,Z_2=1\}=\tfrac14,\quad P\{Z_1=0,Z_2=1\}=\tfrac12\\
+P\{Z_1=1,Z_2=0\}=0,\quad P\{Z_1=0,Z_2=0\}=\tfrac14
+\end{gathered}
+\]</div>
+<p>（Ⅱ）\(EZ_1=\frac14,\ EZ_2=\frac34\)，0-1 变量方差 \(DZ=p(1-p)\)，故 \(DZ_1=DZ_2=\frac{3}{16}\)；</p>
+<p>又 \(Z_1Z_2=Z_1\)（因 \(\{Z_1=1\}\subset\{Z_2=1\}\)），所以 \(E(Z_1Z_2)=\frac14\)，</p>
+<div class="display-math">\[\operatorname{Cov}(Z_1,Z_2)=\frac14-\frac14\cdot\frac34=\frac1{16},\qquad \rho=\frac{1/16}{\sqrt{3/16}\sqrt{3/16}}=\frac{1/16}{3/16}=\frac13.\]</div>
+<p><b>解后反思：</b>本题漂亮在"连续均匀→离散 0-1"的降维：连续平面区域被两条直线切成扇形，概率全是面积比，联合分布律直接读出来。</p>
+<p>第二问的技巧是发现 \(Z_1Z_2=Z_1\)——包含关系让乘积期望免积分。</p>
+<p><b>易错边界：</b></p>
+<p>① 面积必须除以 \(S_D=\pi/2\) 而不是单位圆面积 \(\pi\)，漏除因子 2 会让概率和不为 1；</p>
+<p>② \(\{X&gt;Y\}\subset\{X+Y&gt;0\}\) 的包含关系要严格验证（第三象限不在 \(D\) 内），直接假设包含可能出错；</p>
+<p>③ 0-1 变量方差公式 \(p(1-p)\) 要记牢，写成 \(p^2(1-p)^2)\) 是常见错误。</p>
+
+<p><b>变式训练：</b>若改问 \(Z_1,Z_2\) 的独立性：联合分布中 \(P\{Z_1=1,Z_2=0\}=0\) 但两边缘概率均为正，乘积非零——故不独立，与 \(\rho=1/3\ne 0\) 一致（不相关与独立的关系留待主题四细辨）。</p>
+</div>
+<h2><a class="heading-anchor" id="joint-s10"></a>8. 易错点清单</h2>
+<table class="t"><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
+<tr><td>边缘分布能还原联合分布</td><td>边缘决定不了联合；必须补"独立"才有 \(f=f_Xf_Y\)</td><td>同边缘可对应无穷多种联合（本节引子反例）</td></tr>
+<tr><td>联合密度的积分限总是 \(-\infty\) 到 \(+\infty\)</td><td>边缘密度积分限由支撑区域决定</td><td>\(f(x,y)\) 只在 \(D\) 上非零，越界部分积分为零但要写对区间</td></tr>
+<tr><td>条件密度 \(f(x,y)/f_X(x)\)</td><td>条件 \(Y\mid X\) 要除以 \(f_X(x)\)，条件 \(X\mid Y\) 除以 \(f_Y(y)\)</td><td>分母是"被条件变量"的边缘密度，写反即条件与被条件颠倒</td></tr>
+<tr><td>\(E(XY)=E(X)E(Y)\) 恒成立</td><td>仅独立时成立；不独立须对联合分布求和/积分</td><td>\(E(XY)\) 的定义就是二重积分，拆积需要 \(f=f_Xf_Y\)</td></tr>
+<tr><td>max/min 对密度相乘</td><td>对分布函数操作：\(F_{\max}=F_XF_Y\)、\(F_{\min}=1-(1-F_X)(1-F_Y)\)</td><td>"全不超过"与"至少一个不超过"是事件概率的乘积/补集</td></tr>
+<tr><td>卷积公式对任何 \(X,Y\) 成立</td><td>\(f_Z=\int f_X(x)f_Y(z-x)dx\) 需要 \(X,Y\) 独立</td><td>不独立时 \(Z\) 的密度要对 \(f(x,y)\) 在直线 \(x+y=z\) 上积分，不是简单卷积</td></tr>
+<tr><td>事件独立推出随机变量独立</td><td>事件独立只对那两个事件成立，不等于联合密度分解</td><td>2022 选择第 10 题：\(\{\max=2\}\) 与 \(\{\min=1\}\) 独立但 \(X,Y\) 不独立</td></tr>
+<tr><td>支撑是圆域/三角形也可能独立</td><td>连续型支撑非矩形 \(\Rightarrow\) 必不独立</td><td>边缘支撑是投影区间，乘积支撑是矩形，形状不匹配</td></tr>
+<tr><td>均匀分布密度写成 \(1/S_D\) 就完事</td><td>密度常数=\(1/S_D\)，但概率计算仍是"子区域面积/\(S_D\)"</td><td>2020 题半圆面积是 \(\pi/2\) 不是 \(\pi\)，忘除因子概率和不为 1</td></tr>
+<tr><td>混合型 \(Z=U+X\) 可套卷积</td><td>离散+连续混合按 \(U\) 的取值分类写分段 \(F_Z\)</td><td>\(U\) 没有密度，卷积公式不适用；分布函数法分段讨论才通用</td></tr>
+</tbody></table>
+<h2><a class="heading-anchor" id="joint-s11"></a>9. 本节小结与连接</h2>
+<p>本节建立了二维随机变量的完整语言：联合分布函数 \(F(x,y)\) 与联合密度 \(f(x,y)\) 是"全部信息"，边缘密度是"投影信息"，条件密度是"缩圈信息"；独立性由乘积关系判定，且边缘分布单独不足以还原联合。</p>
+<p>函数分布统一走"先写分布函数再求导"路线，几何概型型变换退化为面积比计算。</p>
+<p>真题上，2016/2020 两道解答题展示了区域均匀分布的标准解法，2022/2024/2026 的选择填空则反复考察 max/min 与边缘-联合关系。</p>
+<p>下一主题进入 <a href="#moment">数字特征</a>：期望、方差、协方差、相关系数。那里会回答本节留下的问题——\(E(XY)\) 怎样算、协方差与独立性/不相关性是什么关系、二维正态为什么"不相关即独立"。</p>
+<p class="small">实验链接：<a href="../desktop/labs.html#joint">联合分布散点</a> · <a href="../desktop/labs.html#joint">边缘分布还原</a>（desktop 端可交互，mobile 端配套说明在 labs 页）。</p>
+</section>

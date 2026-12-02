@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <rect width="820" height="340" fill="#f7fafb" rx="12"/>
+  <text x="410" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#103452">相似变换：同一操作，两套语言</text>
+  <text x="410" y="51" text-anchor="middle" font-size="13" fill="#5b6d7e">B = P⁻¹AP　描述的是同一个线性操作，只是换了坐标系</text>
+
+  <!-- ══ 左侧：标准坐标 ══ -->
+  <rect x="40" y="72" width="220" height="210" rx="10" fill="#fff" stroke="#4a6fa5" stroke-width="2"/>
+  <rect x="40" y="72" width="220" height="36" rx="10" fill="#4a6fa5"/>
+  <text x="150" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="white">标准坐标系</text>
+  <text x="150" y="130" text-anchor="middle" font-size="12" fill="#103452">基向量：e₁, e₂</text>
+  <text x="150" y="150" text-anchor="middle" font-size="12" fill="#103452">操作矩阵：A</text>
+  <text x="150" y="172" text-anchor="middle" font-size="13" fill="#4a6fa5" font-weight="700">x → Ax</text>
+  <line x1="60" y1="183" x2="240" y2="183" stroke="#d9e2e9"/>
+  <text x="150" y="200" text-anchor="middle" font-size="11.5" fill="#5b6d7e">det(A), tr(A)</text>
+  <text x="150" y="217" text-anchor="middle" font-size="11.5" fill="#5b6d7e">特征值 λ₁, λ₂</text>
+  <text x="150" y="234" text-anchor="middle" font-size="11.5" fill="#5b6d7e">（这些量不变）</text>
+  <!-- 坐标网格 -->
+  <line x1="85" y1="260" x2="215" y2="260" stroke="#b0bec5" stroke-width="1"/>
+  <line x1="150" y1="250" x2="150" y2="275" stroke="#b0bec5" stroke-width="1"/>
+  <text x="150" y="270" text-anchor="middle" font-size="10" fill="#b0bec5">标准基</text>
+
+  <!-- ══ 中间：同一个操作 ══ -->
+  <text x="410" y="150" text-anchor="middle" font-size="40" fill="#103452" opacity="0.12">↔</text>
+  <rect x="320" y="130" width="180" height="100" rx="10" fill="#103452"/>
+  <text x="410" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="white">同一个线性操作</text>
+  <text x="410" y="182" text-anchor="middle" font-size="12" fill="#a8c4d8">方向改变了多少</text>
+  <text x="410" y="200" text-anchor="middle" font-size="12" fill="#a8c4d8">面积变化 = det</text>
+  <text x="410" y="218" text-anchor="middle" font-size="12" fill="#a8c4d8">稳定方向 = 特征向量</text>
+
+  <!-- P箭头 右→左 -->
+  <path d="M320,160 Q285,140 260,155" stroke="#e67e22" stroke-width="2" fill="none" marker-end="url(#arr-o)"/>
+  <text x="284" y="134" font-size="11.5" fill="#e67e22">P⁻¹（翻译回来）</text>
+  <!-- P箭头 左→右 -->
+  <path d="M260,185 Q285,205 320,195" stroke="#e67e22" stroke-width="2" fill="none" marker-end="url(#arr-o)"/>
+  <text x="270" y="213" font-size="11.5" fill="#e67e22">P（翻译过去）</text>
+
+  <!-- P⁻¹箭头 右→左 另一侧 -->
+  <path d="M500,160 Q535,140 560,155" stroke="#e67e22" stroke-width="2" fill="none" marker-end="url(#arr-o)"/>
+  <text x="510" y="134" font-size="11.5" fill="#e67e22">P（翻译过去）</text>
+  <path d="M560,185 Q535,205 500,195" stroke="#e67e22" stroke-width="2" fill="none" marker-end="url(#arr-o)"/>
+  <text x="505" y="215" font-size="11.5" fill="#e67e22">P⁻¹（翻译回来）</text>
+
+  <!-- ══ 右侧：特征坐标 ══ -->
+  <rect x="560" y="72" width="220" height="210" rx="10" fill="#fff" stroke="#27ae60" stroke-width="2"/>
+  <rect x="560" y="72" width="220" height="36" rx="10" fill="#27ae60"/>
+  <text x="670" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="white">特征向量坐标系</text>
+  <text x="670" y="130" text-anchor="middle" font-size="12" fill="#103452">基向量：ξ₁, ξ₂（特征向量）</text>
+  <text x="670" y="150" text-anchor="middle" font-size="12" fill="#103452">操作矩阵：Λ（对角）</text>
+  <text x="670" y="172" text-anchor="middle" font-size="13" fill="#27ae60" font-weight="700">y → Λy</text>
+  <line x1="580" y1="183" x2="760" y2="183" stroke="#d9e2e9"/>
+  <text x="670" y="200" text-anchor="middle" font-size="11.5" fill="#5b6d7e">det(Λ)=det(A), tr(Λ)=tr(A)</text>
+  <text x="670" y="217" text-anchor="middle" font-size="11.5" fill="#5b6d7e">对角元就是特征值</text>
+  <text x="670" y="234" text-anchor="middle" font-size="11.5" fill="#27ae60">计算 Aᵏ 极其简单！</text>
+  <!-- 对角矩阵示意 -->
+  <text x="670" y="265" text-anchor="middle" font-size="11" fill="#27ae60">diag(λ₁ᵏ, λ₂ᵏ, …)</text>
+
+  <!-- ══ 底部不变量说明 ══ -->
+  <rect x="40" y="295" width="740" height="34" rx="7" fill="#fff3e0" stroke="#e67e22" stroke-width="1.5"/>
+  <text x="410" y="313" text-anchor="middle" font-size="13" fill="#e67e22" font-weight="700">相似保持不变：det · tr · 特征多项式 · 所有特征值 · 秩 · 可逆性</text>
+  <text x="410" y="326" text-anchor="middle" font-size="11" fill="#8a5a1a">相似不保持：矩阵元素本身、行列式展开式、具体的特征向量方向</text>
+
+  <defs>
+    <marker id="arr-o" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#e67e22"/>
+    </marker>
+  </defs>
+</svg>

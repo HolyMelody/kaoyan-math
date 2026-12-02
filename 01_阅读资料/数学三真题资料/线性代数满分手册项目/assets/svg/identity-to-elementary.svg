@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <!-- 背景 -->
+  <rect width="860" height="420" fill="#f7fafb" rx="12"/>
+
+  <!-- 标题 -->
+  <text x="430" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#103452">单位矩阵是所有初等矩阵的母体</text>
+  <text x="430" y="54" text-anchor="middle" font-size="13" fill="#5b6d7e">对 I 做一次初等变换 → 得到对应的初等矩阵</text>
+
+  <!-- 中心：单位矩阵 I -->
+  <rect x="345" y="80" width="170" height="100" rx="10" fill="#103452" stroke="#103452"/>
+  <text x="430" y="118" text-anchor="middle" font-size="22" font-weight="700" fill="white">I</text>
+  <text x="430" y="142" text-anchor="middle" font-size="12" fill="#a8c4d8">单位矩阵</text>
+  <text x="430" y="161" text-anchor="middle" font-size="11" fill="#7fa8c0">det=1 · 自逆 · 对称</text>
+  <!-- I 的矩阵示意 -->
+  <text x="430" y="176" text-anchor="middle" font-size="10.5" fill="#6090a8">diag(1,1,…,1)</text>
+
+  <!-- 箭头：I → 交换型 -->
+  <line x1="345" y1="130" x2="195" y2="210" stroke="#0b7d78" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <text x="250" y="168" text-anchor="middle" font-size="11" fill="#0b7d78">交换第i、j行</text>
+
+  <!-- 箭头：I → 倍乘型 -->
+  <line x1="430" y1="180" x2="430" y2="230" stroke="#4a6fa5" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="468" y="215" font-size="11" fill="#4a6fa5">第i行×c</text>
+
+  <!-- 箭头：I → 倍加型 -->
+  <line x1="515" y1="130" x2="665" y2="210" stroke="#8e44ad" stroke-width="2.2" marker-end="url(#arr-purple)"/>
+  <text x="610" y="168" text-anchor="middle" font-size="11" fill="#8e44ad">第i行+c×第j行</text>
+
+  <!-- ───── 交换型 ───── -->
+  <rect x="60" y="230" width="260" height="160" rx="10" fill="#fff" stroke="#0b7d78" stroke-width="2"/>
+  <rect x="60" y="230" width="260" height="34" rx="10" fill="#0b7d78"/>
+  <text x="190" y="253" text-anchor="middle" font-size="13.5" font-weight="700" fill="white">交换型  E_ij</text>
+  <!-- 矩阵示意 -->
+  <text x="100" y="287" font-size="12" fill="#103452">E_ij：交换 I 的第i、j行</text>
+  <line x1="80" y1="296" x2="300" y2="296" stroke="#d9e2e9"/>
+  <text x="100" y="313" font-size="12" fill="#103452">det(E_ij) = <tspan font-weight="700" fill="#c0563f">−1</tspan></text>
+  <text x="100" y="330" font-size="12" fill="#103452">E_ij⁻¹ = E_ij  <tspan fill="#5b6d7e">（自逆）</tspan></text>
+  <text x="100" y="347" font-size="12" fill="#103452">E_ij^T = E_ij  <tspan fill="#5b6d7e">（对称）</tspan></text>
+  <text x="100" y="368" font-size="12" fill="#5b6d7e">左乘交换行 · 右乘交换列</text>
+
+  <!-- ───── 倍乘型 ───── -->
+  <rect x="345" y="230" width="170" height="160" rx="10" fill="#fff" stroke="#4a6fa5" stroke-width="2"/>
+  <rect x="345" y="230" width="170" height="34" rx="10" fill="#4a6fa5"/>
+  <text x="430" y="253" text-anchor="middle" font-size="13.5" font-weight="700" fill="white">倍乘型  E_i(c)</text>
+  <text x="365" y="287" font-size="12" fill="#103452">第i行乘 c≠0</text>
+  <line x1="358" y1="296" x2="500" y2="296" stroke="#d9e2e9"/>
+  <text x="365" y="313" font-size="12" fill="#103452">det = <tspan font-weight="700" fill="#4a6fa5">c</tspan></text>
+  <text x="365" y="330" font-size="12" fill="#103452">逆：乘 1/c</text>
+  <text x="365" y="347" font-size="12" fill="#103452">E^T = E</text>
+  <text x="365" y="368" font-size="12" fill="#5b6d7e">左乘缩行 · 右乘缩列</text>
+
+  <!-- ───── 倍加型 ───── -->
+  <rect x="540" y="230" width="260" height="160" rx="10" fill="#fff" stroke="#8e44ad" stroke-width="2"/>
+  <rect x="540" y="230" width="260" height="34" rx="10" fill="#8e44ad"/>
+  <text x="670" y="253" text-anchor="middle" font-size="13.5" font-weight="700" fill="white">倍加型  E_ij(c)</text>
+  <text x="560" y="287" font-size="12" fill="#103452">第i行 += c × 第j行</text>
+  <line x1="558" y1="296" x2="780" y2="296" stroke="#d9e2e9"/>
+  <text x="560" y="313" font-size="12" fill="#103452">det(E_ij(c)) = <tspan font-weight="700" fill="#8e44ad">1</tspan>  <tspan fill="#5b6d7e">（永远）</tspan></text>
+  <text x="560" y="330" font-size="12" fill="#103452">逆：E_ij(−c)</text>
+  <text x="560" y="347" font-size="12" fill="#103452">E^T = E_ji(c)  <tspan fill="#5b6d7e">（下→上）</tspan></text>
+  <text x="560" y="368" font-size="12" fill="#5b6d7e">左乘消行 · 右乘消列</text>
+
+  <!-- 底部推论 -->
+  <rect x="60" y="400" width="740" height="0" fill="none"/>
+
+  <!-- 箭头定义 -->
+  <defs>
+    <marker id="arr-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#0b7d78"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#4a6fa5"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#8e44ad"/>
+    </marker>
+  </defs>
+</svg>

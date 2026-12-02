@@ -1,0 +1,25 @@
+3\)：</b>\((A-3I)x=0\) 给出 \(x_3=0,\ x_1=x_2\)，取 \(v_3=(1,1,0)^T\)。三步流程不变：先特征值，再逐个回代解齐次方程组。</p>
+5. 相似是同一个操作换坐标</h2>
+<h3><a class="heading-anchor" id="structure-s15"></a>为什么需要相似变换？</h3>
+<p>同一个操作换一套坐标以后，矩阵元素会改变。我们需要区分“操作真的变了”和“只是描述方式变了”。</p>
+<h3><a class="heading-anchor" id="structure-s16"></a>相似是什么？</h3>
+<p>若</p>
+<div class="display-math">\[
+B=P^{-1}AP,
+\]</div>
+<p>那么 \(A\) 和 \(B\) 描述的是同一个线性操作，只是使用了不同的坐标系。</p>
+<p>相似保持：</p>
+<ul><li>特征多项式；</li><li>特征值；</li><li>迹；</li><li>行列式；</li><li>秩。</li></ul>
+<p>相似不表示元素相同，也不等于初等变换。</p>
+<div class="figure">
+<img src="../assets/svg/similar-transform.svg" alt="相似变换：同一操作两套语言" style="width:100%;max-width:820px">
+<figcaption>左边用标准基描述操作，矩阵是 A；右边换到特征向量坐标系，矩阵变成对角矩阵 Λ。P 负责两套语言之间的翻译。det、tr、特征值在翻译中保持不变——这些是操作本身的固有属性，与坐标选择无关。</figcaption>
+</div>
+<div class="figure">
+<img src="../assets/svg/fig15-构成没变尺子换了.png" alt="换基：同一向量在两套坐标系下的读法" style="width:100%;max-width:820px">
+<figcaption>左图用标准基（横1竖1）读出坐标 (1,1)。右图换一套新基底（(2,1) 和 (1,2)），同一个向量的"1个横+1个竖"读出来变成了 (3,3)。向量本身没有动，只是换了尺子——这就是相似变换 B=P⁻¹AP 的直觉来源。</figcaption>
+</div>
+
+<div class="lab-card">
+  <div class="lab-head">
+    

@@ -1,0 +1,130 @@
+.lab-toolbar{background:#fff;border:1px solid #dce5eb;border-radius:10px;padding:13px;margin-bottom:18px;display:flex;gap:7px;flex-wrap:wrap}.lab-toolbar button,.control button,.lab-choice button{font:600 13px system-ui;border:1px solid #c5d5de;border-radius:6px;padding:7px 11px;color:#365067;background:#fff;cursor:pointer}.lab-toolbar button.selected,.lab-choice button.selected,.lab-toolbar button.active{background:#087f77;color:#fff;border-color:#087f77}
+
+/* ── 实验面板整体 ── */
+.lab-panel{background:#fff;border:1px solid #dce5eb;border-radius:14px;padding:0;margin-bottom:28px;overflow:hidden;box-shadow:0 4px 18px rgba(16,52,82,.06)}
+.lab-panel-header{background:linear-gradient(135deg,#0d3d52 0%,#0a6b65 100%);padding:20px 24px 16px;color:#fff}
+.lab-panel-header h2{margin:0 0 4px;font-size:20px;border:0;padding:0;color:#fff;letter-spacing:.01em}
+.lab-panel-body{padding:20px 24px 22px}
+
+/* ── 情境引导 ── */
+.lab-intro{color:#66788b;margin:0 0 0;font-size:14.5px;line-height:1.65;opacity:.92}
+.lab-scenario{background:#f0f8f6;border-left:4px solid #087f77;border-radius:0 8px 8px 0;padding:11px 15px;margin:14px 0 16px;font-size:14px;color:#1a4a44;line-height:1.7}
+.lab-scenario b{color:#065f5a}
+
+/* ── 操作中问题 ── */
+.lab-question{display:flex;gap:10px;align-items:flex-start;background:#fff9ed;border:1px solid #f0d87a;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:13.5px;color:#5a4200}
+.lab-question::before{content:"？";font-size:16px;font-weight:700;color:#c98b22;flex-shrink:0;line-height:1.4}
+
+/* ── 操作后结论 ── */
+.lab-conclusion{display:flex;gap:10px;align-items:flex-start;background:#edf5ff;border:1px solid #aac8f0;border-radius:8px;padding:10px 14px;margin:14px 0;font-size:13.5px;color:#1a3a60}
+.lab-conclusion::before{content:"✓";font-size:15px;font-weight:700;color:#1876ae;flex-shrink:0;line-height:1.4}
+
+/* ── 边界情况 ── */
+.lab-edge{display:flex;gap:10px;align-items:flex-start;background:#fff4f1;border:1px solid #f0b8a8;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:13.5px;color:#5a1f10}
+.lab-edge::before{content:"⚠";font-size:14px;flex-shrink:0;line-height:1.5}
+
+/* ── 旧note样式保留兼容 ── */
+.lab-note{font-size:13px;color:#66788b;margin:14px 0 0;border-top:1px dashed #dce5eb;padding-top:10px}
+
+/* ── engine注入的lab区域 ── */
+.lab{margin:16px 0}
+
+/* ── 两列布局：canvas + 控件 ── */
+.lab-stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,320px);gap:16px;align-items:start}
+.lab-stage.dual{grid-template-columns:1fr 1fr 280px}
+.lab-canvas-wrap{background:#f9fbfc;border:1px solid #dce5eb;border-radius:10px;overflow:hidden;position:relative}
+.lab-canvas-wrap canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+
+/* ── 侧边控件面板 ── */
+.lab-side{background:#f7fafb;border:1px solid #dce5eb;border-radius:10px;padding:14px 16px}
+.lab-side h4{margin:0 0 10px;font-size:13.5px;color:#103452;font-weight:700;letter-spacing:.02em}
+
+/* ── readout：矩阵数值显示 ── */
+.lab-readout{
+  font:13.5px/1.9 'Consolas','Microsoft YaHei',monospace;
+  white-space:pre;          /* 保持空格对齐，让矩阵列对齐 */
+  word-break:break-all;
+  background:#fff;
+  border:1px solid #d0dde5;
+  border-radius:7px;
+  padding:10px 13px;
+  margin:10px 0;
+  max-height:260px;
+  overflow:auto;
+  color:#1a2f3f;
+  line-height:1.85;
+}
+.lab-readout b{color:#087f77;font-weight:700}
+
+/* ── flag：状态提示条 ── */
+.lab-flag{
+  padding:8px 12px;
+  border-radius:6px;
+  background:#e8f5f3;
+  color:#085f5a;
+  font-size:13px;
+  margin:8px 0;
+  line-height:1.65;
+  display:none;   /* 有内容时由JS控制显示 */
+}
+.lab-flag.warn{background:#fdeee9;color:#a33c28}
+
+/* ── 步骤记录 ── */
+.lab-step{
+  font:12.5px/1.75 'Consolas','Microsoft YaHei',monospace;
+  white-space:pre-wrap;
+  background:#fff;
+  border:1px solid #d0dde5;
+  border-radius:7px;
+  padding:9px 12px;
+  max-height:180px;
+  overflow:auto;
+  color:#2a3f50;
+  margin-top:8px;
+}
+
+/* ── 控件区 ── */
+.lab-controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0 4px;padding:10px 0 0;border-top:1px solid #e8eef2}
+.lab-controls label{display:flex;align-items:center;gap:7px;font-size:13px;color:#365067;white-space:nowrap}
+.lab-controls input[type=range]{width:110px;accent-color:#087f77;cursor:pointer}
+.lab-controls input[type=number]{width:68px;padding:4px 6px;border:1px solid #c5d5de;border-radius:5px;font:13px 'Consolas',monospace;text-align:right;background:#fff}
+.lab-controls select{font:13px system-ui;border:1px solid #c5d5de;border-radius:6px;padding:5px 8px;background:#fff;color:#365067;cursor:pointer}
+.lab-controls button{font:600 13px system-ui;border:1px solid #c5d5de;border-radius:6px;padding:6px 12px;color:#365067;background:#fff;cursor:pointer;transition:background .12s,color .12s}
+.lab-controls button:hover{background:#0b7d78;border-color:#0b7d78;color:#fff}
+.lab-controls button.primary{background:#0b7d78;border-color:#0b7d78;color:#fff}
+.lab-controls button.primary:hover{background:#065f5a}
+
+/* ── 旧grid/canvas-wrap 兼容 ── */
+.lab-grid{display:grid;grid-template-columns:minmax(300px,1fr) 270px;gap:22px}
+.canvas-wrap{background:#f9fbfc;border:1px solid #dce5eb;border-radius:8px;position:relative;min-height:310px}
+.canvas-wrap canvas{display:block;width:100%;height:350px;touch-action:none;cursor:crosshair}
+.control{display:grid;gap:10px;align-content:start;font:13px/1.5 system-ui}
+.control label{display:grid;grid-template-columns:50px 1fr 42px;gap:6px;align-items:center}
+.control input[type=range]{width:100%;accent-color:#087f77}
+.control output{font-family:Consolas,monospace}
+.control textarea{width:100%;min-height:75px;font:14px Consolas,monospace;border:1px solid #c7d5de;border-radius:5px;padding:5px}
+.control .buttons{display:flex;flex-wrap:wrap;gap:6px}.lab-readout{border-top:1px solid #dce5eb;padding-top:11px;font:14px/1.8 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;word-break:break-word}.lab-readout b{color:#087f77}.lab-note{font-size:13px;color:#66788b;margin:14px 0 0}.lab-steps{margin-top:15px;background:#f5f8fa;border-radius:8px;padding:14px 18px;font:14px/1.8 Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap}.lab-answer{border-left:4px solid #087f77;background:#f0f8f6;padding:10px 15px;margin:12px 0}.lab-choice{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.lab-feedback{min-height:24px;font-weight:700;color:#087f77}.lab-foot-links{display:flex;justify-content:space-between;gap:15px}.exam-list{display:grid;gap:10px}.exam-card{background:#fff;border:1px solid #dce5eb;border-radius:9px;padding:16px}.exam-card .meta{font:12px system-ui;color:#087f77}.exam-card h3{font-size:17px;margin:6px 0}.exam-card details{margin-top:10px}.exam-card summary{cursor:pointer;color:#087f77;font-weight:700}.exam-answer{margin-top:10px;padding:10px;background:#f3f8f8;border-radius:6px}.review-score{position:sticky;bottom:15px;background:#173a56;color:#fff;padding:10px 18px;border-radius:9px;display:flex;justify-content:space-between;align-items:center}.review-score button{border:0;background:#58d4c2;padding:7px 14px;border-radius:6px;font-weight:700;cursor:pointer}.filter-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}.filter-row select,.filter-row input{padding:8px;border:1px solid #c7d5de;border-radius:6px;background:#fff}.progressbar{height:7px;background:#e2e9ed;border-radius:9px;overflow:hidden;margin:10px 0}.progressbar span{display:block;height:100%;background:#087f77;width:0}@media(max-width:750px){.lab-grid{grid-template-columns:1fr}.control{grid-template-columns:1fr 1fr}.lab-readout{grid-column:1/-1}}
+
+/* 可见解答：书里的解不该藏在点击后面 */
+.ans-open {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-left: 3px solid #c8b89a;
+  background: #fbf9f4;
+  border-radius: 0 6px 6px 0;
+}
+.ans-open .ans-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: #8a7a5c;
+}
+.qa-open {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 1px dashed #d8d0bd;
+  border-radius: 8px;
+}
+.qa-open .qa-q {
+  margin: 0 0 6px;
+}

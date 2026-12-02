@@ -1,0 +1,323 @@
+<h1><a class="heading-anchor" id="limit-s1"></a>主题三：大数定律与中心极限定理</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html#clt">中心极限定理抽样实验</a><h2><a class="heading-anchor" id="limit-s0a"></a>读这一章之前：三分钟回血</h2>
+<div class="proof-note"><b>这一章只回答三个问题。</b>
+<ol>
+<li><b>大量重复之后，随机性留下了什么？</b> 两个互补的回答：大数定律说"平均值往期望收"（方向），中心极限定理说"和的分布变成钟形"（形状）。</li>
+<li><b>为什么是正态？</b> 大量独立小扰动叠加时，分布对细节不敏感，只剩"均值+方差"两个参数——正态就是这个最简形态。</li>
+<li><b>切比雪夫不等式干什么？</b> 用方差给"偏离期望"一个保底上界，是大数定律的发动机，也是填空题的保底工具。</li>
+</ol>
+<p>它调用主题二的期望/方差和独立性；"0. 前置词"当场重认。</p></div>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目长什么样</th><th>用哪几个概念</th><th>去哪节</th></tr></thead><tbody>
+<tr><td>用切比雪夫估概率界</td><td>\(P(|X-EX|\ge\varepsilon)\le D(X)/\varepsilon^2\)</td><td>§2</td></tr>
+<tr><td>判断依概率收敛/大数定律</td><td>频率→概率、均值→期望</td><td>§1、§3</td></tr>
+<tr><td>CLT 标准化求概率</td><td>\(\dfrac{\bar X-\mu}{\sigma/\sqrt n}\Rightarrow N(0,1)\)</td><td>§4</td></tr>
+<tr><td>泊松近似/正态近似</td><td>二项→泊松（np 小）、二项→正态（n 大 p 不小）</td><td>§4</td></tr>
+</tbody></table></div>｜<a href="../desktop/labs.html#clt">频率收敛模拟</a>（desktop 端可交互）</blockquote>
+<h2><a class="heading-anchor" id="limit-s0"></a>0. 四个前置词，当场重新认一遍</h2>
+<h3>期望与方差：CLT 的两个参数</h3>
+<p>CLT 说和的分布趋于 \(N(n\mu,n\sigma^2)\)——只需要期望和方差，不需要完整分布。这就是"数字特征够用"的极限版。</p>
+<h3>独立同分布（i.i.d.）：CLT 的入场券</h3>
+<p>\(X_1,\dots,X_n\) 独立且同分布。独立性来自导读；"同分布"指每个 \(X_i\) 都服从同一个分布——CLT 对分布形状不敏感。但要求独立。</p>
+<h3>依概率收敛：大数定律的语言</h3>
+<p>\(X_n\xrightarrow{P}a\) 意思是：对任意 \(\varepsilon>0\)，\(P(|X_n-a|\ge\varepsilon)\to0\)。大数定律说的就是样本均值依概率收敛到期望。</p>
+<h3>\(\Phi(x)\)：查表对象</h3>
+<p>标准正态分布函数 \(\Phi(x)=P(Z\le x)\)，\(Z\sim N(0,1)\)。性质：\(\Phi(-x)=1-\Phi(x)\)、\(\Phi(0)=0.5\)。CLT 题的最后一步永远是查它。</p><h2><a class="heading-anchor" id="limit-s2"></a>引子：两次"大量重复"，两个不同的答案</h2>
+<p>抛一枚硬币，正面概率是 \(1/2\)。抛 10 次，正面可能出现 3 次也可能 8 次——这时频率离 \(1/2\) 还很远；但抛一万次，正面比例几乎一定贴着 \(0.5\)，差得远就很罕见。</p>
+<p>同样，掷一颗骰子一次结果随机，但 100 颗骰子的点数平均值会稳定在 3.5 附近，不会飘到 2 或 5。</p>
+<p>这两个现象问的是同一个深层问题：<strong>大量重复之后，随机性留下了什么？</strong>概率论给出两个互补的回答：</p>
+<ul><li><strong>大数定律</strong>回答"平均值往哪里去"——样本均值依概率收敛到理论期望，频率稳定到概率。它只给方向，不给形状；</li><li><strong>中心极限定理</strong>回答"波动长什么样"——无论每个变量原本什么分布，大量独立同分布变量之和的标准化分布都趋于正态。它给形状，用来算概率。</li></ul>
+<p>一个管"收敛"，一个管"形态"，合起来才是"大量重复"的完整图景。本节先建立两者共同的语言：依概率收敛。</p>
+<h2><a class="heading-anchor" id="limit-s3"></a>1. 依概率收敛：大数定律的语言</h2>
+<p class="lead" data-lead="limit-s3"><b>一句话：</b>依概率收敛：偏差超过 ε 的概率趋于 0，不是每次都压住。</p>
+<div class="eg" data-eg="limit-s3"><b>先让误差超出去</b>
+<p>\(X_n\) 取 \(0\) 或 \(\frac1n\) 各一半：\(E(X_n)=\frac1{2n}\)，\(D(X_n)=\frac1{4n^2}\)。</p>
+<p>切比雪夫给 \(P\bigl(|X_n-E(X_n)|\ge0.1\bigr)\le\frac{1/(4n^2)}{0.01}=\frac{25}{n^2}\)，\(n=100\) 时上界 \(0.0025\)。</p>
+<p>——"概率趋于 0"就是这种句子：误差一给定，越往后越不可能超出去。</p><p><b>换结构：</b>\(X_n\) 与 \(n\) 无关地取 0 或 1 各一半：它不收敛——取 \(\varepsilon=0.3\)，概率恒为 1，界不随 \(n\) 变小。</p>
+<p><b>边界：</b>依概率收敛弱于"必然收敛"：序列可以在无穷多个 \(n\) 上偏出去，只要这些 \(n\) 的总体概率趋于 0。</p>
+</div>
+
+<p>前面讲的极限都是"确定性"的：数列 \(a_n\to a\) 表示误差 \(|a_n-a|\) 最终小于任意给定的数。</p>
+<p>但随机变量序列 \(X_n\) 的取值本身是随机的，不可能逐点收敛；大数定律需要的是一个更弱、也更现实的收敛概念——允许个别试验结果离谱，只要求"离谱的概率趋于 0"。</p>
+<div class="display-math">\[
+X_n\xrightarrow{\ P\ }a\quad\Longleftrightarrow\quad
+\lim_{n\to\infty}P\bigl(|X_n-a|\ge\varepsilon\bigr)=0,\quad\text{对任意 }\varepsilon&gt;0.
+\]</div>
+<p>读法：对任意正数 \(\varepsilon\)（不管多小，比如 0.001），当 \(n\) 充分大时，\(X_n\) 偏离 \(a\) 超过 \(\varepsilon\) 的概率可以小于任意指定的正数。</p>
+<p>这里 \(\varepsilon\) 是"容差"，收敛只要求容差内概率趋于 1，不要求误差本身趋于 0——某一次抽样仍可能差很远，只是这种抽样越来越罕见。</p>
+<p>常用记号：\(\bar X_n=\frac1n\sum_{i=1}^n X_i\) 表示前 \(n\) 个变量的样本均值；\(f_n(A)\) 表示事件 \(A\) 在 \(n\) 次重复试验中发生的频率。</p>
+<p>大数定律的各种形式，本质都是说某个统计量 \(\xrightarrow{P}\) 到一个常数。</p>
+<h3>1.1 性质（速记一行）</h3>
+<p>若 \(X_n\xrightarrow{P}a\)，\(Y_n\xrightarrow{P}b\)，则对任意常数 \(c,d\)：\(cX_n+dY_n\xrightarrow{P}ca+db\)；若另有 \(g\) 在 \(a\) 连续，则 \(g(X_n)\xrightarrow{P}g(a)\)。</p>
+<p>即依概率收敛对线性组合封闭、对连续函数封闭——证明只需用三角不等式拆误差，不展开。</p>
+<h2><a class="heading-anchor" id="limit-s4"></a>2. 切比雪夫不等式：大数定律的发动机</h2>
+<p class="lead" data-lead="limit-s4"><b>一句话：</b>方差给上界：P(|X−EX|≥ε)≤D(X)/ε²，条件只有期望方差存在。</p>
+<div class="eg" data-eg="limit-s4"><b>先给一个上界</b>
+<p>只知道期望 \(E(X)=10\)、方差 \(D(X)=4\)，问 \(P(|X-10|\ge4)\)：切比雪夫给 \(\le\frac{4}{16}=\frac14\)。</p>
+<p>——分布完全未知也能给上界；代价是松，真实概率可能只有 \(0.05\)。</p><p><b>换结构：</b>同一个 \(D=4\)，取 \(\varepsilon=2\) 得界 \(\frac44=1\)（等于没说）；取 \(\varepsilon=8\) 得 \(\frac4{64}=\frac1{16}\)——要求的偏差越宽，界才越紧。</p>
+<p><b>边界：</b>切比雪夫要求方差存在；柯西分布方差无穷，这条不等式给不出任何界。</p>
+</div>
+
+<p>依概率收敛的定义给了"目标"，但要证明某个统计量确实收敛，需要一条能把"偏离期望的概率"和"方差大小"直接挂钩的不等式——这就是切比雪夫不等式（Chebyshev，俄国数学家，1867 年）：</p>
+<div class="display-math">\[
+P\bigl(|X-EX|\ge\varepsilon\bigr)\le\frac{D(X)}{\varepsilon^2},
+\qquad\text{等价地}\qquad
+P\bigl(|X-EX|&lt;\varepsilon\bigr)\ge1-\frac{D(X)}{\varepsilon^2}.
+\]</div>
+<p>条件只有一个：\(EX\) 与 \(D(X)\) 都存在。</p>
+<p>结论是一个<b>保底上界</b>——不管 \(X\) 的分布长什么样，只要方差有限，偏离期望超过 \(\varepsilon\) 的概率就不超过 \(D(X)/\varepsilon^2\)。</p>
+<h3>2.1 证明思路（积分视角，一段话）</h3>
+<p>方差是离差平方的期望：\(D(X)=E\bigl[(X-EX)^2\bigr]\)。</p>
+<p>在"偏离事件" \(\{|X-EX|\ge\varepsilon\}\) 上，被积函数 \((X-EX)^2\ge\varepsilon^2\)，所以</p>
+<div class="display-math">\[
+\begin{gathered}
+D(X)=\int (x-EX)^2\,dF(x)\\
+\ge\int_{|x-EX|\ge\varepsilon}(x-EX)^2\,dF(x)\\
+\ge\varepsilon^2 P\bigl(|X-EX|\ge\varepsilon\bigr)
+\end{gathered}
+\]</div>
+<p>两边除以 \(\varepsilon^2\) 即得。</p>
+<p>离散型把积分换成求和、连续型把积分写成 \(\int (x-EX)^2 f(x)\,dx\)，论证完全相同。</p>
+<p>要点只有一个：<strong>方差是全区间的"总离差"，而偏离事件只贡献其中一部分，且每一份都至少 \(\varepsilon^2\)</strong>——所以概率被 \(D(X)/\varepsilon^2\) 卡住。</p>
+<p><b>例 1（正常）：</b>某零件长度 \(X\) 期望 10、方差 4。</p>
+<p>求长度偏离 10 超过 1.5 的概率上界。</p>
+<p>取 \(\varepsilon=1.5\)：\(P(|X-10|\ge1.5)\le 4/1.5^2\approx1.78\)，这个界大于 1，没有信息——切比雪夫只在 \(\varepsilon^2&gt;D(X)\) 时才给出小于 1 的有效界。</p>
+<p>换 \(\varepsilon=4\)：上界 \(4/16=0.25\)，即偏离超过 4 的概率至多 25%。</p>
+
+<p><b>例 2（变式，三倍标准差）：</b>任意分布（不必正态！）都有 \(P(|X-EX|\ge3\sigma)\le\sigma^2/(3\sigma)^2=1/9\approx0.111\)。</p>
+<p>这就是著名的"3σ 法则"的保底版本——它不要求正态，只要求方差存在；正态分布下实际概率约 0.27%，切比雪夫给的是对任何分布都成立的 11.1% 上界。</p>
+<p><b>例 3（反例提醒）：</b>切比雪夫不能用来证明收敛本身——它只给不等式，不给极限。</p>
+<p>若只知道 \(D(X_n)\) 不趋于 0，界可能永远大于 1；大数定律能证成，靠的是样本均值的方差 \(D(\bar X_n)=\sigma^2/n\to0\) 这个额外结构。把"不等式"误当"极限定理"是本节最常见的概念混淆（详见第 9 节易错表）。</p>
+<div class="pitfall"><b>易错：</b>切比雪夫不等式的分母是 \(\varepsilon^2\) 不是 \(\varepsilon\)，分子是方差 \(D(X)\) 不是标准差 \(\sigma\)。写成 \(\sigma/\varepsilon\) 或 \(D(X)/\varepsilon\) 都是高频扣分点。</div>
+<h2><a class="heading-anchor" id="limit-s5"></a>3. 大数定律：三兄弟与一个更强的版本</h2>
+<p class="lead" data-lead="limit-s5"><b>一句话：</b>大数定律说的是平均值靠近期望，不是把欠的账还回来。</p>
+<div class="eg" data-eg="limit-s5"><b>先抛一万次</b>
+<p>抛 \(10000\) 次硬币，频率 \(\hat p\) 的方差是 \(\frac{0.25}{10000}\)。</p>
+<p>取 \(\varepsilon=0.01\)，切比雪夫给 \(P(|\hat p-0.5|\ge0.01)\le\frac{0.25/10000}{0.0001}=0.25\)；用 CLT 算，实际约 \(2\Phi(-2)=0.045\)。</p>
+<p>——界很粗，但结论是硬的：次数一多，频率一定贴住概率。</p><p><b>换结构：</b>抛 100 次：界是 \(\frac{0.25/100}{0.0001}=25\)，超过 1，等于白给——大数定律的保证要等次数够多才咬得住。</p>
+<p><b>边界：</b>辛钦大数定律只要独立同分布、期望存在；方差可以没有——切比雪夫那条路断了，结论照样成立。</p>
+</div>
+
+<p>大数定律（law of large numbers）是"平均值稳定"的严格表述。考纲要求掌握三个版本，它们条件逐级放宽、结论逐级加强：</p>
+<div class="table-scroll"><table><thead><tr><th>定律</th><th>条件</th><th>结论</th><th>考纲地位</th></tr></thead><tbody>
+<tr><td>切比雪夫大数定律</td><td>独立、方差存在（不必同分布）</td><td>\(\bar X_n-\frac1n\sum EX_i\xrightarrow{P}0\)</td><td>了解，用来证别的</td></tr>
+<tr><td>伯努利大数定律</td><td>独立重复试验、每次成功概率 \(p\)</td><td>频率 \(f_n(A)\xrightarrow{P}p\)</td><td>重点（频率稳定性）</td></tr>
+<tr><td>辛钦大数定律</td><td>独立同分布、期望存在（方差可不存在）</td><td>\(\bar X_n\xrightarrow{P}\mu=EX_1\)</td><td>重点（真题直接考）</td></tr>
+</tbody></table></div>
+<h3>3.1 用切比雪夫证独立同分布情形（推导一遍）</h3>
+<p>设 \(X_1,X_2,\ldots\) 独立同分布，\(EX_i=\mu\)、\(DX_i=\sigma^2\)（有限）。</p>
+<p>对样本均值 \(\bar X_n=\frac1n\sum X_i\)：由期望线性性 \(E\bar X_n=\mu\)；由独立性方差可加 \(D\bar X_n=\frac1{n^2}\cdot n\sigma^2=\frac{\sigma^2}{n}\)。代入切比雪夫：</p>
+<div class="display-math">\[
+P\bigl(|\bar X_n-\mu|\ge\varepsilon\bigr)\le\frac{\sigma^2/n}{\varepsilon^2}=\frac{\sigma^2}{n\varepsilon^2}\xrightarrow[n\to\infty]{}0.
+\]</div>
+<p>这正是 \(\bar X_n\xrightarrow{P}\mu\) 的定义——大数定律得证。看清结构：<strong>方差每加一个样本就除以 \(n\)，平均的波动被 \(n\) 次重复稀释</strong>，这是"平均稳定"的全部数学原因。</p>
+<p>伯努利大数定律就是它的特例：取 \(X_i=I\{A\text{ 第 }i\text{ 次发生}\}\)（指示变量，取 1 或 0），则 \(\bar X_n=f_n(A)\) 恰为频率，\(EX_i=p\)，结论即 \(f_n(A)\xrightarrow{P}p\)。</p>
+<p>辛钦大数定律把条件再放宽：只要求期望存在，方差可以不存在——证明不再走切比雪夫，改用截尾（把变量截断到有限区间再用切比雪夫逼近），考纲只要求知道结论与条件差异。</p>
+<h3>3.2 强大数定律：考纲的一行表述</h3>
+<p>考纲要求"了解"强大数定律，表述为：若 \(X_1,X_2,\ldots\) 独立同分布且 \(EX_1\) 存在，则
+\[
+P\Bigl(\lim_{n\to\infty}\bar X_n=\mu\Bigr)=1.
+\]
+注意与弱大数的区别：弱大数说"对每个 \(\varepsilon\)，偏离概率趋于 0"（概率意义下的收敛）；</p>
+<p>强大数说"几乎所有的试验序列上，\(\bar X_n\) 都真的收敛到 \(\mu\)"（几乎必然收敛）。</p>
+<p>前者允许极少数序列永远不收敛，后者不允许——强大数严格更强。但考研只需会写这行表述，不要求证明。</p>
+<h3>3.3 应用：频率、均值与矩估计的思想预告</h3>
+<p>伯努利大数定律是"频率趋近概率"的理论保证，也是概率定义"频率解释"的数学化身：频率不是概率。但样本量足够大时两者几乎重合。</p>
+<p>辛钦大数定律更一般——它说<b>任何</b>独立同分布变量的样本均值都收敛到期望，包括 \(\bar{(X^2)}\to E(X^2)\) 这类高阶矩均值。</p>
+<p>下一章数理统计的<b>矩估计</b>正是把这个思想反过来用：既然 \(\frac1n\sum X_i^k\xrightarrow{P}EX^k\)，就用样本矩 \(\frac1n\sum x_i^k\) 去替换未知总体矩 \(EX^k\)，解出参数——大数定律是矩估计"为什么合理"的理论背书。</p>
+<p><b>例 1（频率稳定）：</b>某产品次品率 \(p=0.02\)。</p>
+<p>产线每天生产 \(n\) 件，次品频率 \(f_n\xrightarrow{P}0.02\)。</p>
+<p>取 \(\varepsilon=0.01\)，大数定律保证 \(n\) 足够大时 \(P(|f_n-0.02|\ge0.01)\) 任意小——所以质检抽样中"某批频率显著高于 0.02"才值得怀疑工艺漂移。</p>
+<p><b>例 2（非同分布也有定律）：</b>切比雪夫大数定律允许 \(X_i\) 不同分布（只要独立、方差一致有界），结论改为 \(\bar X_n\xrightarrow{P}\frac1n\sum EX_i\) 的平均意义——这解释了为什么"平均工资稳定"不要求每个人工资分布相同。</p>
+<p><b>例 3（反例：依赖会破坏定律）：</b>若 \(X_i\) 全部相同（\(X_i=X\)），则 \(\bar X_n=X\) 不收敛到 \(EX\)——独立性是大数定律不可缺少的条件。</p>
+<p>极端相关的序列会让"重复"失去稀释作用，方差不再除以 \(n\)。</p>
+<h2><a class="heading-anchor" id="limit-s6"></a>4. 中心极限定理：和的分布为何是钟形</h2>
+<p class="lead" data-lead="limit-s6"><b>一句话：</b>n 够大时和的分布近似正态：标准化后用 Φ 查表。</p>
+<div class="eg" data-eg="limit-s6"><b>先加一百个</b>
+<p>100 个 \(U(0,1)\) 相加：\(E=50\)，\(D=\frac{100}{12}=8.33\)，标准差 \(2.89\)。</p>
+<p>\(P(\text{和}\lt55)\approx\Phi\!\left(\frac{55-50}{2.89}\right)=\Phi(1.73)=0.958\)。</p>
+<p>——形状（矩形）根本没用到，只用均值和方差就估出了概率，这是 CLT 的全部价值。</p><p><b>换结构：</b>把 \(U(0,1)\) 换成 \(E(1)\)（均值 1、方差 1）：100 个相加，\(E=100\)、\(D=100\)、标准差 10——分布换了，进公式的只有均值和方差。</p>
+<p><b>边界：</b>CLT 要"独立同分布 + 方差有限"；重尾到方差无穷时，标准化以后不收敛到正态。</p>
+</div>
+
+<p>大数定律只说均值收敛到常数，但没说"均值附近怎么波动"。</p>
+<p>中心极限定理（central limit theorem, CLT）补上了这一半：大量独立同分布变量之和，标准化后趋于<b>标准正态分布</b>——那条钟形曲线几乎是自然界的默认形状。</p>
+<h3>4.1 考纲形式：列维-林德伯格中心极限定理</h3>
+<p>设 \(X_1,X_2,\ldots\) 独立同分布，\(EX_i=\mu\)，\(DX_i=\sigma^2\)（\(0&lt;\sigma^2&lt;\infty\)）。</p>
+<p>记 \(S_n=\sum_{i=1}^n X_i\)，则对任意实数 \(x\)：</p>
+<div class="display-math">\[
+\lim_{n\to\infty}P\left\{\frac{S_n-n\mu}{\sqrt{n}\,\sigma}\le x\right\}=\Phi(x),
+\qquad\text{即}\qquad
+\frac{S_n-n\mu}{\sigma\sqrt{n}}\xrightarrow{\ d\ }N(0,1).
+\]</div>
+<p>其中 \(\Phi(x)\) 是标准正态分布函数（下一节细讲），\(\xrightarrow{d}\) 表示"依分布收敛"。</p>
+<p>标准化分母 \(\sigma\sqrt{n}\) 不是随手写的：\(S_n\) 的期望是 \(n\mu\)、方差是 \(n\sigma^2\)。所以 \(\frac{S_n-n\mu}{\sqrt{n\sigma^2}}\) 才是"均值 0、方差 1"的标准化变量——分子减中心、分母除标准差，每一步都有数字特征做依据。</p>
+<h3>4.2 两个补充说明</h3>
+<p><b>林德伯格条件一句话：</b>CLT 还有更一般的版本（林德伯格-列维定理）允许 \(X_i\) 不同分布，只要每个变量对总和的贡献"不太大"——形式上要求各变量截尾后的二阶矩和趋于 0。</p>
+<p>考研只需知道"存在放宽独立同分布条件的版本"，不要求默写条件。</p>
+<p><b>棣莫弗-拉普拉斯定理：</b>CLT 的特例——当 \(X_i\) 是 0-1 变量（事件是否发生的指示变量）时，\(S_n\sim B(n,p)\)，标准化即 \(\frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1)\)。</p>
+<p>它是历史上第一个中心极限定理，也是"二项分布大样本近似正态"的理论依据；与泊松定理（\(n\to\infty,np\to\lambda\) 时 \(B(n,p)\to P(\lambda)\)）是两条不同的极限路径，别混。</p>
+<h3>4.3 CLT 三步法（解题模板）</h3>
+<p>凡"大量独立同分布变量之和/均值的概率"且 \(n\) 大，按三步走：</p>
+<ol><li><b>标准化：</b>算 \(\mu=EX_i\)、\(\sigma^2=DX_i\)，写出 \(Z=\frac{S_n-n\mu}{\sigma\sqrt{n}}\) 或等价地 \(\frac{\bar X_n-\mu}{\sigma/\sqrt{n}}\)；</li><li><b>查 Φ：</b>把目标事件翻译成 \(Z\) 的区间，利用 \(\Phi\) 对称性化成 \(\Phi(a)-\Phi(b)\) 或 \(2\Phi(a)-1\) 型；</li><li><b>还原：</b>把 \(Z\) 的临界值换回 \(S_n\) 或 \(\bar X_n\) 的原始刻度，读出近似概率。</li></ol>
+<p>也可等价表述为：当 \(n\) 大时，\(S_n\) 近似服从 \(N(n\mu,\,n\sigma^2)\)，\(\bar X_n\) 近似服从 \(N\bigl(\mu,\,\frac{\sigma^2}{n}\bigr)\)——直接对和/均值用正态近似，免去每次标准化。但要记住方差是 \(n\sigma^2\) 或 \(\sigma^2/n\)，不是 \(\sigma^2\)。</p>
+<figure class="figure"><svg viewBox="0 0 700 260" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="中心极限定理：原分布到正态的演变">
+<defs><marker id="mL1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#8a9aa8"/></marker></defs>
+<text x="135" y="24" text-anchor="middle" font-size="14" fill="#103452">X_i 原分布（任意形状）</text>
+<text x="370" y="24" text-anchor="middle" font-size="14" fill="#103452">S_n 标准化，n 增大</text>
+<text x="600" y="24" text-anchor="middle" font-size="14" fill="#103452">n→∞ ⇒ N(0,1)</text>
+<g stroke="#cbd8e2" stroke-width="1">
+<line x1="50" y1="205" x2="220" y2="205"/><line x1="285" y1="205" x2="455" y2="205"/><line x1="520" y1="205" x2="680" y2="205"/>
+</g>
+<g fill="#8a9aa8">
+<rect x="55" y="110" width="17" height="95"/><rect x="76" y="127" width="17" height="78"/><rect x="97" y="143" width="17" height="62"/><rect x="118" y="157" width="17" height="48"/><rect x="139" y="169" width="17" height="36"/><rect x="160" y="178" width="17" height="27"/><rect x="181" y="186" width="17" height="19"/><rect x="202" y="191" width="17" height="14"/>
+</g>
+<g fill="#d97706">
+<rect x="292" y="180" width="17" height="25"/><rect x="313" y="160" width="17" height="45"/><rect x="334" y="130" width="17" height="75"/><rect x="355" y="105" width="17" height="100"/><rect x="376" y="90" width="17" height="115"/><rect x="397" y="105" width="17" height="100"/><rect x="418" y="130" width="17" height="75"/><rect x="439" y="160" width="17" height="45"/>
+</g>
+<path d="M535 205 C555 203 575 196 592 178 C605 163 615 140 625 118 C635 100 645 92 655 90 C662 89 668 90 674 91 C678 93 682 96 686 98" fill="none" stroke="#b45309" stroke-width="2.6"/>
+<line x1="228" y1="120" x2="272" y2="120" stroke="#8a9aa8" stroke-width="1.8" marker-end="url(#mL1)"/>
+<line x1="473" y1="120" x2="515" y2="120" stroke="#8a9aa8" stroke-width="1.8" marker-end="url(#mL1)"/>
+<g font-size="12" fill="#5b6d7e" text-anchor="middle">
+<text x="135" y="228">任意分布（此处示偏态）</text><text x="370" y="228">独立同分布求和后渐成钟形</text><text x="603" y="228">标准化后即 N(0,1)</text>
+</g>
+<text x="135" y="248" text-anchor="middle" font-size="11" fill="#8a9aa8">均值 μ、方差 σ² 有限即可</text>
+</svg><figcaption>中心极限定理的图像版：无论原分布长什么样，大量独立同分布变量之和标准化后都收敛到标准正态钟形——这就是「正态是自然界默认形状」的原因，也是用 Φ(x) 查表的全部依据。</figcaption></figure>
+<h2><a class="heading-anchor" id="limit-s7"></a>5. 标准正态分布函数 \(\Phi(x)\)：查表必备性质</h2>
+<p class="lead" data-lead="limit-s7"><b>一句话：</b>Φ 只用三条：Φ(−x)=1−Φ(x)、Φ(0)=0.5、先标准化再查表。</p>
+<div class="eg" data-eg="limit-s7"><b>先查一次表</b>
+<p>\(\Phi(0)=0.5\)，\(\Phi(1.96)=0.975\)，\(\Phi(-1)=1-\Phi(1)=0.1587\)。</p>
+<p>——表里只有正的那半页，负的一律靠 \(1-\Phi(-x)\) 折算。</p><p><b>换结构：</b>查另一边：\(\Phi(2.58)=0.995\)、\(\Phi(-1.96)=0.025\)——同一张表，正负两边靠对称折算。</p>
+<p><b>边界：</b>对称性是 \(\Phi(-x)=1-\Phi(x)\)；写成 \(\Phi(-x)=-\Phi(x)\) 会算出负概率。</p>
+</div>
+
+<p>标准正态分布 \(N(0,1)\) 的分布函数记为 \(\Phi(x)=\int_{-\infty}^x\frac{1}{\sqrt{2\pi}}e^{-t^2/2}\,dt\)，即"标准正态变量不超过 \(x\) 的概率"。</p>
+<p>CLT 的全部实战都靠它，四条性质必须形成条件反射：</p>
+<div class="card">
+<div class="fline"><b>性质 1（对称性）</b><span class="formula">\(\Phi(-x)=1-\Phi(x)\)，即 \(\Phi(x)+\Phi(-x)=1\)</span></div>
+<div class="fline"><b>性质 2（中心值）</b><span class="formula">\(\Phi(0)=\dfrac12\)</span></div>
+<div class="fline"><b>性质 3（区间概率）</b><span class="formula">\(P(|Z|\le a)=2\Phi(a)-1\)（\(Z\sim N(0,1)\)，\(a&gt;0\)）</span></div>
+<div class="fline"><b>性质 4（一般正态换算）</b><span class="formula">若 \(Y\sim N(\mu,\sigma^2)\)，则 \(P(Y\le y)=\Phi\bigl(\frac{y-\mu}{\sigma}\bigr)\)</span></div>
+</div>
+<p>性质 1 的几何意义：标准正态密度关于 0 对称，\(x\) 左侧面积与 \(-x\) 右侧面积相等，合起来是 1。查表时只给 \(x\ge0\) 的值，负数一律用对称性折算——这是选择填空中"不查负数列"的原因。</p>
+<p>常用值：\(\Phi(1)\approx0.8413\)、\(\Phi(1.645)\approx0.95\)、\(\Phi(1.96)\approx0.975\)、\(\Phi(2)\approx0.9772\)。</p>
+<p>题目若说"上 \(\alpha\) 分位点 \(u_\alpha\)"，指 \(\Phi(u_\alpha)=1-\alpha\)（如 \(u_{0.05}=1.645\)），注意与"下侧概率 \(\alpha\)"的区别。</p>
+
+<figure class="figure"><svg viewBox="0 0 700 275" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="标准正态分布函数曲线与对称性">
+<line x1="80" y1="215" x2="665" y2="215" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mL2)"/>
+<line x1="80" y1="220" x2="80" y2="40" stroke="#5b6d7e" stroke-width="1.4"/>
+<defs><marker id="mL2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5b6d7e"/></marker></defs>
+<path d="M80 215 C140 214 190 214 225 211 C260 200 285 190 310 172 C335 150 355 135 370 127 C390 110 415 85 442 68 L442 215 Z" fill="#f6d9b8" fill-opacity="0.6"/>
+<path d="M80 215 C140 214 190 214 225 211 C260 200 285 190 310 172 C335 150 355 135 370 127 C390 110 415 85 442 68 C462 55 480 50 500 46 C540 42 600 40 660 40" fill="none" stroke="#b45309" stroke-width="2.6"/>
+<line x1="370" y1="40" x2="370" y2="215" stroke="#8a9aa8" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="80" y1="127" x2="370" y2="127" stroke="#8a9aa8" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="442" y1="68" x2="442" y2="215" stroke="#92400e" stroke-width="1.3" stroke-dasharray="5 4"/>
+<circle cx="442" cy="68" r="4.2" fill="#92400e"/>
+<text x="370" y="232" text-anchor="middle" font-size="12" fill="#202a35">0</text>
+<text x="225" y="232" text-anchor="middle" font-size="12" fill="#202a35">−2</text>
+<text x="515" y="232" text-anchor="middle" font-size="12" fill="#202a35">2</text>
+<text x="442" y="255" text-anchor="middle" font-size="12" fill="#92400e">a（Φ(a)≈0.84 的水平高度即图中阴影）</text>
+<text x="455" y="60" font-size="13" fill="#92400e">Φ(a)=P(Z≤a)</text>
+<text x="500" y="30" text-anchor="middle" font-size="13" fill="#103452">Φ(−x)=1−Φ(x)：关于 (0, ½) 中心对称，查表只查 x≥0</text>
+<text x="80" y="33" font-size="11" fill="#5b6d7e">Φ(x)</text>
+</svg><figcaption>Φ(x) 是「标准正态变量不超过 x 的概率」：S 形单调从 0 爬到 1，Φ(0)=½，左右对称互补——查表、折算负数、算区间概率 2Φ(a)−1 全靠这条曲线。</figcaption></figure>
+<h2><a class="heading-anchor" id="limit-s8"></a>6. 三个示范：收敛、标准化、对称折算</h2>
+<p><b>例 1（大数定律，正常）：</b>设 \(X_i\) 独立同分布，\(EX_i=2\)、\(DX_i=9\)。</p>
+<p>问 \(n\) 多大时 \(P(|\bar X_n-2|\ge0.5)\le0.01\)？由切比雪夫：\(P\le\frac{9/n}{0.25}=\frac{36}{n}\)，要求 \(36/n\le0.01\) 得 \(n\ge3600\)——切比雪夫给出的是<b>保底充分条件</b>，实际所需 \(n\) 可能小得多。但它不依赖分布形状。</p>
+<p><b>例 2（CLT，正常）：</b>某城市每日快递量近似独立，单日均值 \(\mu=500\) 件、标准差 \(\sigma=100\) 件。</p>
+<p>问 30 天总量超过 16000 件的概率近似值？\(S_{30}\) 近似 \(N(30\times500,\,30\times100^2)=N(15000,30000)\)，标准差 \(\sqrt{30000}\approx173.2\)。</p>
+<p>\(P(S_{30}&gt;16000)\approx1-\Phi\bigl(\frac{16000-15000}{173.2}\bigr)=1-\Phi(5.77)\approx0\)——30 天总量几乎不可能超 16000，波动被 \(\sqrt{n}\) 稀释是关键直觉。</p>
+<p><b>例 3（CLT 对称性，变式）：</b>掷 100 颗均匀骰子，点数和在 335 到 365 之间的概率近似？单骰 \(\mu=3.5\)、\(\sigma^2=\frac{35}{12}\approx2.917\)，\(S_{100}\) 近似 \(N(350,291.7)\)，标准差 \(\approx17.08\)。</p>
+<p>\(P(335\le S_{100}\le365)=\Phi\bigl(\frac{15}{17.08}\bigr)-\Phi\bigl(\frac{-15}{17.08}\bigr)=2\Phi(0.878)-1\approx2\times0.810-1=0.62\)。对称区间直接用 \(2\Phi(a)-1\)，省去两次查表。</p>
+<p><b>例 4（反例：n 不够大别硬套）：</b>掷 5 次骰子问"和为 20 的概率近似正态值"——CLT 的招牌是大样本，\(n=5\) 时最多给个「大概」，不能当准数。</p>
+<p>此时先算真值：用隔板法数"5 个 1～6 相加等于 20"的有序结果，\(\binom{19}{4}-5\binom{13}{4}+10\binom{7}{4}=3876-3575+350=651\)，概率 \(651/7776\approx0.0837\)。</p>
+<p>再用正态近似对照：\(S\) 的均值 17.5、方差 \(5\times\frac{35}{12}\approx14.58\)、标准差 \(\approx3.82\)，带连续性修正 \(P(S=20)\approx\Phi\bigl(\frac{2.5}{3.82}\bigr)-\Phi\bigl(\frac{1.5}{3.82}\bigr)\approx\Phi(0.654)-\Phi(0.393)\approx0.091\)，与真值 0.084 同量级、偏差约 8%。</p>
+<p>结论：CLT 给的是连续化后的近似，离散取值、尾部、强偏态处必须做连续性修正并留误差余量；小样本能精确枚举就别指望 CLT 给准数。</p>
+<h2><a class="heading-anchor" id="limit-s9"></a>7. 本节真题精讲</h2>
+<div class="exam-card"><span class="tag">2022 数三 · 选择第 9 题 · 完整真题</span>
+<p><b>题目：</b>设随机变量序列 \(X_1,X_2,\ldots,X_n,\ldots\) 独立同分布，且 \(X_i\) 的概率密度为
+\[
+f(x)=\begin{cases}1-|x|, & |x|&lt;</p>
+<p>1,\\ 0, & \text{其他}.\end{cases}
+\]
+则当 \(n\to\infty\) 时，\(\dfrac1n\sum_{i=1}^n X_i^2\) 依概率收敛于（　）。</p>
+<p>选项为 \(0,\ \frac16,\ \frac13,\ \frac12\)（按选项顺序）。</p>
+<p><b>考点标签：</b>辛钦大数定律 + 二阶矩计算（偶函数对称积分）。</p>
+<p><b>方法标签：</b>识别"函数的样本均值"结构 → 验证大数定律条件 → 收敛值=期望 → 对称性化简积分。</p>
+<p><b>完整解答：</b>令 \(Y_i=X_i^2\)。由于 \(X_i\) 独立同分布，\(Y_1,Y_2,\ldots\) 也独立同分布；\(Y_i\ge0\) 且在 \([-1,1]\) 上有界，故 \(EY_i=EX_i^2\) 存在且有限。</p>
+<p>由辛钦大数定律，</p>
+<p>\[
+\frac1n\sum_{i=1}^n Y_i=\frac1n\sum_{i=1}^n X_i^2\xrightarrow{\ P\ }E(X_1^2).
+\]</p>
+<p>计算二阶矩：密度 \(1-|x|\) 关于 0 偶对称，故</p>
+<p>\[
+E(X_1^2)=\int_{-1}^{1}x^2(1-|x|)\,dx=2\int_0^1 x^2(1-x)\,dx
+=2\left(\frac13-\frac14\right)=2\times\frac1{12}=\frac16.
+\]</p>
+<p>所以 \(\frac1n\sum X_i^2\xrightarrow{P}\frac16\)，选 B。</p>
+<p><b>解后反思：</b>这题的"钩子"有两层。第一层是<b>对象替换</b>：收敛的对象是 \(X_i^2\) 的均值而非 \(X_i\) 的均值——大数定律对任意独立同分布变量成立，\(X_i^2\) 只是恰好也是独立同分布。</p>
+<p>第二层是<b>收敛值</b>：答案是 \(E(X^2)\) 而非 \((EX)^2\) 或 \(EX\)，二阶矩要老实积分。若误把对象当成 \(\bar X_n\)，会错选 \(EX=0\)（密度偶对称）；若忘了绝对值处理，积分会算错。</p>
+<p><b>易错边界：</b></p>
+<p>① 大数定律要求的是 \(Y_i=X_i^2\) 独立同分布——它成立是因为变换不破坏独立同分布，不需要 \(X_i^2\) 与 \(X_i\) 独立；</p>
+<p>② 收敛值必须是 \(E(Y)=EX^2\)，用样本均值收敛到<b>自身期望</b>，不是收敛到 \(\mu^2\)；</p>
+<p>③ 密度含 \(|x|\) 时，\([-1,1]\) 上偶函数积分等于 \(2\int_0^1\)，这是本题计算的关键技巧。</p>
+
+<p><b>变式训练：</b>若把题目改成 \(\frac1n\sum_{i=1}^n|X_i|\) 依概率收敛于？答案：\(E|X|=2\int_0^1 x(1-x)\,dx=2\left(\frac12-\frac13\right)=\frac13\)。</p>
+<p>同法可对任意函数 \(g(X_i)\) 使用，只要 \(Eg(X_i)\) 存在。</p>
+</div>
+<div class="exam-card"><span class="tag">1989 数三 · 填空第 5 题 · 速览</span>
+<p>由切比雪夫不等式，任意方差存在的随机变量 \(X\) 满足 \(P\{|X-\mu|\ge3\sigma\}\le\dfrac{\sigma^2}{(3\sigma)^2}=\dfrac19\)。</p>
+<p><b>方法标签：</b>直接代入 \(\varepsilon=3\sigma\)，注意分子用方差 \(\sigma^2\)、分母用 \(\varepsilon^2=9\sigma^2\)。</p>
+</div>
+<div class="exam-card"><span class="tag">2001 数三 · 解答第 19 题 · 速览</span>
+<p>每箱产品质量均值 50、标准差 5，货车限重 5 吨，问最多装多少箱使超重概率小？思路：箱重之和 \(S_n\) 近似 \(N(50n,25n)\)，用 CLT 标准化 \(\frac{S_n-50n}{5\sqrt n}\approx N(0,1)\)，要求 \(P(S_n&gt;5000)\) 小则解 \(\frac{5000-50n}{5\sqrt n}\) 与分位数比较，得 \(n\le98\)。</p>
+<p><b>方法标签：</b>CLT 三步法——标准化、查 \(\Phi\)、还原不等式求最大整数。</p>
+</div>
+<h2><a class="heading-anchor" id="limit-s10"></a>8. 易错点清单</h2>
+<div class="table-scroll"><table><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
+<tr><td>CLT 适用于任意一组随机变量</td><td>考纲形式要求独立同分布且方差有限</td><td>独立保证方差可加 \(n\sigma^2\)，同分布保证每项贡献相当；破坏任一条件需另证（林德伯格条件）</td></tr>
+<tr><td>标准化只除以 \(\sigma\)</td><td>和 \(S_n\) 的标准化分母是 \(\sigma\sqrt n\)；均值 \(\bar X_n\) 的分母是 \(\sigma/\sqrt n\)</td><td>\(S_n\) 方差是 \(n\sigma^2\)，标准差才是 \(\sigma\sqrt n\)；漏 \(\sqrt n\) 是 CLT 第一大失分点</td></tr>
+<tr><td>\(\Phi(-x)\) 要查负数列</td><td>用 \(\Phi(-x)=1-\Phi(x)\) 折算成正数</td><td>标准正态密度关于 0 对称，查表只给 \(x\ge0\)</td></tr>
+<tr><td>大数定律收敛到 \((EX)^2\) 或其他矩</td><td>收敛到变量自身的期望 \(EX\)</td><td>对 \(Y_i=g(X_i)\)，收敛值是 \(E[g(X)]\)；2022 选择 9 实战</td></tr>
+<tr><td>频率等于概率</td><td>频率依概率收敛于概率，二者不相等</td><td>伯努利大数定律是极限关系不是恒等式；有限次试验频率仍波动</td></tr>
+<tr><td>切比雪夫不等式给出精确概率</td><td>它只给保底上界 \(D(X)/\varepsilon^2\)</td><td>界可能大于 1 而无信息；要近似值用 CLT 查 \(\Phi\)</td></tr>
+<tr><td>弱大数和强大数是一回事</td><td>弱大数是依概率收敛，强大数是几乎必然收敛</td><td>前者允许例外序列存在，后者要求概率 1 的序列都收敛；考纲对强大数只要求表述</td></tr>
+<tr><td>\(S_n\) 近似正态时方差仍写 \(\sigma^2\)</td><td>\(S_n\approx N(n\mu,\,n\sigma^2)\)，方差乘 \(n\)</td><td>独立可加性：和的方差是各方差之和；直接套单变量参数是常见错误</td></tr>
+<tr><td>泊松定理和棣莫弗-拉普拉斯是一回事</td><td>前者 \(B(n,p)\to P(\lambda)\)（稀有事件），后者 \(B(n,p)\) 标准化后 \(\to N(0,1)\)</td><td>极限路径不同：一个 \(np\to\lambda\) 有限，一个 \(n\to\infty,p\) 固定；适用场景相反</td></tr>
+<tr><td>\(\bar X_n\) 的方差是 \(\sigma^2\)</td><td>独立时 \(D(\bar X_n)=\sigma^2/n\)</td><td>方差可加性除以 \(n^2\)：\(D(\frac1n\sum X_i)=\frac{1}{n^2}\cdot n\sigma^2\)</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="limit-s11"></a>9. 本节小结与连接</h2>
+<p>本节建立了"大量重复"的完整理论：依概率收敛给出语言，切比雪夫不等式给出保底工具，大数定律（切比雪夫/伯努利/辛钦）证明均值与频率稳定，强大数定律给出更强的几乎必然版本；中心极限定理（列维-林德伯格一般形式 + 棣莫弗-拉普拉斯二项特例）证明和的标准化分布趋于 \(N(0,1)\)，配合 \(\Phi\) 的对称性完成概率近似计算。</p>
+<p>两条主线的分工要记牢：<strong>大数定律管"到哪去"，中心极限定理管"怎么波动"</strong>。</p>
+<p>前者是收敛保证，后者是形态刻画；切比雪夫是两者之间的桥梁——它既是不等式（保底界）又是大数定律的证明工具。</p>
+<p>下一个主题数理统计正是站在这两根支柱上：样本均值 \(\bar X\) 在大样本下近似正态（CLT），样本矩依概率收敛于总体矩（大数定律）。这就是矩估计"用样本矩替换总体矩"合法性的全部依据，也是三大抽样分布与参数估计的出发点。</p>
+<p class="small">实验链接：<a href="../desktop/labs.html#clt">中心极限定理抽样实验</a> · <a href="../desktop/labs.html#clt">频率收敛模拟</a>（desktop 端可交互，mobile 端配套说明在 labs 页）。</p><div class="expert"><b>如果你已经会了：</b>CLT 是卷积在磨平分布。独立和的密度是卷积，\(n\) 次卷积等于把原密度反复和自身平滑——细节被抹掉，只剩均值和方差。换成特征函数看更直接：各因子相乘，除二次项以外的相位在 \(n\) 增大时互相抵消。所以"钟形"不是假设，是卷积的不动点。</div>
+<h2><a class="heading-anchor" id="limit-s30"></a>遇到什么题，第一步用什么（速查表）</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目里的信号</th><th>第一步</th><th>去哪节</th></tr></thead><tbody>
+<tr><td>"估计 \(P(|X-EX|\ge\varepsilon)\) 上界"</td><td>切比雪夫：\(\le D(X)/\varepsilon^2\)</td><td>§2</td></tr>
+<tr><td>"n 很大时频率/均值趋于…"</td><td>大数定律：→概率/期望</td><td>§1、§3</td></tr>
+<tr><td>"和的分布近似正态，求概率"</td><td>标准化 \(\dfrac{S_n-n\mu}{\sqrt{n}\sigma}\)，查 \(\Phi\)</td><td>§4</td></tr>
+<tr><td>"二项分布近似"</td><td>\(np\) 小→泊松；\(n\) 大 \(p\) 不小→正态</td><td>§4</td></tr>
+<tr><td>"对称区间概率"</td><td>\(\Phi\) 对称性：\(P(|Z|\le a)=2\Phi(a)-1\)</td><td>§5</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="limit-s31"></a>教回去：用三句话复述这一章</h2>
+<ol>
+<li><b>它解决什么问题？</b> 大量重复时随机性留下什么：大数定律给方向（收敛到期望），中心极限定理给形状（和的分布变正态）。</li>
+<li><b>靠什么条件？</b> 切比雪夫只需方差有限；大数定律需独立同分布+期望存在；CLT 需独立同分布+方差有限。</li>
+<li><b>和哪个旧概念怎么连？</b> 全部建立在主题二的期望/方差上；"频率稳定于概率"是大数定律的直观版。</li>
+</ol>
+<h2><a class="heading-anchor" id="limit-s32"></a>同一个套路，换一组数</h2>
+<p>设 \(X_1,\dots,X_{100}\) 独立同分布，\(E(X_i)=2,\,D(X_i)=4\)。用切比雪夫不等式估计 \(P(|\bar X-2|\ge0.5)\) 的上界。</p>
+<div class="ans-open"><p class="ans-label">答案</p><p>\(D(\bar X)=D(X)/n=4/100=0.04\)。切比雪夫：\(P(|\bar X-2|\ge0.5)\le 0.04/0.25=0.16\)。</p></div>
+<h2><a class="heading-anchor" id="ex-limit"></a>综合例题：切比雪夫与 CLT 对同一个数</h2>
+<div class="eg" data-eg="ex-limit"><b>题目</b>
+<p>设 \(X_1,\dots,X_{100}\) 独立同分布，\(E(X_i)=2\)、\(D(X_i)=9\)。用切比雪夫与 CLT 各估计 \(P(|\bar X-2|\ge1)\)，并比较。</p>
+
+<div class="ans-open"><p class="ans-label">解答</p>
+<p>\(D(\bar X)=\frac{9}{100}=0.09\)。</p>
+<p>切比雪夫：\(P(|\bar X-2|\ge1)\le0.09\)。</p>
+<p>CLT：\(\bar X\approx N(2,0.09)\)，标准差 \(0.3\)，\(1\) 是 \(3.33\) 倍标准差，概率约 \(2\Phi(-3.33)=0.00086\)。</p>
+<p>结论：界差三个数量级。切比雪夫不要分布、只给粗保证；CLT 要"独立同分布 + 方差有限"，换来接近精确的数。</p>
+</div></div>
+<h2><a class="heading-anchor" id="limit-s33"></a>本章回收：剥掉比喻之后</h2>
+<p>硬通货：依概率收敛定义；切比雪夫不等式；弱大数定律（频率→概率、均值→期望）；CLT 标准化形式；\(\Phi\) 的对称与查表性质。</p>
+<p>真题直接命题少，但它是统计推断的理论地基——主题四的估计量大样本性质全靠这里。</p></section>

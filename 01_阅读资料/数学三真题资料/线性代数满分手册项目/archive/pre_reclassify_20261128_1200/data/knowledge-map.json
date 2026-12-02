@@ -1,0 +1,27 @@
+{
+  "core_chain": [
+    {"id":"vectors","title":"向量组与线性表示","question":"目标向量能否由这些方向拼出？","next":"matrix"},
+    {"id":"matrix","title":"矩阵与运算","question":"如何记录、复合和撤销线性操作？","next":"elementary-system"},
+    {"id":"elementary-system","title":"初等变换与线性方程组","question":"如何用可逆基本操作读出解结构？","next":"det"},
+    {"id":"det","title":"行列式","question":"操作造成多少体积缩放，是否压扁？","next":"rank"},
+    {"id":"rank","title":"秩、像空间与解结构","question":"多少维度存活，哪些方向被抹掉？","next":"eigen"},
+    {"id":"eigen","title":"特征值、相似与对角化","question":"哪些方向不偏转，如何换坐标描述？","next":"quad"},
+    {"id":"quad","title":"二次型与正定性","question":"形状、能量和符号如何被主轴揭示？","next":"vectors"}
+  ],
+  "relations": [
+    {"from":"det","to":"rank","label":"行列式为零意味着满秩丧失"},
+    {"from":"rank","to":"elementary-system","label":"秩决定自由变量和解结构"},
+    {"from":"eigen","to":"quad","label":"实对称矩阵的特征方向给出二次型主轴"},
+    {"from":"matrix","to":"eigen","label":"矩阵多项式和高次幂可转为特征值问题"},
+    {"from":"vectors","to":"rank","label":"极大无关组的个数就是秩"}
+  ],
+  "exam_lookup": {
+    "vectors": ["2023-7", "2025-21"],
+    "matrix": ["2022-15", "2023-5", "2026-5"],
+    "elementary-system": ["2016-20", "2019-13", "2024-21", "2026-5"],
+    "det": ["2016-13", "2020-13", "2021-15", "2024-7", "2025-15"],
+    "rank": ["2017-13", "2018-6", "2019-5", "2025-5", "2025-21"],
+    "eigen": ["2016-21", "2019-21", "2021-21", "2022-5", "2024-15"],
+    "quad": ["2016-6", "2020-20", "2022-21", "2025-7", "2026-15"]
+  }
+}

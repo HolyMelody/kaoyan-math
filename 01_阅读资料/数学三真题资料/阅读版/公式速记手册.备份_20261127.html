@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三 · 公式速记手册（真题规律版）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --paper:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --red:#c1121f; --red-soft:#fdecec; --navy:#15324f; --navy-soft:#e8eff6;
+    --amber:#a8600a; --amber-soft:#fdf1e0; --green:#0f7355; --green-soft:#e5f4ee;
+    --purple:#6b3fa0; --purple-soft:#f0e9f8;
+    --line:#e2e6ea; --shadow:0 2px 12px rgba(20,40,70,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .katex{font-size:1.03em;position:relative}
+
+  .banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 45%,#8a1520 100%);
+    color:#fff;padding:38px 20px 34px;position:relative;overflow:hidden}
+  .banner:after{content:"";position:absolute;right:-50px;top:-70px;width:240px;height:240px;
+    border:1px solid rgba(255,255,255,.14);border-radius:50%}
+  .banner .in{max-width:1080px;margin:auto;position:relative;z-index:1}
+  .banner h1{margin:0 0 6px;font-size:30px;letter-spacing:1px;font-weight:800}
+  .banner .sub{font-size:15px;opacity:.9}
+  .banner .metaline{margin-top:14px;font-size:13px;opacity:.85}
+  .banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{max-width:1080px;margin:auto;padding:9px 20px;display:flex;gap:4px;
+    flex-wrap:wrap;align-items:center}
+  .nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;
+    border-radius:7px;white-space:nowrap;font-weight:600}
+  .nav a:hover{background:var(--navy-soft)}
+  .nav .spacer{flex:1}
+  .nav .search{position:relative}
+  .nav .search input{border:1px solid var(--line);border-radius:8px;padding:6px 12px 6px 32px;
+    font-size:13px;width:150px;outline:none;background:var(--bg)}
+  .nav .search input:focus{border-color:var(--navy);background:#fff;width:200px}
+  .nav .search:before{content:"⌕";position:absolute;left:10px;top:3px;color:var(--sub);font-size:17px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+
+  h2{font-size:23px;margin:44px 0 4px;padding-bottom:9px;border-bottom:3px solid var(--red);
+    color:var(--navy);font-weight:800;scroll-margin-top:60px}
+  h2 .no{color:var(--red);margin-right:9px}
+  h3{font-size:17px;margin:26px 0 10px;color:var(--navy);
+    padding-left:11px;border-left:4px solid var(--amber);scroll-margin-top:60px}
+  .lead{color:var(--sub);font-size:13.5px;margin:4px 0 16px}
+
+  .fcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:15px 18px;margin:12px 0;box-shadow:var(--shadow)}
+  .fcard .ftitle{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fcard .ftitle .idx{background:var(--navy);color:#fff;font-size:11.5px;
+    padding:2px 8px;border-radius:6px;font-weight:700}
+  .fcard .ftitle .idx.combo-no{background:var(--purple)}
+  .fcard .tag{font-size:11px;font-weight:700;padding:1px 8px;border-radius:5px}
+  .tag-core{background:var(--red-soft);color:var(--red)}
+  .tag-mid{background:var(--amber-soft);color:var(--amber)}
+  .fml{background:#fbfaf7;border:1px dashed #d3ccbc;border-radius:9px;
+    padding:9px 14px;margin:8px 0;overflow-x:auto;text-align:center}
+  .fml .katex{font-size:1.08em}
+  .row{display:grid;grid-template-columns:76px 1fr;gap:6px 12px;margin-top:9px;font-size:13.5px}
+  .row .k{font-weight:700;color:var(--red);white-space:nowrap}
+  .row .k.use{color:var(--green)}
+  .row .v{color:#33404f}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  .kstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 6px;
+    padding:6px 10px;background:#f2f6fb;border:1px solid #dde6ef;border-radius:8px;font-size:12px}
+  .kstat .klabel{font-weight:800;color:var(--navy);letter-spacing:1px}
+  .kb{background:#fff;border:1px solid #d5dde5;border-radius:5px;padding:1px 7px;color:#3c4956;font-weight:600}
+  .kb-hot{background:var(--red-soft);border-color:#eec6c9;color:var(--red)}
+  .kb-warm{background:var(--amber-soft);border-color:#ecd3ae;color:var(--amber)}
+  .kb-cool{background:var(--navy-soft);border-color:#c7d6e5;color:var(--navy)}
+  .kb-gray{background:#f0f2f4;border-color:#dde1e5;color:#6c7681}
+  .kb-press{background:var(--purple-soft);border-color:#dcc8ef;color:var(--purple)}
+  .kx{color:var(--sub)}
+
+  .mapwrap{overflow-x:auto;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper)}
+  .maptable{border-collapse:collapse;width:100%;font-size:12.8px;min-width:640px}
+  .maptable th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-weight:700;white-space:nowrap}
+  .maptable td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+  .maptable tr:nth-child(even) td{background:#f7f9fb}
+  .maptable .sno{font-weight:800;color:var(--navy);white-space:nowrap;font-size:13px}
+  .maptable .ssub{font-weight:700;white-space:nowrap}
+  .ssub.高数{color:var(--red)}
+  .ssub.线代{color:var(--amber)}
+  .ssub.概率{color:var(--green)}
+  .maptable .shit{color:var(--sub)}
+
+  .combo{border-color:#d8c6ec}
+  .combo .fml{background:#faf7fd;border-color:#d8c6ec;text-align:left}
+  .combo ol{margin:4px 0;padding-left:22px}
+  .combo li{margin:5px 0;font-size:13.5px;color:#33404f}
+
+  .note{border-left:4px solid var(--navy);background:var(--navy-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .tip{border-left:4px solid var(--green);background:var(--green-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+
+  .divider{height:1px;background:var(--line);margin:30px 0}
+  .backtop{position:fixed;right:20px;bottom:22px;z-index:60;width:44px;height:44px;border-radius:50%;
+    background:var(--navy);color:#fff;border:none;box-shadow:0 4px 14px rgba(20,40,70,.25);
+    font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+  .backtop.show{opacity:1;pointer-events:auto}
+  #bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--amber));width:0;z-index:100}
+
+  @media(max-width:720px){
+    body{font-size:14.5px}
+    .banner h1{font-size:24px}
+    .grid2{grid-template-columns:1fr}
+    .nav .in{padding:8px 12px}
+    .nav a{font-size:12px;padding:4px 7px}
+    .nav .search input{width:120px}
+    .nav .search input:focus{width:150px}
+    .fcard{padding:13px 14px}
+    .row{grid-template-columns:1fr;gap:2px}
+    .row .k{margin-top:4px}
+    .wrap{padding:0 12px 60px}
+    .kstat{font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<div class="banner"><div class="in">
+  <h1>数学三 · 公式速记手册 <span style="font-size:15px;opacity:.8">真题规律版</span></h1>
+  <div class="sub">公式照旧要短、要好记 —— 但每一条都挂上了 40 年真题的"考情"：考多少次、蹲在哪个题号、压轴考不考</div>
+  <div class="metaline">
+    <span>数据底座：1987—2026 全 881 题 · 1520+695 条考点证据</span>
+    <span>卷面题号地图（新结构 2021—2026）</span>
+    <span>每卡考情徽章</span>
+    <span>5 条高频组合连招</span>
+    <span>手机 / 电脑自适应 · 支持搜索</span>
+  </div>
+</div></div>
+
+<div class="nav"><div class="in">
+  <a href="#top">首页</a>
+  <a href="#map">题号地图</a><a href="#c1">极限</a><a href="#c2">导数</a><a href="#c3">积分</a><a href="#c4">多元</a><a href="#c5">级数</a><a href="#c6">方程</a><a href="#c7">线代</a><a href="#c8">概率</a><a href="#c9">连招</a><a href="#c10">秒杀</a><a href="#c11">考前</a>
+  <span class="spacer"></span>
+  <a href="数学三冲刺手册.html" style="color:var(--red)">冲刺手册</a>
+  <a href="母题精练手册.html" style="color:var(--purple)">母题题库</a>
+  <a href="数学三真题按题号整理.html" style="color:var(--amber)">按题号真题</a>
+  <a href="数学三新结构模拟卷.html" style="color:var(--green)">模拟卷</a>
+  <a href="复习总导航.html" style="color:var(--navy)">总导航</a>
+  <a href="数学三无穷级数专题手册.html" style="color:var(--purple)">级数专题</a>
+  <span class="search"><input id="searchBox" type="text" placeholder="搜公式/考点/题号…" oninput="doSearch()"></span>
+</div></div>
+
+<div class="wrap" id="top">
+
+<div class="note"><b>怎么用这份公式表：</b>先看"题号地图"知道每一席考什么，再按章节翻公式。每张卡三件事——<b>长什么样、怎么记、什么时候掏出来</b>；卡片顶部的"考情"徽章告诉你它值多少复习时间：<b>红</b>=近11年 ≥10 题，<b>黄</b>=6—9 题，<b>蓝</b>=3—5 题，灰=低频在册。考前每天翻一遍，把"记不住"的折角。</div>
+
+<h2 id="map"><span class="no">〇</span>卷面题号地图 · 拿到卷子先看这页</h2>
+<p class="lead">新结构（2021 版考纲，2021—2026 共 6 卷验证）：选 10×5 分＋填 6×5 分＋解 6 题，共 22 题。各题号的科目与考点高度稳定——下面的表是 2021—2026 六张卷的实考汇总，2027 大概率仍是这个布局。</p>
+<div class="mapwrap"><table class="maptable">
+<thead><tr><th>题号</th><th>科目</th><th>2021—2026 六年实考</th><th>备考要点</th></tr></thead>
+<tbody><tr><td class="sno">选1</td><td class="ssub 高数">高数</td><td>无穷小×3（21·22·25）、渐近线（26）、连续（24）、偏导（23）</td><td class="shit">概念辨析第一棒：等价无穷小是主力</td></tr><tr><td class="sno">选2</td><td class="ssub 高数">高数</td><td>导数定义（21）、数列极限（22）、原函数（23）、定积分性质（24）、凹凸拐点＋极值（25）、隐函数（26）</td><td class="shit">概念轮换席：七年六换，考“定义/性质”</td></tr><tr><td class="sno">选3</td><td class="ssub 高数">高数</td><td>变限积分×2（22·26）、单调性（21）、二阶齐次（23）、换序（24）、绝对收敛（25）</td><td class="shit">小计算席：变限积分最常来</td></tr><tr><td class="sno">选4</td><td class="ssub 高数">高数</td><td>全微分（21）、定积分性质（22）、绝对收敛（23）、幂级数展开（24）、换序（25）、经济应用（26）</td><td class="shit">轮换席：六题六样，留意经济应用</td></tr><tr><td class="sno">选5</td><td class="ssub 线代">线代</td><td>惯性指数（21）、相似（22）、逆矩阵（23）、标准形（24）、秩（25）、矩阵方程（26）</td><td class="shit">线代概念第一席</td></tr><tr><td class="sno">选6</td><td class="ssub 线代">线代</td><td>非齐次方程组×2（21·22）、标准形＋惯性指数（23）、矩阵运算（24）、可对角化（25）、逆矩阵（26）</td><td class="shit">概念与方程组混合</td></tr><tr><td class="sno">选7</td><td class="ssub 线代">线代</td><td>初等变换（21）、向量组等价（22）、线性表示（23）、行列式展开（24）、正定（25）、矩阵运算（26）</td><td class="shit">向量组＋初等变换主场</td></tr><tr><td class="sno">选8</td><td class="ssub 概率">概率</td><td>条件概率（21）、方差（22）、函数期望（23）、矩（24）、相关系数（25）、区域概率（26）</td><td class="shit">数字特征主场</td></tr><tr><td class="sno">选9</td><td class="ssub 概率">概率</td><td>无偏性（21）、大数定律（22）、F 分布（23）、正态（24）、常见离散分布（25）、相关系数（26）</td><td class="shit">统计概念轮换席：一年一换</td></tr><tr><td class="sno">选10</td><td class="ssub 概率">概率</td><td>MLE（21）、独立性（22）、无偏性（23）、二维函数分布（24）、样本统计量（25）、条件概率（26）</td><td class="shit">估计与统计席：MLE 常客</td></tr><tr><td class="sno">填11</td><td class="ssub 高数">高数</td><td>求导法则（21）、极限（22）、无穷小×2（23·24）、渐近线（25）、对称积分（26）</td><td class="shit">极限/求导小计算</td></tr><tr><td class="sno">填12</td><td class="ssub 高数">高数</td><td>反常积分×3（21·24·25）、原函数（22）、全微分（23）、无穷小（26）</td><td class="shit">反常积分专用席！p 积分必背</td></tr><tr><td class="sno">填13</td><td class="ssub 高数">高数</td><td>几何应用（21）、求导法则（22）、幂级数和函数（23）、多元极值（24）、一阶线性（25）、反常积分（26）</td><td class="shit">杂席 1：六年六样</td></tr><tr><td class="sno">填14</td><td class="ssub 高数">高数</td><td>差分方程（21）、二重积分（22）、一阶线性（23）、最值（24）、隐函数（25）、二阶非齐（26）</td><td class="shit">微分/差分方程常驻（3/6 年）</td></tr><tr><td class="sno">填15</td><td class="ssub 线代">线代</td><td>行列式展开（21）、初等变换（22）、非齐次（23）、特征值（24）、行列式性质（25）、标准形（26）</td><td class="shit">行列式为主</td></tr><tr><td class="sno">填16</td><td class="ssub 概率">概率</td><td>相关系数×2（21·23）、条件概率×3（22·24·25）、期望（26）</td><td class="shit">条件概率专用席！</td></tr><tr><td class="sno">解17</td><td class="ssub 高数">高数</td><td>极限（21）、一阶线性（22）、极值（23）、对称积分（24）、原函数（25）、幂级数展开（26）</td><td class="shit">入门计算题：一题一考点，先拿稳</td></tr><tr><td class="sno">解18</td><td class="ssub 高数">高数</td><td>多元极值×2（21·22）、几何应用（23）、隐函数（24）、导数定义（25）、连续＋变限（26）</td><td class="shit">多元主场：极值/隐函数轮着来</td></tr><tr><td class="sno">解19</td><td class="ssub 高数">高数</td><td>极坐标二重积分×3（21·22·23）、变限（24）、对称（25）、多元极值（26）</td><td class="shit">二重积分固定席：极坐标是主旋律</td></tr><tr><td class="sno">解20</td><td class="ssub 高数压轴">高数压轴</td><td>幂级数 4/6 年（21·22）、泰勒×2（23·24）、中值定理（25）、直角二重（26）</td><td class="shit">压轴常客：幂级数三件套最常见</td></tr><tr><td class="sno">解21</td><td class="ssub 线代">线代</td><td>特征值（21）、标准形（22）、对角化＋运算（23）、非齐次（24）、极大无关组×2（25·26）、高次幂（26）</td><td class="shit">线代大题：连招 A/B 的战场</td></tr><tr><td class="sno">解22</td><td class="ssub 概率压轴">概率压轴</td><td>函数分布×5（21·23·24·25·26）、MLE×2（22·26）、方差×2（22·24）、全概率（25）、无偏性（26）</td><td class="shit">套路最固定的压轴：先写分布函数</td></tr></tbody></table></div>
+<div class="note"><b>三条硬规律（按题号背下来）：</b>
+① <b>科目分区固定</b>——选 1—4 高数、5—7 线代、8—10 概率（9—10 偏统计估计）；填 11—14 高数、15 线代、16 概率；解 17—20 高数、21 线代、22 概率。
+② <b>压轴永远在 20/21/22</b>——六年无一例外；解 20 高数压轴里幂级数三件套出现 4/6 年，解 22 概率压轴里"随机变量函数的分布"出现 5/6 年。
+③ <b>两个"专用席"</b>——填 12 反常积分 6 年 3 考、填 16 条件概率 6 年 3 考，这两个题号有固定偏好，值得单独练。</div>
+<div class="note"><b>旧结构对照（2010—2020，23 题，练习时用）</b>：选 1—4 高数、5—6 线代、7—8 概率；填 9—12 高数、13 线代、14 概率；解 15—19 高数、20—21 线代、22—23 概率。历史年份（1987—2009）题号不固定，但"选择前两题考极限/导数概念、概率选择题收尾、含参线代大题每年一道（1998—2009）"的规律同样成立。看旧真题时按"题型内第几题"对号，不要按绝对题号。</div>
+
+<h2 id="c1"><span class="no">一</span>极限与连续</h2>
+<p class="lead">选 1—2、填 11 的主产区。数三概念题第一棒：等价无穷小是出现率最高的工具（近11年 14 题、11 年全覆盖）。</p>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>等价无穷小速查表（x→0） <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 14 题</span><span class="kb">11年全覆盖</span><span class="kb">1987—2015 15 次</span><span class="kb">现结构常驻 选1、填11-13、解18</span><span class="kx">近例 2025-18、2026-12、2026-13</span></div>  <div class="fml">$$\sin x\sim x,\quad \tan x\sim x,\quad \arcsin x\sim x,\quad \arctan x\sim x$$
+    $$\ln(1+x)\sim x,\quad e^x-1\sim x,\quad 1-\cos x\sim \frac{x^2}{2},\quad (1+x)^a-1\sim ax$$
+    $$x-\sin x\sim \frac{x^3}{6},\quad \tan x-x\sim \frac{x^3}{3},\quad x-\ln(1+x)\sim \frac{x^2}{2}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“前六个都是 x（(1+x)^a−1∼ax 也是一次式）”——只有 1−cos 是 x²/2，单独记。后三个是高阶版：sin 系数 1/6、tan 系数 1/3、ln 系数 1/2。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">乘除因子中替换（加减不能直接换！）。数三选1（2021·2022·2025 三年都考无穷小）、填11（2023·2024）的第一反应。加减场景退到泰勒。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>两个重要极限与幂指函数 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-gray">近11年 2 题</span><span class="kb">1987—2015 3 次</span><span class="kb">现结构常驻 解17</span><span class="kx">近例 2019-9、2021-17</span></div>  <div class="fml">$$\lim_{x\to0}\frac{\sin x}{x}=1,\qquad \lim_{x\to\infty}\left(1+\frac{1}{x}\right)^x=e$$
+    $$\text{推广：}\lim_{x\to0}(1+x)^{1/x}=e,\quad \lim\,u^v=e^{\lim v\ln u}\ (1^\infty\text{型})$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">1^∞ 型万能公式：底数写成 1+□，答案就是 e 的（指数 × □）次方，即 $e^{\lim v(u-1)}$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">$1^\infty,\ 0^0,\ \infty^0$ 幂指极限一律取对数化 $e^{\lim v\ln u}$。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>泰勒展开（皮亚诺余项） <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 17 题</span><span class="kb">11年全覆盖</span><span class="kb">1987—2015 16 次</span><span class="kb">现结构常驻 选1、填11-13、解18/20</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2025-18、2026-12、2026-13</span></div>  <div class="fml">$$e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots,\quad \sin x=x-\frac{x^3}{3!}+\cdots$$
+    $$\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots,\quad \ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots$$
+    $$\frac{1}{1-x}=1+x+x^2+\cdots,\quad (1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^2+\cdots$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“e^x 全正、sin 奇次正负交替、cos 偶次正负交替、ln 交错且第 n 项系数 1/n”。展开到第一个不为零的项即可。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">加减中替换无穷小（等价失效时的正规军）、求极限的万能法、级数求和。解20 压轴两考（2023·2024 泰勒定理）。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>洛必达法则与 Stolz 定理</div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 13 题</span><span class="kb">1987—2015 29 次</span><span class="kb">现结构常驻 选1、填11、解17-18</span><span class="kx">近例 2023-11、2024-1、2025-18</span></div>  <div class="fml">$$\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}\quad \left(\frac{0}{0},\frac{\infty}{\infty}\text{型}\right)$$
+    $$\text{Stolz（数列}\frac{\infty}{\infty}\text{）：}\lim\frac{x_n}{y_n}=\lim\frac{x_n-x_{n-1}}{y_n-y_{n-1}}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">洛必达“上下同时求导”；Stolz 是数列版洛必达——“差分比差分”。注意数三真题里洛必达从不以“考点”身份设问，它只是计算工具。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">等价、泰勒都不好使时的兜底。只对 0/0、∞/∞ 型，且求导后极限要存在；变限积分求极限常配等价替换或它。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>定积分定义求数列极限 <span class="tag tag-mid">高频</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 4 题</span><span class="kb">1987—2015 6 次</span><span class="kb">现结构常驻 选2</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2019-19、2019-9、2022-2</span></div>  <div class="fml">$$\lim_{n\to\infty}\frac{1}{n}\sum_{k=1}^{n}f\!\left(\frac{k}{n}\right)=\int_0^1 f(x)\,dx$$
+    $$\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n+k}=\int_0^1\frac{1}{1+x}dx=\ln 2$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“提 1/n、凑 k/n、写成积分”——看到 n 项和的极限就想它。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选2（2022 数列极限）、解17；配合夹逼处理变形题。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>连续与间断点分类</div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 7 题</span><span class="kb">1987—2015 20 次</span><span class="kb">现结构常驻 选1-2、解18</span><span class="kx">近例 2024-1、2025-18、2026-18</span></div>  <div class="fml">$$\text{连续：}\lim_{x\to x_0}f(x)=f(x_0);\qquad \text{间断点分类}$$
+    $$\text{可去：极限存在}\ne f(x_0);\quad \text{跳跃：左右极限存在但不等}$$
+    $$\text{第二类：左右极限至少一个不存在（无穷/振荡）}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">第一类间断左右极限都存在：相等→可去，不等→跳跃；有不存在→第二类。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">概念辨析：2024-1 连续性、2026-18 间断点+变限。分段函数分界点用定义验证。</span></div>
+</div>
+<h2 id="c2"><span class="no">二</span>导数与微分应用</h2>
+<p class="lead">导数定义 + 中值定理证明 + 经济应用是数三的三大特色问法。</p>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>导数定义（三种变形） <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 8 题</span><span class="kb">1987—2015 18 次</span><span class="kb">现结构常驻 选1-2、解18</span><span class="kx">近例 2023-1、2025-18、2026-18</span></div>  <div class="fml">$$f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$$
+    $$f'(x_0)\ \text{存在}\iff f'_+(x_0)=f'_-(x_0)$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“增量比增量，分母趋于 0”。看到 $\frac{f(x)-f(a)}{x-a}$ 就认出是导数；含绝对值/偶函数结构用左右导数。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选2（2021）、解18（2025 导数定义+连续）、已知极限反求 f'(a)。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>三大中值定理 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 5 题</span><span class="kb">1987—2015 18 次</span><span class="kb">现结构常驻 解20</span><span class="kb kb-press">压轴 ×4</span><span class="kx">近例 2020-19、2024-20、2025-20</span></div>  <div class="fml">$$\text{罗尔：}f(a)=f(b)\Rightarrow \exists\xi,\ f'(\xi)=0$$
+    $$\text{拉格朗日：}f(b)-f(a)=f'(\xi)(b-a)$$
+    $$\text{柯西：}\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">罗尔是拉格朗日特例（端点等高）；柯西是拉格朗日的“上下分别求导”。要证 $f'(\xi)=h(\xi)$，构造 $F=f-H$（$H'=h$）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">证明存在 ξ。2025-20 解答压轴刚考过中值定理；历史 1987-2015 主考 14 次，是证明题的老主顾。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>求导法则与高阶导数</div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 5 题</span><span class="kb">1987—2015 14 次</span><span class="kb">现结构常驻 填11/13、解17</span><span class="kx">近例 2021-11、2022-13、2023-17</span></div>  <div class="fml">$$(uv)'=u'v+uv',\quad \left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2},\quad \frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$$
+    $$(uv)^{(n)}=\sum_{k=0}^{n}C_n^k u^{(k)}v^{(n-k)};\quad (e^x)^{(n)}=e^x,\ (\sin x)^{(n)}=\sin\!\left(x+\frac{n\pi}{2}\right)$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">莱布尼茨=二项式展开把幂换成导数阶；sin 的 n 阶导加 nπ/2。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">填11（2021）、填13（2022）、解17（2023 求导法则+参数）。所有计算题的地基。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>单调性、极值、凹凸与拐点 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 16 题</span><span class="kb">1987—2015 30 次</span><span class="kb">现结构常驻 选2-4、解17/19-20</span><span class="kb kb-press">压轴 ×3</span><span class="kx">近例 2024-19、2025-2、2025-20</span></div>  <div class="fml">$$f'(x)\gt 0\Rightarrow \text{单调增};\quad f''(x)\gt 0\Rightarrow \text{凹（下凸）}$$
+    $$f'(x_0)=0,\ f'\text{变号}\Rightarrow \text{极值点};\quad f''(x_0)=0,\ f''\text{变号}\Rightarrow \text{拐点}$$
+    $$\text{讨论方程根个数：看 }f\text{ 的单调区间与端点/极限值}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“一阶看升降，二阶看弯向；变号才是极值/拐点”。数三最爱把极值和凹凸捆在一道选项里（2025-2 两问、2016-1）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选3-4（近6年 4 题）、解19-20 的单调/根个数环节；2019-2 三次多项式根个数是范题，2019-15 分段极值同型。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>渐近线求法</div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 3 题</span><span class="kb">1987—2015 6 次</span><span class="kb">现结构常驻 选1、填11、解17</span><span class="kx">近例 2022-17、2025-11、2026-1</span></div>  <div class="fml">$$\text{水平：}\lim_{x\to\pm\infty}f(x)=A;\qquad \text{垂直：}\lim_{x\to x_0}f(x)=\infty$$
+    $$\text{斜：}k=\lim_{x\to\infty}\frac{f(x)}{x}\ \text{存在且}\ne0,\quad b=\lim_{x\to\infty}\big(f(x)-kx\big)$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">水平看 ∞ 端、垂直找无定义点、斜渐近两条极限都要存在。同一方向上水平与斜渐近不能共存。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2026-1、2025-2（凹凸+渐近线联考）、填11（2025）。常见于含分式/指数的函数。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>导数经济应用（边际·弹性·最值） <span class="tag tag-core">高频</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 7 题</span><span class="kb">1987—2015 22 次</span><span class="kb">现结构常驻 填14、解18</span><span class="kx">近例 2020-11、2022-18、2024-14</span></div>  <div class="fml">$$\text{边际}=C'(q),\ R'(q);\qquad \text{需求弹性}\ \eta=-\frac{p}{Q}\cdot\frac{dQ}{dp}\ (\text{取正，负号约定看题干})$$
+    $$\text{最大利润：}R'(q)=C'(q)\ \text{处取，并用二阶条件验证}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">边际就是导数；弹性是“百分比 ÷ 百分比”；利润最大在 MR=MC。收益 R=pQ，注意 p 与 Q 互相是对方的函数。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">数三特色，两年一遇：2017-11、2020-11、2022-18、2024-14、2026-4（新结构下落在选4/填14/解18）。历史 22/29 年覆盖。</span></div>
+</div>
+<h2 id="c3"><span class="no">三</span>积分：变限·反常·几何应用</h2>
+<p class="lead">变限积分求导是全卷最高频的计算动作之一；反常积分独占填12。</p>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>变限积分求导 + 牛顿—莱布尼茨 <span class="tag tag-core">必背·高频</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 13 题</span><span class="kb">1987—2015 31 次</span><span class="kb">现结构常驻 选1-3、填11/14、解18-19</span><span class="kx">近例 2025-2、2026-18、2026-3</span></div>  <div class="fml">$$\frac{d}{dx}\int_{a(x)}^{b(x)}f(t)\,dt=f(b(x))b'(x)-f(a(x))a'(x)$$
+    $$\int_a^b f'(x)dx=f(b)-f(a);\qquad F(x)=\int_a^x f(t)dt\ \text{连续且}\ F'=f\ (\text{f 连续})$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“上限代入乘上限导，减下限代入乘下限导”。被积函数里含 x 时先换元把 x 挪出积分号。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">近11年 13 题，全在计算链上：选1-3（2026-3）、填11、填14、解18-19（2026-18）。变限积分定义的函数求导/求极限/判断奇偶都是它。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>点火公式（Wallis）与对称技巧 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 12 题</span><span class="kb">1987—2015 14 次</span><span class="kb">现结构常驻 填11-12、解17-20</span><span class="kb kb-press">压轴 ×1</span><span class="kx">近例 2026-11、2026-18、2026-20</span></div>  <div class="fml">$$I_n=\int_0^{\frac{\pi}{2}}\sin^n x\,dx=\int_0^{\frac{\pi}{2}}\cos^n x\,dx=\begin{cases}\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac{1}{2}\cdot\dfrac{\pi}{2}, & n\text{ 偶}\\[5pt]\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac{2}{3}\cdot 1, & n\text{ 奇}\end{cases}$$
+    $$\int_a^b f(x)dx=\int_a^b f(a+b-x)dx\ (\text{区间再现});\qquad \int_{-a}^{a}f(x)dx=\begin{cases}2\int_0^a f,& f\ \text{偶}\\0,& f\ \text{奇}\end{cases}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">点火：“偶数结尾 π/2、奇数结尾 1”，前几个 $I_1=1,\ I_2=\\frac\\pi4,\\ I_3=\\frac23,\\ I_4=\\frac{3\\pi}{16}$。对称区间先判奇偶。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">$\int_0^{\pi/2}\sin^n$ 秒杀；填11（2026 对称积分）、解17-19 三角/对称积分。区间再现把难积分变自身相加。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>常用积分公式</div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-gray">纯工具公式 · 不单独设问</span></div>  <div class="fml">$$\int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa+C,\quad \int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C$$
+    $$\int \sec x\,dx=\ln|\sec x+\tan x|+C,\quad \int_0^{+\infty}e^{-x^2}dx=\frac{\sqrt\pi}{2}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“分式配 arctan，根式配 arcsin”；高斯积分 $\sqrt\pi/2$ 在概率（正态密度归一）里也会用到。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">有理函数积分、三角积分。分部与换元是执行者：$\int$ 反三角/对数/指数乘多项式 → 分部（解19 2024 变限分部）。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>反常积分判敛与计算（p 积分） <span class="tag tag-core">高频</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 9 题</span><span class="kb">1987—2015 8 次</span><span class="kb">现结构常驻 填12-13、解18/22</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2025-12、2025-22、2026-13</span></div>  <div class="fml">$$\int_1^{+\infty}\frac{dx}{x^p}\ \text{收敛}\iff p\gt 1;\qquad \int_0^1\frac{dx}{x^p}\ \text{收敛}\iff p\lt 1$$
+    $$\int_0^{+\infty}\frac{dx}{x^p}\ \text{对任何 }p\ \text{都发散};\qquad \text{比较：瑕点附近}\ |f|\ \text{与}\ \frac{1}{(x-a)^p}\ \text{比阶}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“∞ 端要 p 大（衰减快），0 端要 p 小（增长慢）；两头同时占的区间谁也救不了”。方向最容易记反，做题时用 $\int_1^\infty 1/x^2$ 收敛、$\int_0^1 1/x$ 发散这两个锚点校准。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">填12 是它的专用席：2021·2024·2025 三年考反常积分。拿到先判敛（p 积分/比较），再算值或证收敛。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>定积分几何应用（面积·旋转体·弧长） <span class="tag tag-mid">高频</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 6 题</span><span class="kb">1987—2015 19 次</span><span class="kb">现结构常驻 填13、解18</span><span class="kx">近例 2020-12、2021-13、2023-18</span></div>  <div class="fml">$$S=\int_a^b\big|f(x)-g(x)\big|dx;\qquad V_x=\pi\int_a^b f^2(x)\,dx,\quad V_y=2\pi\int_a^b x\,|f(x)|\,dx$$
+    $$\text{弧长 }s=\int_a^b\sqrt{1+f'^2(x)}\,dx$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">旋转体：“绕 x 轴圆盘 π∫f²，绕 y 轴薄壳 2π∫x·f”；弧长是勾股定理的积分。区域两条曲线围成时取绝对值或分正负段。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">填13（2021）、解18（2023）；2019-17/18 连续两年大题。历史上“旋转体→建微分方程”是压轴素材（2009-19）。</span></div>
+</div>
+<h2 id="c4"><span class="no">四</span>多元微积分与二重积分</h2>
+<p class="lead">解答题第一大户：解18 多元极值/隐函数、解19 二重积分固定席、解20 也有席位。</p>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>链式法则与偏导 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 17 题</span><span class="kb">1987—2015 25 次</span><span class="kb">现结构常驻 选1-4、填12-14、解18-19</span><span class="kx">近例 2025-14、2026-19、2026-2</span></div>  <div class="fml">$$\frac{\partial z}{\partial x}=\frac{\partial z}{\partial u}\cdot\frac{\partial u}{\partial x}+\frac{\partial z}{\partial v}\cdot\frac{\partial v}{\partial x}$$
+    $$z=f(u(x,y),v(x,y)):\quad \text{画路径图，沿每条路径“乘导数再相加”}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“沿线相乘、岔路相加”。抽象函数 $f\left(\frac{y}{x}\right)$ 型先设中间变量。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">近11年 15 题（考频第 3 名）：选1-3、填12-14、解18-19 的地基。2026-2 隐函数全微分第一步就是链式。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>全微分 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 5 题</span><span class="kb">1987—2015 10 次</span><span class="kb">现结构常驻 选4、填12</span><span class="kx">近例 2020-9、2021-4、2023-12</span></div>  <div class="fml">$$dz=\frac{\partial z}{\partial x}dx+\frac{\partial z}{\partial y}dy;\qquad z=f(x,y)\ \text{可微}\Rightarrow \text{偏导存在且偏导连续}\Rightarrow \text{可微}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“dz = 纵向导数×dx + 横向导数×dy”。可微是比偏导存在更强的条件，方向导数=梯度·方向余弦。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">填12（2023）、选4（2021）。先求两个偏导再代点。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>隐函数求导 <span class="tag tag-core">高频</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 4 题</span><span class="kb">1987—2015 14 次</span><span class="kb">现结构常驻 选2、填14、解18</span><span class="kx">近例 2024-18、2025-14、2026-2</span></div>  <div class="fml">$$F(x,y,z)=0:\quad \frac{\partial z}{\partial x}=-\frac{F_x}{F_z},\quad \frac{\partial z}{\partial y}=-\frac{F_y}{F_z}$$
+    $$\text{方程组情形：两边分别求偏导后联立解出}\ \frac{\partial z}{\partial x}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“负 F 比值”：分子是对 x 的偏导（把 y、z 当常数），分母是对 z 的偏导。含抽象函数 f(x−z, y) 时两条路径都要链式。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2026-2、填14（2025）、解18（2024）；2016-11 是同型范题（先代点定 z，再两边求偏导解出 dz）。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>多元极值与条件极值 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 7 题</span><span class="kb">1987—2015 8 次</span><span class="kb">现结构常驻 填13、解18-19</span><span class="kx">近例 2022-18、2024-13、2026-19</span></div>  <div class="fml">$$\text{无条件：}f_x=0,\ f_y=0;\quad AC-B^2\gt 0\ \text{且}\ A\ \text{判号定极值}\ \left(A=f_{xx},B=f_{xy},C=f_{yy}\right)$$
+    $$\text{条件极值：}L=f+\lambda\varphi,\quad \text{闭区域最值=内部驻点+边界比较}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“AC−B² >0 有极值、<0 无、=0 失效需另判”。闭区域最值别忘边界（代入约束降元或拉格朗日）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">解18 两考（2021·2022 多元极值）、选2（2017）、填13（2024）；历史多元极值 21/29 年覆盖。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>二重积分的对称性与轮换 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 8 题</span><span class="kb">1987—2015 32 次</span><span class="kb">现结构常驻 填14、解17/19</span><span class="kx">近例 2023-19、2024-17、2025-19</span></div>  <div class="fml">$$\text{区域关于 }y\text{ 轴对称：}\iint_D f=\begin{cases}2\iint_{D_1}f,& f(-x,y)=f(x,y)\ (\text{x偶})\\0,& f(-x,y)=-f(x,y)\ (\text{x奇})\end{cases}$$
+    $$\text{轮换对称：}D\ \text{关于 }y=x\ \text{对称}\Rightarrow \iint_D f(x,y)d\sigma=\iint_D f(y,x)d\sigma$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“关于谁对称就检验谁”：关于 y 轴看 x 的奇偶。奇函数部分直接积成 0；轮换对称把 $\iint(x^2)$ 转成 $\frac12\iint(x^2+y^2)$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">近11年 5 题：2016 两题（选3、填12）、2020、解17（2024）、解19（2025）。被积函数含 xy、(x−y) 时第一反应先查对称。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>直角坐标·换序·极坐标 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 14 题</span><span class="kb">1987—2015 27 次</span><span class="kb">现结构常驻 选3-4、填14、解17/19-20</span><span class="kb kb-press">压轴 ×1</span><span class="kx">近例 2025-19、2025-4、2026-20</span></div>  <div class="fml">$$\iint_D f\,dxdy=\int_a^b dx\int_{\varphi_1(x)}^{\varphi_2(x)}f\,dy\quad(\text{X型})$$
+    $$\text{极坐标：}\iint_D f\,d\sigma=\int_\alpha^\beta d\theta\int_{r_1(\theta)}^{r_2(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“先积谁，另一个的限就必须与它无关”；极坐标三件事：换 cos/sin、限变 θ、别漏雅可比 r。原函数非初等（sin y / y、e^{−x²}）必须换序。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">近11年 11 题主战场：解19 连续三年极坐标（2021·2022·2023）、解20（2026 直角）、填14（2022）、换序选3-4（2024·2025）。</span></div>
+</div>
+<h2 id="c5"><span class="no">五</span>无穷级数</h2>
+<p class="lead">幂级数三件套是解20 压轴最固定的骨架（见连招 C）；判敛题守在选3—4。</p>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>级数判敛流程（正项/交错/绝对） <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 8 题</span><span class="kb">1987—2015 15 次</span><span class="kb">现结构常驻 选3-4</span><span class="kx">近例 2020-17、2023-4、2025-3</span></div>  <div class="fml">$$\text{正项：先抓通项等价量 }u_n\sim\frac{c}{n^p}\ (p\gt 1\ \text{敛});\quad \text{比值 } \rho=\lim\frac{u_{n+1}}{u_n}\ \ (\rho\lt 1\ \text{敛})$$
+    $$\text{几何/}p\text{ 级数：}\sum q^n\ \text{敛}\iff|q|\lt 1;\quad \sum\frac1{n^p}\ \text{敛}\iff p\gt 1$$
+    $$\text{交错：莱布尼茨（单调降}\to0)\Rightarrow\text{收敛};\quad \sum|u_n|\ \text{发散而}\ \sum u_n\ \text{收敛}\Rightarrow\text{条件收敛}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“正项找 p、交错用莱布尼茨、任意项先取绝对值”。条件收敛的典型锚点：$\sum\frac{(-1)^{n-1}}{n}$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选3-4 的常客（2023·2025 绝对收敛判别）；解20 幂级数大题的端点判敛环节。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>幂级数收敛半径与和函数 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 8 题</span><span class="kb">1987—2015 18 次</span><span class="kb">现结构常驻 填13、解17/20</span><span class="kb kb-press">压轴 ×4</span><span class="kx">近例 2022-20、2023-13、2026-17</span></div>  <div class="fml">$$R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|\ (\text{缺项级数对 }x^{2n}\ \text{直接比值}),\quad \text{收敛区间 }(-R,R)\ \text{端点单独判}$$
+    $$\text{逐项求导：}S'(x)=\sum na_nx^{n-1};\quad \text{逐项积分：}\int_0^x S(t)dt=\sum\frac{a_n}{n+1}x^{n+1}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“分母带 n → 先求导消 n 化等比；分子带 n → 先积分消 n”。收尾三件事：积回去 + S(0) 定常数 + 端点值单独补。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">解20 压轴主旋律（2021·2022 幂级数大题）+填13（2023 和函数）。这是 11 年里最固定的解答题骨架之一（见连招 C）。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>常用函数的幂级数展开</div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 4 题</span><span class="kb">1987—2015 3 次</span><span class="kb">现结构常驻 选4、填13、解17</span><span class="kx">近例 2023-13、2024-4、2026-17</span></div>  <div class="fml">$$\frac{1}{1-x}=\sum_{n=0}^\infty x^n\ (|x|\lt1),\quad e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$$
+    $$\ln(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n}x^n\ ((-1,1]),\quad \arctan x=\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}x^{2n+1}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">四个基准展开，其他都是把 x 换成 $x^2$、$-x$ 等变形；收敛域跟牢：等比 |x|<1、ln 是 (−1,1]。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">解17（2026 展开）、选4（2024）、填13（2022）；数项级数求和=代入和函数（2015-22 负二项期望的压轴本质就是它）。</span></div>
+</div>
+<h2 id="c6"><span class="no">六</span>微分方程与差分方程</h2>
+<p class="lead">填14 给微分/差分方程留了常驻席位（6 年里 3 年是一阶方程）；积分方程→ODE 是历史最稳主链。</p>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>一阶方程：可分离变量与一阶线性 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 9 题</span><span class="kb">1987—2015 20 次</span><span class="kb">现结构常驻 填13-14、解17/20</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2022-17、2023-14、2025-13</span></div>  <div class="fml">$$\text{可分离：}\frac{dy}{dx}=f(x)g(y)\Rightarrow \int\frac{dy}{g(y)}=\int f(x)\,dx$$
+    $$\text{一阶线性：}y'+P(x)y=Q(x)\Rightarrow y=e^{-\int P}\left(\int Qe^{\int P}dx+C\right)$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">线性方程套公式：先乘积分因子 $e^{\int P}$，左边凑成 $(ye^{\int P})'$。齐次方程 $y'=\varphi(y/x)$ 设 u=y/x。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">填13-14（2023·2025 一阶线性）、解17（2022）；历史“变限积分方程→求导→一阶线性”是 29 年最稳定的高数主链。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>二阶常系数：齐次通解 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 4 题</span><span class="kb">1987—2015 6 次</span><span class="kb">现结构常驻 选3、填14</span><span class="kx">近例 2020-17、2023-3、2026-14</span></div>  <div class="fml">$$y''+py'+qy=0,\quad \text{特征方程 }r^2+pr+q=0$$
+    $$r_1\ne r_2:\ y=C_1e^{r_1x}+C_2e^{r_2x};\quad r_1=r_2:\ y=(C_1+C_2x)e^{r_1x}$$
+    $$r=\alpha\pm\beta i:\ y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“两个不等根直接写，重根多乘 x，复根变三角”。特征方程就是把 y'',y',y 换成 r²,r,1。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选3（2023 二阶齐次）、填14（2026 二阶非齐的第一步）、历史填空常客。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>二阶非齐次：特解的设法（乘 x 法则） <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-gray">近11年 2 题</span><span class="kb">1987—2015 8 次</span><span class="kb">现结构常驻 填14</span><span class="kx">近例 2019-3、2026-14</span></div>  <div class="fml">$$f(x)=e^{\lambda x}P_n(x)\Rightarrow y^*=x^k e^{\lambda x}Q_n(x)$$
+    $$k=\lambda\ \text{作为特征根的重数（不是根 }k=0,\ \text{单根 }k=1,\ \text{二重根 }k=2\text{）}$$
+    $$f=e^{\lambda x}(A\cos\omega x+B\sin\omega x):\ y^*=x^k e^{\lambda x}(a\cos\omega x+b\sin\omega x)$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“乘 x 法则：λ 不是根不乘，单根乘 x，二重根乘 x²”——最易错点。通解=齐次通解+特解。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">填14（2026）、历史选3（2017 二阶线性解结构）。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>一阶常系数差分方程</div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 3 题</span><span class="kb">1987—2015 3 次</span><span class="kb">现结构常驻 填14</span><span class="kx">近例 2017-10、2018-11、2021-14</span></div>  <div class="fml">$$y_{t+1}+ay_t=0\Rightarrow y_t=C(-a)^t$$
+    $$y_{t+1}+ay_t=b:\quad y^*_t=\frac{b}{1+a}\ (a\ne-1);\quad a=-1:\ y^*_t=bt$$
+    $$y_{t+1}+ay_t=bq^t:\quad y^*_t=\frac{b}{q+a}q^t\ (q\ne-a);\quad q=-a:\ y^*_t=\frac{b}{q}\,t\,q^t$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">齐次把 y_{t+1} 换成 λ 得 λ+a=0；特解“同形设、共振乘 t”。差分方程是离散版微分方程，结构完全平行。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">填14（2021 一阶差分）——填14 每年轮流给微分/差分方程留一个位置，别只练 ODE。</span></div>
+</div>
+<h2 id="c7"><span class="no">七</span>线性代数</h2>
+<p class="lead">初等变换是线代的语言（三类初等矩阵必背）；秩是神经中枢（近11年 22 题，线代第一）；特征值+对角化承包解21 大题。</p>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>行列式与伴随矩阵 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 16 题</span><span class="kb">1987—2015 50 次</span><span class="kb">现结构常驻 选5-7、填15、解21</span><span class="kb kb-press">压轴 ×1</span><span class="kx">近例 2025-21、2025-7、2026-6</span></div>  <div class="fml">$$|kA|=k^n|A|,\quad |AB|=|A||B|,\quad |A^T|=|A|$$
+    $$AA^*=A^*A=|A|E,\quad |A^*|=|A|^{n-1},\quad A^*=|A|A^{-1}$$
+    $$\prod\lambda_i=|A|;\qquad \text{按行展开：}|A|=\sum a_{ij}A_{ij}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“伴随三兄弟”一个推俩：$AA^*=|A|E$、$|A^*|=|A|^{n-1}$、$A^*=|A|A^{-1}$。n 阶矩阵提出 k 要 k 的 n 次方。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">填15（2021 行列式展开、2025 性质）、选7（2024）；特征值计算全部以行列式为第一步（|λE−A|=0）。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>初等矩阵：三类变换、行列式与逆 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 4 题</span><span class="kb">1987—2015 4 次</span><span class="kb">现结构常驻 选6-7、填15</span><span class="kb kb-press">压轴 ×1</span><span class="kx">近例 2021-7、2022-15、2024-6</span></div>  <div class="fml">$$P_{ij}:\ E\ \text{交换第}\,i,j\,\text{行};\qquad |P_{ij}|=-1,\quad P_{ij}^{-1}=P_{ij}$$
+    $$P_i(k):\ E\ \text{第}\,i\,\text{行乘}\,k\ (k\ne0);\qquad |P_i(k)|=k,\quad P_i(k)^{-1}=P_i(\frac{1}{k})$$
+    $$P_{ij}(k):\ E\ \text{第}\,j\,\text{行}\times k\ \text{加到第}\,i\,\text{行};\qquad |P_{ij}(k)|=1,\quad P_{ij}(k)^{-1}=P_{ij}(-k)$$
+    $$\text{左乘}\,P\Longleftrightarrow\text{做行变换},\qquad \text{右乘}\,P\Longleftrightarrow\text{做列变换}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">三类初等矩阵各记一个逆：互换两次回原样；乘 $k$ 的逆是乘 $1/k$；加 $k$ 倍的逆是加 $-k$ 倍。行列式只认三个数——交换 $-1$、倍乘 $k$、倍加 $1$，只有倍加不改变行列式。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">抽象矩阵题翻译 $PA$、$AP$、$P^{-1}AP$ 的语言：左乘 $P_{ij}$ 换 $A$ 的两行，右乘 $P_{ij}$ 换两列。倍乘要求 $k\ne0$，否则不是初等变换。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>初等变换的应用：求逆、矩阵方程与禁区 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 8 题</span><span class="kb">1987—2015 28 次</span><span class="kb">现结构常驻 选5-6、填15</span><span class="kb kb-press">压轴 ×1</span><span class="kx">近例 2024-15、2026-5、2026-6</span></div>  <div class="fml">$$[A\mid E]\xrightarrow{\text{行变换}}[E\mid A^{-1}],\qquad [A\mid B]\xrightarrow{\text{行变换}}[E\mid A^{-1}B]\quad(AX=B)$$
+    $$A\ \text{可逆}\iff A=P_1P_2\cdots P_s\ (\text{初等矩阵之积})\iff r(A)=n\iff|A|\ne0$$
+    $$r(A)=r(PA)=r(AQ),\qquad |PA|=|P||A|,\quad |AQ|=|A||Q|$$
+    $$\text{求特征值只用}\ |\lambda E-A|=0;\quad PA\ \text{一般不保特征值，只有}\ P^{-1}AP\ \text{相似才保}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">求逆只做行变换、不混列；$AX=B$ 把 $B$ 拼在右边同步变，$XA=B$ 则把 $A,B$ 上下拼做列变换。初等变换保秩、保等价，不保行列式的值，也不保特征值。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">解21 的抽象矩阵方程、可逆判定、等价标准形都建立在这套语言上；选填常问「求逆第一步拼什么」「左乘初等矩阵相当于对 A 做什么」。</span></div>
+  <div class="row"><span class="k">易错</span><span class="v">倍乘变换的 $k$ 必须非零——某行乘 0 会直接把秩降下来，不再是初等变换。求特征值千万别先用初等行变换化简 $A$，特征值会变；初等变换只能用于求秩、解方程组、求逆。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>矩阵的秩（近11年 22 题·线代第一） <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 23 题</span><span class="kb">1987—2015 46 次</span><span class="kb">现结构常驻 选5-7、填15、解21</span><span class="kb kb-press">压轴 ×5</span><span class="kx">近例 2026-21、2026-5、2026-7</span></div>  <div class="fml">$$r(A)+r(B)\le n\quad(AB=0,\ n\ \text{为}\ A\ \text{的列数})$$
+    $$r(A)=r(A^T)=r(A^TA),\quad r(AB)\le\min\{r(A),r(B)\}$$
+    $$r(A^*)=\begin{cases}n,&r(A)=n\\1,&r(A)=n-1\\0,&r(A)\le n-2\end{cases};\qquad \text{初等变换不改变秩}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">$AB=0\Rightarrow r(A)+r(B)\le n$ 是抽象秩题第一钥匙；伴随的秩只有 n、1、0 三种。近11年 22 题、覆盖 9 年，是线代出现率最高的考点（与函数极限并列全卷第一）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选5（2025）、选7（2026）、填15、解21。含参方程组、向量组相关性、可对角化判定全靠它搭桥。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>方程组的解：秩的判据与通解 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 14 题</span><span class="kb">11年全覆盖</span><span class="kb">1987—2015 35 次</span><span class="kb">现结构常驻 选5-7、填15、解21</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2024-21、2025-5、2026-5</span></div>  <div class="fml">$$Ax=b:\ r(A)=r(A|b)=n\ \text{唯一解};\quad =r\lt n\ \text{无穷多解};\quad r(A)\lt r(A|b)\ \text{无解}$$
+    $$Ax=0\ \text{有非零解}\iff r(A)\lt n\iff|A|=0;\qquad \text{基础解系含}\ n-r(A)\ \text{个向量}$$
+    $$\text{通解}=x^*+k_1\xi_1+\cdots+k_{n-r}\xi_{n-r}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“系数秩 vs 增广秩”定有没有解，与 n 比定唯不唯一。含参题把参数集中在最后一行再讨论。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">齐次 8＋非齐次 10 题（部分同题共现）：选6（2021·2022 连考非齐次）、填15（2023）、解21（2024）——连招 A 的主角。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>线性相关与向量组 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 8 题</span><span class="kb">1987—2015 30 次</span><span class="kb">现结构常驻 选7、解21</span><span class="kb kb-press">压轴 ×4</span><span class="kx">近例 2023-7、2025-21、2026-21</span></div>  <div class="fml">$$\alpha_1,\dots,\alpha_s\ \text{相关}\iff\exists\ \text{不全为0的}\ k_i:\ \sum k_i\alpha_i=0\iff r(\alpha_1,\dots,\alpha_s)\lt s$$
+    $$s\gt n\ (\text{个数超过维数})\Rightarrow \text{必相关};\qquad \text{部分相关}\Rightarrow\text{整体相关}$$
+    $$\text{极大无关组：以列拼矩阵行变换，主元列即极大无关组}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“相关⟺秩<个数；个数>维数必相关”。低维向量表高维必相关；添加向量仍无关⟺新向量不可由原组表示。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选7（2022·2023）、解21 连续两年考极大无关组（2025·2026）；历史主考 19 次。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>特征值与相似对角化 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 25 题</span><span class="kb">11年全覆盖</span><span class="kb">1987—2015 42 次</span><span class="kb">现结构常驻 选5-7、填15、解21</span><span class="kb kb-press">压轴 ×8</span><span class="kx">近例 2025-6、2026-21、2026-7</span></div>  <div class="fml">$$|\lambda E-A|=0,\quad \sum\lambda_i=\operatorname{tr}(A),\quad \prod\lambda_i=|A|$$
+    $$A\sim\Lambda\iff A\ \text{有}\ n\ \text{个线性无关特征向量（重根要够向量）}$$
+    $$f(A)\ \text{的特征值为}\ f(\lambda_i);\quad A\ \text{可逆}\Rightarrow\frac1\lambda\ \text{是}\ A^{-1}\ \text{的特征值}$$
+    $$A^n=P\Lambda^nP^{-1};\qquad \text{秩1矩阵 }A=\alpha\beta^T:\ A^n=(\beta^T\alpha)^{n-1}A$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">矩阵方程 $g(A)=0\Rightarrow$ 特征值是 $g(\lambda)=0$ 的根。$A\sim B$ 则迹、行列式、特征值、秩全同。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">特征值 17、相似 7、对角化 9 题（互有重叠），压轴合计 12 次：选5-6、解21 年年见（2021 特征值、2023 对角化、2026 高次幂）——连招 B 主角。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>二次型：标准形、惯性、正定 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 12 题</span><span class="kb">11年全覆盖</span><span class="kb">1987—2015 24 次</span><span class="kb">现结构常驻 选5-7、填15、解21</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2024-5、2025-7、2026-15</span></div>  <div class="fml">$$f=x^TAx,\ A=A^T;\quad \text{正交变换 }x=Qy:\ Q^TAQ=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$$
+    $$A\ \text{正定}\iff\text{顺序主子式全}\gt0\iff\lambda_i\gt0\iff\text{正惯性指数}=n$$
+    $$A,B\ \text{合同}\iff\text{正负惯性指数相同}\quad(\text{规范形唯一由惯性指数定})$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“相似看特征值，合同看惯性指数——别混”。由标准形读平方项系数即得特征值，反求参数常用 |A|=0 或秩条件。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选5-6（惯性指数 2021·2023、标准形 2024）、填15（2026）、解21（2022）；惯性指数近6年 4 题，是线代选择题的亲儿子。</span></div>
+</div>
+<h2 id="c8"><span class="no">八</span>概率论与数理统计</h2>
+<p class="lead">数字特征是全卷计算量最大的考点群；解22 的函数分布 6 年里考了 5 次。</p>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>概率基本公式：条件·全概率·贝叶斯 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 16 题</span><span class="kb">1987—2015 36 次</span><span class="kb">现结构常驻 选8/10、填16、解22</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2025-16、2025-22、2026-10</span></div>  <div class="fml">$$P(A)=\sum_i P(B_i)P(A|B_i),\quad P(B_j|A)=\frac{P(B_j)P(A|B_j)}{\sum_i P(B_i)P(A|B_i)}$$
+    $$P(AB)=P(A)P(B|A);\quad A\perp B\iff P(AB)=P(A)P(B)$$
+    $$P(A\cup B)=P(A)+P(B)-P(AB)$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">全概率“正向按原因分解”、贝叶斯“逆向找原因”。“至少一个发生”用 $1-P(\bar A\bar B)$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">填16 三年考条件概率（2022·2024·2025）、选8（2021）、选10（2026）；2025-22 泊松混合压轴里也有全概率。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>常见分布及其期望方差 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 17 题</span><span class="kb">1987—2015 39 次</span><span class="kb">现结构常驻 选8-10、填16、解22</span><span class="kb kb-press">压轴 ×8</span><span class="kx">近例 2025-22、2025-9、2026-22</span></div>  <div class="fml">$$\text{二项 }B(n,p):E=np,\ D=np(1-p);\qquad \text{泊松 }P(\lambda):E=D=\lambda$$
+    $$\text{均匀 }U(a,b):E=\frac{a+b}{2},\ D=\frac{(b-a)^2}{12};\qquad \text{指数 }E(\lambda):E=\frac1\lambda,\ D=\frac1{\lambda^2}$$
+    $$\text{正态 }N(\mu,\sigma^2):\ \frac{X-\mu}{\sigma}\sim N(0,1);\qquad \text{密度}\ f(x)=\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“泊松 E=D=λ；指数 E=1/λ、D=1/λ²；均匀取中点”。分布函数三性质：单调不减、0→1、右连续。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选9（2024 正态、2025 常见离散分布）、解22 混合分布的底料；已知 E/D 反求参数也是常客。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>数字特征：期望方差协方差相关系数 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 32 题</span><span class="kb">11年全覆盖</span><span class="kb">1987—2015 43 次</span><span class="kb">现结构常驻 选8-10、填16、解22</span><span class="kb kb-press">压轴 ×9</span><span class="kx">近例 2026-16、2026-22、2026-9</span></div>  <div class="fml">$$D(X)=E(X^2)-[E(X)]^2;\qquad E(aX+bY)=aE(X)+bE(Y)$$
+    $$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y);\quad D(X\pm Y)=D(X)+D(Y)\pm2\operatorname{Cov}(X,Y)$$
+    $$\rho_{XY}=\frac{\operatorname{Cov}(X,Y)}{\sqrt{DX\,DY}};\qquad \text{独立}\Rightarrow \text{不相关，反之不成立}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“方差=平方的期望−期望的平方”；$D(aX+b)=a^2DX$（常数不添方差）。求 $E[g(X)]$ 直接对 g(X) 分层积分/求和，不必先求分布。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">近11年：期望 11 题、方差 12 题、协方差 10 题（部分同题共现），压轴合计 8 次——选8-9、填16、解22 的必经之路。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>二维分布：联合·边缘·条件·独立 <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 7 题</span><span class="kb">1987—2015 32 次</span><span class="kb">现结构常驻 选8/10</span><span class="kx">近例 2022-10、2024-10、2026-8</span></div>  <div class="fml">$$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,dy;\qquad f_{X|Y}(x|y)=\frac{f(x,y)}{f_Y(y)}$$
+    $$X,Y\ \text{独立}\iff f(x,y)=f_X(x)f_Y(y);\qquad P\{(X,Y)\in D\}=\iint_D f\,dxdy$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“求谁的边缘就对另一个积分”。区域是三角形先画草图定限；联合能拆 g(x)h(y) 且区域为矩形 ⇒ 独立。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">概率大题的固定骨架（历史 29 年＋近 11 年都在考）：选8（2026 区域概率）、选10（2024 二维函数分布）。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>随机变量函数的分布（max/min 与卷积） <span class="tag tag-core">必背</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 12 题</span><span class="kb">1987—2015 17 次</span><span class="kb">现结构常驻 选10、解22</span><span class="kb kb-press">压轴 ×7</span><span class="kx">近例 2024-22、2025-22、2026-22</span></div>  <div class="fml">$$Z=X+Y\ (\text{独立}):\ f_Z(z)=\int f_X(x)f_Y(z-x)dx\ \text{（卷积）}$$
+    $$F_{\max}(z)=F_X(z)F_Y(z);\qquad F_{\min}(z)=1-\big[1-F_X(z)\big]\big[1-F_Y(z)\big]$$
+    $$\text{一般 }Z=g(X):\ \text{分布函数法 }F_Z(z)=P\{g(X)\le z\}\ \text{再求导}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“max 乘分布函数，min 乘生存函数”；连续段一律分布函数法：先写 F 再求导，别直接套公式。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">解22 近6年 5 考（2021·2023·2024·2025·2026）——现结构最固定的压轴考点；离散×连续用全概率分解（连招 D）。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>三大分布与正态总体抽样分布</div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 5 题</span><span class="kb">1987—2015 23 次</span><span class="kb">现结构常驻 选9-10</span><span class="kb kb-press">压轴 ×1</span><span class="kx">近例 2018-8、2023-9、2025-10</span></div>  <div class="fml">$$\chi^2(n):\ \sum_{i=1}^nX_i^2\ (X_i\sim N(0,1)\ \text{独立}),\quad E=n,\ D=2n$$
+    $$t(n)=\frac{N(0,1)}{\sqrt{\chi^2(n)/n}};\qquad F(n_1,n_2)=\frac{\chi^2(n_1)/n_1}{\chi^2(n_2)/n_2}$$
+    $$\bar X\sim N\!\left(\mu,\frac{\sigma^2}{n}\right),\quad \frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1),\quad \sqrt n\,\frac{\bar X-\mu}{S}\sim t(n-1)$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“χ² 平方和、t 是标准正态除 χ² 归一、F 是两个 χ² 各除自由度之比”。正态总体三件套：X̄ 正态、(n−1)S²/σ² 是 χ²、X̄ 与 S² 独立。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选9 每年轮一题（2023 F 分布、2022 大数定律、2024 正态、2025 常见离散分布）；样本统计量 2025-10 也考过。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>矩估计与最大似然估计（MLE） <span class="tag tag-core">高频</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 7 题</span><span class="kb">1987—2015 7 次</span><span class="kb">现结构常驻 选10、解22</span><span class="kb kb-press">压轴 ×6</span><span class="kx">近例 2021-10、2022-22、2026-22</span></div>  <div class="fml">$$\text{矩估计：样本矩=总体矩，}\ \bar X=\mu\ \text{或}\ \overline{X^2}=\mu_2$$
+    $$\text{MLE：}L(\theta)=\prod_i f(x_i;\theta)\ \to\ \ln L\ \to\ \frac{d\ln L}{d\theta}=0\ \to\ \text{解出}\ \hat\theta$$
+    $$\text{支撑端点型（如 }U(0,\theta)\text{）：}\hat\theta=\max X_i,\ \text{从似然函数的单调性推出}$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">MLE 四步流水线：连乘→取对数→求导→解方程；离散型把密度换成分布律连乘。均匀分布类“端点型”不能求导，看单调性取 max。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">解22 压轴两考（2022·2026）、选10（2021）；历史 2018-2020 连续三年压轴。均难 64，是概率压轴的高频选手。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>无偏性与均方误差（考纲边缘·实考热点） <span class="tag tag-core">高频</span></div>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-cool">近11年 5 题</span><span class="kb">1987—2015 7 次</span><span class="kb">现结构常驻 选9-10、解22</span><span class="kb kb-press">压轴 ×3</span><span class="kx">近例 2023-10、2024-22、2026-22</span></div>  <div class="fml">$$\text{无偏：}E(\hat\theta)=\theta;\qquad \text{均方误差}\ E(\hat\theta-\theta)^2=D(\hat\theta)+\big(E\hat\theta-\theta\big)^2$$
+    $$F_{\max}(z)=[F(z)]^n\Rightarrow f_{\max}(z)=n f(z)F^{n-1}(z)$$</div>
+  <div class="row"><span class="k">记忆法</span><span class="v">“无偏”二字常不出现——题干写成 $E(aT)=\theta$ 或 $E(T-\theta)^2$ 最小，先认出来再算。max 密度漏乘 n 是头号易错。2024-22 的教训：均方误差最小的 c 与无偏的 c 不是同一个。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">解22 压轴（2016-23、2024-22、2026-22）+选9-10（2021·2023·2026）；5/11 年实考，考纲未列但按“解22 常客”对待。</span></div>
+</div>
+
+
+<h2 id="c9"><span class="no">九</span>高频组合连招 · 压轴大题的固定骨架</h2>
+<p class="lead">这 5 条"连招"来自 2016—2026 全部 247 题的解题主链统计：同一骨架反复出现，第一动作都固定。压轴题（20/21/22）基本都是它们的变形。</p>
+<div class="fcard combo">
+  <div class="ftitle"><span class="idx combo-no">连招 A</span>矩阵的秩 ＋ 齐次/非齐次方程组<span class="tag tag-mid">近11年 7 题 · 均难 58.6 · 年年可出</span></div>
+  <div class="fml combo-flow"><ol><li>识别结构（含参方程组 / 正规方程 / 矩阵方程）</li><li>第一步：对增广矩阵（或 (A|E)、(A|B)）作初等行变换，把参数集中到最后一行</li><li>关键判断：由解的情形（无解 / 唯一 / 无穷）写出秩的等式与不等式，联立解出参数</li><li>后续：回代参数化行最简形，取自由变量</li><li>结论：通解 = 特解 + k·基础解系</li></ol></div>
+  <div class="row"><span class="k">易错点</span><span class="v">把“无解”误当“无穷多解”（2016-20 由无解定 a=0）；含参忘记分情形。</span></div>
+  <div class="row"><span class="k use">同构题号</span><span class="v">2016-20、2017-20、2018-21、2019-20、2020-21、2021-6、2024-21</span></div>
+</div><div class="fcard combo">
+  <div class="ftitle"><span class="idx combo-no">连招 B</span>特征值 ＋ 相似对角化 ＋ 二次型标准形<span class="tag tag-mid">近11年 6+5+4 题 · 均难 50—54</span></div>
+  <div class="fml combo-flow"><ol><li>识别结构（正交变换化标准形 / 由标准形反求参数 / 判断可对角化）</li><li>第一步：写二次型矩阵或特征多项式并因式分解</li><li>关键判断：重根的几何重数=代数重数（2021-21 分情形 b=3 或 b=1）；或由标准形读特征值反求参数（2017-21 由 |A|=0 定 a=2）</li><li>后续：解 (λE−A)x=0，正交化（施密特）+ 单位化</li><li>结论：Q 与 diag(λ)；或 A=PΛP⁻¹</li></ol></div>
+  <div class="row"><span class="k">易错点</span><span class="v">二重根只给一个特征向量就下“可对角化”结论；忘记单位化。</span></div>
+  <div class="row"><span class="k use">同构题号</span><span class="v">2017-21、2019-21、2021-21、2022-21、2023-21（同构：2016-21、2018-20、2020-6、2024-15、2025-21、2026-15）</span></div>
+</div><div class="fcard combo">
+  <div class="ftitle"><span class="idx combo-no">连招 C</span>幂级数三件套（收敛域＋逐项求导/积分＋和函数）<span class="tag tag-mid">近11年 4 题 · 均难 61 · 解20 的常驻压轴</span></div>
+  <div class="fml combo-flow"><ol><li>识别结构（缺项幂级数 / 含 (−4)ⁿ 系数 / 递推定义系数）</li><li>第一步：通项比值法（缺项级数对 x^{2n} 直接比值）得收敛半径</li><li>关键判断：端点单独判敛（与 p 级数/交错级数比较），定收敛域开闭</li><li>后续：逐项求导（或积分）化成几何级数/已知展开，再还原；别忘常数项</li><li>结论：分段和函数（0 点单独定义），端点用连续延拓补值（2016-19 的 S(±1)=2ln2）</li></ol></div>
+  <div class="row"><span class="k">易错点</span><span class="v">端点延拓漏写；x=0 处 1/x 型表达式需单独定义。</span></div>
+  <div class="row"><span class="k use">同构题号</span><span class="v">2016-19、2017-19、2021-20、2022-20（同构：2020-20 由微分方程产生级数）</span></div>
+</div><div class="fcard combo">
+  <div class="ftitle"><span class="idx combo-no">连招 D</span>二维随机变量函数的分布 ＋ 全概率公式<span class="tag tag-mid">近11年 3 题 · 均难 68 · 离散×连续专用</span></div>
+  <div class="fml combo-flow"><ol><li>识别结构（离散×连续的和/积）</li><li>第一步：按离散变量取值做全概率分解 F_Z(z)=Σpᵢ·P{连续部分≤…}</li><li>关键判断：把事件翻译成连续变量的平移事件（Y≤z−2 或 |X−μ| 结构）</li><li>后续：分段写出 F_Z 再求导（或直接卷积）</li><li>结论：分段密度</li></ol></div>
+  <div class="row"><span class="k">易错点</span><span class="v">分段点漏段；忽略取绝对值后的对称。</span></div>
+  <div class="row"><span class="k use">同构题号</span><span class="v">2017-22、2018-22、2019-22（同构：2016-22(Ⅲ)、2024-10、2026-22(1)）</span></div>
+</div><div class="fcard combo">
+  <div class="ftitle"><span class="idx combo-no">连招 E</span>无偏性 ＋ 函数分布 / 方差（题干从不出现“无偏”）<span class="tag tag-mid">近11年 3 题 · 均难 69 · 考纲未列但实考</span></div>
+  <div class="fml combo-flow"><ol><li>识别结构：题干写成 E(aT)=θ 或 E(T−θ)² 最小</li><li>第一步：写 max/min 结构的分布函数 [F]ⁿ（min 用存活函数）</li><li>关键判断：先求 E(T)（含 θ），再解系数；均方误差写成 c 的二次函数</li><li>后续：对 c 求最小值点（2024-22：c=(n+2)/(n+1)，与无偏 c=(n+1)/n 不同）</li><li>结论：系数 + 方差 / 均方误差</li></ol></div>
+  <div class="row"><span class="k">易错点</span><span class="v">把“均方误差最小”误当“无偏”；max 密度漏乘 n。</span></div>
+  <div class="row"><span class="k use">同构题号</span><span class="v">2016-23、2024-22、2026-22（同构：2018-23、2022-22 为 MLE＋方差）</span></div>
+</div>
+<div class="note"><b>三元组合补充</b>：①幂级数性质＋收敛域＋和函数（2016-19、2017-19、2022-20，均难 ≈60）；②常数项级数＋收敛域＋和函数（同上三题的端点环节）；③矩阵的秩＋齐次＋非齐次方程组（2016-20、2017-20、2024-21）。线代压轴 29 年不变的骨架是"特征值＋相似对角化＋齐次方程组"；概率压轴偏爱"混合型分布（离散＋连续、max/min）与抽样分布"。</div>
+
+<h2 id="c10"><span class="no">十</span>二级结论速查（选择填空秒杀）</h2>
+<p class="lead">这些不是基本公式，而是从基本公式推出来的"捷径"。选择填空直接套，大题用来验证。</p>
+<div class="grid2">
+<div class="fcard">
+  <div class="ftitle"><span class="idx">高数</span>实用二级结论</div>
+  <div class="row"><span class="k">对称</span><span class="v">$\int_{-a}^a f(x)dx=0$（f 为奇函数）；对称区间积分先判奇偶</span></div>
+  <div class="row"><span class="k">数列极限</span><span class="v">Stolz：$\lim\frac{x_n}{y_n}=\lim\frac{x_n-x_{n-1}}{y_n-y_{n-1}}$；定积分定义提 1/n</span></div>
+  <div class="row"><span class="k">最大项</span><span class="v">$\lim\sqrt[n]{a_1^n+\cdots+a_k^n}=\max a_i$</span></div>
+  <div class="row"><span class="k">抽象函数</span><span class="v">$f'(x_0)=0$ 且 $f''(x_0)\ne0$ ⇒ $x_0$ 是极值点；$f''(x_0)=0$ 且三阶导非零 ⇒ 拐点</span></div>
+  <div class="row"><span class="k">变限奇偶</span><span class="v">f 奇 ⇒ $\int_0^x f$ 偶；f 偶 ⇒ $\int_0^x f$ 奇（变限积分保奇偶反转）</span></div>
+  <div class="row"><span class="k">判敛锚点</span><span class="v">$\int_1^\infty\frac{dx}{x^2}$ 收敛、$\int_0^1\frac{dx}{\sqrt x}$ 收敛、$\int_0^\infty\frac{dx}{1+x^2}=\frac\pi2$</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">线代</span>实用二级结论</div>
+  <div class="row"><span class="k">秩</span><span class="v">$AB=0\Rightarrow r(A)+r(B)\le n$；$r(A^TA)=r(A)$</span></div>
+  <div class="row"><span class="k">伴随</span><span class="v">$|A^*|=|A|^{n-1}$；$r(A^*)$ 只有 n/1/0 三种</span></div>
+  <div class="row"><span class="k">特征</span><span class="v">$\sum\lambda=\operatorname{tr}A$，$\prod\lambda=|A|$；$f(A)$ 特征值为 $f(\lambda)$</span></div>
+  <div class="row"><span class="k">幂</span><span class="v">秩 1 矩阵 $A=\alpha\beta^T$ ⇒ $A^n=(\beta^T\alpha)^{n-1}A$（2026-21 刚考）</span></div>
+  <div class="row"><span class="k">相似</span><span class="v">$A\sim B$ ⇒ 迹、行列式、特征值、秩全同；可对角化 ⟺ 重根有够的向量</span></div>
+  <div class="row"><span class="k">正定</span><span class="v">正定 ⟺ 顺序主子式全 &gt;0 ⟺ 特征值全 &gt;0 ⟺ 正惯性指数 = n</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">概率</span>实用二级结论</div>
+  <div class="row"><span class="k">切比雪夫</span><span class="v">$P\{|X-EX|\ge\varepsilon\}\le\frac{DX}{\varepsilon^2}$（大数定律的不等式版本）</span></div>
+  <div class="row"><span class="k">正态</span><span class="v">独立正态线性组合仍正态；$X\sim N(\mu,\sigma^2)$ ⇒ $P\{|X-\mu|\lt\sigma\}\approx0.68$</span></div>
+  <div class="row"><span class="k">对称密度</span><span class="v">对称分布下 $E(X-\mu)^3=0$、$P\{X\gt\mu\}=1/2$；2023-10 正态差的绝对期望用到对称</span></div>
+  <div class="row"><span class="k">max/min</span><span class="v">$F_{\max}=[F]^n$、$f_{\max}=nfF^{n-1}$；min 用 $1-[1-F]^n$</span></div>
+  <div class="row"><span class="k">三大分布</span><span class="v">$\chi^2$ 平方和、t 除 χ²、F 比 χ²；X̄ 与 S² 独立</span></div>
+  <div class="row"><span class="k">无偏</span><span class="v">题干 $E(aT)=\theta$ ⇒ 先求 E(T)；均方误差 = 方差＋偏²（2024-22）</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">经济学</span>数三专属</div>
+  <div class="row"><span class="k">弹性</span><span class="v">需求价格弹性 $\eta=-\frac{p}{q}\frac{dq}{dp}$（取正值；若题干给出带负号的定义式则按题干来）</span></div>
+  <div class="row"><span class="k">边际</span><span class="v">边际成本/收益 = 成本/收益函数的导数；最大利润在 MR=MC</span></div>
+  <div class="row"><span class="k">复利</span><span class="v">连续复利 $A=Pe^{rt}$（微分方程 $dP/dt=rP$ 的解）</span></div>
+  <div class="row"><span class="k">平均值</span><span class="v">连续平均 $\bar f=\frac1{b-a}\int_a^b f(x)dx$</span></div>
+  <div class="row"><span class="k">差分方程</span><span class="v">$y_{t+1}+ay_t=f(t)$ 套通解公式（见第六章）</span></div>
+  <div class="row"><span class="k">利润</span><span class="v">利润=收益−成本；最大值在一阶导为 0 处并验证</span></div>
+</div>
+</div>
+
+<h2 id="skill" style="margin-top:36px"><span class="no" style="color:var(--purple)">＋</span>选填秒杀技巧（源自没咋了讲义）</h2>
+<div class="grid2">
+<div class="fcard">
+  <div class="ftitle"><span class="idx">方法</span>四大速解方法</div>
+  <div class="row"><span class="k">特值法</span><span class="v">用满足条件的特殊值/函数/矩阵代入，正推验证或反例排除。选项含抽象参数时首选</span></div>
+  <div class="row"><span class="k">逻辑分析</span><span class="v">分析选项间的逻辑关系（如互斥、包含），缩小范围</span></div>
+  <div class="row"><span class="k">代入验证</span><span class="v">把选项代回题干检验，比正解快</span></div>
+  <div class="row"><span class="k">图解法</span><span class="v">函数性质、区域面积画草图，数形结合</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">思想</span>五大解题思想</div>
+  <div class="row"><span class="k">对称</span><span class="v">对称区间先判奇偶，奇函数积分为 0</span></div>
+  <div class="row"><span class="k">整体</span><span class="v">不拆开看，把式子当整体处理</span></div>
+  <div class="row"><span class="k">方程</span><span class="v">设未知量建方程，反求参数</span></div>
+  <div class="row"><span class="k">化归</span><span class="v">陌生问题化归到熟悉模型</span></div>
+  <div class="row"><span class="k">数形结合</span><span class="v">抽象代数问题几何化</span></div>
+</div>
+</div>
+
+<h2 id="c11"><span class="no">十一</span>考前 7 天速记清单（按考频排好了）</h2>
+<p class="lead">不再铺新内容。清单按 40 年真题考频与压轴出镜率排序——第一行就是数据说"必考"的东西。</p>
+<div class="fcard">
+  <div class="row"><span class="k">每天必翻</span><span class="v">等价无穷小表（14 题/11 年全覆盖）→ 变限积分求导（13 题）→ 初等矩阵三类＋左乘右乘 → 矩阵的秩全公式（22 题·线代第一）→ 数字特征三件套 E/D/Cov/ρ（33 题）→ 二重积分对称性＋极坐标（解 19 固定席）</span></div>
+  <div class="row"><span class="k">两个专用席</span><span class="v">填 12：反常积分 p 判敛（6 年 3 考）｜填 16：条件概率/乘法公式（6 年 3 考）——考前各做 3 道专项</span></div>
+  <div class="row"><span class="k">大题骨架</span><span class="v">解 19 极坐标二重积分（3/6 年）｜解 20 幂级数三件套（4/6 年）｜解 21 连招 A/B 交替｜解 22 函数分布→求导（5/6 年）＋MLE/无偏（压轴区）</span></div>
+  <div class="row"><span class="k">隔天轮换</span><span class="v">第 1/3/5 天：高数（极限＋积分＋多元）；第 2/4/6 天：线代＋概率；第 7 天：只翻折角处</span></div>
+  <div class="row"><span class="k">动笔验证</span><span class="v">每个"记不住"的公式亲手推一遍（不是看一遍），记忆留存翻倍</span></div>
+  <div class="row"><span class="k">考场策略</span><span class="v">先扫全卷：解 17 是送分计算题先拿稳；选填优先用技巧（特值/对称/代入）；大题先写公式再代数，步骤分先拿；解 22 按连招 D/E 的第一步动作起手</span></div>
+</div>
+
+<div class="tip"><b>最后叮嘱：</b>公式表是"字典"不是"教材"——遇到题查得到、想得起就行，不必逐字背。真正让分数提升的，是把这些公式放进《母题题库》里反复用。三份文档配合：本手册查公式（带考情优先级）→ 母题题库练套路 → 按-题号真题手册验证位置规律 → 冲刺手册看全年规律。</div>
+
+<div class="divider"></div>
+<div style="text-align:center;color:var(--sub);font-size:12.5px;padding:20px 0">
+  公式速记手册 · 真题规律版（数据源：1987—2015 考点证据矩阵 1520 条 ＋ 2016—2026 命题定位 247 题）<br>
+  考情口径：整题级（主考＞整合，不含纯工具考点）；"现结构常驻"指 2021—2026 新结构下的题号位置
+</div>
+
+</div>
+
+<button class="backtop" id="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:"$$",right:"$$",display:true},
+      {left:"$",right:"$",display:false}
+    ],throwOnError:false});
+  }
+});
+window.addEventListener('scroll',function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  document.getElementById('bar').style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  document.getElementById('backtop').classList.toggle('show',h.scrollTop>400);
+});
+// 搜索：按标题/考情/文本隐藏显示卡片
+function doSearch(){
+  var q=document.getElementById('searchBox').value.trim().toLowerCase();
+  document.querySelectorAll('.fcard,.maptable tbody tr').forEach(function(c){
+    c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>=0)?'':'none';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <rect width="820" height="380" fill="#f7fafb" rx="12"/>
+
+  <!-- 标题 -->
+  <text x="410" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#103452">左乘改行，右乘改列</text>
+  <text x="410" y="54" text-anchor="middle" font-size="13" fill="#5b6d7e">同一个倍加型初等矩阵 E，位置不同，效果完全不同</text>
+
+  <!-- ══════ 左半：左乘 EA ══════ -->
+  <text x="205" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#0b7d78">左乘  EA  →  对 A 做行变换</text>
+
+  <!-- A矩阵 左 -->
+  <rect x="60" y="108" width="120" height="130" rx="6" fill="#fff" stroke="#d9e2e9" stroke-width="1.5"/>
+  <!-- 行标 -->
+  <text x="72" y="136" font-size="12" fill="#5b6d7e">行1 →</text>
+  <text x="72" y="161" font-size="12" fill="#5b6d7e">行2 →</text>
+  <text x="72" y="186" font-size="12" fill="#5b6d7e">行3 →</text>
+  <!-- 矩阵内容 -->
+  <text x="128" y="136" text-anchor="end" font-size="12" fill="#103452">1  2  3</text>
+  <text x="128" y="161" text-anchor="end" font-size="12" fill="#103452">4  5  6</text>
+  <text x="128" y="186" text-anchor="end" font-size="12" fill="#103452">7  8  9</text>
+  <text x="120" y="225" text-anchor="middle" font-size="12" fill="#5b6d7e" font-style="italic">原矩阵 A</text>
+
+  <!-- E 左 -->
+  <rect x="205" y="108" width="90" height="130" rx="6" fill="#e8f9f6" stroke="#0b7d78" stroke-width="2"/>
+  <text x="250" y="136" text-anchor="middle" font-size="12" fill="#103452">1  0  0</text>
+  <text x="250" y="161" text-anchor="middle" font-size="12" fill="#c0563f" font-weight="700">2  1  0</text>
+  <text x="250" y="186" text-anchor="middle" font-size="12" fill="#103452">0  0  1</text>
+  <text x="250" y="208" text-anchor="middle" font-size="10" fill="#0b7d78">行2 += 2×行1</text>
+  <text x="250" y="225" text-anchor="middle" font-size="12" fill="#0b7d78" font-style="italic">E</text>
+
+  <!-- × -->
+  <text x="308" y="176" font-size="20" fill="#5b6d7e">×</text>
+
+  <!-- A右边重复 -->
+  <rect x="325" y="108" width="90" height="130" rx="6" fill="#fff" stroke="#d9e2e9" stroke-width="1.5"/>
+  <text x="370" y="136" text-anchor="middle" font-size="12" fill="#103452">1  2  3</text>
+  <text x="370" y="161" text-anchor="middle" font-size="12" fill="#103452">4  5  6</text>
+  <text x="370" y="186" text-anchor="middle" font-size="12" fill="#103452">7  8  9</text>
+  <text x="370" y="225" text-anchor="middle" font-size="12" fill="#5b6d7e" font-style="italic">A</text>
+
+  <!-- = -->
+  <text x="428" y="176" font-size="20" fill="#5b6d7e">=</text>
+
+  <!-- 结果矩阵 左 -->
+  <rect x="445" y="108" width="90" height="130" rx="6" fill="#fff" stroke="#d9e2e9" stroke-width="1.5"/>
+  <text x="490" y="136" text-anchor="middle" font-size="12" fill="#103452">1  2  3</text>
+  <!-- 被修改的行2 高亮 -->
+  <rect x="447" y="148" width="86" height="22" rx="3" fill="#d4f5ef"/>
+  <text x="490" y="163" text-anchor="middle" font-size="12" fill="#0b7d78" font-weight="700">6  9  12</text>
+  <text x="490" y="186" text-anchor="middle" font-size="12" fill="#103452">7  8  9</text>
+  <text x="490" y="225" text-anchor="middle" font-size="12" fill="#5b6d7e" font-style="italic">EA</text>
+
+  <!-- 说明 左 -->
+  <rect x="60" y="248" width="475" height="50" rx="7" fill="#e8f9f6" stroke="#0b7d78"/>
+  <text x="297" y="268" text-anchor="middle" font-size="13" fill="#085f5a" font-weight="700">第2行变成了原第2行 + 2×原第1行</text>
+  <text x="297" y="287" text-anchor="middle" font-size="12" fill="#085f5a">其余行不变。左乘 E 只改动对应的那一行。</text>
+
+  <!-- ══════ 分割线 ══════ -->
+  <line x1="560" y1="80" x2="560" y2="310" stroke="#d9e2e9" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+  <!-- ══════ 右半：右乘 AE ══════ -->
+  <text x="690" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#8e44ad">右乘  AE  →  对 A 做列变换</text>
+
+  <!-- A左 -->
+  <rect x="572" y="108" width="90" height="130" rx="6" fill="#fff" stroke="#d9e2e9" stroke-width="1.5"/>
+  <text x="617" y="136" text-anchor="middle" font-size="12" fill="#103452">1  2  3</text>
+  <text x="617" y="161" text-anchor="middle" font-size="12" fill="#103452">4  5  6</text>
+  <text x="617" y="186" text-anchor="middle" font-size="12" fill="#103452">7  8  9</text>
+  <text x="617" y="225" text-anchor="middle" font-size="12" fill="#5b6d7e" font-style="italic">A</text>
+
+  <!-- × -->
+  <text x="674" y="176" font-size="20" fill="#5b6d7e">×</text>
+
+  <!-- E右（同一个E） -->
+  <rect x="690" y="108" width="90" height="130" rx="6" fill="#f3e8ff" stroke="#8e44ad" stroke-width="2"/>
+  <text x="735" y="136" text-anchor="middle" font-size="12" fill="#103452">1  0  0</text>
+  <text x="735" y="161" text-anchor="middle" font-size="12" fill="#c0563f" font-weight="700">2  1  0</text>
+  <text x="735" y="186" text-anchor="middle" font-size="12" fill="#103452">0  0  1</text>
+  <text x="735" y="208" text-anchor="middle" font-size="10" fill="#8e44ad">（同一个 E）</text>
+  <text x="735" y="225" text-anchor="middle" font-size="12" fill="#8e44ad" font-style="italic">E</text>
+
+  <!-- = -->
+  <text x="792" y="176" font-size="20" fill="#5b6d7e">=</text>
+
+  <!-- 注意！右乘结果需另画 -->
+  <!-- 右乘 AE：列1 += 2×列2（因为E的(2,1)位置=2，右乘时是列操作） -->
+  <!-- 结果：col1=col1+2*col2, col2不变, col3不变 -->
+  <!-- A右乘结果：右侧图改在下方解释即可，这里画结果 -->
+  <!-- 结果：列2 += 2×列1（右乘倍加型E_ij(c)：第j列 += c×第i列） -->
+  <!-- E的(2,1)=2，右乘效果：列1 += 2×列2 -->
+  <text x="572" y="340" text-anchor="start" font-size="12.5" fill="#6d3d8a">注意：右乘时 E_ij(c) 修改的是</text>
+  <text x="572" y="357" text-anchor="start" font-size="12.5" fill="#6d3d8a">第 i 列 += c × 第 j 列（方向互换）</text>
+
+  <!-- 底部总结 -->
+  <rect x="60" y="318" width="740" height="50" rx="8" fill="#103452"/>
+  <text x="430" y="340" text-anchor="middle" font-size="13.5" font-weight="700" fill="white">左乘 EA：行操作（作用在 A 的行上）　　右乘 AE：列操作（作用在 A 的列上）</text>
+  <text x="430" y="358" text-anchor="middle" font-size="12" fill="#a8c4d8">位置决定语义——这是矩阵乘法不可交换的直接体现</text>
+</svg>

@@ -1,0 +1,1466 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>线性代数满分手册｜移动阅读版</title><link rel="stylesheet" href="../vendor/katex/katex.min.css"><script defer src="../vendor/katex/katex.min.js"></script><script defer src="../vendor/katex/auto-render.min.js"></script><link rel="stylesheet" href="../assets/css/book.css"></head><body class="mobile"><main class="book"><nav class="book-nav"><a href="../index.html">项目入口</a><a href="../desktop/index.html">电脑互动版</a><a href="../desktop/labs.html">交互实验室</a><button id="tocToggle" type="button">目录</button></nav><aside id="bookToc" class="book-toc" hidden></aside><section class="book-section" id="guide"><h1><a class="heading-anchor" id="guide-s1"></a>考研数学三线性代数：四个主题看完整体系</h1>
+<h2><a class="heading-anchor" id="guide-s2"></a>这门课到底要解决什么</h2>
+<p>线性代数不是一堆矩阵公式。它反复解决四类问题：</p>
+<p>1. 方程组能不能解，解有多少； 2. 矩阵代表什么操作，操作能不能撤回； 3. 换一种表示以后，哪些性质仍然不变； 4. 一个矩阵怎样描述长度、角度和不同方向上的平方量。</p>
+<p>本教程只保留四个主题：</p>
+<div class="display-math">\[
+\boxed{
+\text{方程组与空间}
+\quad
+\text{矩阵与线性变换}
+\quad
+\text{不变量、特征方向与结构分解}
+\quad
+\text{二次型、正交与正定}
+}
+\]</div>
+<p>行列式、秩、向量组、初等矩阵、逆矩阵、特征值和二次型都放在这四个主题中理解。</p>
+<h2><a class="heading-anchor" id="guide-s3"></a>四个主题分别解决什么问题</h2>
+<h3><a class="heading-anchor" id="guide-s4"></a>主题一：方程组与空间</h3>
+<p>它解决“能不能表示、能不能到达、解有多少”的问题。</p>
+<div class="display-math">\[
+Ax=b
+\rightarrow
+\text{线性表示}
+\rightarrow
+\text{列空间}
+\rightarrow
+\text{秩}
+\rightarrow
+\text{零空间}
+\rightarrow
+\text{通解}
+\]</div>
+<h3><a class="heading-anchor" id="guide-s5"></a>主题二：矩阵与线性变换</h3>
+<p>它解决“矩阵做什么、怎样复合、怎样撤回”的问题。</p>
+<div class="display-math">\[
+\text{矩阵}
+\rightarrow
+\text{乘法}
+\rightarrow
+\text{单位矩阵}
+\rightarrow
+\text{逆矩阵}
+\rightarrow
+\text{初等矩阵}
+\rightarrow
+\text{消元}
+\]</div>
+<h3><a class="heading-anchor" id="guide-s6"></a>主题三：不变量、特征方向与结构分解</h3>
+<p>它解决“表示变化以后什么不变、复杂操作怎样拆开”的问题。</p>
+<div class="display-math">\[
+\text{行列式}
+\rightarrow
+\text{可逆性}
+\rightarrow
+\text{伴随矩阵}
+\rightarrow
+\text{特征值}
+\rightarrow
+\text{相似}
+\rightarrow
+\text{对角化}
+\]</div>
+<h3><a class="heading-anchor" id="guide-s7"></a>主题四：二次型、正交与正定</h3>
+<p>它解决“不同方向上的平方量怎样变化、是否始终为正”的问题。</p>
+<div class="display-math">\[
+\text{内积}
+\rightarrow
+\text{正交}
+\rightarrow
+\text{实对称矩阵}
+\rightarrow
+\text{二次型}
+\rightarrow
+\text{合同}
+\rightarrow
+\text{正定}
+\]</div>
+<h2><a class="heading-anchor" id="guide-s8"></a>四个主题如何互相连接</h2>
+<p>方程组提供问题，矩阵提供语言，秩和行列式判断信息是否保留，特征值揭示不变方向，二次型研究方向上的平方量。</p>
+<p>一个矩阵题可以同时使用多种语言：</p>
+<div class="display-math">\[
+\text{可逆}
+\Longleftrightarrow
+\det A\ne0
+\Longleftrightarrow
+r(A)=n
+\Longleftrightarrow
+Ax=0\text{ 只有零解}.
+\]</div>
+<p>这些不是四条孤立结论，而是同一个“信息没有丢失”事实的四种表达。</p>
+<h2><a class="heading-anchor" id="guide-s9"></a>核心关系总表</h2>
+<div class="table-scroll"><table><thead><tr><th>看到的问题</th><th>第一入口</th><th>继续连接</th></tr></thead><tbody><tr><td>方程组有没有解</td><td>\(r(A)=r(A,b)\)</td><td>列空间、线性表示、基础解系</td></tr><tr><td>方程组是否唯一</td><td>\(r(A)=n\) 或 \(\det A\ne0\)</td><td>可逆矩阵、齐次方程组</td></tr><tr><td>一个操作能否撤回</td><td>单位矩阵与逆矩阵</td><td>初等矩阵、行列式、秩</td></tr><tr><td>矩阵还保留多少信息</td><td>\(r(A)\)</td><td>主元、列空间、零空间、自由度</td></tr><tr><td>换坐标后什么不变</td><td>相似变换 \(P^{-1}AP\)</td><td>迹、行列式、特征值、对角化</td></tr><tr><td>二次型是否始终为正</td><td>正定判定</td><td>特征值、顺序主子式、配方法</td></tr></tbody></table></div>
+<h2><a class="heading-anchor" id="guide-s10"></a>每个概念都要回答的七个问题</h2>
+<p>读到一个新词时，不要先背定义。先问：</p>
+<p>1. 为什么需要它？ 2. 它要解决什么具体困难？ 3. 它的最小例子是什么？ 4. 它和已经学过的对象怎么连接？ 5. 它提供了哪种计算或判断？ 6. 有没有别的工具可以替代它？ 7. 它在哪些条件下会失效？</p>
+<h2><a class="heading-anchor" id="guide-s11"></a>如何使用正文</h2>
+<p>每个主题都先回答目标，再进入定义和公式。每个核心概念都包含：</p>
+<ul><li>它要解决的问题；</li><li>一个最小例子；</li><li>图形或交互观察；</li><li>严格定义；</li><li>关系网；</li><li>核心公式；</li><li>推导和证明；</li><li>完整真题；</li><li>错误边界；</li><li>与其他主题的连接。</li></ul>
+<p>如果从任意一个主题进入，都应该能够在主题总图中看到整个线性代数的位置。</p>
+<h2><a class="heading-anchor" id="guide-s12"></a>开始使用：阅读、操作、复述、验证</h2>
+<ul><li>想从“能不能解”进入，先读<a href="../desktop/space.html">方程组与空间</a>，再到<a href="../desktop/labs.html#solve">消元实验</a>亲手比较无解与无穷多解。</li><li>想理解“矩阵在做什么”，先读<a href="../desktop/matrix.html">矩阵与线性变换</a>，再操作<a href="../desktop/labs.html#map">二维变换与行列式</a>。</li><li>想掌握“换坐标后什么不变”，先读<a href="../desktop/structure.html">不变量、特征方向与结构分解</a>，再观察<a href="../desktop/labs.html#eigen">特征方向</a>。</li><li>想弄清“为什么正定”，先读<a href="../desktop/quadratic.html">二次型、正交与正定</a>，再调整<a href="../desktop/labs.html#quad">二次型等高线</a>。</li></ul>
+<p>学完一个概念后，合上答案，用三句话复述：它解决什么问题；它依赖什么条件；它与哪个旧概念相连。最后进入检验能否独立完成。</p></section>
+<section class="book-section" id="space"><h1><a class="heading-anchor" id="space-s1"></a>主题一：方程组与空间</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html#solve">消元与秩</a>｜<a href="../desktop/labs.html#span">向量张成</a>｜<a href="../desktop/labs.html#cramer">克拉默法则</a></blockquote>
+<h2><a class="heading-anchor" id="space-s2"></a>这一主题要解决什么问题</h2>
+<p>线性代数最初面对的不是“求秩”或“判断相关”，而是一个非常具体的问题：</p>
+<blockquote>有一组线性方程，怎样判断它有没有解？如果有，解是唯一的还是有无穷多个？所有解之间有什么关系？</blockquote>
+<p>把方程组写成</p>
+<div class="display-math">\[
+Ax=b
+\]</div>
+<p>以后，行列式、矩阵、向量组、秩、列空间、零空间和基础解系都会在同一个问题中出现。</p>
+<p>本主题的总链条是：</p>
+<div class="display-math">\[
+Ax=b
+\rightarrow
+\text{线性表示}
+\rightarrow
+\text{列空间}
+\rightarrow
+\text{秩}
+\rightarrow
+\text{零空间}
+\rightarrow
+\text{通解}
+\]</div>
+<p>读完本主题，读者应该能用这条链解释数学三中所有方程组和向量组题。</p>
+<h2><a class="heading-anchor" id="space-s3"></a>1. 方程组真正问的是什么</h2>
+<p>看一个方程组：</p>
+<div class="display-math">\[
+\begin{cases}
+x+2y=3,\\
+2x-y=0.
+\end{cases}
+\]</div>
+<p>它当然可以通过消元求 \(x,y\)。但线性代数更关心三个问题：</p>
+<p>1. 右端向量是否在系数矩阵能够到达的范围内； 2. 如果能够到达，表示系数是否唯一； 3. 如果不唯一，所有表示之间如何互相联系。</p>
+<p>把方程组写成矩阵形式：</p>
+<div class="display-math">\[
+\begin{pmatrix}
+1&2\\
+2&-1
+\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
+=
+\begin{pmatrix}3\\0\end{pmatrix}.
+\]</div>
+<p>记</p>
+<div class="display-math">\[
+A=
+\begin{pmatrix}
+1&2\\
+2&-1
+\end{pmatrix},
+\qquad
+b=
+\begin{pmatrix}3\\0\end{pmatrix},
+\]</div>
+<p>就得到 \(Ax=b\)。</p>
+<h2><a class="heading-anchor" id="space-s4"></a>2. 线性表示是方程组的几何语言</h2>
+<h3><a class="heading-anchor" id="space-s5"></a>为什么需要线性表示？</h3>
+<p>直接盯着方程组的未知数，容易把题目看成一堆代数运算。把它改写成向量的拼接问题，就能判断目标是否可达、表示是否唯一。</p>
+<p>把 \(A\) 按列写成</p>
+<div class="display-math">\[
+A=[a_1\ a_2\ \cdots\ a_n],
+\]</div>
+<p>则</p>
+<div class="display-math">\[
+Ax=x_1a_1+x_2a_2+\cdots+x_na_n.
+\]</div>
+<p>所以 \(Ax=b\) 的真正含义是：</p>
+<blockquote>能不能用 \(a_1,\ldots,a_n\) 的线性组合表示 \(b\)？</blockquote>
+<p>这马上给出第一个判断：</p>
+<div class="display-math">\[
+Ax=b\text{ 有解}
+\Longleftrightarrow
+b\in C(A),
+\]</div>
+<p>其中 \(C(A)\) 表示 \(A\) 的列空间。</p>
+<p>列空间就是所有可能的输出：</p>
+<div class="display-math">\[
+C(A)=\{Ax:x\in\mathbb R^n\}.
+\]</div>
+<p>因此，方程组的“有无解”不是一个孤立的计算结果，而是一个空间归属问题。</p>
+<h2><a class="heading-anchor" id="space-s6"></a>3. 为什么会有唯一解和无穷多解</h2>
+<h3><a class="heading-anchor" id="space-s7"></a>为什么需要零空间？</h3>
+<p>我们已经知道一个特解，但还不知道其他解从哪里来。零空间记录所有“加上去以后不会改变输出”的方向，因此它正好描述非齐次方程组的全部自由度。</p>
+<p>假设 \(Ax=b\) 已经有一个解 \(x_0\)。</p>
+<p>如果 \(z\) 满足</p>
+<div class="display-math">\[
+Az=0,
+\]</div>
+<p>那么</p>
+<div class="display-math">\[
+A(x_0+z)=Ax_0+Az=b.
+\]</div>
+<p>所以 \(x_0+z\) 也是 \(Ax=b\) 的解。</p>
+<p>反过来，如果 \(x_1,x_2\) 都是 \(Ax=b\) 的解，则</p>
+<div class="display-math">\[
+A(x_1-x_2)=Ax_1-Ax_2=b-b=0.
+\]</div>
+<p>因此两个非齐次解之间的差一定属于齐次方程组 \(Ax=0\) 的解空间。</p>
+<p>这说明非齐次方程组的所有解都可以写成：</p>
+<div class="display-math">\[
+\boxed{\text{非齐次通解}=\text{一个特解}+\text{齐次通解}}
+\]</div>
+<p>齐次通解来自零空间。零空间越大，非齐次方程组的自由度越多。</p>
+<h2><a class="heading-anchor" id="space-s8"></a>4. 秩是“有效独立条件”的数量</h2>
+<h3><a class="heading-anchor" id="space-s9"></a>为什么需要秩？</h3>
+<p>矩阵的行数和列数常常会夸大真正的信息量。秩要回答的是：这些方程或向量中，究竟有多少个独立方向。</p>
+<p>在消元过程中，真正提供新约束的行叫主元行，主元个数就是秩。</p>
+<p>从列空间角度看：</p>
+<div class="display-math">\[
+r(A)=\dim C(A).
+\]</div>
+<p>从方程组角度看，秩是有效独立条件的个数。</p>
+<p>从向量组角度看，秩是最多能选出多少个线性无关的向量。</p>
+<p>从几何角度看，秩是输出空间剩下的维数。</p>
+<p>这四个说法描述同一个数。</p>
+<p>若 \(A\) 有 \(n\) 列，则</p>
+<div class="display-math">\[
+\dim N(A)=n-r(A).
+\]</div>
+<p>这就是秩—零度定理。它说明：</p>
+<ul><li>\(r(A)\) 决定被保留下来的输出维数；</li><li>\(n-r(A)\) 决定被抹掉的输入自由度；</li><li>自由变量的个数就是 \(n-r(A)\)。</li></ul>
+<h2><a class="heading-anchor" id="space-s10"></a>5. 三种解的情况</h2>
+<p>对 \(Ax=b\)，比较系数矩阵和增广矩阵的秩：</p>
+<div class="display-math">\[
+\begin{array}{c|c}
+\text{条件}&\text{解的情况}\\
+\hline
+r(A)\ne r(A,b)&\text{无解}\\
+r(A)=r(A,b)=n&\text{唯一解}\\
+r(A)=r(A,b)&lt;n&\text{无穷多解}
+\end{array}
+\]</div>
+<p>这个表必须理解，而不是只背。</p>
+<ul><li>秩不同，说明右端 \(b\) 增加了一个原来列空间无法产生的新方向，所以无解；</li><li>秩相同，说明 \(b\) 在列空间中，所以有解；</li><li>秩等于未知数个数，所有变量都被确定，所以唯一；</li><li>秩小于未知数个数，存在自由变量，所以无穷多解。</li></ul>
+<div class="inline-lab" id="spaceInlineLab"><div class="inline-lab-head"><div><b>正文小实验｜线性相关为何等价于 \(Ac=0\) 有非零解</b><p>先预测，再切换向量组。绿色和橙色是两列向量，紫色是 \(c_1\alpha_1+c_2\alpha_2\)。</p></div><span class="inline-lab-tag">边看边算</span></div><div class="inline-lab-body"><svg id="spaceInlineSvg" viewBox="0 0 520 220" role="img" aria-label="两个向量的相关性图示"><path d="M260 20V205M25 110H500" stroke="#a4b8c5"/><path id="spaceInlineV1" d="M260 110L380 60" stroke="#0b7d78" stroke-width="5"/><path id="spaceInlineV2" d="M260 110L210 175" stroke="#d47b38" stroke-width="5"/><path id="spaceInlineC" d="M260 110L330 125" stroke="#7855a6" stroke-width="5"/><circle cx="260" cy="110" r="4" fill="#183953"/><text x="385" y="58" fill="#0b7d78">α₁</text><text x="180" y="180" fill="#9a5d13">α₂</text><text x="335" y="145" fill="#7855a6">c₁α₁+c₂α₂</text></svg><div class="inline-lab-controls"><button type="button" data-inline-state="independent" class="selected">线性无关</button><button type="button" data-inline-state="dependent">线性相关</button><div id="spaceInlineReadout" class="inline-lab-readout">det\(A\)≠0，r\(A\)=2。只有 c=0 能使 Ac=0。</div><p class="small">按“线性相关”后，两列会共线，det\(A\)=0，出现非零系数 \(c\) 使 \(Ac=0\)。这就是从几何图到方程组判定的同一件事。</p></div></div></div><script>(function(){var box=document.getElementById('spaceInlineLab');if(!box)return;var v2=document.getElementById('spaceInlineV2'),c=document.getElementById('spaceInlineC'),out=document.getElementById('spaceInlineReadout');box.querySelectorAll('[data-inline-state]').forEach(function(b){b.addEventListener('click',function(){box.querySelectorAll('button').forEach(function(x){x.classList.remove('selected');});b.classList.add('selected');var dep=b.dataset.inlineState==='dependent';v2.setAttribute('d',dep?'M260 110L380 60':'M260 110L210 175');c.setAttribute('d',dep?'M260 110L140 160':'M260 110L330 125');out.textContent=dep?'det(A)=0，r(A)=1。存在非零 c，例如 c=(1,-1)^T，使 Ac=0。':'det(A)≠0，r(A)=2。只有 c=0 能使 Ac=0。';});});})();</script><h2><a class="heading-anchor" id="space-s11"></a>6. 向量组相关性是秩的另一种语言</h2>
+<p>向量组 \(\alpha_1,\ldots,\alpha_m\) 线性相关，意思是存在不全为零的系数，使</p>
+<div class="display-math">\[
+c_1\alpha_1+\cdots+c_m\alpha_m=0.
+\]</div>
+<p>把它们按列组成矩阵</p>
+<div class="display-math">\[
+A=(\alpha_1,\ldots,\alpha_m),
+\]</div>
+<p>上式就是</p>
+<div class="display-math">\[
+Ac=0.
+\]</div>
+<p>因此：</p>
+<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>α</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>α</mi><mi>m</mi></msub><mtext> 线性相关</mtext><mo>⟺</mo><mi>A</mi><mi>c</mi><mo>=</mo><mn>0</mn><mtext> 有非零解</mtext><mo>⟺</mo><mi>r</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mi>m</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\alpha_1,\ldots,\alpha_m\text{ 线性相关}\Longleftrightarrow Ac=0\text{ 有非零解}\Longleftrightarrow r\(A\)&lt;m.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">线性相关</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7073em;vertical-align:-0.024em;"></span><span class="mord">0</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">有非零解</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mord">.</span></span></span></span></span>
+<p>线性无关意味着齐次方程组没有任何非零解，因此同一个判定链可以完整写成：</p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mtable rowspacing="0.25em" columnalign="right left" columnspacing="0em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><msub><mi>α</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>α</mi><mi>m</mi></msub><mtext> 线性无关</mtext></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⟺</mo><mi>A</mi><mi>c</mi><mo>=</mo><mn>0</mn><mtext> 只有零解</mtext></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="true"><mrow><mrow></mrow><mo>⟺</mo><mi>r</mi><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo><mo>=</mo><mi>m</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{aligned}\alpha_1,\ldots,\alpha_m\text{ 线性无关}&amp;\Longleftrightarrow Ac=0\text{ 只有零解}\\&amp;\Longleftrightarrow r\(A\)=m.\end{aligned}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.75em;"><span style="top:-3.91em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0037em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">线性无关</span></span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.75em;"><span style="top:-3.91em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">A</span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">只有零解</span></span></span></span><span style="top:-2.41em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mopen">(</span><span class="mord mathnormal">A</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal">m</span><span class="mord">.</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.25em;"><span></span></span></span></span></span></span></span></span></span></span></span><div class="proof-note"><b>为什么：</b>若存在非零 \(c\) 使 \(Ac=0\)，就是一组不全为零的线性系数把这些列向量抵消，因而线性相关。反过来，线性相关的定义正是存在这样的非零 \(c\)。当且仅当没有自由变量时，\(A\) 的列才全部由主元控制，所以列数 \(m\) 等于秩。</div>
+<p>这里的 \(m\) 是向量个数，不是向量的维数。这是考研题中最容易混淆的比较对象。</p>
+<h2><a class="heading-anchor" id="space-s12"></a>7. 极大无关组为什么从原矩阵的主元列中选</h2>
+<p>把向量组按列组成 \(A\)，只做初等行变换得到阶梯形 \(R\)。</p>
+<p>行变换相当于左乘可逆矩阵 \(P\)：</p>
+<div class="display-math">\[
+R=PA.
+\]</div>
+<p>若 \(A\) 的列之间有关系</p>
+<div class="display-math">\[
+c_1a_1+\cdots+c_ma_m=0,
+\]</div>
+<p>则</p>
+<div class="display-math">\[
+c_1Pa_1+\cdots+c_mPa_m=P0=0.
+\]</div>
+<p>所以行变换保留列向量之间的线性关系。</p>
+<p>但是，行变换会改变列向量本身的具体坐标。因此：</p>
+<ul><li>主元列的位置从阶梯形中确定；</li><li>极大无关组必须回到原矩阵中取对应列；</li><li>其余列的表示系数可以从行最简形中读取。</li></ul>
+<p>这解释了“主元列取原列，系数从最简形读”这一考研操作规则。</p>
+<h2><a class="heading-anchor" id="space-s13"></a>8. 基础解系从哪里来</h2>
+<p>把齐次方程组 \(Ax=0\) 化为最简阶梯形。</p>
+<p>若有 \(n-r(A)\) 个自由变量，就分别让一个自由变量取 1，其余自由变量取 0，得到</p>
+<div class="display-math">\[
+\eta_1,\eta_2,\ldots,\eta_{n-r}.
+\]</div>
+<p>它们线性无关，并且任何齐次解都能写成</p>
+<div class="display-math">\[
+x=k_1\eta_1+\cdots+k_{n-r}\eta_{n-r}.
+\]</div>
+<p>这组向量就是基础解系。</p>
+<p>它的本质不是一组需要死记的特殊答案，而是零空间的一组基。</p>
+<h2><a class="heading-anchor" id="space-s14"></a>9. 完整真题案例：由秩和向量关系写通解</h2>
+<h3><a class="heading-anchor" id="space-s15"></a>2025 年数学三第 21 题的核心问题</h3>
+<p>设</p>
+<div class="display-math">\[
+A=
+\begin{pmatrix}
+1&-1&3&0&-1\\
+-1&0&-2&-a&-1\\
+1&1&a&2&3
+\end{pmatrix}
+\]</div>
+<p>的秩为 2。</p>
+<p>题目要求：</p>
+<p>1. 求 \(a\)； 2. 求列向量组的一个极大线性无关组 \(\alpha,\beta\)； 3. 求 \(H\)，使 \(A=GH\)，其中 \(G=(\alpha,\beta)\)。</p>
+<h3><a class="heading-anchor" id="space-s16"></a>这道题要解决的目标</h3>
+<p>它不是单纯求一个参数，而是在做三件事：</p>
+<ul><li>用秩条件找出参数；</li><li>从全部列向量中找出真正独立的方向；</li><li>用这两个独立方向重新表示全部列向量。</li></ul>
+<h3><a class="heading-anchor" id="space-s17"></a>第一步，利用秩为 2</h3>
+<p>秩为 2，说明所有三阶子式都为零。取第 1、2、4 列组成的三阶子式：</p>
+<div class="display-math">\[
+\begin{vmatrix}
+1&-1&0\\
+-1&0&-a\\
+1&1&2
+\end{vmatrix}=0.
+\]</div>
+<p>展开可得</p>
+<div class="display-math">\[
+2a-2=0,
+\]</div>
+<p>因此</p>
+<div class="display-math">\[
+a=1.
+\]</div>
+<h3><a class="heading-anchor" id="space-s18"></a>第二步，选取极大无关组</h3>
+<p>代入 \(a=1\)，前两列</p>
+<div class="display-math">\[
+\alpha=
+\begin{pmatrix}1\\-1\\1\end{pmatrix},
+\qquad
+\beta=
+\begin{pmatrix}-1\\0\\1\end{pmatrix}
+\]</div>
+<p>线性无关。</p>
+<p>题设已经给出整体秩为 2，所以它们构成极大线性无关组。</p>
+<h3><a class="heading-anchor" id="space-s19"></a>第三步，表示其余列</h3>
+<p>逐列表示：</p>
+<div class="display-math">\[
+\alpha_3=2\alpha-\beta,
+\qquad
+\alpha_4=\alpha+\beta,
+\qquad
+\alpha_5=\alpha+2\beta.
+\]</div>
+<p>因此</p>
+<div class="display-math">\[
+G=
+\begin{pmatrix}
+1&-1\\
+-1&0\\
+1&1
+\end{pmatrix},
+\qquad
+H=
+\begin{pmatrix}
+1&0&2&1&1\\
+0&1&-1&1&2
+\end{pmatrix}.
+\]</div>
+<p>最终：</p>
+<div class="display-math">\[
+A=GH.
+\]</div>
+<h3><a class="heading-anchor" id="space-s20"></a>这道题连接了哪些概念</h3>
+<p>这道题同时使用了：</p>
+<div class="display-math">\[
+\text{秩}
+\rightarrow
+\text{子式}
+\rightarrow
+\text{线性无关}
+\rightarrow
+\text{极大无关组}
+\rightarrow
+\text{线性表示}
+\rightarrow
+\text{矩阵分解}.
+\]</div>
+<p>如果只把它看成一道“求参数的大题”，就会漏掉它与整个方程组和空间主题的关系。</p>
+<h2><a class="heading-anchor" id="space-s21"></a>10. 本主题与其他三个主题的连接</h2>
+<h3><a class="heading-anchor" id="space-s22"></a>与矩阵和线性变换的连接</h3>
+<p>方程组 \(Ax=b\) 是矩阵操作的逆问题。求解方程组，就是寻找一个输入，使矩阵操作到达目标。</p>
+<h3><a class="heading-anchor" id="space-s23"></a>与不变量和结构分解的连接</h3>
+<p>秩和行列式都可以判断矩阵是否丢失信息。特征值进一步寻找操作中的特殊方向。</p>
+<h3><a class="heading-anchor" id="space-s24"></a>与二次型的连接</h3>
+<p>实对称矩阵的特征向量提供二次型的正交坐标轴。正定性最终仍然要判断所有非零方向上的输出符号。</p>
+<h2><a class="heading-anchor" id="space-s25"></a>本主题回收</h2>
+<p>方程组与空间主题只需要牢牢记住一条大链：</p>
+<div class="display-math">\[
+\boxed{
+Ax=b
+\rightarrow
+\text{线性表示}
+\rightarrow
+\text{列空间}
+\rightarrow
+\text{秩}
+\rightarrow
+\text{零空间}
+\rightarrow
+\text{基础解系}
+\rightarrow
+\text{通解}
+}
+\]</div>
+<p>行列式负责判断方阵是否能唯一解决问题，秩负责判断一般情况下能否解决以及自由度有多少，向量组是同一件事的空间语言。</p></section>
+<section class="book-section" id="matrix"><h1><a class="heading-anchor" id="matrix-s1"></a>主题二：矩阵与线性变换</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html#map">矩阵与线性变换</a>｜<a href="../desktop/labs.html#row">初等矩阵</a>｜<a href="../desktop/labs.html#inverse">逆矩阵</a>｜<a href="../desktop/labs.html#block">分块矩阵</a></blockquote>
+<h2><a class="heading-anchor" id="matrix-s2"></a>本章地图</h2>
+<p>这一章解决四个问题。</p>
+<p>1. 矩阵怎样表示一个操作； 2. 多个操作怎样连续执行； 3. 一个操作什么时候可以撤回； 4. 一个操作保留了多少输入信息。</p>
+<p>考研中常见的矩阵运算、逆矩阵、伴随矩阵和秩，都是这四个问题的不同表达。</p>
+<h2><a class="heading-anchor" id="matrix-s3"></a>1. 矩阵不是数字表，而是操作的记录</h2>
+<p>先看一个最简单的二维操作。把平面上的向量</p>
+<div class="display-math">\[
+x=\begin{pmatrix}x_1\\x_2\end{pmatrix}
+\]</div>
+<p>变成</p>
+<div class="display-math">\[
+T(x)=\begin{pmatrix}x_1+2x_2\\x_1-x_2\end{pmatrix}.
+\]</div>
+<p>这个操作可以写成</p>
+<div class="display-math">\[
+T(x)=
+\begin{pmatrix}
+1&2\\
+1&-1
+\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\end{pmatrix}.
+\]</div>
+<p>记</p>
+<div class="display-math">\[
+A=
+\begin{pmatrix}
+1&2\\
+1&-1
+\end{pmatrix},
+\]</div>
+<p>就得到</p>
+<div class="display-math">\[
+T(x)=Ax.
+\]</div>
+<p>矩阵的两列分别是标准基向量的像：</p>
+<div class="display-math">\[
+Ae_1=\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+Ae_2=\begin{pmatrix}2\\-1\end{pmatrix}.
+\]</div>
+<p>任意向量都可以写成</p>
+<div class="display-math">\[
+x=x_1e_1+x_2e_2.
+\]</div>
+<p>由于线性操作保持线性组合，</p>
+<div class="display-math">\[
+Ax=x_1Ae_1+x_2Ae_2.
+\]</div>
+<p>因此，矩阵的列向量不是附带信息。它们就是矩阵对基向量的作用结果。</p>
+<h3><a class="heading-anchor" id="matrix-s4"></a>1.1 矩阵乘向量的列向量解释</h3>
+<p>若</p>
+<div class="display-math">\[
+A=[a_1\ a_2\ \cdots\ a_n],
+\qquad
+x=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix},
+\]</div>
+<p>则</p>
+<div class="display-math">\[
+Ax=x_1a_1+x_2a_2+\cdots+x_na_n.
+\]</div>
+<p>这条公式同时解释了三个考研概念。</p>
+<ul><li>\(Ax=b\) 是判断 \(b\) 能否由 \(a_1,\ldots,a_n\) 线性表示；</li><li>\(A\) 的列空间是所有可能的输出；</li><li>\(Ax=0\) 的解组成零空间，是被操作送到零向量的输入方向。</li></ul>
+<p>后面讲方程组和向量组时，都会回到这个公式。</p>
+<h2><a class="heading-anchor" id="matrix-s5"></a>2. 矩阵乘法是连续执行操作</h2>
+<p>设 \(B\) 先作用于 \(x\)，再由 \(A\) 作用于结果。连续操作写成</p>
+<div class="display-math">\[
+x\xrightarrow{B}Bx\xrightarrow{A}A(Bx).
+\]</div>
+<p>因此复合操作的矩阵是 \(AB\)：</p>
+<div class="display-math">\[
+(AB)x=A(Bx).
+\]</div>
+<p>矩阵乘法的顺序由操作顺序决定。右边的矩阵先作用，左边的矩阵后作用。</p>
+<p>这解释了为什么一般有</p>
+<div class="display-math">\[
+AB\ne BA.
+\]</div>
+<p>先拉伸再旋转，与先旋转再拉伸，通常会把向量送到不同位置。</p>
+<p>矩阵乘法满足结合律：</p>
+<div class="display-math">\[
+(AB)C=A(BC).
+\]</div>
+<p>结合律表示连续操作可以重新加括号，但不能随意交换操作顺序。</p>
+<h3><a class="heading-anchor" id="matrix-s6"></a>2.1 矩阵乘法的三种理解</h3>
+<p>同一个乘积 \(C=AB\) 有三种考研中都很有用的读法。</p>
+<h4>按元素读</h4>
+<div class="display-math">\[
+c_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+\]</div>
+<p>适合直接计算矩阵乘积。</p>
+<h4>按列读</h4>
+<p>若 \(B=[b_1\ \cdots\ b_p]\)，则</p>
+<div class="display-math">\[
+AB=[Ab_1\ \cdots\ Ab_p].
+\]</div>
+<p>适合处理 \(AX=B\) 和列向量组的线性表示。</p>
+<h4>按行读</h4>
+<p>若 \(A\) 的第 \(i\) 行是 \(r_i^T\)，则 \(AB\) 的第 \(i\) 行是</p>
+<div class="display-math">\[
+r_i^TB.
+\]</div>
+<p>适合理解左乘矩阵和行变换。</p>
+<h2><a class="heading-anchor" id="matrix-s7"></a>3. 单位矩阵是不改变的操作</h2>
+<h3><a class="heading-anchor" id="matrix-s8"></a>为什么需要单位矩阵？</h3>
+<p>如果我们要定义“撤回一个操作”，就必须先有一个明确的“没有操作”作为目标。单位矩阵就是这个目标。</p>
+<h3><a class="heading-anchor" id="matrix-s9"></a>单位矩阵是什么？</h3>
+<p>单位矩阵 \(I_n\) 满足</p>
+<div class="display-math">\[
+I_nx=x.
+\]</div>
+<p>因此它是矩阵乘法中的中立元：</p>
+<div class="display-math">\[
+I_mA=A,\qquad AI_n=A.
+\]</div>
+<p>下标提醒我们维数必须匹配。若 \(A\) 是 \(m\times n\) 矩阵，左边匹配 \(m\) 行，右边匹配 \(n\) 列。</p>
+<p>单位矩阵的意义不只是记号。它给出了判断“撤回”的目标。</p>
+<p>如果某个矩阵操作 \(A\) 可以撤回，就应该存在另一个操作 \(B\)，使得</p>
+<div class="display-math">\[
+BA=I.
+\]</div>
+<p>对方阵而言，左撤回和右撤回一致，于是写成</p>
+<div class="display-math">\[
+B=A^{-1}.
+\]</div>
+<h3><a class="heading-anchor" id="matrix-s10"></a>单位矩阵还能告诉我们什么？</h3>
+<p>单位矩阵具有一组基础性质：</p>
+<div class="display-math">\[
+I_n^{-1}=I_n,\qquad I_n^T=I_n,\qquad \det I_n=1,\qquad I_n^k=I_n.
+\]</div>
+<p>它与同阶矩阵可交换：</p>
+<div class="display-math">\[
+I_nA=AI_n=A.
+\]</div>
+<p>它也是所有初等矩阵的母体。对 \(I_n\) 做一次初等变换，就得到一个初等矩阵。</p>
+<p>如果一个矩阵 \(A\) 能通过一串可逆操作变成 \(I_n\)，说明 \(A\) 本身可以撤回。后面的求逆、消元和可逆性都由这个判断展开。</p>
+<h2><a class="heading-anchor" id="matrix-s11"></a>4. 逆矩阵就是撤回操作</h2>
+<h3><a class="heading-anchor" id="matrix-s12"></a>为什么需要逆矩阵？</h3>
+<p>做完一个操作以后，我们常常还要恢复原来的输入。逆矩阵解决的就是“能不能撤回，以及怎样撤回”。</p>
+<h3><a class="heading-anchor" id="matrix-s13"></a>4.1 最小例子</h3>
+<p>先研究一个只改变第二个坐标的操作：</p>
+<div class="display-math">\[
+(x,y)\mapsto(x,y+3x).
+\]</div>
+<p>矩阵表示为</p>
+<div class="display-math">\[
+E=
+\begin{pmatrix}
+1&0\\
+3&1
+\end{pmatrix}.
+\]</div>
+<p>要撤回这个操作，只需要把第二个坐标减去 \(3x\)：</p>
+<div class="display-math">\[
+(x,y+3x)\mapsto(x,y).
+\]</div>
+<p>撤回矩阵为</p>
+<div class="display-math">\[
+E^{-1}=
+\begin{pmatrix}
+1&0\\
+-3&1
+\end{pmatrix}.
+\]</div>
+<p>直接相乘可得</p>
+<div class="display-math">\[
+E^{-1}E=EE^{-1}=I.
+\]</div>
+<p>这里的 \(I\) 表示没有留下任何操作痕迹。逆矩阵不是“另一个神秘矩阵”，而是把原操作逐步撤回的操作。</p>
+<h3><a class="heading-anchor" id="matrix-s14"></a>为什么有些矩阵可逆，有些矩阵不可逆？</h3>
+<p>可逆性的核心是信息是否被保留。</p>
+<p>拉伸、压缩、旋转和剪切仍然能区分不同输入。知道输出后，可以沿着相反操作回到输入。</p>
+<p>如果一个平面被压成一条线，原来位于同一条压缩方向上的无数个点会得到同一个输出。输出已经无法告诉我们原来是哪一个输入，撤回就不可能完成。</p>
+<p>用函数语言说，可逆矩阵表示一一对应的线性操作。</p>
+<p>用方程组语言说，对每个 \(b\)，方程 \(Ax=b\) 都有唯一解。</p>
+<p>用零空间语言说，只有零向量会被送到零向量。</p>
+<p>用秩语言说，方阵没有丢失维数。</p>
+<p>用行列式语言说，有向面积或体积没有被压成零。</p>
+<p>这些说法描述的是同一个事实。</p>
+<div class="display-math">\[
+\boxed{
+A\text{ 可逆}
+\Longleftrightarrow
+r(A)=n
+\Longleftrightarrow
+|A|\ne0
+\Longleftrightarrow
+Ax=0\text{ 只有零解}
+}
+\]</div>
+<h3><a class="heading-anchor" id="matrix-s15"></a>逆矩阵和其他概念是什么关系？</h3>
+<p>可逆性同时连接行列式、秩、方程组和零空间：</p>
+<div class="display-math">\[
+A\text{ 可逆}
+\Longleftrightarrow
+\det A\ne0
+\Longleftrightarrow
+r(A)=n
+\Longleftrightarrow
+N(A)=\{0\}.
+\]</div>
+<p>所以逆矩阵不是孤立的计算对象。它是“信息没有丢失”这一事实的操作表达。</p>
+<h3><a class="heading-anchor" id="matrix-s16"></a>逆矩阵有没有替代方法？</h3>
+<p>有三种常用表达：</p>
+<ul><li>初等行变换法：最能体现撤回过程；</li><li>伴随矩阵法：\(A^{-1}=A^*/\det A\)，适合理论推导和低阶矩阵；</li><li>解矩阵方程法：通过 \(AX=I\) 或 \(XA=I\) 直接求出。</li></ul>
+<p>三种方法得到同一个对象，选择取决于题目给出的结构。</p>
+<h3><a class="heading-anchor" id="matrix-s17"></a>4.2 逆矩阵的基本性质</h3>
+<p>若 \(A,B\) 可逆，则</p>
+<div class="display-math">\[
+(AB)^{-1}=B^{-1}A^{-1}.
+\]</div>
+<p>验证很直接：</p>
+<div class="display-math">\[
+(B^{-1}A^{-1})(AB)
+=B^{-1}(A^{-1}A)B
+=B^{-1}IB
+=I.
+\]</div>
+<p>撤回连续操作时必须反向撤回。先执行的操作最后撤回，后执行的操作先撤回。</p>
+<p>其他常用性质为</p>
+<div class="display-math">\[
+(A^T)^{-1}=(A^{-1})^T,
+\qquad
+(kA)^{-1}=\frac1kA^{-1}\quad(k\ne0),
+\]</div>
+<div class="display-math">\[
+|A^{-1}|=\frac1{|A|}.
+\]</div>
+<p>一般没有</p>
+<div class="display-math">\[
+(A+B)^{-1}=A^{-1}+B^{-1}.
+\]</div>
+<p>因为“先做 \(A+B\)”不是“分别撤回 \(A\) 和 \(B\)”。</p>
+<h2><a class="heading-anchor" id="matrix-s18"></a>5. 初等矩阵是最基本的撤回操作</h2>
+<h3><a class="heading-anchor" id="matrix-s19"></a>为什么需要初等矩阵？</h3>
+<p>直接处理一个复杂矩阵很困难。我们需要把复杂的化简拆成一次次能够看见、能够撤回的基本动作。初等矩阵就是把这些动作写成矩阵乘法。</p>
+<h3><a class="heading-anchor" id="matrix-s20"></a>初等矩阵是什么？</h3>
+<p>对单位矩阵做一次初等变换，就得到一个初等矩阵。</p>
+<h3><a class="heading-anchor" id="matrix-s21"></a>5.1 三类初等矩阵</h3>
+<h4>交换型</h4>
+<p>交换两行。它的逆仍是同一次交换。</p>
+<h4>倍乘型</h4>
+<p>把第 \(i\) 行乘 \(c\ne0\)。它的逆是把第 \(i\) 行乘 \(1/c\)。</p>
+<h4>倍加型</h4>
+<p>把第 \(i\) 行加上第 \(j\) 行的 \(c\) 倍。它的逆是把第 \(i\) 行加上第 \(j\) 行的 \(-c\) 倍。</p>
+<h3><a class="heading-anchor" id="matrix-s22"></a>5.2 左行右列</h3>
+<p>若 \(E\) 是 \(m\) 阶初等矩阵，则</p>
+<div class="display-math">\[
+EA
+\]</div>
+<p>表示对 \(A\) 做对应的行变换。</p>
+<p>若 \(Q\) 是 \(n\) 阶初等矩阵，则</p>
+<div class="display-math">\[
+AQ
+\]</div>
+<p>表示对 \(A\) 做对应的列变换。</p>
+<p>原因在于左乘时，结果的每一行是原矩阵各行的线性组合。右乘时，结果的每一列是原矩阵各列的线性组合。</p>
+<p>这一关系必须形成固定反射：</p>
+<div class="display-math">\[
+\boxed{\text{左乘改行，右乘改列}}
+\]</div>
+<h3><a class="heading-anchor" id="matrix-s23"></a>初等矩阵有哪些必须掌握的性质？</h3>
+<p>每个初等矩阵都可逆，且逆矩阵仍是同类初等矩阵。</p>
+<p>交换型：</p>
+<div class="display-math">\[
+E_{ij}^{-1}=E_{ij},\qquad \det E_{ij}=-1.
+\]</div>
+<p>倍乘型：</p>
+<div class="display-math">\[
+E_i(c)^{-1}=E_i(1/c),\qquad \det E_i(c)=c.
+\]</div>
+<p>倍加型：</p>
+<div class="display-math">\[
+E_{ij}(c)^{-1}=E_{ij}(-c),\qquad \det E_{ij}(c)=1.
+\]</div>
+<p>转置关系为：</p>
+<div class="display-math">\[
+E_{ij}^T=E_{ij},\qquad E_i(c)^T=E_i(c),\qquad E_{ij}(c)^T=E_{ji}(c).
+\]</div>
+<p>初等矩阵本身一定满秩。有限个初等矩阵的乘积仍然可逆，因此任意可逆方阵都可以表示为初等矩阵的乘积。</p>
+<h3><a class="heading-anchor" id="matrix-s24"></a>初等矩阵解决了哪些问题？</h3>
+<ul><li>左乘实现行变换；</li><li>右乘实现列变换；</li><li>连乘实现高斯消元；</li><li>逆矩阵记录撤回过程；</li><li>行列式变化可以逐步记录；</li><li>秩不发生变化；</li><li>矩阵等价可以写成 \(B=PAQ\)；</li><li>方程组的行等价变形可以写成 \(PAx=Pb\)。</li></ul>
+<p>因此，初等矩阵不是一个普通考点，而是把“操作”变成“可计算语言”的基础工具。</p>
+<h3><a class="heading-anchor" id="matrix-s25"></a>初等矩阵能不能被别的工具替代？</h3>
+<p>在数值计算中，可以直接使用消元算法；在低阶理论题中，可以使用伴随矩阵公式；在抽象判断题中，可以直接使用秩和可逆性的等价链。但这些方法都在做同一件事：把复杂操作拆成可撤回的基本操作。初等矩阵是最清楚、最统一的底层语言。</p>
+<h3><a class="heading-anchor" id="matrix-s26"></a>5.3 五联表</h3>
+<div class="table-scroll"><table><thead><tr><th>类型</th><th>左乘</th><th>右乘</th><th>行列式</th><th>逆矩阵</th></tr></thead><tbody><tr><td>交换型</td><td>交换两行</td><td>交换两列</td><td>\(-1\)</td><td>自身</td></tr><tr><td>倍乘型</td><td>第 \(i\) 行乘 \(c\)</td><td>第 \(i\) 列乘 \(c\)</td><td>\(c\)</td><td>倍乘 \(1/c\)</td></tr><tr><td>倍加型</td><td>第 \(i\) 行加 \(c\) 倍第 \(j\) 行</td><td>第 \(j\) 列加 \(c\) 倍第 \(i\) 列</td><td>\(1\)</td><td>倍加 \(-c\)</td></tr></tbody></table></div>
+<p>这张表把五个考研语言放在一起：</p>
+<p>操作位置、行列变化、列行列式、撤回方式和转置关系。</p>
+<p>假设连续初等行变换把 \(A\) 化为 \(I\)，对应初等矩阵为 \(E_1,\ldots,E_k\)，则</p>
+<div class="display-math">\[
+E_k\cdots E_2E_1A=I.
+\]</div>
+<p>因此</p>
+<div class="display-math">\[
+A^{-1}=E_k\cdots E_2E_1.
+\]</div>
+<p>实际计算时，把同样的行变换同时作用于 \(I\)：</p>
+<div class="display-math">\[
+[A\mid I]\longrightarrow[I\mid A^{-1}].
+\]</div>
+<p>右半边记录的就是所有撤回操作的合成结果。</p>
+<h3><a class="heading-anchor" id="matrix-s27"></a>6.1 一个完整例子</h3>
+<p>求</p>
+<div class="display-math">\[
+A=
+\begin{pmatrix}
+1&1\\
+2&3
+\end{pmatrix}
+\]</div>
+<p>的逆矩阵。</p>
+<p>写增广矩阵：</p>
+<div class="display-math">\[
+\left[
+\begin{array}{cc|cc}
+1&1&1&0\\
+2&3&0&1
+\end{array}
+\right].
+\]</div>
+<p>先做</p>
+<div class="display-math">\[
+R_2\leftarrow R_2-2R_1,
+\]</div>
+<p>得到</p>
+<div class="display-math">\[
+\left[
+\begin{array}{cc|cc}
+1&1&1&0\\
+0&1&-2&1
+\end{array}
+\right].
+\]</div>
+<p>再做</p>
+<div class="display-math">\[
+R_1\leftarrow R_1-R_2,
+\]</div>
+<p>得到</p>
+<div class="display-math">\[
+\left[
+\begin{array}{cc|cc}
+1&0&3&-1\\
+0&1&-2&1
+\end{array}
+\right].
+\]</div>
+<p>所以</p>
+<div class="display-math">\[
+A^{-1}=
+\begin{pmatrix}
+3&-1\\
+-2&1
+\end{pmatrix}.
+\]</div>
+<p>最后必须验证：</p>
+<div class="display-math">\[
+AA^{-1}=I.
+\]</div>
+<h2><a class="heading-anchor" id="matrix-s28"></a>6. 特殊矩阵为什么值得单独认识</h2>
+<h3><a class="heading-anchor" id="matrix-s29"></a>为什么需要特殊矩阵？</h3>
+<p>考研题不会总把矩阵写成一张完全没有结构的数字表。题目常常给出 \(A^2=A\)、\(A^k=O\)、\(A^2=I\)、三角形、对称或正交条件。识别这些结构，可以把长计算换成几行推理。</p>
+<h3><a class="heading-anchor" id="matrix-s30"></a>幂零矩阵解决什么问题？</h3>
+<p>若</p>
+<div class="display-math">\[
+N^k=O,
+\]</div>
+<p>说明重复执行 \(N\) 若干次后所有信息都归零。若 \(Nx=\lambda x\)，则</p>
+<div class="display-math">\[
+0=N^kx=\lambda^kx,
+\]</div>
+<p>因此全部特征值都是 0，\(\det N=0\)，\(\operatorname{tr}N=0\)。</p>
+<p>同时：</p>
+<div class="display-math">\[
+(I-N)^{-1}=I+N+\cdots+N^{k-1}.
+\]</div>
+<p>这是有限项几何级数。看到幂零矩阵，优先想到零特征值、有限项逆和二项式展开。</p>
+<h3><a class="heading-anchor" id="matrix-s31"></a>幂等矩阵解决什么问题？</h3>
+<p>若</p>
+<div class="display-math">\[
+P^2=P,
+\]</div>
+<p>说明执行一次以后，再执行不会继续改变结果。若 \(Px=\lambda x\)，则</p>
+<div class="display-math">\[
+\lambda^2=\lambda,
+\]</div>
+<p>所以特征值只能是 0 或 1。</p>
+<p>像空间中的向量满足 \(Py=y\)，零空间中的向量满足 \(Pz=0\)。任意向量可以写成：</p>
+<div class="display-math">\[
+x=Px+(x-Px).
+\]</div>
+<p>因此幂等矩阵表示一个投影。只有再满足 \(P^T=P\) 时，才是正交投影。</p>
+<h3><a class="heading-anchor" id="matrix-s32"></a>对合矩阵解决什么问题？</h3>
+<p>若</p>
+<div class="display-math">\[
+A^2=I,
+\]</div>
+<p>则执行两次回到原状，且</p>
+<div class="display-math">\[
+A^{-1}=A.
+\]</div>
+<p>特征值满足 \(\lambda^2=1\)，因此只能是 \(1\) 或 \(-1\)。</p>
+<h3><a class="heading-anchor" id="matrix-s33"></a>三角矩阵和对角矩阵有什么价值？</h3>
+<p>三角矩阵的行列式和特征值直接由对角线读出：</p>
+<div class="display-math">\[
+\det A=\prod_i a_{ii},
+\qquad
+\lambda_i=a_{ii}.
+\]</div>
+<p>对角矩阵把各坐标方向分开处理：</p>
+<div class="display-math">\[
+\operatorname{diag}(\lambda_1,\ldots,\lambda_n)^k
+=\operatorname{diag}(\lambda_1^k,\ldots,\lambda_n^k).
+\]</div>
+<p>看到三角或对角结构，先读结构，再决定是否需要展开。</p>
+<h3><a class="heading-anchor" id="matrix-s34"></a>秩一矩阵解决什么问题？</h3>
+<p>若 \(r(A)=1\)，则存在非零向量 \(\alpha,\beta\)，使</p>
+<div class="display-math">\[
+A=\alpha\beta^T.
+\]</div>
+<p>它对输入 \(x\) 的作用是：</p>
+<div class="display-math">\[
+Ax=\alpha(\beta^Tx).
+\]</div>
+<p>也就是先把输入压成一个数，再沿固定方向输出。</p>
+<div class="display-math">\[
+A^2=(\beta^T\alpha)A=\operatorname{tr}(A)A,
+\]</div>
+<p>因此</p>
+<div class="display-math">\[
+A^m=[\operatorname{tr}(A)]^{m-1}A.
+\]</div>
+<p>秩一矩阵的特征值是 \(\operatorname{tr}(A)\) 和若干个 0。看到 \(\alpha\beta^T\)、\(r(A)=1\) 或 \(A^m\)，优先使用这个结构。</p>
+<h2><a class="heading-anchor" id="matrix-s35"></a>7. 用初等矩阵求逆</h2>
+<h3><a class="heading-anchor" id="matrix-inverse-work"></a>7.1 增广矩阵为什么能求逆</h3><p>对 \(A\) 只做行变换，相当于左乘一串初等矩阵。当左半边变成 \(I\) 时，这串操作正是 \(A^{-1}\)，因此同样作用于右半边：</p><div class="display-math">\[[A\mid I]\longrightarrow[I\mid A^{-1}].\]</div><p>这是记录撤回操作的方法。</p><h2><a class="heading-anchor" id="matrix-s36"></a>8. 秩是信息保留量</h2>
+<p>矩阵 \(A\) 把输入空间中的向量送到输出空间。所有输出组成列空间：</p>
+<div class="display-math">\[
+C(A)=\{Ax:x\in\mathbb R^n\}.
+\]</div>
+<p>秩定义为列空间的维数：</p>
+<div class="display-math">\[
+r(A)=\dim C(A).
+\]</div>
+<p>几何上，秩表示输出还剩多少个独立方向。</p>
+<ul><li>秩为 2 的三维操作，输出最多是一张平面；</li><li>秩为 1 的操作，输出只能落在一条直线上；</li><li>秩为 0 的操作，所有输入都被送到零向量。</li></ul>
+<p>零空间为</p>
+<div class="display-math">\[
+N(A)=\{x:Ax=0\}.
+\]</div>
+<p>若 \(A\) 有 \(n\) 列，则</p>
+<div class="display-math">\[
+r(A)+\dim N(A)=n.
+\]</div>
+<p>输入空间的方向被分成两部分。秩记录保留下来的输出维数，零空间记录被彻底抹掉的自由度。</p>
+<h3><a class="heading-anchor" id="matrix-s37"></a>8.1 初等变换为什么不改变秩</h3>
+<p>初等矩阵 \(E\) 可逆。若 \(EA\) 的某些列线性相关，则</p>
+<div class="display-math">\[
+c_1(Ea_1)+\cdots+c_n(Ea_n)=0.
+\]</div>
+<p>提取 \(E\)：</p>
+<div class="display-math">\[
+E(c_1a_1+\cdots+c_na_n)=0.
+\]</div>
+<p>左乘 \(E^{-1}\)，得到</p>
+<div class="display-math">\[
+c_1a_1+\cdots+c_na_n=0.
+\]</div>
+<p>所以 \(A\) 与 \(EA\) 的列向量具有完全相同的线性关系，秩不变。</p>
+<p>这就是消元可以求秩的根本原因。</p>
+<h3><a class="heading-anchor" id="matrix-s38"></a>8.2 秩的常用不等式</h3>
+<div class="display-math">\[
+r(AB)\le\min\{r(A),r(B)\}.
+\]</div>
+<p>先经过 \(B\) 再经过 \(A\)，最终输出不可能比任一步产生的空间更大。</p>
+<p>若 \(AB=O\)，则</p>
+<div class="display-math">\[
+r(A)+r(B)\le n.
+\]</div>
+<p>因为 \(B\) 的像空间全部落入 \(A\) 的零空间。</p>
+<p>若 \(P,Q\) 可逆，则</p>
+<div class="display-math">\[
+r(PAQ)=r(A).
+\]</div>
+<p>左右乘可逆矩阵只是改变表示或重新组合操作，不会增加或减少信息。</p>
+<h2><a class="heading-anchor" id="matrix-s39"></a>9. 伴随矩阵是逆矩阵的行列式版本</h2>
+<p>设 \(A^*\) 是 \(A\) 的伴随矩阵。代数余子式展开给出核心恒等式：</p>
+<div class="display-math">\[
+AA^*=A^*A=|A|I.
+\]</div>
+<p>当 \(|A|\ne0\) 时，左乘 \(A^{-1}\)：</p>
+<div class="display-math">\[
+A^*=|A|A^{-1}.
+\]</div>
+<p>所以</p>
+<div class="display-math">\[
+A^{-1}=\frac{A^*}{|A|}.
+\]</div>
+<p>伴随矩阵把“求逆”改写成“求代数余子式和行列式”。</p>
+<p>若 \(A\) 为 \(n\) 阶，则</p>
+<div class="display-math">\[
+|A^*|=|A|^{n-1}.
+\]</div>
+<p>伴随矩阵的秩分三种情况：</p>
+<div class="display-math">\[
+r(A^*)=
+\begin{cases}
+n,&r(A)=n,\\
+1,&r(A)=n-1,\\
+0,&r(A)&lt;n-1.
+\end{cases}
+\]</div>
+<p>看到伴随矩阵时，优先使用</p>
+<div class="display-math">\[
+AA^*=|A|I.
+\]</div>
+<p>再根据题目要求选择取行列式、比较秩、求逆或研究方程组。</p>
+<h2><a class="heading-anchor" id="matrix-s40"></a>10. 完整真题案例：初等矩阵方程</h2>
+<h3><a class="heading-anchor" id="matrix-s41"></a>2024 年数学三选择题第 6 题</h3>
+<p>设 \(A\) 为三阶矩阵，</p>
+<div class="display-math">\[
+P=
+\begin{pmatrix}
+1&0&0\\
+0&1&0\\
+1&0&1
+\end{pmatrix},
+\]</div>
+<p>若</p>
+<div class="display-math">\[
+P^TAP^2=
+\begin{pmatrix}
+a+2c&0&c\\
+0&b&0\\
+2c&0&c
+\end{pmatrix},
+\]</div>
+<p>则 \(A\) 为：</p>
+<div class="display-math">\[
+\begin{array}{ll}
+\text{A. }\begin{pmatrix}c&0&0\\0&a&0\\0&0&b\end{pmatrix}
+&
+\text{B. }\begin{pmatrix}b&0&0\\0&c&0\\0&0&a\end{pmatrix}\\\kern8pt
+\text{C. }\begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pmatrix}
+&
+\text{D. }\begin{pmatrix}c&0&0\\0&b&0\\0&0&a\end{pmatrix}
+\end{array}
+\]</div>
+<p>答案为 C。</p>
+<h3><a class="heading-anchor" id="matrix-s42"></a>读题入口</h3>
+<p>题目中的 \(P\) 是初等矩阵。左侧的 \(P^T\) 和右侧的 \(P^2\) 都代表具体的行、列操作。目标不是硬算三次矩阵乘法，而是把操作反向撤回：</p>
+<div class="display-math">\[
+A=(P^T)^{-1}MP^{-2},
+\]</div>
+<p>其中 \(M=P^TAP^2\)。</p>
+<p>先对 \(M\) 做 \((P^T)^{-1}\) 对应的行操作，再做 \(P^{-2}\) 对应的列操作，就得到</p>
+<div class="display-math">\[
+A=\operatorname{diag}(a,b,c).
+\]</div>
+<p>所以选 C。</p>
+<h3><a class="heading-anchor" id="matrix-s43"></a>这道题真正考什么</h3>
+<div class="display-math">\[
+\text{初等矩阵}
+\rightarrow
+\text{左乘行变换}
+\rightarrow
+\text{右乘列变换}
+\rightarrow
+\text{逆操作}
+\rightarrow
+\text{矩阵方程}.
+\]</div>
+<p>如果把 \(P\) 当成普通数字矩阵去展开，计算量会迅速增加。看到初等矩阵，第一反应应该是“翻译成操作，再反向撤回”。</p>
+<h2><a class="heading-anchor" id="matrix-s44"></a>11. 考研题中的识别顺序</h2>
+<p>看到矩阵题，先按下面顺序判断。</p>
+<p>1. 它表示什么操作； 2. 操作是否可逆； 3. 是否出现单位矩阵； 4. 是否可以翻译成初等矩阵； 5. 是否可以用秩或行列式判断； 6. 是否出现伴随矩阵恒等式； 7. 是否需要按列拆成多个方程组； 8. 是否存在更简单的不变量。</p>
+<h3><a class="heading-anchor" id="matrix-s45"></a>典型触发</h3>
+<ul><li>\(PA=B\)：左乘表示行变换；</li><li>\(AQ=B\)：右乘表示列变换；</li><li>\(AB=C\)：按列拆成多个 \(Ax=c_j\)；</li><li>\(AB=O\)：使用像空间和零空间的关系；</li><li>\(AA^*=|A|I\)：先处理伴随恒等式；</li><li>\([A\mid I]\)：想到初等行变换求逆；</li><li>\(r(PAQ)\)：若 \(P,Q\) 可逆，秩不变；</li><li>\(|A|=0\)：想到不可逆，但不能直接断言非齐次方程组有无穷多解。</li></ul>
+<h2><a class="heading-anchor" id="matrix-s46"></a>本章回收</h2>
+<p>矩阵是操作，矩阵乘法是连续执行操作，单位矩阵是不改变，逆矩阵是撤回。</p>
+<p>初等矩阵把基本操作写成乘法，消元是初等矩阵的连续复合。</p>
+<p>秩表示操作后仍保留多少输出维数，零空间表示被抹掉的输入方向。</p>
+<p>行列式、逆矩阵、秩、齐次方程组只有零解和伴随矩阵，分别从数量、操作、空间、方程和代数余子式角度描述同一个问题：</p>
+<div class="display-math">\[
+\boxed{\text{矩阵是否保留了足够的信息，能否被撤回。}}
+\]</div></section>
+<section class="book-section" id="structure"><h1><a class="heading-anchor" id="structure-s1"></a>主题三：不变量、特征方向与结构分解</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html#det">行列式面积</a>｜<a href="../desktop/labs.html#eigen">特征方向</a>｜<a href="../desktop/labs.html#diagonal">相似与对角化</a></blockquote>
+<h2><a class="heading-anchor" id="structure-s2"></a>这一主题要解决什么问题</h2>
+<p>同一个矩阵可以被行变换、换坐标或写成别的形式。问题是：</p>
+<blockquote>表示变了以后，哪些性质还是真的？复杂操作能不能换一种方式，变成更容易计算的结构？</blockquote>
+<p>这一主题把行列式、伴随矩阵、迹、特征值、相似、对角化和高次幂放在同一条线上。</p>
+<div class="display-math">\[
+\text{行列式}
+\rightarrow
+\text{可逆性}
+\rightarrow
+\text{伴随矩阵}
+\rightarrow
+\text{特征值}
+\rightarrow
+\text{相似}
+\rightarrow
+\text{对角化}
+\]</div>
+<h2><a class="heading-anchor" id="structure-s3"></a>1. 行列式先解决“是否压扁”</h2>
+<h3><a class="heading-anchor" id="structure-s4"></a>为什么需要行列式？</h3>
+<p>面对一个方阵，我们想快速知道它有没有把空间压扁，方程组能不能有唯一解。逐个求逆或完整消元都可能很费事，行列式提供了一个数值信号。</p>
+<h3><a class="heading-anchor" id="structure-s5"></a>行列式是什么？</h3>
+<p>一个二维矩阵把单位正方形变成平行四边形。平行四边形的有向面积相对于原面积的倍数，就是行列式。</p>
+<div class="display-math">\[
+\det A
+\]</div>
+<p>它的第一价值是判断信息是否被压扁。</p>
+<ul><li>\(\det A\ne0\)：面积或体积没有被压成零，可以撤回；</li><li>\(\det A=0\)：空间被压到低维，至少有一个方向丢失，不能撤回。</li></ul>
+<p>所以：</p>
+<div class="display-math">\[
+\det A\ne0
+\Longleftrightarrow
+A\text{ 可逆}
+\Longleftrightarrow
+r(A)=n.
+\]</div>
+<h3><a class="heading-anchor" id="structure-s6"></a>行列式和其他概念是什么关系？</h3>
+<p>行列式把几个主题接在一起：</p>
+<div class="display-math">\[
+\det A\ne0
+\Longleftrightarrow
+A^{-1}\text{ 存在}
+\Longleftrightarrow
+r(A)=n
+\Longleftrightarrow
+Ax=0\text{ 只有零解}.
+\]</div>
+<p>它还满足：</p>
+<div class="display-math">\[
+\det A=\prod_i\lambda_i,\qquad
+\det(A^*)=\det(A)^{n-1}.
+\]</div>
+<p>因此行列式同时连接可逆性、秩、伴随矩阵、齐次方程组和特征值。</p>
+<h3><a class="heading-anchor" id="structure-s7"></a>行列式有没有替代方法？</h3>
+<p>如果题目只要求判断可逆，秩或齐次方程组也可以完成判断。若题目涉及体积倍率、特征值之积、伴随矩阵或参数行列式，行列式提供最短入口。</p>
+<h2><a class="heading-anchor" id="structure-s8"></a>2. 行列式公式不是孤立规则</h2>
+<h3><a class="heading-anchor" id="structure-s9"></a>必须掌握的行列式公式</h3>
+<p>对 \(n\) 阶方阵 \(A,B\)：</p>
+<div class="display-math">\[
+\det(AB)=\det A\det B,\qquad \det(A^T)=\det A.
+\]</div>
+<div class="display-math">\[
+\det(kA)=k^n\det A,\qquad \det(A^{-1})=\frac1{\det A}.
+\]</div>
+<p>若 \(A\) 是三角矩阵或对角矩阵：</p>
+<div class="display-math">\[
+\det A=a_{11}a_{22}\cdots a_{nn}.
+\]</div>
+<p>若一行或一列全为零、两行或两列相同、两行或两列成比例，则：</p>
+<div class="display-math">\[
+\det A=0.
+\]</div>
+<p>按第 \(i\) 行展开：</p>
+<div class="display-math">\[
+\det A=\sum_{j=1}^{n}a_{ij}A_{ij},
+\]</div>
+<p>其中 \(A_{ij}=(-1)^{i+j}M_{ij}\) 是代数余子式。</p>
+<p>伴随矩阵满足：</p>
+<div class="display-math">\[
+AA^*=A^*A=(\det A)I.
+\]</div>
+<p>如果特征值按代数重数为 \(\lambda_1,\ldots,\lambda_n\)，则：</p>
+<div class="display-math">\[
+\det A=\lambda_1\cdots\lambda_n.
+\]</div>
+<p>这些公式分别服务于计算、判断可逆、处理伴随、连接特征值和处理二次型，不能只作为一张记忆表。</p>
+<p>核心公式包括：</p>
+<div class="display-math">\[
+\det(AB)=\det A\det B,
+\qquad
+\det(A^T)=\det A,
+\]</div>
+<div class="display-math">\[
+\det(A^{-1})=\frac1{\det A},
+\qquad
+\det(kA)=k^n\det A.
+\]</div>
+<p>三类行变换对应：</p>
+<ul><li>交换两行，行列式变号；</li><li>某行乘 \(k\)，行列式乘 \(k\)；</li><li>某行加另一行的倍数，行列式不变。</li></ul>
+<p>这些不是需要分开背的四条规则。它们都在描述基本操作对面积或体积的影响。</p>
+<h2><a class="heading-anchor" id="structure-s10"></a>3. 伴随矩阵把行列式接到逆矩阵</h2>
+<p>代数余子式展开给出：</p>
+<div class="display-math">\[
+AA^*=A^*A=\det(A)I.
+\]</div>
+<p>如果 \(\det A\ne0\)，就得到：</p>
+<div class="display-math">\[
+A^{-1}=\frac{A^*}{\det A}.
+\]</div>
+<p>因此伴随矩阵是“用行列式语言写出的逆矩阵”。</p>
+<p>若 \(A\) 是 \(n\) 阶矩阵：</p>
+<div class="display-math">\[
+\det(A^*)=\det(A)^{n-1}.
+\]</div>
+<p>伴随矩阵的秩三分法为：</p>
+<div class="display-math">\[
+r(A^*)=
+\begin{cases}
+n,&r(A)=n,\\
+1,&r(A)=n-1,\\
+0,&r(A)&lt;n-1.
+\end{cases}
+\]</div>
+<p>遇到 \(AA^*=cI\)、\(A^*=cA\) 或 \(A^*X=B\)，先使用恒等式，再决定取行列式还是比较秩。</p>
+<h2><a class="heading-anchor" id="structure-s11"></a>4. 迹和行列式是特征值的总账</h2>
+<h3><a class="heading-anchor" id="structure-s12"></a>为什么需要特征值？</h3>
+<p>一个一般向量经过矩阵作用后会改变方向。我们想找出那些不会被拐弯的特殊方向，因为在这些方向上，复杂操作会变成简单的数乘。</p>
+<h3><a class="heading-anchor" id="structure-s13"></a>特征值和特征向量是什么？</h3>
+<p>特征值来自问题：</p>
+<blockquote>哪些非零方向经过 \(A\) 以后不改变方向，只改变倍数？</blockquote>
+<div class="display-math">\[
+Ax=\lambda x,\qquad x\ne0.
+\]</div>
+<p>特征方程是：</p>
+<div class="display-math">\[
+\det(\lambda I-A)=0.
+\]</div>
+<p>若 \(A\) 有 \(n\) 个特征值，按代数重数计算：</p>
+<div class="display-math">\[
+\operatorname{tr}(A)=\lambda_1+\cdots+\lambda_n,
+\qquad
+\det A=\lambda_1\cdots\lambda_n.
+\]</div>
+<p>因此行列式记录特征值的乘积，迹记录特征值的总和。</p>
+<h2><a class="heading-anchor" id="structure-s14"></a>5. 相似是同一个操作换坐标</h2>
+<h3><a class="heading-anchor" id="structure-s15"></a>为什么需要相似变换？</h3>
+<p>同一个操作换一套坐标以后，矩阵元素会改变。我们需要区分“操作真的变了”和“只是描述方式变了”。</p>
+<h3><a class="heading-anchor" id="structure-s16"></a>相似是什么？</h3>
+<p>若</p>
+<div class="display-math">\[
+B=P^{-1}AP,
+\]</div>
+<p>那么 \(A\) 和 \(B\) 描述的是同一个线性操作，只是使用了不同的坐标系。</p>
+<p>相似保持：</p>
+<ul><li>特征多项式；</li><li>特征值；</li><li>迹；</li><li>行列式；</li><li>秩。</li></ul>
+<p>相似不表示元素相同，也不等于初等变换。</p>
+<h3><a class="heading-anchor" id="structure-s17"></a>相似和初等变换能互相替代吗？</h3>
+<p>不能。初等变换允许左右分别乘可逆矩阵，主要保持秩。相似变换必须是 \(P^{-1}AP\)，表示同一个线性操作换坐标，保持特征结构。二次型中的合同变换 \(P^TAP\) 又承担另一种任务。</p>
+<p>矩阵可对角化，意味着存在一组由特征向量组成的基，使得</p>
+<div class="display-math">\[
+A=P\Lambda P^{-1}.
+\]</div>
+<p>在这套坐标中，复杂操作变成各个特征方向上的独立伸缩。</p>
+<h2><a class="heading-anchor" id="structure-s18"></a>6. 对角化为什么能算高次幂</h2>
+<p>如果</p>
+<div class="display-math">\[
+A=P\Lambda P^{-1},
+\]</div>
+<p>则</p>
+<div class="display-math">\[
+A^k=P\Lambda^kP^{-1}.
+\]</div>
+<p>因为中间的 \(P^{-1}P\) 会消掉。</p>
+<p>对角矩阵的幂最容易计算：</p>
+<div class="display-math">\[
+\Lambda^k=
+\operatorname{diag}(\lambda_1^k,\ldots,\lambda_n^k).
+\]</div>
+<p>所以对角化的价值不是“写出漂亮形式”，而是把高次幂、矩阵多项式和递推计算转化成标量计算。</p>
+<h2><a class="heading-anchor" id="structure-s19"></a>7. 完整真题案例：伴随矩阵与迹</h2>
+<h3><a class="heading-anchor" id="structure-s20"></a>2022 年数学三填空第 15 题</h3>
+<p>设 \(A\) 为 3 阶矩阵，交换 \(A\) 的第 2 行和第 3 行，再将第 2 列的 \(-1\) 倍加到第 1 列，得到</p>
+<div class="display-math">\[
+B=
+\begin{pmatrix}
+-2&1&-1\\
+1&-1&0\\
+-1&0&0
+\end{pmatrix}.
+\]</div>
+<p>求</p>
+<div class="display-math">\[
+\operatorname{tr}(A^{-1}).
+\]</div>
+<h3><a class="heading-anchor" id="structure-s21"></a>目标识别</h3>
+<p>题目给的是对 \(A\) 做初等行、列变换得到 \(B\)，目标却是 \(A^{-1}\) 的迹。</p>
+<p>所以要把文字变成矩阵方程：</p>
+<div class="display-math">\[
+P_1AP_2=B.
+\]</div>
+<p>其中 \(P_1\) 是交换两行的初等矩阵，\(P_2\) 是列倍加的初等矩阵。</p>
+<p>于是：</p>
+<div class="display-math">\[
+A^{-1}=P_2B^{-1}P_1.
+\]</div>
+<p>求逆顺序必须反过来，因为撤回连续操作时要从最后一步开始。</p>
+<p>直接计算 \(B^{-1}\)，再计算</p>
+<div class="display-math">\[
+\operatorname{tr}(P_2B^{-1}P_1),
+\]</div>
+<p>得到</p>
+<div class="display-math">\[
+\operatorname{tr}(A^{-1})=-1.
+\]</div>
+<h3><a class="heading-anchor" id="structure-s22"></a>这道题的系统关系</h3>
+<div class="display-math">\[
+\text{初等矩阵}
+\rightarrow
+\text{左行右列}
+\rightarrow
+\text{撤回顺序}
+\rightarrow
+\text{逆矩阵}
+\rightarrow
+\text{迹}.
+\]</div>
+<p>这不是一道单独的“求迹题”，而是矩阵变换主题与不变量主题的交叉题。</p>
+<h2><a class="heading-anchor" id="structure-s23"></a>8. 矩阵多项式的快速判断</h2>
+<p>若 \(Ax=\lambda x\)，则：</p>
+<div class="display-math">\[
+A^kx=\lambda^kx,
+\qquad
+f(A)x=f(\lambda)x.
+\]</div>
+<p>例如：</p>
+<div class="display-math">\[
+A^2+A=2I
+\]</div>
+<p>作用到特征向量上，得到：</p>
+<div class="display-math">\[
+\lambda^2+\lambda=2.
+\]</div>
+<p>所以</p>
+<div class="display-math">\[
+\lambda=1\quad\text{或}\quad\lambda=-2.
+\]</div>
+<p>这一步只能确定特征值可能取什么值。是否可对角化，还要继续检查特征向量数量或几何重数。</p>
+<h2><a class="heading-anchor" id="structure-s24"></a>9. 本主题与其他三个主题的连接</h2>
+<h3><a class="heading-anchor" id="structure-s25"></a>与方程组和空间</h3>
+<p>秩和行列式都能判断方程组的唯一性。零特征值意味着矩阵不可逆，说明齐次方程组存在非零解。</p>
+<h3><a class="heading-anchor" id="structure-s26"></a>与矩阵变换</h3>
+<p>初等变换改变表示但保持秩，行列式按规则变化。相似变换改变坐标但保持特征结构。</p>
+<h3><a class="heading-anchor" id="structure-s27"></a>与二次型</h3>
+<p>实对称矩阵可以正交对角化，特征值成为二次型标准形中的平方项系数。</p>
+<h2><a class="heading-anchor" id="structure-s28"></a>本主题回收</h2>
+<div class="display-math">\[
+\boxed{
+\text{行列式判断是否压扁}
+\rightarrow
+\text{伴随连接逆矩阵}
+\rightarrow
+\text{特征值揭示特殊方向}
+\rightarrow
+\text{相似换坐标}
+\rightarrow
+\text{对角化拆解复杂操作}
+}
+\]</div></section>
+<section class="book-section" id="quadratic"><h1><a class="heading-anchor" id="quadratic-s1"></a>主题四：二次型、正交与正定</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html#quad">二次型等高线</a>｜<a href="../desktop/labs.html#gram">Gram–Schmidt 正交化</a></blockquote>
+<h2><a class="heading-anchor" id="quadratic-s2"></a>这一主题要解决什么问题</h2>
+<p>前面的矩阵主要描述向量怎样被搬动。现在换一个问题：</p>
+<blockquote>一个矩阵怎样描述不同方向上的平方量？怎样判断这个量是否在所有非零方向上都为正？</blockquote>
+<p>这就是二次型和正定性。</p>
+<div class="display-math">\[
+\text{内积}
+\rightarrow
+\text{正交}
+\rightarrow
+\text{实对称矩阵}
+\rightarrow
+\text{二次型}
+\rightarrow
+\text{合同}
+\rightarrow
+\text{正定性}
+\]</div>
+<h2><a class="heading-anchor" id="quadratic-s3"></a>1. 二次型是矩阵的“方向测量器”</h2>
+<h3><a class="heading-anchor" id="quadratic-s4"></a>为什么需要二次型？</h3>
+<p>线性函数只能告诉我们输出怎样随输入成比例变化。很多问题还要比较长度、能量、误差或曲面形状，这些量通常包含平方和交叉项，需要二次型。 考虑</p>
+<div class="display-math">\[
+f(x_1,x_2)=x_1^2+2x_1x_2+2x_2^2.
+\]</div>
+<p>它不是线性函数。向量扩大两倍时，函数值扩大四倍。</p>
+<p>把它写成矩阵形式：</p>
+<div class="display-math">\[
+f(x)=x^TAx,
+\qquad
+A=
+\begin{pmatrix}
+1&1\\
+1&2
+\end{pmatrix}.
+\]</div>
+<p>交叉项 \(2x_1x_2\) 要由两个对称位置共同贡献，所以矩阵中对应元素是 1。</p>
+<p>二次型的问题是研究 \(x^TAx\) 在不同方向上的符号和大小。</p>
+<h2><a class="heading-anchor" id="quadratic-s5"></a>2. 为什么总能使用对称矩阵</h2>
+<p>对任意方阵 \(A\)：</p>
+<div class="display-math">\[
+x^TAx=x^T\left(\frac{A+A^T}{2}\right)x.
+\]</div>
+<p>因为反对称部分满足：</p>
+<div class="display-math">\[
+x^T(A-A^T)x=0.
+\]</div>
+<p>所以二次型真正关心的是对称部分。数学三中的二次型可以统一用实对称矩阵处理。</p>
+<h2><a class="heading-anchor" id="quadratic-s6"></a>3. 正交的价值是保持长度和角度</h2>
+<h3><a class="heading-anchor" id="quadratic-s7"></a>为什么需要正交矩阵？</h3>
+<p>换坐标时，如果我们希望长度和角度不被人为改变，就要使用保持内积的变换。正交矩阵正是这类变换的矩阵表达。</p>
+<p>向量内积为</p>
+<div class="display-math">\[
+x^Ty.
+\]</div>
+<p>若</p>
+<div class="display-math">\[
+x^Ty=0,
+\]</div>
+<p>则称 \(x,y\) 正交。</p>
+<p>正交矩阵 \(Q\) 满足：</p>
+<div class="display-math">\[
+Q^TQ=I.
+\]</div>
+<p>因此：</p>
+<div class="display-math">\[
+(Qx)^T(Qy)=x^TQ^TQy=x^Ty.
+\]</div>
+<p>它保持内积，也保持长度和夹角。</p>
+<h2><a class="heading-anchor" id="quadratic-s8"></a>4. 实对称矩阵为什么适合二次型</h2>
+<p>实对称矩阵有三个关键性质：</p>
+<p>1. 特征值都是实数； 2. 不同特征值的特征向量相互正交； 3. 可以正交对角化。</p>
+<p>存在正交矩阵 \(Q\)，使</p>
+<div class="display-math">\[
+Q^TAQ=\Lambda.
+\]</div>
+<p>令</p>
+<div class="display-math">\[
+x=Qy,
+\]</div>
+<p>则</p>
+<div class="display-math">\[
+f(x)=x^TAx=y^TQ^TAQy=y^T\Lambda y.
+\]</div>
+<p>于是二次型变成：</p>
+<div class="display-math">\[
+f=\lambda_1y_1^2+\cdots+\lambda_ny_n^2.
+\]</div>
+<p>正交对角化找到的是二次型最自然的方向。每个特征向量就是一个主方向，每个特征值就是该方向上的平方量系数。</p>
+<h2><a class="heading-anchor" id="quadratic-s9"></a>5. 合同和相似解决的是不同问题</h2>
+<h3><a class="heading-anchor" id="quadratic-s10"></a>为什么需要合同变换？</h3>
+<p>二次型换变量时，矩阵会从左右同时改变。这个变化不是在描述同一个线性操作，而是在改写同一个平方量，所以需要合同变换。</p>
+<p>相似变换：</p>
+<div class="display-math">\[
+B=P^{-1}AP.
+\]</div>
+<p>它描述同一个线性操作换坐标。</p>
+<p>合同变换：</p>
+<div class="display-math">\[
+B=P^TAP.
+\]</div>
+<p>它来自二次型换变量：</p>
+<div class="display-math">\[
+x=Py,\qquad
+x^TAx=y^TP^TAPy.
+\]</div>
+<p>合同变换保持惯性指数，也就是正平方项、负平方项和零平方项的数量。</p>
+<p>合同变换一般不保持特征值。</p>
+<h2><a class="heading-anchor" id="quadratic-s11"></a>6. 正定性要解决什么问题</h2>
+<h3><a class="heading-anchor" id="quadratic-s12"></a>为什么需要正定性？</h3>
+<p>在优化、稳定性和几何形状问题中，我们需要知道一个二次型是否会在某个方向变成负数。正定性把“所有方向都为正”变成可检验的矩阵条件。</p>
+<p>正定性回答：</p>
+<blockquote>除了零向量以外，二次型是否在所有方向都取正值？</blockquote>
+<p>定义是：</p>
+<div class="display-math">\[
+x^TAx&gt;0\qquad(x\ne0).
+\]</div>
+<p>这里的 \(A\) 必须是实对称矩阵。</p>
+<p>正定矩阵的等价判定包括：</p>
+<ul><li>全部特征值为正；</li><li>所有顺序主子式为正；</li><li>二次型配方后是正平方项之和；</li><li>合同于单位矩阵。</li></ul>
+<p>这些判定方法看起来不同，实际上都在判断同一个问题：有没有方向让二次型变成零或负数。</p>
+<h2><a class="heading-anchor" id="quadratic-s13"></a>7. 完整真题案例：正交变换与最小值</h2>
+<h3><a class="heading-anchor" id="quadratic-s14"></a>2022 年数学三第 21 题</h3>
+<p>已知二次型</p>
+<div class="display-math">\[
+f(x_1,x_2,x_3)
+=3x_1^2+4x_2^2+3x_3^2+2x_1x_3.
+\]</div>
+<p>求正交矩阵 \(Q\)，使正交变换 \(x=Qy\) 将二次型化为标准形，并证明</p>
+<div class="display-math">\[
+\min_{x\ne0}\frac{f(x)}{x^Tx}=2.
+\]</div>
+<p>对应矩阵为：</p>
+<div class="display-math">\[
+A=
+\begin{pmatrix}
+3&0&1\\
+0&4&0\\
+1&0&3
+\end{pmatrix}.
+\]</div>
+<p>它的特征值为 \(4,4,2\)。取相应的标准正交特征向量组成</p>
+<div class="display-math">\[
+Q=
+\begin{pmatrix}
+\frac1{\sqrt2}&0&-\frac1{\sqrt2}\\
+0&1&0\\
+\frac1{\sqrt2}&0&\frac1{\sqrt2}
+\end{pmatrix}.
+\]</div>
+<p>于是：</p>
+<div class="display-math">\[
+Q^TAQ=\operatorname{diag}(4,4,2),
+\]</div>
+<p>标准形为：</p>
+<div class="display-math">\[
+f=4y_1^2+4y_2^2+2y_3^2.
+\]</div>
+<p>由于 \(Q\) 正交，</p>
+<div class="display-math">\[
+x^Tx=y^Ty.
+\]</div>
+<p>因此：</p>
+<div class="display-math">\[
+\frac{f(x)}{x^Tx}
+=
+\frac{4y_1^2+4y_2^2+2y_3^2}{y_1^2+y_2^2+y_3^2}
+\ge2.
+\]</div>
+<p>取 \(y=(0,0,1)^T\) 时等号成立，所以最小值为 2。</p>
+<h3><a class="heading-anchor" id="quadratic-s15"></a>这道题连接了哪些概念</h3>
+<div class="display-math">\[
+\text{二次型}
+\rightarrow
+\text{对称矩阵}
+\rightarrow
+\text{特征值}
+\rightarrow
+\text{正交对角化}
+\rightarrow
+\text{正交不变性}
+\rightarrow
+\text{最小特征值}.
+\]</div>
+<h2><a class="heading-anchor" id="quadratic-s16"></a>8. 本主题与其他三个主题的连接</h2>
+<h3><a class="heading-anchor" id="quadratic-s17"></a>与方程组和空间</h3>
+<p>特征向量来自齐次方程组：</p>
+<div class="display-math">\[
+(A-\lambda I)x=0.
+\]</div>
+<p>所以二次型的主方向仍然要通过方程组求出。</p>
+<h3><a class="heading-anchor" id="quadratic-s18"></a>与矩阵和变换</h3>
+<p>正交矩阵是长度不变的特殊变换。合同变换是二次型中的变量替换。</p>
+<h3><a class="heading-anchor" id="quadratic-s19"></a>与不变量和结构分解</h3>
+<p>特征值决定正交标准形中的系数，惯性指数决定规范形中的正负号数量。</p>
+<h2><a class="heading-anchor" id="quadratic-s20"></a>本主题回收</h2>
+<div class="display-math">\[
+\boxed{
+\text{二次型描述方向上的平方量}
+\rightarrow
+\text{正交变换找到主方向}
+\rightarrow
+\text{合同变换化为标准形}
+\rightarrow
+\text{惯性指数记录符号结构}
+\rightarrow
+\text{正定性判断是否全程为正}
+}
+\]</div></section><section class="proof-ladder"><h2>证明与分层例题补充</h2><div class="proof-card"><h3>矩阵乘积的逆</h3><p>连续操作先做右边，撤销时从最后一步开始：</p><div class="display-math">\[(AB)^{-1}=B^{-1}A^{-1}.\]</div><p>这直接解释了矩阵方程和初等矩阵撤回时的逆序。</p></div><div class="proof-card"><h3>线性无关的等价链</h3><div class="display-math">\[\alpha_1,\ldots,\alpha_m\text{ 线性无关}\Longleftrightarrow Ac=0\text{ 只有零解}\Longleftrightarrow r(A)=m.\]</div><p>先用定义判断相关性，再翻译成齐次方程组，最后用自由变量个数和秩完成计算。</p></div><div class="proof-card"><h3>正定性的特征值证明</h3><div class="display-math">\[A=Q\Lambda Q^T,\quad x^TAx=\sum_i\lambda_i y_i^2.\]</div><p>所有特征值为正时所有非零方向都为正。存在非正特征值时，取对应特征向量即可构造反例。</p></div></section></main><script>window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','button'],strict:false});});</script><script>document.querySelectorAll('.display-math').forEach(el=>el.setAttribute('tabindex','0'));</script><script>const t=document.getElementById('tocToggle'),m=document.getElementById('bookToc');if(t){document.querySelectorAll('main.book h1,main.book h2,main.book h3').forEach((h,i)=>{if(!h.id)h.id='section-'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName.toLowerCase();m.appendChild(a);});t.onclick=()=>m.hidden=!m.hidden;}</script></body></html>

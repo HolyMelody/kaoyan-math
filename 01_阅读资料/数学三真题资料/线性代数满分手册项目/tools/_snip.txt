@@ -1,0 +1,35 @@
+ath">\[
+A=P\Lambda P^{-1},
+\]</div>
+<p>则</p>
+<div class="display-math">\[
+A^k=P\Lambda^kP^{-1}.
+\]</div>
+<p>因为中间的 \(P^{-1}P\) 会消掉。</p>
+<p>对角矩阵的幂最容易计算：</p>
+<div class="display-math">\[
+\Lambda^k=
+\operatorname{diag}(\lambda_1^k,\ldots,\lambda_n^k).
+\]</div>
+<p>对角化的价值不在“好看”，而在于把高次幂、矩阵多项式、递推，全变成普通数的计算。</p>
+<h3><a class="heading-anchor" id="structure-sanli"></a>三个矩阵：能不能对角化</h3>
+<p><b>例 1（互异特征值，必可对角化）：</b>\(\operatorname{diag}(1,2,3)\) 本身已是对角形；即使不是对角阵，只要三个特征值互不相同，特征向量自动线性无关，就能对角化。</p>
+<p><b>例 2（重根但几何重数够）：</b>\(\begin{pmatrix}2&0&0\\0&2&0\\0&0&3\end{pmatrix}\) 特征值 2 是二重根，但 \(\lambda=2\) 的特征空间是整个 \(xy\) 平面（几何重数 2=代数重数 2），照样可对角化——它本身就是对角形。</p>
+<p><b>例 3（反例：重根几何重数不足）：</b>\(J=\begin{pmatrix}2&1\\0&2\end{pmatrix}\) 特征值只有 2（二重根），但 \((J-2I)x=0\) 只解出一条特征方向，几何重数 1&lt;代数重数 2，<b>不能对角化</b>——这就是 Jordan 块的形状。</p>
+<h2><a class="heading-anchor" id="structure-s19"></a>7. 完整真题案例：伴随矩阵与迹</h2>
+<h3><a class="heading-anchor" id="structure-s20"></a>2022 年数学三填空第 15 题</h3>
+<p>设 \(A\) 为 3 阶矩阵，交换 \(A\) 的第 2 行和第 3 行，再将第 2 列的 \(-1\) 倍加到第 1 列，得到</p>
+<div class="display-math">\[
+B=
+\begin{pmatrix}
+-2&1&-1\\
+1&-1&0\\
+-1&0&0
+\end{pmatrix}.
+\]</div>
+<p>求</p>
+<div class="display-math">\[
+\operatorname{tr}(A^{-1}).
+\]</div>
+<h3><a class="heading-anchor" id="structure-s21"></a>目标识别</h3>
+<p>题目是把 \(A\) 做初等行、列变换得到 \(B\)，但问的是 \(A^{-1}\) 的迹——注意，<b>题目从头到尾没给 \(A\) 本身</b>，只给了变换规则和结果 \(B\)。所以思路是：把变换写成矩阵方程，反解出 \(A^{-1}\) 的表达式，再取迹。

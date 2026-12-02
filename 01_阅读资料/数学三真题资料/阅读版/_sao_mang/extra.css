@@ -1,0 +1,19 @@
+<style>
+/* ===== 扫盲手册词条样式 ===== */
+.en{font-size:12px;color:var(--sub);font-weight:400;margin-left:8px;font-style:italic}
+.stars{font-size:12px;letter-spacing:1px;white-space:nowrap}
+.st3{color:var(--red)} .st2{color:var(--amber)} .st1{color:var(--sub)}
+.chip-pos{display:inline-block;background:var(--navy-soft);color:var(--navy);border:1px solid #c9d8e8;border-radius:999px;padding:1px 10px;font-size:11.5px;margin-left:auto}
+.intu{background:linear-gradient(90deg,var(--amber-soft),#fff 70%);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:9px 14px;margin:10px 0;font-size:14px}
+.intu b,.kv .k{color:var(--red)}
+.kv{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;margin-top:7px;font-size:13.8px}
+.kv .k{font-weight:700;color:var(--red);white-space:nowrap;padding-top:1px}
+.kv .v{color:#33404f}
+.kv .v p{margin:4px 0}
+.kv .v ul{margin:4px 0;padding-left:20px}
+.kv .v li{margin:2px 0}
+.rel a{color:var(--navy);text-decoration:none;border-bottom:1px dashed #9db4cc;margin-right:10px;white-space:nowrap}
+.rel a:hover{color:var(--red);border-bottom-color:var(--red)}
+.eidx{color:var(--sub);font-size:12px;margin-left:auto}
+@media(max-width:720px){.kv{grid-template-columns:1fr;gap:2px}.kv .k{margin-top:6px}.chip-pos{margin-left:0;display:inline-block}}
+</style>

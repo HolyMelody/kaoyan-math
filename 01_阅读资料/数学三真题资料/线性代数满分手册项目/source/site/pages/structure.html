@@ -1,0 +1,142 @@
+<h1>主题三　不变量、特征方向与结构分解</h1>
+
+<p class="lead">换一种坐标系描述同一个操作，矩阵元素会变，但有些量不会变。行列式、迹与特征多项式就是这些不变量；特征方向则是操作中最省力的坐标轴，沿它们可以把复杂操作拆成简单的数乘。</p>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>本主题的问题链与地图</h2>
+<figure class="figure">
+<svg viewBox="0 0 680 186" role="img" aria-label="主题三知识地图">
+<defs><marker id="t-ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0b7d78"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#103452" text-anchor="middle">
+<rect x="14" y="26" width="112" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="70" y="54">行列式</text>
+<rect x="146" y="26" width="112" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="202" y="54">空间是否压扁</text>
+<rect x="278" y="26" width="112" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="334" y="54">迹与总账</text>
+<rect x="410" y="26" width="112" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="466" y="54">特征方向</text>
+<rect x="542" y="26" width="122" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="603" y="54">相似与对角化</text>
+<rect x="278" y="118" width="244" height="46" rx="8" fill="#fff" stroke="#b9cede"/><text x="400" y="146">Aᵏ = PΛᵏP⁻¹：高次幂变成数乘</text>
+</g>
+<path d="M126,49 H144 M258,49 H276 M390,49 H408 M522,49 H540" stroke="#0b7d78" stroke-width="2" marker-end="url(#t-ar)"/>
+<path d="M603,72 V116 H522" stroke="#b9cede" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#t-ar)"/>
+<text x="340" y="180" text-anchor="middle" font-size="12" fill="#456">相似不变量：特征多项式、特征值、迹、行列式、秩；不变的是操作，变的是坐标</text>
+</svg>
+<figcaption>图 3-1　主题三主链。行列式先判断有没有压扁，特征值再指出哪些方向没有被拐弯。</figcaption>
+</figure>
+<p><b>前置：</b>主题二的逆矩阵、初等变换、伴随矩阵。<b>产出：</b>行列式计算、特征值与特征向量、可对角化判定、矩阵高次幂。<b>通往：</b>主题四的实对称矩阵正交对角化与二次型标准形。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>1　行列式：操作造成的有向体积倍率</h2>
+<p>二阶情形最直观。设 \(A=[a_1\ a_2]\)，单位正方形在 \(A\) 下变成以 \(a_1,a_2\) 为邻边的平行四边形，其有向面积正是</p>
+\[
+\det A=ad-bc\quad\text{当}\quad A=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+\]
+<p>绝对值 \(|\det A|\) 是面积（三维为体积）倍率；符号记录方向是否翻转。若两列共线，平行四边形塌成线段，面积为零，不同的输入被压到同一点，操作无法撤销。</p>
+<div class="lab" data-lab="det" data-title="实验 3-1　行列式：面积倍率、方向翻转与压扁"></div>
+<p><b>必须掌握的公式（\(A,B\) 为 \(n\) 阶方阵）：</b></p>
+\[
+|AB|=|A|\,|B|,\qquad |A^{\mathrm T}|=|A|,\qquad |kA|=k^n|A|,\qquad |A^{-1}|=|A|^{-1},\qquad |A^*|=|A|^{n-1},
+\]
+\[
+|A|=\prod_{i=1}^n\lambda_i,\qquad \operatorname{tr}(A)=\sum_{i=1}^n\lambda_i.
+\]
+<p><b>三类初等变换对行列式的影响：</b>交换两行变号；某行乘 \(k\) 则行列式乘 \(k\)；某行加另一行的 \(k\) 倍不变。按行（列）展开 \( |A|=\sum_j a_{ij}A_{ij}\) 与"化三角形后取对角元之积"是两条主要计算路径。</p>
+<div class="pitfall"><b>易错：</b>\(|A+B|\ne|A|+|B|\)；\(|kA|\ne k|A|\)（应为 \(k^n\)）；初等行变换通常改变行列式的值，但保持是否为零。</div>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>2　行列式为零的等价说法</h2>
+<p>对 \(n\) 阶方阵 \(A\)，下面每一条都是"信息丢失"的不同表达：</p>
+\[
+|A|=0
+\Longleftrightarrow A\ \text{不可逆}
+\Longleftrightarrow r(A)&lt;n
+\Longleftrightarrow Ax=0\ \text{有非零解}
+\Longleftrightarrow 0\ \text{是特征值}.
+\]
+<p>因此考题里出现"行列式为零"时，第一反应不是算行列式，而是转入秩与齐次方程组；出现"不可逆"时，也可以立刻得到 \(A^*A=|A|I=O\) 与 \(r(A^*)\le1\)。</p>
+<p><b>伴随矩阵把行列式接到逆矩阵：</b>恒等式 \(AA^*=|A|I\) 在 \(|A|=0\) 时仍成立，此时它给出 \(A\) 的列都是 \(A^*x=0\) 的解，是 2020 年第 5 题的题眼。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>3　特征值与特征向量：不变方向</h2>
+<p><b>定义：</b>若存在非零向量 \(x\) 与数 \(\lambda\) 使</p>
+\[
+Ax=\lambda x,\qquad x\ne0,
+\]
+<p>则称 \(\lambda\) 为特征值，\(x\) 为对应特征向量。几何上，\(x\) 所在直线在 \(A\) 作用下保持方向，只被伸缩 \(\lambda\) 倍；\(\lambda&lt;0\) 时方向反转，\(\lambda=0\) 时该方向被抹掉。</p>
+<p><b>求法：</b>\(Ax=\lambda x\Longleftrightarrow(\lambda I-A)x=0\)，非零解存在当且仅当</p>
+\[
+|\lambda I-A|=0\quad\text{（特征方程）},\qquad f(\lambda)=|\lambda I-A|\ \text{（特征多项式）}.
+\]
+<p><b>常用结论：</b>不同特征值对应的特征向量线性无关；\(k\) 重特征值至多给出 \(k\) 个线性无关特征向量；\(A\) 可对角化当且仅当它有 \(n\) 个线性无关特征向量，等价于每个重根的几何重数等于代数重数。</p>
+<div class="lab" data-lab="eigen" data-title="实验 3-2　特征方向：单位圆如何变成椭圆"></div>
+<p><b>矩阵多项式：</b>若 \(Ax=\lambda x\)，则 \(A^kx=\lambda^kx\)，\(f(A)x=f(\lambda)x\)；\(A^{-1}\) 的特征值为 \(1/\lambda\)，\(A^{\mathrm T}\) 与 \(A\) 有相同特征值，\(A^*\) 的特征值为 \(|A|/\lambda\)（\(A\) 可逆时）。幂等矩阵特征值只能是 0 或 1，幂零矩阵特征值全为 0，对合矩阵特征值只能是 \(\pm1\)。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>4　相似：同一个操作换一套坐标</h2>
+<p>若存在可逆 \(P\) 使 \(B=P^{-1}AP\)，称 \(A\) 与 \(B\) 相似。\(P\) 的列是新坐标下的基向量：\(P^{-1}\) 把向量译成新坐标，\(A\) 在原坐标下作用，\(P\) 再译回来。三步合起来就是"同一操作在新坐标系中的矩阵"。</p>
+<figure class="figure">
+<svg viewBox="0 0 680 158" role="img" aria-label="相似变换三步">
+<g font-size="13" font-weight="700" fill="#103452" text-anchor="middle">
+<rect x="30" y="34" width="130" height="46" rx="8" fill="#fff" stroke="#b9cede"/><text x="95" y="62">新坐标 [x]′</text>
+<rect x="192" y="34" width="130" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="257" y="62">P⁻¹ 译成原坐标</text>
+<rect x="354" y="34" width="130" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="419" y="62">A 作用</text>
+<rect x="516" y="34" width="130" height="46" rx="8" fill="#fff" stroke="#b9cede"/><text x="581" y="62">P 译回新坐标</text>
+</g>
+<path d="M160,57 H190 M322,57 H352 M484,57 H514" stroke="#0b7d78" stroke-width="2" marker-end="url(#t-ar)"/>
+<text x="340" y="120" text-anchor="middle" font-size="13" fill="#456">B = P⁻¹AP　⇔　AP = PB　（P 的列是特征向量时 B 为对角阵）</text>
+</svg>
+<figcaption>图 3-2　\(P^{-1}AP\) 的三步解释。相似的每一步都只是换坐标，操作本身没有变。</figcaption>
+</figure>
+<p><b>相似不变量：</b>特征多项式、特征值（含重数）、迹、行列式、秩。相似不保矩阵元素，也不保特征向量的具体坐标。</p>
+<div class="table-scroll"><table><thead><tr><th>关系</th><th>形式</th><th>保持什么</th><th>用于</th></tr></thead><tbody>
+<tr><td>等价</td><td>\(PAQ=B\)</td><td>秩</td><td>初等变换、矩阵方程、标准形</td></tr>
+<tr><td>相似</td><td>\(P^{-1}AP=B\)</td><td>特征值、迹、行列式、特征多项式</td><td>对角化、高次幂</td></tr>
+<tr><td>合同</td><td>\(C^{\mathrm T}AC=B\)</td><td>对称性、惯性指数、秩</td><td>二次型标准形</td></tr>
+</tbody></table></div>
+<p>当 \(P=Q\) 为正交矩阵时，\(Q^{-1}=Q^{\mathrm T}\)，于是正交相似与正交合同在形式上重合，这正是实对称矩阵能同时用两种方式处理的根源。但一般情况下三者不可混用（2022 年第 5 题正是要排除把相似误当合同）。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>5　对角化与高次幂</h2>
+<p>若 \(A=P\Lambda P^{-1}\)，\(\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，则</p>
+\[
+A^k=P\Lambda^kP^{-1}=P\operatorname{diag}(\lambda_1^k,\ldots,\lambda_n^k)P^{-1}.
+\]
+<p>高次幂计算因此从矩阵连乘变成逐元取幂。对多项式同样有 \(f(A)=P f(\Lambda)P^{-1}\)。</p>
+<div class="lab" data-lab="power" data-title="实验 3-3　对角化之后计算 Aᵏ"></div>
+<p><b>判定顺序：</b>先求特征多项式并分解；对不同特征值直接各取一个特征向量；对重根计算 \(r(\lambda I-A)\)，几何重数 \(=n-r(\lambda I-A)\)，与代数重数比较；只有每个重根都配齐，才可对角化。</p>
+<div class="pitfall"><b>易错：</b>实对称矩阵一定可对角化且可正交对角化；一般矩阵有重根不一定不可对角化（2017 年第 6 题、2021 年第 21 题都在考这一点）。此外 \((A+B)^k\) 不能逐项取幂。</div>
+</section>
+
+<section class="kb" data-level="A" data-star="4">
+<h2>6　真题案例</h2>
+<div class="exam-card" data-year="2022"><span class="tag">2022 · 数学三 · 第 5 题（选择）</span><b>考点：</b>相似矩阵；综合可对角化与合同。<p><b>主链（本地已核对）：</b>三个互异特征值 ⇒ 可对角化 ⇒ 存在可逆 \(P\) 使 \(P^{-1}AP=\Lambda\)；其余选项分别涉及等价（只保秩）、正交相似（要求实对称）与合同（只保惯性），选 B。</p></div>
+<div class="exam-card" data-year="2017"><span class="tag">2017 · 数学三 · 第 6 题（选择）</span><b>考点：</b>可对角化的判定。<p><b>主链：</b>三个矩阵特征值同为 \(1,2,2\)，逐一检验二重根对应的线性无关特征向量个数，只有一个矩阵不足两个，因此不相似于可对角化的那个。</p></div>
+<div class="exam-card" data-year="2016"><span class="tag">2016 · 数学三 · 第 21 题（解答）</span><b>考点：</b>特征多项式、对角化计算高次幂。<p><b>主链：</b>特征多项式分解得 \(-1,-2,0\)，由 \(A^{99}=P\Lambda^{99}P^{-1}\) 完成第一问；第二问用归纳处理 \(B^k\)。</p></div>
+<div class="exam-card" data-year="2024"><span class="tag">2024 · 数学三 · 第 15 题（填空）</span><b>考点：</b>秩条件读出特征值，再配合行列式与伴随矩阵公式。<p><b>主链：</b>由两个秩条件读出 \(2,2,-1\)，\(|A|=-4\)，\(|A^*|=|A|^{n-1}=16\)。</p></div>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>7　易错边界与自测</h2>
+<ul>
+<li>用初等行变换求特征值，或认为相似与初等变换等价；</li>
+<li>把合同 \(C^{\mathrm T}AC\) 当成相似 \(P^{-1}AP\)，或反过来；</li>
+<li>误认为相似矩阵元素相同、特征向量相同；</li>
+<li>把 \(\operatorname{tr}(AB)=\operatorname{tr}(BA)\) 推广成任意轮换 \(\operatorname{tr}(ABC)=\operatorname{tr}(BAC)\)；</li>
+<li>认为有重根就一定不可对角化，或认为实对称矩阵可能不可对角化；</li>
+<li>把 \(|A^*|=|A|^{n-1}\) 用在 \(n=1\) 或 \(A\) 非方阵的情形。</li>
+</ul>
+<details class="selftest"><summary>自测（点击展开）</summary><p>三阶矩阵 \(A\) 满足 \(A^2+A=2I\) 且 \(|A|=4\)，求特征值。由 \(\lambda^2+\lambda=2\) 得 \(\lambda\in\{1,-2\}\)，再由特征值之积为 4 定出 \(1,-2,-2\)（2019 年第 6 题结构）。</p></details>
+</section>
+
+<section class="kb" data-level="B" data-star="4">
+<h2>8　与其他主线的连接</h2>
+<p><b>回到主题一：</b>求特征向量就是解齐次方程组 \((\lambda I-A)x=0\)，特征子空间的维数由秩决定。</p>
+<p><b>回到主题二：</b>\(\det A\ne0\) 与 \(A\) 可逆、满秩、齐次只有零解是同一事实；伴随矩阵恒等式把行列式与逆矩阵接在一起。</p>
+<p><b>通往主题四：</b>实对称矩阵的特征值给出二次型标准形的系数，正交矩阵由单位化后的特征向量拼成，正定判定与最小特征值直接相关。</p>
+<p><a href="quadratic.html">下一主题：二次型、正交与正定 →</a>　·　<a href="labs.html">打开交互实验室 →</a></p>
+</section>
+
+<section class="proof-ladder"><h2>证明阶梯：从行列式到特征结构</h2><div class="proof-card"><h3>基础：为什么 \(det(A)=0\) 等价于齐次方程有非零解</h3><p>若 \(det(A)=0\)，则 \(A\) 不可逆，齐次方程 \(Ax=0\) 的秩小于未知数个数，于是有自由变量，也就有非零解。反过来，若存在非零 \(x\) 使 \(Ax=0\)，假如 \(A\) 可逆，左乘 \(A^{-1}\) 会得到 \(x=0\)，矛盾——所以 \(A\) 不可逆。</p><div class="display-math">\[det(A)=0\Longleftrightarrow A\text{ 不可逆}\Longleftrightarrow Ax=0\text{ 有非零解}.\]</div></div><div class="proof-card"><h3>进阶：为什么特征值是 \(det(\lambda I-A)=0\) 的根</h3><p>特征向量满足 \(Ax=\lambda x\)，移项得 \((\lambda I-A)x=0\)。要有非零解，系数矩阵必须不可逆，因此行列式为零。</p><div class="display-math">\[Ax=\lambda x,\ x\ne0\Longleftrightarrow (\lambda I-A)x=0\text{ 有非零解}\Longleftrightarrow det(\lambda I-A)=0.\]</div></div><div class="proof-card"><h3>综合例题：矩阵多项式先作用到特征向量</h3><p>若 \(A^2-3A+2I=0\)，对任意特征向量 \(x\) 作用：</p><div class="display-math">\[(\lambda^2-3\lambda+2)x=0.\]</div><p>因为 \(x\ne0\)，\(\lambda^2-3\lambda+2=0\)，特征值只能是 1 或 2。但这一步只圈定了特征值，还推不出矩阵一定可对角化。</p></div></section><section class="proof-ladder"><h2>关键推导与工作例题</h2><div class="proof-card"><h3>实对称矩阵的特征值为什么一定是实数</h3><p>设 \(Ax=\lambda x\)，允许 \(x\) 暂时是复向量。因为 \(A=A^T=\overline{A}^T\)，标量 \(x^*Ax\) 等于它的共轭：</p><div class="display-math">\[x^*Ax=\overline{x^*Ax}.\]</div><p>另一方面 \(Ax=\lambda x\)，代入得 \(x^*Ax=\lambda x^*x\)。左边是实数，右边要等于它的共轭 \(\overline{\lambda}x^*x\)。约掉 \(x^*x&gt;0\)，得 \(\lambda=\overline{\lambda}\)，特征值为实数。</p></div><div class="proof-card"><h3>不同特征值的特征向量为什么正交</h3><p>设 \(Ax_1=\lambda_1x_1\)，\(Ax_2=\lambda_2x_2\)，且 \(A=A^T\)。同一个数量可以从两边计算：</p><div class="display-math">\[\lambda_1x_1^Tx_2=x_1^TAx_2=(Ax_1)^Tx_2=\lambda_2x_1^Tx_2.\]</div><p>若 \(\lambda_1\ne\lambda_2\)，则 \(x_1^Tx_2=0\)。</p></div><div class="proof-card"><h3>三阶对角化工作例题</h3><p>取</p><div class="display-math">\[A=\begin{pmatrix}2&0&0\&2&1\&0&3\end{pmatrix}.\]</div><p>特征方程是 \((\lambda-2)^2(\lambda-3)=0\)。当 \(\lambda=2\) 时，\((A-2I)x=0\) 给出 \(x_3=0\)，特征空间由 \(e_1,e_2\) 张成，几何重数为 2。当 \(\lambda=3\) 时，解 \((A-3I)x=0\) 可取 \(x_3=1,x_2=1,x_1=0\)，得到 \(v_3=(0,1,1)^T\)。三个特征向量线性无关，可以对角化。</p><div class="display-math">\[P=\begin{pmatrix}1&0&0\&1&1\&0&1\end{pmatrix},\quad \Lambda=\operatorname{diag}(2,2,3).\]</div><p>把 \(AP\) 的三列分别算一遍，得 \(AP=P\Lambda\)，左乘 \(P^{-1}\) 就是 \(P^{-1}AP=\Lambda\)。这就是完整流程：特征方程 → 特征空间 → 重数 → 组 \(P\) → 验证。</p></div><div class="proof-card"><h3>逆向题</h3><p>若 \(A^2=A\) 且 \(r(A)=2\)，则对特征向量有 \(\lambda^2=\lambda\)，所以特征值只能是 0、1。三阶矩阵秩为 2，说明特征值 1 的个数为 2，另一个为 0，因此 \(\det A=0\)。若 \(A\sim B\)，且 A 的特征值为 1、2、3，则 \(B^2-3B\sim A^2-3A\)，其行列式为 \((1^2-3)(2^2-6)(3^2-9)=0\)。</p></div></section><section class="proof-ladder"><h2>行列式倍加不变的推导</h2><div class="proof-card"><p>把第 \(i\) 行替换为 \(r_i+kr_j\)。按第 \(i\) 行的线性性：</p><div class="display-math">\[\det(\ldots,r_i+kr_j,\ldots)=\det(\ldots,r_i,\ldots)+k\det(\ldots,r_j\text{ 放在第 }i\text{ 行},\ldots).\]</div><p>第二项有两行相同，等于 0，所以行列式保持不变。</p></div></section>

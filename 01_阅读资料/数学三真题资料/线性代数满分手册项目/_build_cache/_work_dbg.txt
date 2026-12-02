@@ -1,0 +1,10 @@
+desktop/index.html s=19411 e=19723
+rix-s12","text":"    为什么需要逆矩阵？\n\n做完操作常常要还原输入。逆矩阵回答的就是：能不能撤回？怎么撤回？\n\n"},{"theme":"matrix","title":"4.1 最小例子","id":"matrix-s13","text":"    4.1 最小例子\n\n先研究一个只改变第二个坐标的操作：\n\n [\n(x,y) mapsto(x,y+3x).\n ]\n\n矩阵表示为\n\n [\nE=\n begin pmatrix \n1&0  \n3&1\n end pmatrix .\n ]\n\n要撤回这个操作，只需要把第二个坐标减去  (3x )
+...
+y+3x) mapsto(x,y).\n ]\n\n撤回矩阵为\n\n [\nE^ -1 =\n begin pmatrix \n1&0  \n-3&1\n end pmatrix .\n ]\n\n直接相乘可得\n\n [\nE^ -1 E=EE^ -1 =I.\n ]\n\n这里的  (I ) 表示没有留下任何操作痕迹。逆矩阵不是“另一个神秘矩阵”，而是把原操作逐步撤回的操作。\n\n"},{
+---
+desktop/quadratic.html s=23959 e=24271
+rix-s12","text":"    为什么需要逆矩阵？\n\n做完操作常常要还原输入。逆矩阵回答的就是：能不能撤回？怎么撤回？\n\n"},{"theme":"matrix","title":"4.1 最小例子","id":"matrix-s13","text":"    4.1 最小例子\n\n先研究一个只改变第二个坐标的操作：\n\n [\n(x,y) mapsto(x,y+3x).\n ]\n\n矩阵表示为\n\n [\nE=\n begin pmatrix \n1&0  \n3&1\n end pmatrix .\n ]\n\n要撤回这个操作，只需要把第二个坐标减去  (3x )
+...
+y+3x) mapsto(x,y).\n ]\n\n撤回矩阵为\n\n [\nE^ -1 =\n begin pmatrix \n1&0  \n-3&1\n end pmatrix .\n ]\n\n直接相乘可得\n\n [\nE^ -1 E=EE^ -1 =I.\n ]\n\n这里的  (I ) 表示没有留下任何操作痕迹。逆矩阵不是“另一个神秘矩阵”，而是把原操作逐步撤回的操作。\n\n"},{
+---

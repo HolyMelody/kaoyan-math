@@ -1,0 +1,127 @@
+N(A) @3744: 性无关的向量。 从几何角度看，秩是输出空间剩下的维数。 四种说法，说的是同一个数。 若 \(A\) 有 \(n\) 列，则 \[ \dim N(A)=n-r(A). \] 这就是秩—零度定理。它说明： \(r(A)\) 决定被保留下来的输出维数；\(n-r(A)\) 决定被抹掉的输入自由度；自由变量的个数就是 \(n-r(A)\)。 5.
+N(A) @10418: trightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow N(A)=\{0\}. \] 所以逆矩阵不是孤立的计算技巧，它就是“信息没丢”这件事的操作写法。 逆矩阵有没有替代方法？ 有三种常用表达： 初等行变换法：最能体现撤回过程；伴随矩阵法：\(A^{-1}
+N(A) @14403:  2 的三维操作，输出最多是一张平面；秩为 1 的操作，输出只能落在一条直线上；秩为 0 的操作，所有输入都被送到零向量。 零空间为 \[ N(A)=\{x:Ax=0\}. \] 若 \(A\) 有 \(n\) 列，则 \[ r(A)+\dim N(A)=n. \] 输入空间被分成两半：秩记下保住的输出维数，零空间记下被彻底抹掉的自由度。
+N(A) @14456: 都被送到零向量。 零空间为 \[ N(A)=\{x:Ax=0\}. \] 若 \(A\) 有 \(n\) 列，则 \[ r(A)+\dim N(A)=n. \] 输入空间被分成两半：秩记下保住的输出维数，零空间记下被彻底抹掉的自由度。 8.1 初等变换为什么不改变秩 初等矩阵 \(E\) 可逆。若 \(EA\) 的某些列线性相关，则 \[
+=====
+tr @1100: 式看信息丢没丢，特征值找不变的方向，二次型研究各方向的平方量。 一个矩阵题可以同时使用多种语言： \[ \text{可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. \] 这四条不是孤立的结
+tr @1131:  一个矩阵题可以同时使用多种语言： \[ \text{可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. \] 这四条不是孤立的结论，是同一个事实的四种说法：信息没有丢失。 核心关系总表 看到
+tr @1158: 可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. \] 这四条不是孤立的结论，是同一个事实的四种说法：信息没有丢失。 核心关系总表 看到的问题第一入口继续连接方程组有没有解\(r(A)=r(
+tr @2494: 达的范围内；2. 在的话，表示它的系数唯一吗；3. 不唯一的话，这些表示之间是什么关系。 把方程组写成矩阵形式： \[ \begin{pmatrix} 1&2\\ 2&-1 \end{pmatrix} \begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}3\\0\end{pmatrix}. 
+tr @2519:  不唯一的话，这些表示之间是什么关系。 把方程组写成矩阵形式： \[ \begin{pmatrix} 1&2\\ 2&-1 \end{pmatrix} \begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}3\\0\end{pmatrix}. \] 记 \[ A= \begin{pmatrix
+tr @2535: 关系。 把方程组写成矩阵形式： \[ \begin{pmatrix} 1&2\\ 2&-1 \end{pmatrix} \begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}3\\0\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 2&-1 \en
+tr @2552: [ \begin{pmatrix} 1&2\\ 2&-1 \end{pmatrix} \begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}3\\0\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 2&-1 \end{pmatrix}, \qqua
+tr @2570: 1&2\\ 2&-1 \end{pmatrix} \begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}3\\0\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 2&-1 \end{pmatrix}, \qquad b= \begin{pmatri
+tr @2587: matrix} \begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}3\\0\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 2&-1 \end{pmatrix}, \qquad b= \begin{pmatrix}3\\0\end{pmatri
+tr @2615: end{pmatrix} = \begin{pmatrix}3\\0\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 2&-1 \end{pmatrix}, \qquad b= \begin{pmatrix}3\\0\end{pmatrix}, \] 就得到 \(Ax=b\)。 2. 线性表示
+tr @2640: trix}3\\0\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 2&-1 \end{pmatrix}, \qquad b= \begin{pmatrix}3\\0\end{pmatrix}, \] 就得到 \(Ax=b\)。 2. 线性表示是方程组的几何语言 为什么需要线性表示？ 死盯着未
+tr @2667: 记 \[ A= \begin{pmatrix} 1&2\\ 2&-1 \end{pmatrix}, \qquad b= \begin{pmatrix}3\\0\end{pmatrix}, \] 就得到 \(Ax=b\)。 2. 线性表示是方程组的几何语言 为什么需要线性表示？ 死盯着未知数看，容易把题目当成一堆算术。改写成“向量能不能拼出
+tr @2684: atrix} 1&2\\ 2&-1 \end{pmatrix}, \qquad b= \begin{pmatrix}3\\0\end{pmatrix}, \] 就得到 \(Ax=b\)。 2. 线性表示是方程组的几何语言 为什么需要线性表示？ 死盯着未知数看，容易把题目当成一堆算术。改写成“向量能不能拼出目标”这个问题，就清楚多了。 把 
+tr @2965: a_1,\ldots,a_n\) 的线性组合表示 \(b\)？ 这马上给出第一个判断： \[ Ax=b\text{ 有解} \Longleftrightarrow b\in C(A), \] 其中 \(C(A)\) 表示 \(A\) 的列空间。 列空间就是所有可能的输出： \[ C(A)=\{Ax:x\in\mathbb R^n\}. \
+tr @4620:  线性相关⟺Ac=0 有非零解⟺r(A)&lt;m.\alpha_1,\ldots,\alpha_m\text{ 线性相关}\Longleftrightarrow Ac=0\text{ 有非零解}\Longleftrightarrow r\(A\)&lt;m.α1​,…,αm​ 线性相关⟺Ac=0 有非零解⟺r(A)&lt;m. 线性无关
+tr @4656: ldots,\alpha_m\text{ 线性相关}\Longleftrightarrow Ac=0\text{ 有非零解}\Longleftrightarrow r\(A\)&lt;m.α1​,…,αm​ 线性相关⟺Ac=0 有非零解⟺r(A)&lt;m. 线性无关，就是齐次方程组只有零解。所以同一条判定链可以写完整：α1,…,αm 线
+tr @4841: (A)=m.\begin{aligned}\alpha_1,\ldots,\alpha_m\text{ 线性无关}&amp;\Longleftrightarrow Ac=0\text{ 只有零解}\\&amp;\Longleftrightarrow r\(A\)=m.\end{aligned}α1​,…,αm​ 线性无关​⟺Ac=0 只有
+tr @4884: _m\text{ 线性无关}&amp;\Longleftrightarrow Ac=0\text{ 只有零解}\\&amp;\Longleftrightarrow r\(A\)=m.\end{aligned}α1​,…,αm​ 线性无关​⟺Ac=0 只有零解⟺r(A)=m.​为什么：若存在非零 \(c\) 使 \(Ac=0\)，就是一组不
+tr @5690: 是零空间的一组基。 9. 完整真题案例：由秩和向量关系写通解 2025 年数学三第 21 题的核心问题 设 \[ A= \begin{pmatrix} 1&-1&3&0&-1\\ -1&0&-2&-a&-1\\ 1&1&a&2&3 \end{pmatrix} \] 的秩为 2。 题目要求： 1. 求 \(a\)； 2. 求列向量组的一个极
+tr @5744: \[ A= \begin{pmatrix} 1&-1&3&0&-1\\ -1&0&-2&-a&-1\\ 1&1&a&2&3 \end{pmatrix} \] 的秩为 2。 题目要求： 1. 求 \(a\)； 2. 求列向量组的一个极大线性无关组 \(\alpha,\beta\)； 3. 求 \(H\)，使 \(A=GH\)，其中 \(G=
+tr @5995: 新表示全部列向量。 第一步，利用秩为 2 秩为 2，说明所有三阶子式都为零。取第 1、2、4 列组成的三阶子式： \[ \begin{vmatrix} 1&-1&0\\ -1&0&-a\\ 1&1&2 \end{vmatrix}=0. \] 展开可得 \[ 2a-2=0, \] 因此 \[ a=1. \] 第二步，选取极大无关组 代入 \
+tr @6034: 第 1、2、4 列组成的三阶子式： \[ \begin{vmatrix} 1&-1&0\\ -1&0&-a\\ 1&1&2 \end{vmatrix}=0. \] 展开可得 \[ 2a-2=0, \] 因此 \[ a=1. \] 第二步，选取极大无关组 代入 \(a=1\)，前两列 \[ \alpha= \begin{pmatrix}1\
+tr @6127: 2=0, \] 因此 \[ a=1. \] 第二步，选取极大无关组 代入 \(a=1\)，前两列 \[ \alpha= \begin{pmatrix}1\\-1\\1\end{pmatrix}, \qquad \beta= \begin{pmatrix}-1\\0\\1\end{pmatrix} \] 线性无关。 题目已给出秩是 2，这两
+tr @6148:  第二步，选取极大无关组 代入 \(a=1\)，前两列 \[ \alpha= \begin{pmatrix}1\\-1\\1\end{pmatrix}, \qquad \beta= \begin{pmatrix}-1\\0\\1\end{pmatrix} \] 线性无关。 题目已给出秩是 2，这两列就是极大无关组。 第三步，表示其余列 逐
+tr @6179: \alpha= \begin{pmatrix}1\\-1\\1\end{pmatrix}, \qquad \beta= \begin{pmatrix}-1\\0\\1\end{pmatrix} \] 线性无关。 题目已给出秩是 2，这两列就是极大无关组。 第三步，表示其余列 逐列表示： \[ \alpha_3=2\alpha-\beta,
+tr @6200: x}1\\-1\\1\end{pmatrix}, \qquad \beta= \begin{pmatrix}-1\\0\\1\end{pmatrix} \] 线性无关。 题目已给出秩是 2，这两列就是极大无关组。 第三步，表示其余列 逐列表示： \[ \alpha_3=2\alpha-\beta, \qquad \alpha_4=\alp
+tr @6363: _4=\alpha+\beta, \qquad \alpha_5=\alpha+2\beta. \] 因此 \[ G= \begin{pmatrix} 1&-1\\ -1&0\\ 1&1 \end{pmatrix}, \qquad H= \begin{pmatrix} 1&0&2&1&1\\ 0&1&-1&1&2 \end{pmatrix
+tr @6395: =\alpha+2\beta. \] 因此 \[ G= \begin{pmatrix} 1&-1\\ -1&0\\ 1&1 \end{pmatrix}, \qquad H= \begin{pmatrix} 1&0&2&1&1\\ 0&1&-1&1&2 \end{pmatrix}. \] 最终： \[ A=GH. \] 这道题连接了哪些概念
+tr @6422:  \begin{pmatrix} 1&-1\\ -1&0\\ 1&1 \end{pmatrix}, \qquad H= \begin{pmatrix} 1&0&2&1&1\\ 0&1&-1&1&2 \end{pmatrix}. \] 最终： \[ A=GH. \] 这道题连接了哪些概念 这道题同时使用了： \[ \text{秩} \rig
+tr @6459: nd{pmatrix}, \qquad H= \begin{pmatrix} 1&0&2&1&1\\ 0&1&-1&1&2 \end{pmatrix}. \] 最终： \[ A=GH. \] 这道题连接了哪些概念 这道题同时使用了： \[ \text{秩} \rightarrow \text{子式} \rightarrow \text{线
+tr @7275: 里全是这四个问题的不同说法。 1. 矩阵不是数字表，而是操作的记录 先看一个最简单的二维操作。把平面上的向量 \[ x=\begin{pmatrix}x_1\\x_2\end{pmatrix} \] 变成 \[ T(x)=\begin{pmatrix}x_1+2x_2\\x_1-x_2\end{pmatrix}. \] 这个操作可以写成 
+tr @7296: 是数字表，而是操作的记录 先看一个最简单的二维操作。把平面上的向量 \[ x=\begin{pmatrix}x_1\\x_2\end{pmatrix} \] 变成 \[ T(x)=\begin{pmatrix}x_1+2x_2\\x_1-x_2\end{pmatrix}. \] 这个操作可以写成 \[ T(x)= \begin{pmatr
+tr @7326: 的向量 \[ x=\begin{pmatrix}x_1\\x_2\end{pmatrix} \] 变成 \[ T(x)=\begin{pmatrix}x_1+2x_2\\x_1-x_2\end{pmatrix}. \] 这个操作可以写成 \[ T(x)= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix} \
+tr @7356: _2\end{pmatrix} \] 变成 \[ T(x)=\begin{pmatrix}x_1+2x_2\\x_1-x_2\end{pmatrix}. \] 这个操作可以写成 \[ T(x)= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix} \begin{pmatrix}x_1\\x_2\end{pma
+tr @7394: matrix}x_1+2x_2\\x_1-x_2\end{pmatrix}. \] 这个操作可以写成 \[ T(x)= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix} \begin{pmatrix}x_1\\x_2\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\
+tr @7419: end{pmatrix}. \] 这个操作可以写成 \[ T(x)= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix} \begin{pmatrix}x_1\\x_2\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix}, \] 
+tr @7435:  这个操作可以写成 \[ T(x)= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix} \begin{pmatrix}x_1\\x_2\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix}, \] 就得到 \[ T(x)=Ax. 
+tr @7456: egin{pmatrix} 1&2\\ 1&-1 \end{pmatrix} \begin{pmatrix}x_1\\x_2\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix}, \] 就得到 \[ T(x)=Ax. \] 矩阵的两列分别是标准基向量的像： \
+tr @7484: d{pmatrix} \begin{pmatrix}x_1\\x_2\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix}, \] 就得到 \[ T(x)=Ax. \] 矩阵的两列分别是标准基向量的像： \[ Ae_1=\begin{pmatrix}1\\1\e
+tr @7509: }x_1\\x_2\end{pmatrix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix}, \] 就得到 \[ T(x)=Ax. \] 矩阵的两列分别是标准基向量的像： \[ Ae_1=\begin{pmatrix}1\\1\end{pmatrix}, \qquad Ae_2=
+tr @7573: nd{pmatrix}, \] 就得到 \[ T(x)=Ax. \] 矩阵的两列分别是标准基向量的像： \[ Ae_1=\begin{pmatrix}1\\1\end{pmatrix}, \qquad Ae_2=\begin{pmatrix}2\\-1\end{pmatrix}. \] 任意向量都可以写成 \[ x=x_1e_1+x_2e
+tr @7590: 得到 \[ T(x)=Ax. \] 矩阵的两列分别是标准基向量的像： \[ Ae_1=\begin{pmatrix}1\\1\end{pmatrix}, \qquad Ae_2=\begin{pmatrix}2\\-1\end{pmatrix}. \] 任意向量都可以写成 \[ x=x_1e_1+x_2e_2. \] 由于线性操作保持线性
+tr @7619: 向量的像： \[ Ae_1=\begin{pmatrix}1\\1\end{pmatrix}, \qquad Ae_2=\begin{pmatrix}2\\-1\end{pmatrix}. \] 任意向量都可以写成 \[ x=x_1e_1+x_2e_2. \] 由于线性操作保持线性组合， \[ Ax=x_1Ae_1+x_2Ae_2. \]
+tr @7637: in{pmatrix}1\\1\end{pmatrix}, \qquad Ae_2=\begin{pmatrix}2\\-1\end{pmatrix}. \] 任意向量都可以写成 \[ x=x_1e_1+x_2e_2. \] 由于线性操作保持线性组合， \[ Ax=x_1Ae_1+x_2Ae_2. \] 所以矩阵的每一列不是摆设，正是矩阵
+tr @7816: 果。 1.1 矩阵乘向量的列向量解释 若 \[ A=[a_1\ a_2\ \cdots\ a_n], \qquad x=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix}, \] 则 \[ Ax=x_1a_1+x_2a_2+\cdots+x_na_n. \] 这一个公式，讲清了三个考研概念。
+tr @7850: 2\ \cdots\ a_n], \qquad x=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix}, \] 则 \[ Ax=x_1a_1+x_2a_2+\cdots+x_na_n. \] 这一个公式，讲清了三个考研概念。 \(Ax=b\) 是判断 \(b\) 能否由 \(a_1,\ldo
+tr @9516: dot x+1\cdot y\)。把这两行的系数抄进矩阵，再把 \((x,y)\) 竖着写成列向量，就得到 \[ E= \begin{pmatrix} 1&0\\ 3&1 \end{pmatrix}, \qquad\text{也就是}\qquad E\begin{pmatrix}x\\y\end{pmatrix} = \begin{pma
+tr @9540: 抄进矩阵，再把 \((x,y)\) 竖着写成列向量，就得到 \[ E= \begin{pmatrix} 1&0\\ 3&1 \end{pmatrix}, \qquad\text{也就是}\qquad E\begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}x\\y+3x\end{pmatrix
+tr @9581: n{pmatrix} 1&0\\ 3&1 \end{pmatrix}, \qquad\text{也就是}\qquad E\begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}x\\y+3x\end{pmatrix}. \] 矩阵的每一行就是一条“新坐标公式”。这和前面“矩阵的列是基向量的像”是
+tr @9598: 3&1 \end{pmatrix}, \qquad\text{也就是}\qquad E\begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}x\\y+3x\end{pmatrix}. \] 矩阵的每一行就是一条“新坐标公式”。这和前面“矩阵的列是基向量的像”是同一件事的两种看法。 要撤回这个操
+tr @9616:  \qquad\text{也就是}\qquad E\begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}x\\y+3x\end{pmatrix}. \] 矩阵的每一行就是一条“新坐标公式”。这和前面“矩阵的列是基向量的像”是同一件事的两种看法。 要撤回这个操作，只需要把第二个坐标减去 \(3x
+tr @9636: uad E\begin{pmatrix}x\\y\end{pmatrix} = \begin{pmatrix}x\\y+3x\end{pmatrix}. \] 矩阵的每一行就是一条“新坐标公式”。这和前面“矩阵的列是基向量的像”是同一件事的两种看法。 要撤回这个操作，只需要把第二个坐标减去 \(3x\)： \[ (x,y+3x)\maps
+tr @9800: )\mapsto(x,y). \] 撤回的操作同样抄成矩阵，只需把系数 3 换成 \(-3\)： \[ E^{-1}= \begin{pmatrix} 1&0\\ -3&1 \end{pmatrix}. \] 直接相乘可得 \[ E^{-1}E=EE^{-1}=I. \] \(I\) 的意思是“操作痕迹为零”。逆矩阵不是神秘对象，就是把原
+tr @9825: 抄成矩阵，只需把系数 3 换成 \(-3\)： \[ E^{-1}= \begin{pmatrix} 1&0\\ -3&1 \end{pmatrix}. \] 直接相乘可得 \[ E^{-1}E=EE^{-1}=I. \] \(I\) 的意思是“操作痕迹为零”。逆矩阵不是神秘对象，就是把原操作一步步退回去的操作。 为什么有些矩阵可逆，有些
+tr @10199: 没丢维数。 用行列式的话说：面积体积没被压成零。 五种说法，说的是同一件事。 \[ \boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } \] 逆矩阵和其他概念是什么
+tr @10226: 说法，说的是同一件事。 \[ \boxed{ A\text{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } \] 逆矩阵和其他概念是什么关系？ 可逆性同时连接行列式、秩、方程组和零空间： \
+tr @10254: t{ 可逆} \Longleftrightarrow r(A)=n \Longleftrightarrow |A|\ne0 \Longleftrightarrow Ax=0\text{ 只有零解} } \] 逆矩阵和其他概念是什么关系？ 可逆性同时连接行列式、秩、方程组和零空间： \[ A\text{ 可逆} \Longleftright
+tr @10348: 有零解} } \] 逆矩阵和其他概念是什么关系？ 可逆性同时连接行列式、秩、方程组和零空间： \[ A\text{ 可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow N(A)=\{0\}. \] 所以逆矩阵不是孤立的计算技巧，
+tr @10379: 接行列式、秩、方程组和零空间： \[ A\text{ 可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow N(A)=\{0\}. \] 所以逆矩阵不是孤立的计算技巧，它就是“信息没丢”这件事的操作写法。 逆矩阵有没有替代方法？ 
+tr @10406: 可逆} \Longleftrightarrow \det A\ne0 \Longleftrightarrow r(A)=n \Longleftrightarrow N(A)=\{0\}. \] 所以逆矩阵不是孤立的计算技巧，它就是“信息没丢”这件事的操作写法。 逆矩阵有没有替代方法？ 有三种常用表达： 初等行变换法：最能体现撤回过程；伴随
+tr @12409: w[I\mid A^{-1}]. \] 右半边记录的就是所有撤回操作的合成结果。 6.1 一个完整例子 求 \[ A= \begin{pmatrix} 1&1\\ 2&3 \end{pmatrix} \] 的逆矩阵。 写增广矩阵： \[ \left[ \begin{array}{cc|cc} 1&1&1&0\\ 2&3&0&1 \end{
+tr @12433: 录的就是所有撤回操作的合成结果。 6.1 一个完整例子 求 \[ A= \begin{pmatrix} 1&1\\ 2&3 \end{pmatrix} \] 的逆矩阵。 写增广矩阵： \[ \left[ \begin{array}{cc|cc} 1&1&1&0\\ 2&3&0&1 \end{array} \right]. \] 先做 \[
+tr @12772: } 1&0&3&-1\\ 0&1&-2&1 \end{array} \right]. \] 所以 \[ A^{-1}= \begin{pmatrix} 3&-1\\ -2&1 \end{pmatrix}. \] 最后必须验证： \[ AA^{-1}=I. \] 6. 特殊矩阵为什么值得单独认识 为什么需要特殊矩阵？ 题目不会老给你一张没结
+tr @12798: {array} \right]. \] 所以 \[ A^{-1}= \begin{pmatrix} 3&-1\\ -2&1 \end{pmatrix}. \] 最后必须验证： \[ AA^{-1}=I. \] 6. 特殊矩阵为什么值得单独认识 为什么需要特殊矩阵？ 题目不会老给你一张没结构的数字表，常会塞进 \(A^2=A\)、\(A^k
+tr @13073: )，则 \[ 0=N^kx=\lambda^kx, \] 因此全部特征值都是 0，\(\det N=0\)，\(\operatorname{tr}N=0\)。 同时： \[ (I-N)^{-1}=I+N+\cdots+N^{k-1}. \] 这是有限项等比求和。看到幂零矩阵，先想：零特征值、有限项求逆、二项式展开。 幂等矩阵解决什么问题？
+tr @13897: ^Tx). \] 也就是先把输入压成一个数，再沿固定方向输出。 \[ A^2=(\beta^T\alpha)A=\operatorname{tr}(A)A, \] 因此 \[ A^m=[\operatorname{tr}(A)]^{m-1}A. \] 秩一矩阵的特征值只有 \(\operatorname{tr}(A)\) 和一堆 0。看到
+tr @13934: 2=(\beta^T\alpha)A=\operatorname{tr}(A)A, \] 因此 \[ A^m=[\operatorname{tr}(A)]^{m-1}A. \] 秩一矩阵的特征值只有 \(\operatorname{tr}(A)\) 和一堆 0。看到 \(\alpha\beta^T\)、\(r(A)=1\)、\(A^m\)
+tr @13980: 此 \[ A^m=[\operatorname{tr}(A)]^{m-1}A. \] 秩一矩阵的特征值只有 \(\operatorname{tr}(A)\) 和一堆 0。看到 \(\alpha\beta^T\)、\(r(A)=1\)、\(A^m\)，就往这个结构上想。 7. 用初等矩阵求逆 7.1 增广矩阵为什么能求逆对 \(A\) 只做
+tr @15406: 组。 10. 完整真题案例：初等矩阵方程 2024 年数学三选择题第 6 题 设 \(A\) 为三阶矩阵， \[ P= \begin{pmatrix} 1&0&0\\ 0&1&0\\ 1&0&1 \end{pmatrix}, \] 若 \[ P^TAP^2= \begin{pmatrix} a+2c&0&c\\ 0&b&0\\ 2c&0&
+tr @15442:  题 设 \(A\) 为三阶矩阵， \[ P= \begin{pmatrix} 1&0&0\\ 0&1&0\\ 1&0&1 \end{pmatrix}, \] 若 \[ P^TAP^2= \begin{pmatrix} a+2c&0&c\\ 0&b&0\\ 2c&0&c \end{pmatrix}, \] 则 \(A\) 为： \[ \b
+tr @15476: trix} 1&0&0\\ 0&1&0\\ 1&0&1 \end{pmatrix}, \] 若 \[ P^TAP^2= \begin{pmatrix} a+2c&0&c\\ 0&b&0\\ 2c&0&c \end{pmatrix}, \] 则 \(A\) 为： \[ \begin{array}{ll} \text{A. }\begin{p
+tr @15516: }, \] 若 \[ P^TAP^2= \begin{pmatrix} a+2c&0&c\\ 0&b&0\\ 2c&0&c \end{pmatrix}, \] 则 \(A\) 为： \[ \begin{array}{ll} \text{A. }\begin{pmatrix}c&0&0\\0&a&0\\0&0&b\end{pmatrix} 
+tr @15578: \end{pmatrix}, \] 则 \(A\) 为： \[ \begin{array}{ll} \text{A. }\begin{pmatrix}c&0&0\\0&a&0\\0&0&b\end{pmatrix} & \text{B. }\begin{pmatrix}b&0&0\\0&c&0\\0&0&a\end{pmatrix}\\\
+tr @15610: \begin{array}{ll} \text{A. }\begin{pmatrix}c&0&0\\0&a&0\\0&0&b\end{pmatrix} & \text{B. }\begin{pmatrix}b&0&0\\0&c&0\\0&0&a\end{pmatrix}\\\kern8pt \text{C. }\begin{pmatrix
+tr @15638: \begin{pmatrix}c&0&0\\0&a&0\\0&0&b\end{pmatrix} & \text{B. }\begin{pmatrix}b&0&0\\0&c&0\\0&0&a\end{pmatrix}\\\kern8pt \text{C. }\begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pma
+tr @15670: &b\end{pmatrix} & \text{B. }\begin{pmatrix}b&0&0\\0&c&0\\0&0&a\end{pmatrix}\\\kern8pt \text{C. }\begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pmatrix} & \text{D. }\begin{pmatrix
+tr @15706: matrix}b&0&0\\0&c&0\\0&0&a\end{pmatrix}\\\kern8pt \text{C. }\begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pmatrix} & \text{D. }\begin{pmatrix}c&0&0\\0&b&0\\0&0&a\end{pmatrix} \e
+tr @15738: matrix}\\\kern8pt \text{C. }\begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pmatrix} & \text{D. }\begin{pmatrix}c&0&0\\0&b&0\\0&0&a\end{pmatrix} \end{array} \] 答案为 C。 读题入口 题里的 \(P
+tr @15766: \begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pmatrix} & \text{D. }\begin{pmatrix}c&0&0\\0&b&0\\0&0&a\end{pmatrix} \end{array} \] 答案为 C。 读题入口 题里的 \(P\) 是初等矩阵，\(P^T\)、\(P^2\) 都是具
+tr @15798: &c\end{pmatrix} & \text{D. }\begin{pmatrix}c&0&0\\0&b&0\\0&0&a\end{pmatrix} \end{array} \] 答案为 C。 读题入口 题里的 \(P\) 是初等矩阵，\(P^T\)、\(P^2\) 都是具体的行列操作。别去硬算三次乘法，把操作倒着撤回就行： \[ A=
+tr @17320: 零，可以撤回；\(\det A=0\)：空间被压到低维，至少有一个方向丢失，不能撤回。 所以： \[ \det A\ne0 \Longleftrightarrow A\text{ 可逆} \Longleftrightarrow r(A)=n. \] 行列式和其他概念是什么关系？ 行列式把几个主题接在一起： \[ \det A\ne0 \L
+tr @17352: 个方向丢失，不能撤回。 所以： \[ \det A\ne0 \Longleftrightarrow A\text{ 可逆} \Longleftrightarrow r(A)=n. \] 行列式和其他概念是什么关系？ 行列式把几个主题接在一起： \[ \det A\ne0 \Longleftrightarrow A^{-1}\text{ 存
+tr @17426: htarrow r(A)=n. \] 行列式和其他概念是什么关系？ 行列式把几个主题接在一起： \[ \det A\ne0 \Longleftrightarrow A^{-1}\text{ 存在} \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. \] 它还满
+tr @17463: 把几个主题接在一起： \[ \det A\ne0 \Longleftrightarrow A^{-1}\text{ 存在} \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. \] 它还满足： \[ \det A=\prod_i\lambda_i,\qquad 
+tr @17490: ongleftrightarrow A^{-1}\text{ 存在} \Longleftrightarrow r(A)=n \Longleftrightarrow Ax=0\text{ 只有零解}. \] 它还满足： \[ \det A=\prod_i\lambda_i,\qquad \det(A^*)=\det(A)^{n-1}. \]
+tr @19015: det(\lambda I-A)=0. \] 若 \(A\) 有 \(n\) 个特征值，按代数重数计算： \[ \operatorname{tr}(A)=\lambda_1+\cdots+\lambda_n, \qquad \det A=\lambda_1\cdots\lambda_n. \] 因此行列式记录特征值的乘积，迹记录特征值的总
+tr @19829: 阶矩阵，交换 \(A\) 的第 2 行和第 3 行，再将第 2 列的 \(-1\) 倍加到第 1 列，得到 \[ B= \begin{pmatrix} -2&1&-1\\ 1&-1&0\\ -1&0&0 \end{pmatrix}. \] 求 \[ \operatorname{tr}(A^{-1}). \] 目标识别 题目是把 \(A\)
+tr @19869: ) 倍加到第 1 列，得到 \[ B= \begin{pmatrix} -2&1&-1\\ 1&-1&0\\ -1&0&0 \end{pmatrix}. \] 求 \[ \operatorname{tr}(A^{-1}). \] 目标识别 题目是把 \(A\) 做初等行、列变换得到 \(B\)，但问的是 \(A^{-1}\) 的迹。 所以
+tr @19898: atrix} -2&1&-1\\ 1&-1&0\\ -1&0&0 \end{pmatrix}. \] 求 \[ \operatorname{tr}(A^{-1}). \] 目标识别 题目是把 \(A\) 做初等行、列变换得到 \(B\)，但问的是 \(A^{-1}\) 的迹。 所以要把文字变成矩阵方程： \[ P_1AP_2=B. \] 
+tr @20130: 1}P_1. \] 求逆要倒着来：撤销连续操作，从最后一步开始。 直接计算 \(B^{-1}\)，再计算 \[ \operatorname{tr}(P_2B^{-1}P_1), \] 得到 \[ \operatorname{tr}(A^{-1})=-1. \] 这道题的系统关系 \[ \text{初等矩阵} \rightarrow \te
+tr @20172: {-1}\)，再计算 \[ \operatorname{tr}(P_2B^{-1}P_1), \] 得到 \[ \operatorname{tr}(A^{-1})=-1. \] 这道题的系统关系 \[ \text{初等矩阵} \rightarrow \text{左行右列} \rightarrow \text{撤回顺序} \rightarr
+tr @21329: 它不是线性函数。向量扩大两倍时，函数值扩大四倍。 把它写成矩阵形式： \[ f(x)=x^TAx, \qquad A= \begin{pmatrix} 1&1\\ 1&2 \end{pmatrix}. \] 交叉项 \(2x_1x_2\) 由对称的两个位置分摊，所以矩阵里对应元素是 1。 二次型要研究的，就是 \(x^TAx\) 在各个方
+tr @21353:  把它写成矩阵形式： \[ f(x)=x^TAx, \qquad A= \begin{pmatrix} 1&1\\ 1&2 \end{pmatrix}. \] 交叉项 \(2x_1x_2\) 由对称的两个位置分摊，所以矩阵里对应元素是 1。 二次型要研究的，就是 \(x^TAx\) 在各个方向上的符号和大小。 2. 为什么总能使用对称矩阵
+tr @22745: 标准形，并证明 \[ \min_{x\ne0}\frac{f(x)}{x^Tx}=2. \] 对应矩阵为： \[ A= \begin{pmatrix} 3&0&1\\ 0&4&0\\ 1&0&3 \end{pmatrix}. \] 它的特征值为 \(4,4,2\)。取相应的标准正交特征向量组成 \[ Q= \begin{pmatrix} 
+tr @22781: ^Tx}=2. \] 对应矩阵为： \[ A= \begin{pmatrix} 3&0&1\\ 0&4&0\\ 1&0&3 \end{pmatrix}. \] 它的特征值为 \(4,4,2\)。取相应的标准正交特征向量组成 \[ Q= \begin{pmatrix} \frac1{\sqrt2}&0&-\frac1{\sqrt2}\\ 0
+tr @22839: 0&3 \end{pmatrix}. \] 它的特征值为 \(4,4,2\)。取相应的标准正交特征向量组成 \[ Q= \begin{pmatrix} \frac1{\sqrt2}&0&-\frac1{\sqrt2}\\ 0&1&0\\ \frac1{\sqrt2}&0&\frac1{\sqrt2} \end{pmatrix}. \] 于
+tr @22928: }&0&-\frac1{\sqrt2}\\ 0&1&0\\ \frac1{\sqrt2}&0&\frac1{\sqrt2} \end{pmatrix}. \] 于是： \[ Q^TAQ=\operatorname{diag}(4,4,2), \] 标准形为： \[ f=4y_1^2+4y_2^2+2y_3^2. \] 由于 \(Q\) 正
+tr @23777: 矩阵方程和初等矩阵撤回时的逆序。线性无关的等价链\[\alpha_1,\ldots,\alpha_m\text{ 线性无关}\Longleftrightarrow Ac=0\text{ 只有零解}\Longleftrightarrow r(A)=m.\]先用定义判断相关性，再翻译成齐次方程组，最后用自由变量个数和秩完成计算。正定性的特征值
+tr @23813: ldots,\alpha_m\text{ 线性无关}\Longleftrightarrow Ac=0\text{ 只有零解}\Longleftrightarrow r(A)=m.\]先用定义判断相关性，再翻译成齐次方程组，最后用自由变量个数和秩完成计算。正定性的特征值证明\[A=Q\Lambda Q^T,\quad x^TAx=\sum_
+=====
+迹 @1403: 与逆矩阵初等矩阵、行列式、秩矩阵还保留多少信息\(r(A)\)主元、列空间、零空间、自由度换坐标后什么不变相似变换 \(P^{-1}AP\)迹、行列式、特征值、对角化二次型是否始终为正正定判定特征值、顺序主子式、配方法 每个概念都要回答的七个问题 遇到新名词，先别背定义，先问七个问题： 1. 为什么需要它？ 2. 它要解决什么具体困难？ 
+迹 @9881:  -3&1 \end{pmatrix}. \] 直接相乘可得 \[ E^{-1}E=EE^{-1}=I. \] \(I\) 的意思是“操作痕迹为零”。逆矩阵不是神秘对象，就是把原操作一步步退回去的操作。 为什么有些矩阵可逆，有些矩阵不可逆？ 可逆性的核心是信息是否被保留。 拉伸、压缩、旋转和剪切仍然能区分不同输入。知道输出后，可以沿着相反
+迹 @16901: 换坐标或写成别的形式。问题是： 表示变了以后，哪些性质还是真的？复杂操作能不能换一种方式，变成更容易计算的结构？ 这一章把行列式、伴随矩阵、迹、特征值、相似、对角化、高次幂串成一条线。 \[ \text{行列式} \rightarrow \text{可逆性} \rightarrow \text{伴随矩阵} \rightarrow \tex
+迹 @18776: {cases} \] 遇到 \(AA^*=cI\)、\(A^*=cA\)、\(A^*X=B\)，先套恒等式，再决定取行列式还是比秩。 4. 迹和行列式是特征值的总账 为什么需要特征值？ 一般向量被矩阵作用后都会拐弯。我们想找不拐弯的特殊方向——在这些方向上，复杂操作就退化成一个数乘。 特征值和特征向量是什么？ 特征值来自问题： 哪些非零方
+迹 @19107: s+\lambda_n, \qquad \det A=\lambda_1\cdots\lambda_n. \] 因此行列式记录特征值的乘积，迹记录特征值的总和。 5. 相似是同一个操作换坐标 为什么需要相似变换？ 同一个操作换一套坐标以后，矩阵元素会改变。我们需要区分“操作真的变了”和“只是描述方式变了”。 相似是什么？ 若 \[ B=P
+迹 @19277: ^{-1}AP, \] 那么 \(A\) 和 \(B\) 描述的是同一个线性操作，只是使用了不同的坐标系。 相似保持： 特征多项式；特征值；迹；行列式；秩。 相似不表示元素相同，也不等于初等变换。 相似和初等变换能互相替代吗？ 不能。初等变换是左右各乘一个可逆矩阵，保的是秩。相似变换必须写成 \(P^{-1}AP\)：同一个操作换坐标，保
+迹 @19727: mbda_n^k). \] 对角化的价值不在“好看”，而在于把高次幂、矩阵多项式、递推，全变成普通数的计算。 7. 完整真题案例：伴随矩阵与迹 2022 年数学三填空第 15 题 设 \(A\) 为 3 阶矩阵，交换 \(A\) 的第 2 行和第 3 行，再将第 2 列的 \(-1\) 倍加到第 1 列，得到 \[ B= \begin{p
+迹 @19964: ame{tr}(A^{-1}). \] 目标识别 题目是把 \(A\) 做初等行、列变换得到 \(B\)，但问的是 \(A^{-1}\) 的迹。 所以要把文字变成矩阵方程： \[ P_1AP_2=B. \] 其中 \(P_1\) 是交换两行的初等矩阵，\(P_2\) 是列倍加的初等矩阵。 于是： \[ A^{-1}=P_2B^{-1}P_
+迹 @20304: 行右列} \rightarrow \text{撤回顺序} \rightarrow \text{逆矩阵} \rightarrow \text{迹}. \] 这不是孤立的求迹题，是矩阵变换和不变量两章的交叉点。 8. 矩阵多项式的快速判断 若 \(Ax=\lambda x\)，则： \[ A^kx=\lambda^kx, \qquad f(A
+迹 @20318: ow \text{撤回顺序} \rightarrow \text{逆矩阵} \rightarrow \text{迹}. \] 这不是孤立的求迹题，是矩阵变换和不变量两章的交叉点。 8. 矩阵多项式的快速判断 若 \(Ax=\lambda x\)，则： \[ A^kx=\lambda^kx, \qquad f(A)x=f(\lambda)x
+=====
+T(x) @7311: 一个最简单的二维操作。把平面上的向量 \[ x=\begin{pmatrix}x_1\\x_2\end{pmatrix} \] 变成 \[ T(x)=\begin{pmatrix}x_1+2x_2\\x_1-x_2\end{pmatrix}. \] 这个操作可以写成 \[ T(x)= \begin{pmatrix} 1&2\\ 1&-1 
+T(x) @7378: \[ T(x)=\begin{pmatrix}x_1+2x_2\\x_1-x_2\end{pmatrix}. \] 这个操作可以写成 \[ T(x)= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix} \begin{pmatrix}x_1\\x_2\end{pmatrix}. \] 记 \[ A= \beg
+T(x) @7526: trix}. \] 记 \[ A= \begin{pmatrix} 1&2\\ 1&-1 \end{pmatrix}, \] 就得到 \[ T(x)=Ax. \] 矩阵的两列分别是标准基向量的像： \[ Ae_1=\begin{pmatrix}1\\1\end{pmatrix}, \qquad Ae_2=\begin{pmatrix}2\
+=====
+=====
+=====
+=====
+零空间的 @5621: \[ x=k_1\eta_1+\cdots+k_{n-r}\eta_{n-r}. \] 这组向量就是基础解系。 别把它当特殊答案死记，它就是零空间的一组基。 9. 完整真题案例：由秩和向量关系写通解 2025 年数学三第 21 题的核心问题 设 \[ A= \begin{pmatrix} 1&-1&3&0&-1\\ -1&0&-2&-a&
+零空间的 @10101: 原来是哪个输入，撤回就不可能了。 用函数的话说：可逆就是一一对应。 用方程组的话说：每个 \(b\) 都让 \(Ax=b\) 有唯一解。 用零空间的话说：只有零向量被送到零向量。 用秩的话说：方阵没丢维数。 用行列式的话说：面积体积没被压成零。 五种说法，说的是同一件事。 \[ \boxed{ A\text{ 可逆} \Longleftr
+零空间的 @16443: \)：左乘表示行变换；\(AQ=B\)：右乘表示列变换；\(AB=C\)：按列拆成多个 \(Ax=c_j\)；\(AB=O\)：使用像空间和零空间的关系；\(AA^*=|A|I\)：先处理伴随恒等式；\([A\mid I]\)：想到初等行变换求逆；\(r(PAQ)\)：若 \(P,Q\) 可逆，秩不变；\(|A|=0\)：想到不可逆，但不
+=====

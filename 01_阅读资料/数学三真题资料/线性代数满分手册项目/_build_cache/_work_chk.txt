@@ -1,0 +1,1 @@
+</p><div class="display-math">\[P=\begin{pmatrix}1&0&0\&1&1\&0&1\end{pmatrix},\quad \Lambda=\operatorname{diag}(2,2,3).\]</div><p>把 \(AP\) 的三列分别算一遍，得 \(AP=P\Lambda\)，左乘 \(P^{-1}\) 就是 \(P^{-1}AP=\Lambda\)。这就是完整流程：特征方程 → 特征空间 → 重数 → 组 \(P\) → 验证。

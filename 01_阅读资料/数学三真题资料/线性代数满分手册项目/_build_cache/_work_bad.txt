@@ -1,0 +1,8 @@
+ stroke="#0b7d78"/><text x="61" y="58">Ax=b</text>
+<rect x="132" y="30" width="106" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="185" y="58">线性表示</text>
+<rect x="260" y="30" width="106" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="313" y="58">列空间 C\(A\)</text>
+<rect x="388" y="30" width="90" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="433" y="58">秩 r\(A\)</text>
+<rect x="500" y="30" width="90" height="46" rx="8" fill="#e8f5f3" stroke="#0b7d78"/><text x="545" y="58">零空间 N\(A\)</text>
+<rect x="500" y="108" width="166" height="44" rx="8" fill="#fff" stroke="#b9cede"/><text x="583" y="135" font-size="12.5">通解 = 特解 + 基础解系</text>
+</g>
+<path d="M110,53 H130 M238,53 H258 M366,53 H386 M478,53 H498" stroke="#0b7d78" stroke-width="2" marker-end="url(#s

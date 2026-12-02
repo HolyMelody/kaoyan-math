@@ -1,0 +1,100 @@
+<!-- ============ 微分方程与差分方程 ============ -->
+<section class="chapter" id="c-ode" data-sub="gaoshu" data-ch="微分方程与差分方程">
+<h2><span class="no">七</span>微分方程与差分方程<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">微分方程是"变化率与函数值的关系"——导数说变化，方程说规律。本章 9 条，数三特色中的特色。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gs-ode-basic" data-sub="gaoshu" data-ch="微分方程与差分方程" data-star="2">
+<div class="ftitle"><span class="idx">54</span>微分方程的基本概念<span class="en">ODE Basics</span><span class="stars st2">★★</span><span class="chip-pos">工具级 · 6 题</span></div>
+<div class="intu"><b>一句话直觉：</b>微分方程是"导数满足某个关系"的方程——已知变化率规律，反推函数本身。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心概念：<b>阶</b>（最高阶导数的阶数）、<b>通解</b>（含任意常数的解，常数个数=阶数）、<b>特解</b>（满足初始条件的具体解）。由初值定常数是"通解→特解"的标准流程。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 通解含的任意常数个数等于方程阶数；② "由解反推方程"是常见题型——已知通解形式反写方程；③ 初始条件别漏。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">识别类型、由解反推方程——2016-16、2016-18、2017-10、2018-11、2019-17、2021-20、2022-6、2023-7、2024-21、2025-13、2026-14 均涉及。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：人口增长、放射性衰变、传染病传播——一切"变化率与存量成正比"的过程都是微分方程。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-ode-sep">可分离变量方程</a><a href="#gs-ode-linear">一阶线性微分方程</a></div></div>
+</article>
+
+<article class="fcard" id="gs-ode-sep" data-sub="gaoshu" data-ch="微分方程与差分方程" data-star="3">
+<div class="ftitle"><span class="idx">55</span>可分离变量微分方程<span class="en">Separable ODE</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题 · 2016/2021/2022</span></div>
+<div class="intu"><b>一句话直觉：</b>可分离变量方程是"$y'$ 能写成 $x$ 的函数乘 $y$ 的函数"——分离后两边各自积分。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">标准形式：$\frac{dy}{dx}=f(x)g(y)$。分离：$\frac{dy}{g(y)}=f(x)dx$，两边积分得隐式解。注意可能丢掉 $y=\text{常数}$ 的奇解。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 分离变量时 $g(y)=0$ 的解可能丢失；② 积分后要解出 $y$（或写隐式解）；③ 由变化率条件建模是常见题型。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求解可分离方程、由变化率条件建模——2016-16、2016-18、2021-20、2022-6 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：$\frac{dy}{dx}=ky$ 是指数增长/衰减模型——人口、细菌、放射性衰变。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-ode-basic">微分方程基本概念</a><a href="#gs-ode-linear">一阶线性微分方程</a></div></div>
+</article>
+
+<article class="fcard" id="gs-ode-homogeneous" data-sub="gaoshu" data-ch="微分方程与差分方程" data-star="2">
+<div class="ftitle"><span class="idx">56</span>齐次微分方程<span class="en">Homogeneous ODE</span><span class="stars st2">★★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>齐次方程是"$y'$ 只依赖于 $y/x$ 的比值"——令 $u=y/x$ 化为可分离变量方程。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">标准形式：$\frac{dy}{dx}=\varphi\left(\frac{y}{x}\right)$。令 $u=\frac{y}{x}$，则 $y=xu$，$y'=u+xu'$，代入化为可分离变量方程。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 令 $u=y/x$ 后要记得 $y'=u+xu'$ 不是 $u'$；② 化简后可能丢解；③ 齐次方程不是"齐次多项式"意义上的齐次。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求解齐次方程——2018-21 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部工具——齐次方程是"可分离变量"的推广。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-ode-sep">可分离变量方程</a><a href="#gs-ode-linear">一阶线性微分方程</a></div></div>
+</article>
+
+<article class="fcard" id="gs-ode-linear" data-sub="gaoshu" data-ch="微分方程与差分方程" data-star="3">
+<div class="ftitle"><span class="idx">57</span>一阶线性微分方程<span class="en">First-Order Linear ODE</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 2016/2021/2022/2023</span></div>
+<div class="intu"><b>一句话直觉：</b>一阶线性方程是"$y'+P(x)y=Q(x)$"——用积分因子 $e^{\int Pdx}$ 把左边凑成完全微分。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">通解公式：$y=e^{-\int Pdx}\left(\int Qe^{\int Pdx}dx+C\right)$。也可凑成 $(y/x)'$ 型直接积分。由积分方程转化为微分方程是常见题型。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 积分因子 $e^{\int Pdx}$ 别漏；② 通解公式的 $C$ 在积分号外；③ 由积分方程 $y(x)=\int_0^x f(t)dt+...$ 转化为微分方程时，两边求导。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求解一阶线性方程、由积分方程转化为微分方程——2016-16、2016-18、2021-20、2022-6、2023-7 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：$RC$ 电路、传染病模型、经济增长模型——一阶线性方程是"线性系统"的原型。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-ode-sep">可分离变量方程</a><a href="#gs-ode-structure">解的结构</a></div></div>
+</article>
+
+<article class="fcard" id="gs-ode-structure" data-sub="gaoshu" data-ch="微分方程与差分方程" data-star="2">
+<div class="ftitle"><span class="idx">58</span>线性微分方程解的结构<span class="en">Solution Structure</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>线性方程的解是"齐次通解+特解"——非齐次通解=齐次通解+任意特解。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心结构：齐次方程通解是齐次解的线性组合；非齐次方程通解=齐次通解+特解。由通解形式反推方程与参数是常见题型。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 解的结构可用于由通解反推方程；② 齐次解的个数=阶数；③ 非齐次特解不唯一，但通解唯一。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">由通解形式反求方程与参数——2016-18 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：解的结构是"线性代数"在微分方程中的体现。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-ode-linear">一阶线性微分方程</a><a href="#gs-ode-2nd">二阶常系数齐次方程</a></div></div>
+</article>
+
+<article class="fcard" id="gs-ode-2nd" data-sub="gaoshu" data-ch="微分方程与差分方程" data-star="3">
+<div class="ftitle"><span class="idx">59</span>二阶常系数齐次线性微分方程<span class="en">Second-Order Homogeneous</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题 · 2016/2021/2022</span></div>
+<div class="intu"><b>一句话直觉：</b>二阶常系数齐次方程是"$y''+py'+qy=0$"——解形如 $e^{rx}$，特征方程 $r^2+pr+q=0$ 定三个情形。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">特征方程 $r^2+pr+q=0$ 三种根情形：<b>相异实根</b> $r_1\ne r_2$：$y=C_1e^{r_1x}+C_2e^{r_2x}$；<b>重根</b> $r_1=r_2$：$y=(C_1+C_2x)e^{rx}$；<b>共轭复根</b> $r=\alpha\pm i\beta$：$y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 重根对应 $(C_1+C_2x)e^{rx}$ 不是 $C_1e^{rx}+C_2e^{rx}$；② 复根对应 $e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$；③ 由通解判断解的有界性是常见题型。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求解通解、判断解的有界性——2016-16、2016-18、2021-20、2022-6、2023-7 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：弹簧振动、LC 电路、人口振荡——二阶方程描述"有惯性的变化"。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-ode-nonhom">二阶常系数非齐次方程</a><a href="#gs-ode-structure">解的结构</a></div></div>
+</article>
+
+<article class="fcard" id="gs-ode-nonhom" data-sub="gaoshu" data-ch="微分方程与差分方程" data-star="3">
+<div class="ftitle"><span class="idx">60</span>二阶常系数非齐次线性微分方程<span class="en">Second-Order Nonhomogeneous</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题 · 2016/2021</span></div>
+<div class="intu"><b>一句话直觉：</b>非齐次方程是"$y''+py'+qy=f(x)$"——通解=齐次通解+特解，特解形式取决于 $f(x)$ 的类型。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">自由项 $f(x)$ 为多项式、指数、正余弦及其和积时，特解形式设定：若 $\lambda$ 是特征根，特解乘 $x$（重根乘 $x^2$）。例：$f(x)=e^{\lambda x}$ 时若 $\lambda$ 是单根特解设 $Axe^{\lambda x}$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $\lambda$ 是否为特征根决定是否乘 $x$；② 重根乘 $x^2$；③ 由通解反推 $a,b,c$ 参数是常见题型。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求通解、由通解反推参数——2016-16、2016-18、2021-20、2022-6 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：带外力的弹簧振动、带驱动的电路——非齐次项对应"外部输入"。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-ode-2nd">二阶常系数齐次方程</a><a href="#gs-ode-structure">解的结构</a></div></div>
+</article>
+
+<article class="fcard" id="gs-ode-econ" data-sub="gaoshu" data-ch="微分方程与差分方程" data-star="2">
+<div class="ftitle"><span class="idx">61</span>微分方程的经济应用<span class="en">Economic Applications</span><span class="stars st2">★★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>由边际、弹性、增长率等条件建立微分方程——经济问题的数学化。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心流程：由经济条件（边际成本、弹性、增长率）列微分方程 → 求解 → 用初值定常数。例：需求函数满足 $\frac{dQ}{dp}+aQ=b$ 时解一阶线性方程。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 先建模再解方程，别急着套公式；② 初始条件对应"初始价格/产量"；③ 弹性条件要转化为微分方程。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">经济建模（需求函数、增长模型）——2016-16、2017-11、2019-12、2020-11、2022-18、2024-14 均涉及。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：企业需求预测、经济增长模型、投资回报分析——数三的特色应用。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-econ-app">导数的经济应用</a><a href="#gs-int-econ">定积分的经济应用</a></div></div>
+</article>
+
+<article class="fcard" id="gs-diff-eq" data-sub="gaoshu" data-ch="微分方程与差分方程" data-star="2">
+<div class="ftitle"><span class="idx">62</span>差分与一阶常系数线性差分方程<span class="en">Difference Equation</span><span class="stars st2">★★</span><span class="chip-pos">主考点 3 题 · 数三特色</span></div>
+<div class="intu"><b>一句话直觉：</b>差分方程是"离散版微分方程"——$\Delta y_t=y_{t+1}-y_t$ 对应连续的 $y'$，适合描述逐期变化的过程。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心概念：一阶差分 $\Delta y_t=y_{t+1}-y_t$；二阶差分 $\Delta^2y_t=y_{t+2}-2y_{t+1}+y_t$。一阶常系数线性差分方程 $y_{t+1}-ay_t=f(t)$：齐次通解 $Ca^t$；非齐次通解=齐次通解+特解。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $f(t)$ 与特征根共振时特解乘 $t$；② 差分方程是"离散"的，别套连续公式；③ 二阶差分对应"加速度"概念。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">差分方程的基本概念、求通解——2018-21、2019-17、2020-11、2021-20、2022-6、2023-7、2024-21、2025-13、2026-14 均涉及。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：经济数据是逐期的（GDP 季度数据、库存周转）——差分方程比微分方程更贴合实际数据。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-ode-basic">微分方程基本概念</a><a href="#gs-ode-linear">一阶线性微分方程</a></div></div>
+</article>
+
+</div>
+</section>
+
+<!-- @@NEXT5@@ -->

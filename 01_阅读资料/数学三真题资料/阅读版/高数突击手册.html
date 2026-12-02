@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三 · 高数突击手册（20 天冲 120+）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --paper:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --red:#c1121f; --red-soft:#fdecec; --navy:#15324f; --navy-soft:#e8eff6;
+    --amber:#a8600a; --amber-soft:#fdf1e0; --green:#0f7355; --green-soft:#e5f4ee;
+    --purple:#6b3fa0; --purple-soft:#f0e9f8;
+    --line:#e2e6ea; --shadow:0 2px 12px rgba(20,40,70,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .katex{font-size:1.03em}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+
+  /* banner */
+  .banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 45%,#8a1520 100%);
+    color:#fff;padding:38px 20px 34px;position:relative;overflow:hidden}
+  .banner:after{content:"";position:absolute;right:-50px;top:-70px;width:240px;height:240px;
+    border:1px solid rgba(255,255,255,.14);border-radius:50%}
+  .banner .in{max-width:1080px;margin:auto;position:relative;z-index:1}
+  .banner h1{margin:0 0 6px;font-size:30px;letter-spacing:1px;font-weight:800}
+  .banner .sub{font-size:15px;opacity:.9}
+  .banner .metaline{margin-top:14px;font-size:13px;opacity:.85}
+  .banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+
+  /* sticky nav */
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{max-width:1080px;margin:auto;padding:9px 20px;display:flex;gap:4px;
+    flex-wrap:wrap;align-items:center}
+  .nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;
+    border-radius:7px;white-space:nowrap;font-weight:600}
+  .nav a:hover{background:var(--navy-soft)}
+  .nav a.cross{color:var(--purple)}
+  .nav .spacer{flex:1}
+  .nav .search{position:relative}
+  .nav .search input{border:1px solid var(--line);border-radius:8px;padding:6px 12px 6px 32px;
+    font-size:13px;width:140px;outline:none;background:var(--bg)}
+  .nav .search input:focus{border-color:var(--navy);background:#fff;width:190px}
+  .nav .search:before{content:"⌕";position:absolute;left:10px;top:3px;color:var(--sub);font-size:17px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+
+  /* section */
+  h2{font-size:23px;margin:44px 0 4px;padding-bottom:9px;border-bottom:3px solid var(--red);
+    color:var(--navy);font-weight:800;scroll-margin-top:60px}
+  h2 .no{color:var(--red);margin-right:9px}
+  h3{font-size:17px;margin:26px 0 10px;color:var(--navy);
+    padding-left:11px;border-left:4px solid var(--amber);scroll-margin-top:60px}
+  h4{font-size:15px;margin:18px 0 8px;color:var(--red)}
+  .lead{color:var(--sub);font-size:13.5px;margin:4px 0 16px}
+
+  /* formula card */
+  .fcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:15px 18px;margin:12px 0;box-shadow:var(--shadow);min-width:0}
+  .fcard .ftitle{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fcard .ftitle .idx{background:var(--navy);color:#fff;font-size:11.5px;
+    padding:2px 8px;border-radius:6px;font-weight:700}
+  .fcard .tag{font-size:11px;font-weight:700;padding:1px 8px;border-radius:5px}
+  .tag-core{background:var(--red-soft);color:var(--red)}
+  .tag-mid{background:var(--amber-soft);color:var(--amber)}
+  .must{color:var(--red);font-weight:800}
+  .fml{background:#fbfaf7;border:1px dashed #d3ccbc;border-radius:9px;
+    padding:9px 14px;margin:8px 0;overflow-x:auto;text-align:center}
+  .fml .katex{font-size:1.08em}
+  .row{display:grid;grid-template-columns:76px 1fr;gap:6px 12px;margin-top:9px;font-size:13.5px}
+  .row .k{font-weight:700;color:var(--red);white-space:nowrap}
+  .row .k.use{color:var(--green)}
+  .row .v{color:#33404f;min-width:0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid2>*{min-width:0}
+
+  .note{border-left:4px solid var(--navy);background:var(--navy-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .tip{border-left:4px solid var(--green);background:var(--green-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .warn{border-left:4px solid var(--amber);background:var(--amber-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+
+  /* tables */
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.8px;background:#fff}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;
+    overflow-wrap:break-word;word-break:break-word}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tr:nth-child(even) td{background:#fbfaf7}
+  td .katex{font-size:.96em}
+  .tscroll{overflow-x:auto;width:100%}
+
+  /* soul cards */
+  .soul{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--purple);
+    border-radius:12px;padding:15px 18px;margin:14px 0;box-shadow:var(--shadow)}
+  .soul .stitle{font-size:16.5px;font-weight:800;color:var(--navy);margin-bottom:6px}
+  .soul .ess{color:var(--red);font-weight:800}
+  .soul .vis{color:#33404f}
+
+  /* type cards (13 题型) */
+  .tcard{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--navy);
+    border-radius:12px;padding:16px 18px;margin:16px 0;box-shadow:var(--shadow);min-width:0}
+  .thead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .tno{background:var(--red);color:#fff;font-weight:800;padding:3px 11px;border-radius:7px;font-size:14.5px}
+  .tname{font-weight:800;color:var(--navy);font-size:16px}
+  .stars{color:var(--amber);letter-spacing:2px;font-size:14px}
+  .ttag{background:var(--navy-soft);color:var(--navy);font-size:11.5px;padding:2px 9px;border-radius:6px;font-weight:700}
+  .ttag.hot{background:var(--red-soft);color:var(--red)}
+  .taolu{background:var(--navy-soft);border-radius:10px;padding:11px 15px;margin:10px 0;font-size:13.8px}
+  .taolu>b{color:var(--navy)}
+  .taolu ol{margin:6px 0 0;padding-left:22px}
+  .taolu ol li{margin:4px 0}
+  .realq{background:#fff;border:1px dashed #c9b98a;border-radius:10px;padding:11px 15px;margin:10px 0;font-size:13.8px}
+  .rq-head{font-size:12.5px;font-weight:800;color:#fff;background:var(--navy);display:inline-block;
+    padding:2px 10px;border-radius:6px;margin-bottom:6px}
+  .rq-head::before{content:"真题 "}
+  .rans{background:var(--green-soft);border-radius:8px;padding:7px 13px;margin-top:8px}
+  .rans b{color:var(--green)}
+  .links{margin-top:10px;font-size:13px;display:flex;flex-wrap:wrap;gap:7px}
+  .links a{background:var(--purple-soft);color:var(--purple);text-decoration:none;
+    padding:4px 11px;border-radius:7px;font-weight:600}
+  .links a:hover{background:var(--purple);color:#fff}
+
+  /* index chips for T1-T13 */
+  .tindex{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+  .tindex a{background:#fff;border:1px solid var(--line);color:var(--navy);text-decoration:none;
+    font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+  .tindex a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  .toc-grid{columns:2;column-gap:28px;font-size:13.5px}
+  .toc-grid a{color:var(--navy);text-decoration:none;display:block;padding:4px 0;break-inside:avoid}
+  .toc-grid a:hover{color:var(--red)}
+  .divider{height:1px;background:var(--line);margin:30px 0}
+  .backtop{position:fixed;right:20px;bottom:22px;z-index:60;width:44px;height:44px;border-radius:50%;
+    background:var(--navy);color:#fff;border:none;box-shadow:0 4px 14px rgba(20,40,70,.25);
+    font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+  .backtop.show{opacity:1;pointer-events:auto}
+  #bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--amber));width:0;z-index:100}
+
+  /* 左侧悬浮目录（冲刺手册风格） */
+  .toc-fab{position:fixed;left:22px;bottom:26px;z-index:90;width:52px;height:52px;border-radius:50%;
+    background:var(--navy);color:#fff;border:none;box-shadow:0 4px 18px rgba(30,40,60,.28);
+    font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+  .toc-fab:hover{transform:scale(1.08)}
+  .toc-panel{position:fixed;left:0;top:0;bottom:0;width:320px;max-width:86vw;background:var(--paper);
+    z-index:100;box-shadow:6px 0 30px rgba(30,40,60,.18);transform:translateX(-105%);
+    transition:transform .28s ease;overflow-y:auto;padding:26px 22px 60px}
+  .toc-panel.open{transform:translateX(0)}
+  .toc-panel h3{margin:0 0 4px;font-size:19px;border:none;padding:0;color:var(--navy)}
+  .toc-panel .tp-sub{font-size:12.5px;color:var(--sub);margin-bottom:20px}
+  .toc-panel .tp-group{margin-bottom:18px}
+  .toc-panel .tp-group .tp-title{font-size:12px;font-weight:800;color:var(--red);
+    letter-spacing:1px;margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+  .toc-panel a{display:block;color:var(--ink);text-decoration:none;font-size:14px;
+    padding:7px 10px;border-radius:7px;line-height:1.5}
+  .toc-panel a:hover{background:var(--navy-soft);color:var(--navy)}
+  .toc-panel a.lv3{padding-left:24px;font-size:13px;color:var(--sub)}
+  .toc-panel a.lv3:hover{color:var(--red)}
+  .toc-mask{position:fixed;inset:0;background:rgba(20,28,40,.35);z-index:95;
+    opacity:0;pointer-events:none;transition:opacity .28s}
+  .toc-mask.show{opacity:1;pointer-events:auto}
+  .toc-close{position:absolute;right:16px;top:18px;width:32px;height:32px;border-radius:50%;
+    border:none;background:var(--bg);color:var(--sub);font-size:20px;cursor:pointer;line-height:1}
+
+  @media(max-width:720px){
+    body{font-size:14.5px}
+    .banner h1{font-size:24px}
+    .grid2,.toc-grid{grid-template-columns:1fr;columns:1}
+    .nav .in{padding:8px 12px}
+    .nav a{font-size:12px;padding:4px 7px}
+    .nav .search input{width:110px}
+    .nav .search input:focus{width:140px}
+    .fcard,.tcard,.soul{padding:13px 14px}
+    .row{grid-template-columns:1fr;gap:2px}
+    .row .k{margin-top:4px}
+    .wrap{padding:0 12px 60px}
+    .toc-fab{left:14px;bottom:16px;width:46px;height:46px;font-size:20px}
+    .katex{font-size:1em}
+    .fml{padding:8px 8px}
+  }
+  @media print{
+    .nav,.backtop,.toc-fab,.toc-panel,.toc-mask,#bar{display:none}
+    .fcard,.tcard,.soul{box-shadow:none;break-inside:avoid}
+    h2{break-before:page}
+  }
+</style>
+<style>
+/* ===== 2026-11-22 数据升级注入：考情徽章 + 槽位表 ===== */
+.kstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px;
+  padding:6px 10px;background:#f2f6fb;border:1px solid #dde6ef;border-radius:8px;font-size:12px}
+.kstat .klabel{font-weight:800;color:#15324f;letter-spacing:1px}
+.kb{background:#fff;border:1px solid #d5dde5;border-radius:5px;padding:1px 7px;color:#3c4956;font-weight:600}
+.kb-hot{background:#fdecec;border-color:#eec6c9;color:#c1121f}
+.kb-warm{background:#fdf1e0;border-color:#ecd3ae;color:#a8600a}
+.kb-cool{background:#e8eff6;border-color:#c7d6e5;color:#15324f}
+.kb-gray{background:#f0f2f4;border-color:#dde1e5;color:#6c7681}
+.kb-press{background:#f0e9f8;border-color:#dcc8ef;color:#6b3fa0}
+.kx{color:#5b6675}
+table.slotmap{border-collapse:collapse;width:100%;font-size:12.8px;min-width:560px}
+table.slotmap th{background:#15324f;color:#fff;padding:8px 10px;text-align:left;font-weight:700;white-space:nowrap}
+table.slotmap td{padding:7px 10px;border-top:1px solid #e2e6ea;vertical-align:top}
+table.slotmap tr:nth-child(even) td{background:#f7f9fb}
+table.slotmap .sno{font-weight:800;color:#15324f;white-space:nowrap;font-size:13px}
+table.slotmap .shit{color:#5b6675}
+tr.la2026 td{background:#f4f9f1 !important}
+tr.la2026 td:first-child{color:#0f7355;font-weight:800}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<div class="banner"><div class="in">
+  <h1>数学三 · 高数突击手册</h1>
+  <div class="sub">高数占数三约 90 分 —— 一本只讲"必考什么、怎么拿分"的考前突击手册</div>
+  <div class="metaline">
+    <span>六个灵魂 · 万题之宗</span><span>公式全家桶 · 45 卡</span>
+    <span>13 个必考题型 · 逐卡真题示范</span><span>二级结论速查</span><span>考前 7 天清单</span>
+  </div>
+</div></div>
+
+<div class="nav"><div class="in">
+  <a href="#top">首页</a>
+  <a href="#map">考点地图</a>
+  <a href="#souls">六个灵魂</a>
+  <a href="#formulas">公式全家桶</a>
+  <a href="#types">13 题型</a>
+  <a href="#sec2">二级结论</a>
+  <a href="#qa">37问快答</a>
+  <a href="#last7">考前7天</a>
+  <span class="spacer"></span>
+  <a class="cross" href="公式速记手册.html">公式速记</a>
+  <a class="cross" href="母题精练手册.html">母题题库</a>
+  <a class="cross" href="数学三冲刺手册.html">冲刺手册</a>
+  <a class="cross" href="线代突击手册.html">线代突击</a>
+  <a class="cross" href="概率突击手册.html">概率突击</a>
+  <span class="search"><input id="searchBox" type="text" placeholder="搜题型/公式…" oninput="doSearch()"></span>
+</div></div>
+
+<div class="toc-mask" id="tocMask" onclick="toggleToc()"></div>
+<aside class="toc-panel" id="tocPanel">
+  <button class="toc-close" onclick="toggleToc()">×</button>
+  <h3>目录</h3>
+  <div class="tp-sub">高数突击手册 · 点击跳转</div>
+
+  <div class="tp-group">
+    <div class="tp-title">开篇</div>
+    <a href="#top">怎么用这本手册</a>
+    <a href="#map">高数在数三的地图（约90分）</a>
+  </div>
+
+  <div class="tp-group">
+    <div class="tp-title">一 · 六个灵魂</div>
+    <a href="#souls">总览</a>
+    <a href="#soul1" class="lv3">① 极限是整座大厦的地基</a>
+    <a href="#soul2" class="lv3">② 等价无穷小与泰勒</a>
+    <a href="#soul3" class="lv3">③ 中值定理与构造机器</a>
+    <a href="#soul4" class="lv3">④ 定积分定义</a>
+    <a href="#soul5" class="lv3">⑤ 变限积分之桥</a>
+    <a href="#soul6" class="lv3">⑥ 级数是极限</a>
+  </div>
+
+  <div class="tp-group">
+    <div class="tp-title">二 · 必考公式全家桶</div>
+    <a href="#formulas">总览</a>
+    <a href="#f-lim" class="lv3">1 · 极限工具箱</a>
+    <a href="#f-der" class="lv3">2 · 导数与中值</a>
+    <a href="#f-int" class="lv3">3 · 不定积分与定积分</a>
+    <a href="#f-imp" class="lv3">4 · 反常积分</a>
+    <a href="#f-multi" class="lv3">5 · 多元微分</a>
+    <a href="#f-dbl" class="lv3">6 · 二重积分</a>
+    <a href="#f-ode" class="lv3">7 · 微分方程与差分</a>
+    <a href="#f-ser" class="lv3">8 · 无穷级数</a>
+    <a href="#f-econ" class="lv3">9 · 经济应用</a>
+  </div>
+
+  <div class="tp-group">
+    <div class="tp-title">三 · 必考题型 13 卡</div>
+    <a href="#types">总览</a>
+    <a href="#t1" class="lv3">T1 极限计算</a>
+    <a href="#t2" class="lv3">T2 无穷小阶与参数</a>
+    <a href="#t3" class="lv3">T3 概念辨析</a>
+    <a href="#t4" class="lv3">T4 中值定理证明</a>
+    <a href="#t5" class="lv3">T5 单调极值与不等式</a>
+    <a href="#t6" class="lv3">T6 积分计算</a>
+    <a href="#t7" class="lv3">T7 反常积分</a>
+    <a href="#t8" class="lv3">T8 定积分应用</a>
+    <a href="#t9" class="lv3">T9 多元偏导与极值</a>
+    <a href="#t10" class="lv3">T10 二重积分</a>
+    <a href="#t11" class="lv3">T11 微分方程</a>
+    <a href="#t12" class="lv3">T12 级数与幂级数</a>
+    <a href="#t13" class="lv3">T13 经济应用</a>
+  </div>
+
+  <div class="tp-group">
+    <div class="tp-title">四 · 冲刺收尾</div>
+    <a href="#sec2">二级结论速查</a>
+    <a href="#qa">高频概念 37 问快答</a>
+    <a href="#last7">考前 7 天清单</a>
+  </div>
+
+  <div class="tp-group">
+    <div class="tp-title">配套文档（同一文件夹）</div>
+    <a href="公式速记手册.html">📐 公式速记手册 →</a>
+    <a href="母题精练手册.html">🧬 母题精练手册 →</a>
+    <a href="数学三冲刺手册.html">🏁 数学三冲刺手册 →</a>
+    <a href="线代突击手册.html">🧮 线代突击手册 →</a>
+    <a href="概率突击手册.html">🎲 概率突击手册 →</a>
+  </div>
+</aside>
+<button class="toc-fab" onclick="toggleToc()" title="打开目录">☰</button>
+
+<div class="wrap" id="top">
+
+<div class="note"><b>怎么用这本手册（20 天突击版）：</b>这本手册只干三件事——<b>告诉你高数必考什么、每个考点的"固定套路"、以及套路长什么样（配真题示范）</b>。建议的用法：<br>
+① <b>第 1 天</b>：通读「考点地图」和「六个灵魂」，把高数的骨架在脑子里立起来（约 1 小时）；<br>
+② <b>第 2–10 天</b>：按「13 个必考题型」逐卡突破——每卡先看「固定套路」，再自己动手做「代表真题」，对答案后把「易错点」抄在便利贴上；卡里给的跳转链接直接进入《母题精练手册》对应章节刷变式；<br>
+③ <b>第 11–19 天</b>：真题限时模考，错了回翻对应题型卡和「公式全家桶」；<br>
+④ <b>考前 7 天</b>：只看「考前 7 天清单」和「二级结论速查」，不再开新题。<br>
+三份文档配合：<b>本手册管"考什么、怎么套路" → 《母题精练手册》管"反复练" → 《数学三冲刺手册》管"全真题与规律" → 《公式速记手册》当字典查。</b>时间紧，不是"再多学一点"，而是"把必考的做到零失误"。</div>
+
+<div class="note" id="kb-legend" style="border-left:3px solid #185fa5;background:#f2f7fc"><b>关于"考情"徽章里的两个年份（先读这条）：</b> 每张卡的 <b>近11年 X 题</b> 指 <b>2016—2026</b>；<b>早年29年(1987—2015) X 次</b> 指 <b>1987—2015</b>。两段合起来覆盖 <b>1987—2026 共 40 年 · 881 题</b>，<b>不是数据只到 2015 年</b>。注意两者单位不同：「题」按整题计，「次」是早年分问级证据条数，<b>两个数字不能直接相加</b>。需要统一的 40 年频率，查 <code>资料库/AI易读资料包/考点40年统一频率表.md</code>（单位一律为「题」，早年 634 题已补做整题级定位）。</div>
+<h2 id="map"><span class="no">〇</span>高数在数三的地图：约 90 分的主战场</h2>
+<p class="lead">数三 = 高等数学（约 90 分，60%）+ 线性代数（30 分）+ 概率统计（30 分）。高数是绝对主战场，也是分差的主要来源。</p>
+
+<div class="grid2">
+<div class="fcard">
+  <div class="ftitle"><span class="idx">地图</span>题型分布（近六年骨架，极其稳定）</div>
+  <div class="tscroll"><table>
+    <tr><th>题型</th><th>全科题数</th><th>高数占</th><th>高数分值</th></tr>
+    <tr><td>选择题 10×5分</td><td>10</td><td>约 4 题</td><td>约 20 分</td></tr>
+    <tr><td>填空题 6×5分</td><td>6</td><td>约 4 题</td><td>约 20 分</td></tr>
+    <tr><td>解答题 6 题</td><td>6</td><td>约 4 题</td><td>约 45–50 分</td></tr>
+    <tr><td><b>合计</b></td><td>22</td><td><b>约 12 题</b></td><td><b>约 90 分（60%）</b></td></tr>
+  </table></div>
+  <div class="row"><span class="k">稳定骨架</span><span class="v">全科"选 4+3+3 / 填 4+1+1 / 解 4+1+1"（高数/线代/概率），不同年份高数各题型 ±1 题浮动，即<b>选择 4–6 题、填空 3–4 题、解答 4 题左右</b>。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">地图</span>高数考频分级（T0 必考 / T1 中频）</div>
+  <div class="tscroll"><table>
+    <tr><th>级别</th><th>考点</th><th>年均分值</th></tr>
+    <tr><td><span class="tag tag-core">T0</span></td><td>极限与连续</td><td>10–15</td></tr>
+    <tr><td><span class="tag tag-core">T0</span></td><td>一元导数与微分应用</td><td>12–18</td></tr>
+    <tr><td><span class="tag tag-core">T0</span></td><td>定积分计算与应用</td><td>15–20</td></tr>
+    <tr><td><span class="tag tag-core">T0</span></td><td>二重积分</td><td>10–12</td></tr>
+    <tr><td><span class="tag tag-core">T0</span></td><td>多元函数微分学</td><td>10–12</td></tr>
+    <tr><td><span class="tag tag-core">T0</span></td><td>常微分方程</td><td>8–12</td></tr>
+    <tr><td><span class="tag tag-core">T0</span></td><td>无穷级数（数三招牌）</td><td>10–14</td></tr>
+    <tr><td><span class="tag tag-mid">T1</span></td><td>中值定理证明</td><td>6–8</td></tr>
+    <tr><td><span class="tag tag-mid">T1</span></td><td>反常积分</td><td>约 4</td></tr>
+    <tr><td><span class="tag tag-mid">T1</span></td><td>经济数学应用（数三独有）</td><td>4–6</td></tr>
+  </table></div>
+  <div class="row"><span class="k use">怎么用</span><span class="v">T0 七个考点=每一行的颜色都不浅，是 120+ 的全部地基，做到零失误；T1 三个考点练熟基本套路即可拿分。</span></div>
+</div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">风格</span>数三命题风格与五大趋势</div>
+  <div class="row"><span class="k">命题风格</span><span class="v"><b>重计算、重应用、重经济背景</b>，套路稳定；核心考点重复率超过 90%；"难题 = 基础考点 + 计算量"，近六年全程无超纲偏题。</span></div>
+  <div class="row"><span class="k">特色考点</span><span class="v">无穷级数（幂级数和函数几乎年年出大题，频率高于数一数二）；经济数学应用（边际、弹性、利润最优化，数三独有）。</span></div>
+  <div class="row"><span class="k">五大趋势</span><span class="v">① 幂级数是最大特色；② 经济背景渗透多处；③ 重计算、轻偏怪；④ 考点高度固化；⑤ 综合度逐年提升（微分方程+积分、多元极值+不等式、级数+微分方程等交叉命题）。</span></div>
+  <div class="row"><span class="k use">得分策略</span><span class="v"><b>选填是生命线</b>（50+30 分里拿 70+），善用特值、对称、代入验证；<b>解答题前 3 道吃稳</b>（二重积分、多元偏导、定积分应用雷打不动），后 3 道抢第一问（第一问通常是基础运算）。</span></div>
+  <div class="row"><span class="k">明确不考</span><span class="v">曲线曲面积分、空间解析几何、物理应用、假设检验、回归分析——冲刺期看到直接跳过。</span></div>
+</div>
+
+<div class="grid2">
+<div class="fcard">
+  <div class="ftitle"><span class="idx">地图</span>高数考频热力矩阵（分值中位数，21→26 年）</div>
+  <div class="tscroll"><table>
+    <tr><th>考点 \ 年份</th><th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th></tr>
+    <tr><td>极限与连续</td><td>8</td><td>10</td><td>8</td><td>6</td><td>10</td><td>8</td></tr>
+    <tr><td>导数与微分应用</td><td>12</td><td>9</td><td>13</td><td>12</td><td>9</td><td>12</td></tr>
+    <tr><td>定积分计算与应用</td><td>12</td><td>13</td><td>10</td><td>14</td><td>12</td><td>10</td></tr>
+    <tr><td>二重积分</td><td>12</td><td>11</td><td>12</td><td>12</td><td>12</td><td>11</td></tr>
+    <tr><td>多元函数微分学</td><td>9</td><td>12</td><td>13</td><td>10</td><td>12</td><td>13</td></tr>
+    <tr><td>常微分方程</td><td>8</td><td>7</td><td>9</td><td>7</td><td>11</td><td>9</td></tr>
+    <tr><td>无穷级数</td><td>12</td><td>10</td><td>13</td><td>12</td><td>10</td><td>14</td></tr>
+    <tr><td>中值定理证明</td><td>6</td><td>0</td><td>7</td><td>7</td><td>4</td><td>7</td></tr>
+    <tr><td>反常积分</td><td>4</td><td>5</td><td>0</td><td>4</td><td>4</td><td>0</td></tr>
+  </table></div>
+  <div class="row"><span class="k use">一眼看出</span><span class="v">T0 七行<b>每年都不低于 6 分</b>——这就是"必考"的含义；中值、反常有 0 分年份，属于"轮换出现"，练熟套路即可。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">地图</span>120 分的账怎么算</div>
+  <div class="tscroll"><table>
+    <tr><th>板块</th><th>满分</th><th>目标</th><th>策略</th></tr>
+    <tr><td>选择题 10 题</td><td>50</td><td>43–45</td><td>前 6 题必稳，后 4 题抢 3</td></tr>
+    <tr><td>填空题 6 题</td><td>30</td><td>25–28</td><td>考点集中、重复率高，专项练</td></tr>
+    <tr><td>解答题前 3 题</td><td>约 34</td><td>28–32</td><td>基础大题，步骤写全、算准</td></tr>
+    <tr><td>解答题后 3 题</td><td>约 36</td><td>22–28</td><td>只稳拿第一问 + 能写的步骤</td></tr>
+    <tr><td><b>合计</b></td><td><b>150</b></td><td><b>118–133</b></td><td>容错空间充足</td></tr>
+  </table></div>
+  <div class="row"><span class="k use">结论</span><span class="v">选填是生命线（80 分里拿 70 分），大题前 3 道必须吃稳；后 3 道不恋战，第一问通常送分。</span></div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">避坑</span>数三高数常见失分 TOP7（全部来自各题型卡"易错点"的高频汇总）</div>
+  <div class="row"><span class="k">①</span><span class="v"><b>等价无穷小拆加减</b>：$\sin x-x$ 里把 $\sin x$ 换成 $x$ 得 0——错！加减相消必须泰勒（T1/T2）。</span></div>
+  <div class="row"><span class="k">②</span><span class="v"><b>极坐标漏雅可比 $r$</b>：$dxdy=r\,dr\,d\theta$，漏了全盘皆输（T10）。</span></div>
+  <div class="row"><span class="k">③</span><span class="v"><b>反三角/对数符号</b>：$\arctan(-1)=-\frac\pi4$、$\ln|x-1|$ 丢绝对值（T6/T7）。</span></div>
+  <div class="row"><span class="k">④</span><span class="v"><b>乘 x 法则判错重数</b>：$\lambda$ 是单特征根要乘 $x$，不判特征根直接设特解（T11）。</span></div>
+  <div class="row"><span class="k">⑤</span><span class="v"><b>幂级数端点偷懒</b>：端点不单独判、拆项后忘取交集、$x=0$ 忘单独定义（T12）。</span></div>
+  <div class="row"><span class="k">⑥</span><span class="v"><b>隐函数二阶漏乘交叉项</b>：再求导时 $z$ 是 $x,y$ 的函数，$2F_{xz}z_x$、$F_{zz}z_x^2$ 别丢（T9）。</span></div>
+  <div class="row"><span class="k">⑦</span><span class="v"><b>开闭区间失分</b>：值域/收敛域端点取不到却写成闭区间——一分没了（T5/T7/T12）。</span></div>
+</div>
+
+<h3 id="slotmap">高数题号地图（新结构 2021—2026）</h3>
+<p class="lead">新结构（2021 版考纲）下本科目的固定席位。每格列出 2021—2026 六张卷的实考考点与年份（21=2021…26=2026）——这就是"按题号复习"的依据。</p>
+<div style="overflow-x:auto;border-radius:12px;box-shadow:0 2px 12px rgba(20,40,70,.06);border:1px solid #e2e6ea;background:#fff;margin:10px 0 6px">
+<table class="slotmap">
+<thead><tr><th>题号</th><th>2021—2026 六年实考</th><th>备考要点</th></tr></thead>
+<tbody><tr><td class="sno">选1</td><td>无穷小量及其比较×3（21·22·25）、偏导数（23）、函数极限与左右极限（24）、函数连续与间断点（24）、渐近线（26）</td><td class="shit">概念辨析第一棒：等价无穷小是主力</td></tr><tr><td class="sno">选2</td><td>凹凸性、拐点与渐近线（25）、函数极值（25）、原函数与不定积分（23）、多元隐函数求导（26）、定积分的概念与性质（24）、导数定义与可导性（21）、数列极限（22）</td><td class="shit">概念轮换席：导数定义/数列极限/凹凸极值轮流</td></tr><tr><td class="sno">选3</td><td>变上限积分与积分求导×2（22·26）、二阶常系数齐次线性方程（23）、交换积分次序（24）、函数单调性判别（21）、绝对收敛与条件收敛（25）</td><td class="shit">小计算席：变限积分最常来</td></tr><tr><td class="sno">选4</td><td>交换积分次序（25）、全微分（21）、初等函数的幂级数展开（24）、定积分的概念与性质（22）、定积分的经济应用（26）、绝对收敛与条件收敛（23）</td><td class="shit">轮换席：留意定积分性质与经济应用</td></tr><tr><td class="sno">填11</td><td>无穷小量及其比较×2（23·24）、函数极限与左右极限（22）、定积分的对称性（26）、求导法则与高阶导数（21）、渐近线（25）</td><td class="shit">极限/求导小计算</td></tr><tr><td class="sno">填12</td><td>反常积分×3（21·24·25）、全微分（23）、原函数与不定积分（22）、无穷小量及其比较（26）</td><td class="shit">反常积分专用席（p 积分必背）</td></tr><tr><td class="sno">填13</td><td>一阶线性微分方程（25）、反常积分（26）、多元函数极值（24）、定积分的几何应用（21）、幂级数的和函数（23）、求导法则与高阶导数（22）</td><td class="shit">杂席：几何应用/级数/ODE 轮流</td></tr><tr><td class="sno">填14</td><td>一阶常系数线性差分方程（21）、一阶线性微分方程（23）、二重积分的直角坐标计算（22）、二阶常系数非齐次线性方程（26）、多元隐函数求导（25）、最大值最小值及应用（24）</td><td class="shit">微分/差分方程常驻（3/6 年）</td></tr><tr><td class="sno">解17</td><td>一阶线性微分方程（22）、二重积分的对称性（24）、函数极值（23）、函数极限与左右极限（21）、初等函数的幂级数展开（26）、原函数与不定积分（25）、求导法则与高阶导数（23）</td><td class="shit">入门计算题：一题一考点，先拿稳</td></tr><tr><td class="sno">解18</td><td>多元函数极值×2（21·22）、函数连续与间断点（26）、变上限积分与积分求导（26）、多元隐函数求导（24）、定积分的几何应用（23）、导数定义与可导性（25）</td><td class="shit">多元主场：极值/隐函数轮着来</td></tr><tr><td class="sno">解19</td><td>二重积分的极坐标计算×3（21·22·23）、二重积分的对称性（25）、变上限积分与积分求导（24）、多元函数极值（26）</td><td class="shit">二重积分固定席：极坐标是主旋律</td></tr><tr><td class="sno">解20</td><td>幂级数的和函数×2（21·22）、幂级数的收敛半径与收敛域×2（21·22）、泰勒公式与泰勒定理×2（23·24）、二重积分的直角坐标计算（26）、可分离变量方程（21）、定积分的概念与性质（24）、微分中值定理（25）</td><td class="shit">压轴常客：幂级数三件套最常见（4/6 年）</td></tr></tbody></table></div>
+
+<h2 id="souls"><span class="no">一</span>高数的六个灵魂：最核心最深刻的六个道理</h2>
+<p class="lead">20 天突击不可能重学一遍高数，但必须把这六个"道理中的道理"刻进脑子——它们是全部 13 个题型的公因式。每条 = 一句话本质 + 直观理解 + 最小例子。</p>
+
+<div class="soul" id="soul1">
+  <div class="stitle">灵魂① 极限是整座大厦的地基</div>
+  <div class="row"><span class="k">一句话本质</span><span class="v"><span class="ess">连续、导数、积分、级数，全部是用极限定义的——见到极限，第一步永远是"判型"。</span></span></div>
+  <div class="row"><span class="k">直观理解</span><span class="v vis">导数是"差商的极限"，定积分是"和式的极限"，级数是"部分和的极限"，连续是"函数值的极限等于该点函数值"。所以极限的工具（等价替换、泰勒、洛必达、夹逼）会贯穿每一章：级数判敛比的是通项极限，反常积分判敛取的是积分极限，变限积分求导求的是增量比的极限。极限这门"地基课"学扎实，后面所有章都是它的应用题。</span></div>
+  <div class="fml">
+    $$f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h},\qquad \int_0^1 f(x)dx=\lim_{n\to\infty}\sum_{k=1}^n f\!\left(\frac kn\right)\frac1n$$
+    $$\sum_{n=1}^{\infty}u_n=\lim_{n\to\infty}S_n,\quad S_n=u_1+\cdots+u_n$$
+  </div>
+  <div class="row"><span class="k">最小例子</span><span class="v">判 $\sum\frac1{n^2}$ 收敛，本质是比较 $\lim\frac{u_n}{1/n^2}=1$ ——一个"级数题"完全是一个"极限题"。</span></div>
+</div>
+
+<div class="soul" id="soul2">
+  <div class="stitle">灵魂② 等价无穷小是"主部替代"：只换乘除；加减相消必须上泰勒</div>
+  <div class="row"><span class="k">一句话本质</span><span class="v"><span class="ess">等价无穷小 = 只保留主部，主部之比就是极限之比——所以只能替换"乘除因子"；一旦加减相消，主部被抹掉，必须用泰勒展开到第一个非零项。</span></span></div>
+  <div class="row"><span class="k">直观理解</span><span class="v vis">$\sin x\sim x$ 的意思是"$\sin x$ 的主部是 $x$，次部 $-x^3/6$ 太小先不看"。乘除时次部不影响结果，随便换；但 $\sin x-x$ 里主部 $x$ 被减没了，答案完全由次部 $-x^3/6$ 决定——这时谁还敢用主部替代谁就丢分。<b>泰勒是"局部多项式逼近"：把函数展开成多项式，逐项对齐，展开到"第一个没被抵消的项"为止</b>（通常展到与分母同阶）。</span></div>
+  <div class="fml">
+    $$\lim_{x\to0}\frac{\tan x-\sin x}{x^3}:\quad \text{若} \tan x\sim x,\ \sin x\sim x \text{ 得 } \frac{x-x}{x^3}=0\ \text{（错！主部相消）}$$
+    $$\text{正确：}\tan x-\sin x=\tan x\,(1-\cos x)\sim x\cdot\frac{x^2}{2}=\frac{x^3}{2}\ \Longrightarrow\ \text{极限}=\frac12$$
+  </div>
+  <div class="row"><span class="k">最小例子</span><span class="v">上例就是 2025、2017 等年份反复考的"相减型"套路：先提公因子/整体泰勒，把被抵消的低阶项显形。口诀：<b>"乘除放胆换，加减上泰勒；展到分母同阶停。"</b></span></div>
+</div>
+
+<div class="soul" id="soul3">
+  <div class="stitle">灵魂③ 中值定理是"山路必有一段平"，证明题的通用机器是构造辅助函数</div>
+  <div class="row"><span class="k">一句话本质</span><span class="v"><span class="ess">端点等高的连续可导函数，路上必有一点切线水平（罗尔）；要证 $f'(\xi)=h(\xi)$，就构造 $F(x)=f(x)-H(x)$（$H'=h$）让两端等值，再用罗尔一步到位。</span></span></div>
+  <div class="row"><span class="k">直观理解</span><span class="v vis">把"存在 $\xi$ 使……"翻译成"某个函数的导数在 $\xi$ 处等于零"，这是逆向构造：要证的等式移项后，把 $\xi$ 换回 $x$，<b>凑出谁的导数等于它</b>。结论里含 $\xi$ 的一次式（如 $f'(\xi)+\lambda f(\xi)=g$）时，乘 $e^{\lambda x}$ 凑导数——因为 $(e^{\lambda x}f(x))'=e^{\lambda x}(f'+\lambda f)$。这就是中值证明题唯一的"机器"，所有花活都是它的变体。</span></div>
+  <div class="fml">
+    $$\text{罗尔：}F(a)=F(b)\Rightarrow \exists\,\xi:\ F'(\xi)=0;\qquad \text{拉格朗日：}f(b)-f(a)=f'(\xi)(b-a)$$
+    $$\text{例：}f(0)=0,\ f(1)=1\ \text{，证}\ f'(\eta)=2\eta\ \Longrightarrow\ F(x)=f(x)-x^2,\ F(0)=F(1)=0\ \text{，罗尔即得}$$
+  </div>
+  <div class="row"><span class="k">最小例子</span><span class="v">上面一行就是数三证明题最高频模板（压轴卡原题的第一、二问）：要 $f'(\eta)=2\eta$，就减去 $(x^2)'$ 对应的 $x^2$；要 $f'(\zeta)=\frac{1}{2\sqrt\zeta}$，就减去 $\sqrt x$。<b>看结论、凑原函数、验端值、上罗尔</b>，四步走完。</span></div>
+</div>
+
+<div class="soul" id="soul4">
+  <div class="stitle">灵魂④ 定积分定义是"分割—近似—求和—取极限"，n 项和与积分互相翻译</div>
+  <div class="row"><span class="k">一句话本质</span><span class="v"><span class="ess">定积分就是黎曼和的极限——见到"n 项和式求极限"，提 $\frac1n$ 当 $dx$、凑 $\frac k n$ 当 $x$，把它翻译成积分；反过来，积分也能离散化成和式估计。</span></span></div>
+  <div class="row"><span class="k">直观理解</span><span class="v vis">$\frac1n\sum f(k/n)$ 里藏着三个信号：步长 $\frac1n$（→$dx$）、取样点 $\frac k n$（→$x$）、项数 $n\to\infty$（→积分上限到 1）。识别信号："每项都能写成 $\frac1n f(\frac k n)$"用定积分定义；凑不出这个形状（分母还带 $k$）就只能用夹逼。连乘型先取对数变连加。</span></div>
+  <div class="fml">
+    $$\lim_{n\to\infty}\frac1n\sum_{k=1}^{n}f\!\left(\frac kn\right)=\int_0^1 f(x)\,dx$$
+    $$\text{例（2017 真题）：}\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k}{n^2}\ln\!\left(1+\frac kn\right)=\int_0^1 x\ln(1+x)\,dx=\frac14$$
+  </div>
+  <div class="row"><span class="k">最小例子</span><span class="v">上例的翻译动作：$\frac{k}{n^2}\ln(1+\frac kn)=\frac kn\ln(1+\frac kn)\cdot\frac1n$，认出 $f(x)=x\ln(1+x)$，积分算出 $\frac14$（$\ln 2$ 恰好抵消）。这是数三高频的"数列极限+定积分定义"交叉题。</span></div>
+</div>
+
+<div class="soul" id="soul5">
+  <div class="stitle">灵魂⑤ 变限积分是连接离散与连续的桥：$F(x)=\int_0^x f$ 就是 $f$ 的原函数</div>
+  <div class="row"><span class="k">一句话本质</span><span class="v"><span class="ess">$F(x)=\int_0^x f(t)dt$ 把"累积"变成一个函数：它连续、可导（$F'=f$），还带奇偶传导（$f$ 奇 $\Rightarrow$ $F$ 偶，无条件成立）——选填里的"抽象函数"大半都住在桥上。</span></span></div>
+  <div class="row"><span class="k">直观理解</span><span class="v vis">从 0 累积到 $x$：累积量 $F$ 的增长速度就是当下流量 $f(x)$。奇偶传导的直觉：奇函数在对称区间"左右抵消"，从 0 累积出来的 $F$ 天生对称（偶）；偶函数累积出来天生反对称（奇）。<b>另一个高频用法：积分让无穷小"阶 + 1"</b>——被积函数 $\sim ct^m$，则 $\int_0^x\sim \frac{c}{m+1}x^{m+1}$，配合等价无穷小秒杀阶数比较题。</span></div>
+  <div class="fml">
+    $$\frac{d}{dx}\int_{a(x)}^{b(x)}f(t)\,dt=f(b(x))\,b'(x)-f(a(x))\,a'(x)$$
+    $$\varphi(t)\sim ct^{m}\ \Longrightarrow\ \int_0^x\varphi(t)\,dt\sim\frac{c}{m+1}x^{m+1}\qquad f\ \text{奇}\Rightarrow F\ \text{偶},\quad f\ \text{偶}\Rightarrow F\ \text{奇}$$
+  </div>
+  <div class="row"><span class="k">最小例子</span><span class="v">2024 填空(11)：$\int_0^x\frac{(1+t^2)\sin^2 t}{1+\cos^2t}dt$，被积函数 $\sim\frac{t^2}{2}$，积分后 $\sim\frac{x^3}{6}$，与 $x^k$ 同阶得 $k=3$——三十秒的题，全靠这座桥。</span></div>
+</div>
+
+<div class="soul" id="soul6">
+  <div class="stitle">灵魂⑥ 级数是"无穷多项加法的极限"：判敛抓主部，求和抓求导/积分</div>
+  <div class="row"><span class="k">一句话本质</span><span class="v"><span class="ess">级数 $\sum u_n$ 就是部分和数列的极限：正项级数抓"通项的等价量"（和 $p$ 级数比阶），交错级数看"单调趋零"，幂级数求和靠"分母带 $n$ 先求导、分子带 $n$ 先积分"。</span></span></div>
+  <div class="row"><span class="k">直观理解</span><span class="v vis">判敛只关心"通项趋于零的速度"：$u_n\sim\frac{c}{n^p}$ 就直接看 $p$ 与 1 的大小，一切判别法都是这个思想的不同姿势（比值法适合 $n!$、$a^n$，根值法适合 $n$ 次方）。幂级数求和的全部秘密：$\sum\frac{x^n}{n}$ 的 $n$ 在分母挡路——逐项求导把它消成等比级数 $\sum x^{n-1}$，求完和再积分回去（用 $S(0)$ 定常数）；反之分子带 $n$ 就先积分。</span></div>
+  <div class="fml">
+    $$\sum_{n=1}^{\infty}\frac{x^n}{n}:\quad S'(x)=\sum_{n=1}^{\infty}x^{n-1}=\frac{1}{1-x}\ \Longrightarrow\ S(x)=\int_0^x\frac{dt}{1-t}=-\ln(1-x),\quad x\in[-1,1)$$
+  </div>
+  <div class="row"><span class="k">最小例子</span><span class="v">上面这行是数三"王牌大题"的标准流程（分母带 n → 求导 → 等比 → 积分回来 → 端点单独判）。练到肌肉记忆，这道大题就是送分题。</span></div>
+</div>
+
+<div class="tip"><b>六个灵魂连成一句话：</b>极限定义一切（①），极限的计算靠主部与逼近（②），微分中值靠构造（③），积分是离散的极限（④⑤），级数是最后一章的极限（⑥）。考场上每道题先问自己：<b>它到底是哪个极限？主部是什么？该构造谁？</b></div>
+<div class="divider"></div>
+
+<h2 id="formulas"><span class="no">二</span>必考公式全家桶（按考场"掏哪个工具"组织）</h2>
+<p class="lead">九大模块、每条公式配「记忆法 + 用在哪」。带 <span class="must">★必背</span> 红标的是"默写级"公式——考场上要能闭卷写出来。宁精勿滥：冷门公式不录。</p>
+
+<h3 id="f-lim">1 · 极限工具箱</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>等价无穷小速查（x→0）<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\sin x\sim x,\quad \tan x\sim x,\quad \arcsin x\sim x,\quad \arctan x\sim x,\quad \ln(1+x)\sim x,\quad e^x-1\sim x$$
+    $$1-\cos x\sim \frac{x^2}{2},\qquad (1+x)^\alpha-1\sim \alpha x,\qquad a^x-1\sim x\ln a$$
+    $$x-\sin x\sim \frac{x^3}{6},\qquad \tan x-x\sim \frac{x^3}{3},\qquad x-\ln(1+x)\sim \frac{x^2}{2}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"三角、对数、指数一队全等价于 x"；只有 $1-\cos x$ 带 $\frac{x^2}{2}$ 单独记；$(1+x)^\alpha-1\sim\alpha x$ 是"指数降下来当系数"。高阶组记"<b>sin 小、tan 大</b>"：$x-\sin x$ 系数 $\frac16$，$\tan x-x$ 系数 $\frac13$，符号相反别混。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">所有 $0/0$ 型极限的第一步替换；判无穷小阶、求参数。<span class="must">铁律：只能替换乘除因子，加减中禁止拆项替换</span>（加减相消必须上泰勒，见灵魂②）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>两个重要极限 + 幂指万能公式<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\lim_{x\to0}\frac{\sin x}{x}=1,\qquad \lim_{x\to\infty}\left(1+\frac1x\right)^x=e,\qquad \lim_{x\to0}(1+x)^{1/x}=e$$
+    $$\lim u^v=e^{\lim v\ln u}\ \Longrightarrow\ 1^\infty\text{型速算：}\lim u^v=e^{\lim v(u-1)}\quad(\ln u\sim u-1)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">$1^\infty$ 秒杀口诀：<b>"底数写成 1 加方框，答案就是 e 的（指数×方框）次方"</b>。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">$1^\infty,\ 0^0,\ \infty^0$ 型幂指极限，一律取对数化成 $e^{\lim v\ln u}$；选择填空高频（2022 填空(11)、2012 填空(9) 都考过）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>泰勒展开（皮亚诺余项）七条<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots,\qquad \sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots$$
+    $$\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots,\qquad \ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots$$
+    $$\tan x=x+\frac{x^3}{3}+o(x^3),\qquad \frac{1}{1-x}=1+x+x^2+\cdots,\qquad (1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2}x^2+\cdots$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"$e^x$ 全正、sin 奇次交错、cos 偶次交错、ln 第 n 项系数 $\frac{(-1)^{n-1}}{n}$"；$\tan x$ 记住追加项 $+\frac{x^3}{3}$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">① 加减相消型极限（等价失效时）；② 判无穷小阶、参数反求；③ 幂级数展开与求和；④ 证明题。<b>展开阶数跟着分母走：展到"第一个非零项"或与分母同阶</b>。数三近三年明显加强泰勒精细展开。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>洛必达法则与 Stolz 定理</div>
+  <div class="fml">
+    $$\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}\qquad\left(\frac00,\frac\infty\infty\text{型}\right)$$
+    $$\text{Stolz（数列版洛必达）：}\lim_{n\to\infty}\frac{x_n}{y_n}=\lim_{n\to\infty}\frac{x_n-x_{n-1}}{y_n-y_{n-1}}\quad(y_n\text{ 单调增}\to\infty)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">洛必达"上下同时求导"；Stolz 是数列版——"差分比差分"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">等价、泰勒都不好使时的兜底。注意：只对 $\frac00,\frac\infty\infty$ 型；<b>每求导一次要先化简</b>；导后极限不存在（振荡）时法则失效。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>定积分定义求数列极限<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\lim_{n\to\infty}\frac1n\sum_{k=1}^{n}f\!\left(\frac kn\right)=\int_0^1 f(x)\,dx$$
+    $$\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n+k}=\int_0^1\frac{dx}{1+x}=\ln 2$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"<b>提 $\frac1n$、凑 $\frac k n$、写成积分</b>"三步；识别信号：每项含 $\frac1n$，其余只依赖 $\frac k n$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">$n$ 项和式求极限、连乘式（先取对数）。凑不出 $\frac k n$ 的和式改用夹逼。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>夹逼准则与单调有界</div>
+  <div class="fml">
+    $$a_n\le b_n\le c_n,\ \lim a_n=\lim c_n=A\ \Longrightarrow\ \lim b_n=A$$
+    $$\text{单调有界数列必有极限（递推 }x_{n+1}=g(x_n)\text{ 题专用）}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">夹逼"最小项×n 作下界、最大项×n 作上界"。递推数列五步：<b>猜界</b>（先解不动点方程 $A=g(A)$，正根往往就是上界）→ <b>归纳证界</b> → <b>证单调</b>（常用作差/平方差）→ <b>取极限解不动点</b> → 结合 $x_n$ 范围取舍根。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">分母含 $k$ 的和式（如 $\sum\frac{1}{\sqrt{n^2+k}}$）；递推数列收敛性与极限（2018 解答(19)、2019 解答(19)）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>无穷小的运算性质</div>
+  <div class="fml">
+    $$\text{有限个无穷小之和仍是无穷小};\qquad \text{无穷小}\times\text{有界量}=\text{无穷小}\qquad(\lim_{x\to0}x\sin\frac1x=0)$$
+    $$\text{两个无穷小之商：不确定（正是比阶问题）};\qquad \lim f=f'(x_0)\ \text{当}\ f\ \text{在该点可导（差商拆项）}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"小×有界=小"是选填判断极限存在性的常客（2007 填空(11) 无穷小乘有界量）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">判断 $\lim x\sin\frac1x$、$e^{\frac1x}\cdot$振荡类极限；证明题里"吸收"有界振荡因子。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>渐近线三公式</div>
+  <div class="fml">
+    $$\text{水平：}\lim_{x\to\pm\infty}y=c\ \Rightarrow\ y=c;\qquad \text{垂直：}\lim_{x\to x_0}y=\infty\ \Rightarrow\ x=x_0$$
+    $$\text{斜：}a=\lim_{x\to\infty}\frac yx,\ \ b=\lim_{x\to\infty}(y-ax)\ \Rightarrow\ y=ax+b$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">斜渐近线"先除再减"：$a$ 是 $\frac yx$ 的极限，$b$ 是余下的极限（与 2022 解答(17) 同款流程）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">微分方程+渐近线（2022 解答(17)）、函数性态综合题；<b>水平与斜渐近线最多各两条（x→+∞ 与 x→−∞），垂直渐近线在定义域端点/间断点找</b>。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>间断点分类</div>
+  <div class="fml">
+    $$\text{左右极限都存在}\to\text{第一类：相等}\to\text{可去（补定义即连续）；不等}\to\text{跳跃}$$
+    $$\text{至少一个不存在}\to\text{第二类：无穷间断、振荡间断}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"先算左右极限，再按'存在性 → 相等性'两步分类"。可去间断点 = 极限存在但函数值不等/无定义。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">连续性概念题（2009 选择(1) 可去间断点判定、2008 选择(1) 变限积分函数的间断点分类、2008 填空(9) 分段点连续性）。</span></div>
+</div>
+
+<div class="note"><b>求极限工具选择顺序：</b>① 等价无穷小替换（乘除因子）→ ② 泰勒展开（加减相消）→ ③ 洛必达（$\frac00,\frac\infty\infty$，先化简再求导）→ ④ 单调有界 / 夹逼（数列极限）。<b>不要一上来就洛必达</b>，先化简（提公因子、通分、取对数）能省一大半计算。</div>
+
+<h3 id="f-der">2 · 导数与中值</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>导数定义（数三近两年重点考逆向应用）<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"增量比增量，分母趋于 0，起点必须一致"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">抽象函数给极限反求 $f'(x_0)$（把式子凑成标准形）；分段函数分界点可导性；含绝对值点用左右导数（2025 解答(18)、2013 填空(9)）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>三大中值定理 + 泰勒中值<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\text{罗尔：}f(a)=f(b)\ \Rightarrow\ \exists\,\xi\in(a,b),\ f'(\xi)=0$$
+    $$\text{拉格朗日：}f(b)-f(a)=f'(\xi)(b-a);\qquad \text{柯西：}\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}$$
+    $$\text{泰勒（拉格朗日余项）：}f(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(\xi)}{2}(x-x_0)^2$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">罗尔是拉格朗日特例（端点等高）；柯西是"上下分别求导"；泰勒中值余项点 $\xi$ <b>严格落在开区间内</b>——证明题里要"定位 $\xi$"必须用它。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">存在 $\xi$ 的证明题（T4）；泰勒中值适合"给 $f(a)+f(-a)$""给二阶导"型结论（2023 解答(20)）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>构造辅助函数的通用机器<span class="tag tag-core">★必背·方法</span></div>
+  <div class="fml">
+    $$\text{要证}\ f'(\xi)=h(\xi)\ \Longrightarrow\ \text{造}\ F(x)=f(x)-H(x)\ (H'=h),\ \text{验}\ F(a)=F(b),\ \text{罗尔}\Rightarrow F'(\xi)=0$$
+    $$\text{要证}\ f'(\xi)+\lambda f(\xi)=g(\xi)\ \Longrightarrow\ \text{乘}\ e^{\lambda x}\ \text{凑导数：}\left(e^{\lambda x}f(x)\right)'=e^{\lambda x}\left(f'(x)+\lambda f(x)\right)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"要谁减谁、一次式乘 $e^{\lambda x}$"。把要证的等式移项、$\xi$ 换回 $x$，认出"谁的导数"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">中值定理证明题（T4）的全部花活来源：$f'(\xi)=2\xi$ 造 $f-x^2$；$f'(\xi)=\frac{1}{2\sqrt\xi}$ 造 $f-\sqrt x$；$f'(\xi)+f(\xi)=0$ 造 $e^x f(x)$。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>高阶导数与莱布尼茨公式</div>
+  <div class="fml">
+    $$(uv)^{(n)}=\sum_{k=0}^{n}\binom nk u^{(k)}v^{(n-k)}$$
+    $$(e^x)^{(n)}=e^x,\quad (\sin x)^{(n)}=\sin\!\left(x+\frac{n\pi}{2}\right),\quad (\ln x)^{(n)}=\frac{(-1)^{n-1}(n-1)!}{x^n},\quad (x^n)^{(n)}=n!$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">莱布尼茨 = "二项式展开，把幂换成导数阶数"；sin 的 n 阶导"加 $\frac{n\pi}{2}$"；$\ln x$ 记"阶乘 + 交错 + $x^n$ 在分母"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">$x^2e^x$ 这类乘积的 n 阶导、填空高阶导、幂级数系数。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>单调性、凹凸与拐点判定<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$f'(x)\gt0\Rightarrow \text{单调增};\qquad f'(x_0)=0,\ f'\ \text{变号}\Rightarrow \text{极值点}$$
+    $$f''(x)\gt0\Rightarrow \text{凹（下凸）};\qquad f''(x_0)=0,\ f''\ \text{变号}\Rightarrow \text{拐点}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"一阶看升降，二阶看弯向；<b>变号才是极值/拐点，不变号不是</b>"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">不等式证明、方程根个数、极值最值、拐点（2018 填空(9) 拐点+切线、2021 选择(3) 零点个数）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>隐函数求导</div>
+  <div class="fml">
+    $$\text{一元隐函数 }F(x,y)=0:\quad \frac{dy}{dx}=-\frac{F_x}{F_y}$$
+    $$\text{二元隐函数 }F(x,y,z)=0:\quad \frac{\partial z}{\partial x}=-\frac{F_x}{F_z},\qquad \frac{\partial z}{\partial y}=-\frac{F_y}{F_z}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"对谁求导，分母就是谁的偏导，前面带负号"。二阶导要对一阶恒等式<b>再</b>求导，牢记 $z$ 仍是 $x,y$ 的函数。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">隐函数一阶/二阶偏导（2024 解答(18)、2022 选择(3)、2015 填空(11)）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>基本求导公式表（30 秒默写过关线）</div>
+  <div class="fml">
+    $$(x^a)'=ax^{a-1},\quad (a^x)'=a^x\ln a,\quad (\log_a x)'=\frac{1}{x\ln a},\quad (\tan x)'=\sec^2x,\quad (\cot x)'=-\csc^2x$$
+    $$(\sec x)'=\sec x\tan x,\quad (\csc x)'=-\csc x\cot x,\quad (\arcsin x)'=\frac{1}{\sqrt{1-x^2}},\quad (\arctan x)'=\frac{1}{1+x^2}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"反函数求导 = 倒数（arcsin 与 sin 互为反函数，导数互为倒数）"；tan/cot、sec/csc 的负号成对出现。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">一切计算的地基；幂指函数 $u(x)^{v(x)}$ 先取对数或写成 $e^{v\ln u}$ 再求导；对数求导法处理"多项相乘开方"型函数。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>导数定义的逆向应用（近两年新宠）<span class="tag tag-core">★必背·套路</span></div>
+  <div class="fml">
+    $$\text{给极限求导数：把式子凑成}\ \lim\frac{f(x_0+\alpha(x))-f(x_0)}{\alpha(x)}\cdot\frac{\alpha(x)}{\square}=f'(x_0)\cdot\cdots$$
+    $$\text{两条路：}\ \text{（一）凑导数定义}\qquad \text{（二）拉格朗日中值定理}\ f(x)-f(y)=f'(\xi)(x-y),\ \xi\to x_0$$
+  </div>
+  <div class="row"><span class="k">最小例子</span><span class="v">$f$ 在 $x=0$ 可导，$f(0)=0$，且 $\lim\limits_{x\to0}\frac{f(x)-f(\ln(1+x))}{x^2}=1$，求 $f'(0)$。因 $x-\ln(1+x)\sim\frac{x^2}{2}$，由拉格朗日：$f(x)-f(\ln(1+x))=f'(\xi)[x-\ln(1+x)]$，$\xi\to0$，故左式 $\to f'(0)\cdot\frac12=1$，得 $f'(0)=2$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">抽象函数+极限+导数的交叉题（2025 解答(18)、2013 填空(9)、2020 选择(1)）。</span></div>
+</div>
+
+<h3 id="f-int">3 · 不定积分与定积分</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>变限积分求导 + 牛顿-莱布尼茨<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\frac{d}{dx}\int_{a(x)}^{b(x)}f(t)\,dt=f(b(x))\,b'(x)-f(a(x))\,a'(x);\qquad \int_a^b f'(x)dx=f(b)-f(a)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"上限代入乘上限导，减下限代入乘下限导"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">变限积分函数的奇偶性/极值/求导（2025 选择(2)）；含积分的方程与极限（配合洛必达，2014 解答(15)、2017 解答(15)）。</span></div>
+</div>
+
+<div class="tip"><b>变限积分函数 $F(x)=\int_0^x f(t)dt$ 性质速查：</b>① $f$ 连续 $\Rightarrow$ $F$ 可导且 $F'=f$（$F$ 是 $f$ 的一个原函数）；② 奇偶传导两条均<b>无条件</b>成立：$f$ 奇 $\Rightarrow$ $F$ 偶，$f$ 偶 $\Rightarrow$ $F$ 奇；③ 讨论 $F$ 的极值/拐点 = 讨论 $f$/$f'$ 的变号（把"函数性质题"翻译回被积函数）；④ 被积函数是抽象函数时，$F'$ 仍可用求导公式直接写出。</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>换元积分与分部积分<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\int u\,dv=uv-\int v\,du\qquad(\text{u 的优先级口诀：}\textbf{反对幂指三})$$
+    $$\text{定积分换元必换限：}\int_0^1\frac{dx}{1+\sqrt x}\ \xrightarrow{t=\sqrt x}\ \int_0^1\frac{2t\,dt}{1+t}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"<b>反对幂指三</b>：反三角、对数、幂、指数、三角，靠前的选作 u（求导变简单）"。循环积分（如 $\int e^x\sin x\,dx$）分部两次移项解方程。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">一切"两个不同类函数相乘"的积分；根式换元（2018 填空(10) 三角换元）；含 $f'(x)/f(x)$ 直接 $\ln|f|$。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>对称性与区间再现<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\int_{-a}^{a}f(x)\,dx=\begin{cases}2\displaystyle\int_0^a f(x)\,dx,& f\ \text{偶}\\[4pt]0,& f\ \text{奇}\end{cases}$$
+    $$\text{区间再现：}\int_a^b f(x)\,dx=\int_a^b f(a+b-x)\,dx;\qquad \int_0^{\pi}x f(\sin x)\,dx=\frac{\pi}{2}\int_0^{\pi}f(\sin x)\,dx$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"对称区间先判奇偶，奇函数直接为 0"；区间再现换元 $x\to a+b-x$，常把难积分变"自身相加"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">对称区间积分（2017 填空(9) $\int_{-\pi}^{\pi}(\sin^3x+\sqrt{\pi^2-x^2})dx=\frac{\pi^3}{2}$ 秒杀）；含 $\frac{1}{1+e^x}$、$x f(\sin x)$ 的积分；证明积分恒等式。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>点火公式（Wallis）一家人<span class="tag tag-core">★必背·高频</span></div>
+  <div class="fml">
+    $$I_n=\int_0^{\frac{\pi}{2}}\sin^n x\,dx=\int_0^{\frac{\pi}{2}}\cos^n x\,dx
+    =\begin{cases}\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac12\cdot\dfrac{\pi}{2},& n\ \text{偶}\\[6pt]\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac23,& n\ \text{奇}\end{cases}$$
+    $$\text{前几个：}I_1=1,\ I_2=\frac\pi4,\ I_3=\frac23,\ I_4=\frac{3\pi}{16},\ I_5=\frac{8}{15}$$
+    $$\int_0^{\pi}\sin^n x\,dx=2I_n;\qquad \int_0^{\pi}\cos^n x\,dx=\begin{cases}2I_n,& n\ \text{偶}\\0,& n\ \text{奇}\end{cases}\qquad \int_0^{2\pi}=\begin{cases}4I_n,& n\ \text{偶}\\0,& n\ \text{奇}\end{cases}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v"><b>"偶 π 奇 1，分子追分母"</b>：偶数结尾乘 $\frac\pi2$，奇数结尾剩 1；分母从 n 每次减 2，分子比分母小 1。核心一句：<b>奇次 cos 在全周期积分为 0</b>。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">$\int_0^{\pi/2}\sin^n x\,dx$ 直接写答案（2023 精讲例 3：$I_4\cdot I_5=\frac{3\pi}{16}\cdot\frac8{15}=\frac{\pi}{10}$）；$\sin^n\cos^m$ 一奇一偶时先凑微分化成 $I_n$，均偶用倍角降幂。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>常用积分公式表</div>
+  <div class="fml">
+    $$\int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa+C,\qquad \int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C$$
+    $$\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C,\qquad \int\sec x\,dx=\ln|\sec x+\tan x|+C,\qquad \int\frac{dx}{\sin x}=\ln\left|\tan\frac x2\right|+C$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"分式配 arctan，根式配 arcsin；平方差配对数"。另记几何量：<b>$\int_0^R\sqrt{R^2-x^2}\,dx=\frac{\pi R^2}{4}$（四分之一圆面积）</b>。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">有理函数部分分式之后、三角积分、反常积分计算。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>有理函数积分标准流程</div>
+  <div class="fml">
+    $$\frac{P(x)}{Q(x)}\ \xrightarrow{\text{部分分式}}\ \frac{A}{x-a}+\cdots+\frac{Bx+C}{x^2+px+q}\ \Longrightarrow\ \text{一次因式}\to\ln;\quad \text{二次因式}\to\ \text{凑分子导数}+\arctan$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"设式 → 通分比系数（或赋特殊值如 $x=-1$）→ 分项积分"。二次因式分子一律拆成"导数倍数 + 常数"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">解答题第 17 题左右的常客（2025 解答(17)）；分母是 $x^2$ 的二次式先因式分解（2024 填空(12)）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>分部积分三个典型模板（结果可背可推）</div>
+  <div class="fml">
+    $$\int xe^x dx=(x-1)e^x+C;\qquad \int\ln x\,dx=x\ln x-x+C;\qquad \int e^x\sin x\,dx=\frac{e^x(\sin x-\cos x)}{2}+C$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"幂×指数"降幂（u 取幂）；"对数独秀"令 u=ln x、dv=dx；"$e^x$ 配三角"分部两次出现循环，移项解方程、系数除 2。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">不定积分与定积分通用；2011 解答(17) 不定积分技巧、2017 解答(17) 数列和极限最后一步都用它收尾。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>抽象复合函数二阶偏导模板</div>
+  <div class="fml">
+    $$z=f(u(x,y)):\quad z_{xx}=f''(u)\left(u_x\right)^2+f'(u)\,u_{xx};\qquad z=f(u,v):\quad z_{xy}=f_{uv}\,(u_xv_y+v_xu_y)+\cdots$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"$f''$ 乘平方 + $f'$ 乘二阶导"两项结构；混合偏导 $f_1',f_2'$ 仍是复合函数，二阶项照样走树图，<b>别把 $f_{12}'$ 当常数</b>。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">抽象函数二阶偏导大题/填空；变量代换题（令 $u=x^2+y$ 类）化简偏微分关系。</span></div>
+</div>
+
+<h3 id="f-imp">4 · 反常积分</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>p 积分敛散结论<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\int_1^{+\infty}\frac{dx}{x^p}\ \text{当}\ p\gt1\ \text{收敛（=}\frac{1}{p-1}\text{），p}\le1\ \text{发散};\qquad \int_0^{1}\frac{dx}{x^p}\ \text{当}\ p\lt1\ \text{收敛，p}\ge1\ \text{发散}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v"><b>"无穷看大 p（p&gt;1 收敛），瑕点看小 p（p&lt;1 收敛）"</b>。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">反常积分选择填空判敛的基准尺：任何反常积分都拿它与 p 积分比阶（比较判别法及其极限形式）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>反常积分判敛与计算要领</div>
+  <div class="fml">
+    $$\text{计算}=\text{先当普通积分求原函数}\ \to\ \text{再取极限}\ \left(\lim_{b\to+\infty}F(b)-F(a)\right)$$
+    $$\int_0^{+\infty}e^{-x^2}dx=\frac{\sqrt\pi}{2}\qquad(\text{概率论也有它，双料必背})$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">三查：<b>查奇点</b>（积分区间内瑕点要分段）、<b>查敛散</b>（发散就别硬算）、<b>查对称性</b>（对称区间奇函数为 0 能救场）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">填空计算型（2024/2025 填空(12) 连续两年考）；应用题里的无穷区域面积/旋转体（2019 解答(18)、2023 解答(18)）。</span></div>
+</div>
+
+<h3 id="f-multi">5 · 多元函数微分</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>偏导、全微分与可微链条<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$dz=\frac{\partial z}{\partial x}dx+\frac{\partial z}{\partial y}dy$$
+    $$\text{可微}\iff \Delta z-\left(z_x\Delta x+z_y\Delta y\right)=o(\rho),\quad \rho=\sqrt{(\Delta x)^2+(\Delta y)^2}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">关系链条背死：<b>偏导连续 ⇒ 可微 ⇒ 连续且偏导存在；反之都不成立（可微推不出偏导连续）</b>。一元"可导⇔可微"，二元不等价。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选择填空概念题（连续/可导/可微辨析，T3）；求全微分（2020 填空(9)、2023 填空(12) 全微分与原函数）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>复合函数链式法则<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$z=f(u,v),\ u=u(x,y),\ v=v(x,y):\quad \frac{\partial z}{\partial x}=\frac{\partial f}{\partial u}\frac{\partial u}{\partial x}+\frac{\partial f}{\partial v}\frac{\partial v}{\partial x}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"画树图、沿线相乘、分线相加"。<b>抽象函数二阶混合偏导时，$f_1',f_2'$ 仍是复合函数</b>，照样走树图。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">含抽象函数 $f\left(\frac yx, x^2y\right)$ 类偏导；变限积分型复合（2022 选择(3)）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>二元极值判定<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$A=f_{xx}(x_0,y_0),\quad B=f_{xy}(x_0,y_0),\quad C=f_{yy}(x_0,y_0),\quad \Delta=AC-B^2$$
+    $$\Delta\gt0,\ A\lt0\Rightarrow \text{极大};\qquad \Delta\gt0,\ A\gt0\Rightarrow \text{极小};\qquad \Delta\lt0\Rightarrow \text{非极值（鞍点）};\qquad \Delta=0\Rightarrow \text{另判}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">先算 $\Delta=AC-B^2$：$\Delta\gt0$ 才有极值，此时<b>看 A：A 负极大、A 正极小</b>（与一元二阶导判定一致）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">无条件极值大题/填空（2024 填空(13)、2020 解答(16)、2009 解答(15)）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>条件极值 · 拉格朗日乘数法<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\text{求 }z=f(x,y)\ \text{在}\ \varphi(x,y)=0\ \text{下的极值：设}\ F=f+\lambda\varphi,\ \text{联立}\ F_x=F_y=F_\lambda=0$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">三个偏导等于零解方程组，<b>解出驻点是最大失分点</b>，务必练熟消元（两式相减往往直接得 $x=y$）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">条件极值大题与经济最优化（2023 解答(17) 隐函数+极值、2018 解答(17) 条件极值与最值应用）；圆域上常改设 $x=r\cos\theta,y=r\sin\theta$ 化一元更快。</span></div>
+</div>
+
+<h3 id="f-dbl">6 · 二重积分</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>化累次积分与交换次序<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\iint_D f\,dxdy=\int_a^b dx\int_{\varphi_1(x)}^{\varphi_2(x)}f\,dy\quad(\text{X 型});\qquad =\int_c^d dy\int_{\psi_1(y)}^{\psi_2(y)}f\,dx\quad(\text{Y 型})$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"<b>画区域 → 定次序 → 算定限</b>"三步走；"先积谁，谁的上限就允许含另一个变量"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">被积函数原函数非初等（$\frac{\sin y}{y},\ e^{-x^2},\ e^{y^2}$）时<b>必须换序</b>（2025 选择(4)、2024 选择(3)、2019 填空(11)、2007 选择(4)——换序是选择题常客）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>极坐标变换<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$x=r\cos\theta,\ y=r\sin\theta,\ dxdy=r\,dr\,d\theta;\qquad \iint_D f\,d\sigma=\int_{\alpha}^{\beta}d\theta\int_{r_1(\theta)}^{r_2(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v"><b>千万别漏雅可比因子 r。</b>见到圆、扇形、环形、被积函数含 $x^2+y^2$，立刻切极坐标；射线从原点出发"先碰谁，$r$ 就积到谁"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">年年必考大题（2022 解答(19)、2023 解答(19)、2014 解答(16)、2016 填空(12)）；无界区域也常靠极坐标（2012 解答(16)）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>常见曲线的极坐标方程（定限专用）</div>
+  <div class="fml">
+    $$x^2+y^2=R^2\ \to\ r=R;\qquad x^2+y^2=2Rx\ \to\ r=2R\cos\theta;\qquad x^2+y^2=2Ry\ \to\ r=2R\sin\theta$$
+    $$x=a\ \to\ r=\frac{a}{\cos\theta};\qquad y=a\ \to\ r=\frac{a}{\sin\theta}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"把 $x=r\cos\theta,\ y=r\sin\theta$ 代进去解出 $r$"；过原点、圆心在轴上的圆 = "$2R$ 倍的 cos/sin"，$\theta$ 范围取到圆心方向。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">大题画完区域后快速写出 $r_1(\theta),r_2(\theta)$；直线边界（如 $x=y-2$ 类）同样代换后解 $r$（2022 解答(19) 的 $r=\frac{2}{\sin\theta-\cos\theta}$ 就是这么来的）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>对称性与轮换对称性<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$D\ \text{关于}\ y\ \text{轴对称：}\iint_D f=\begin{cases}2\iint_{D_1}f,& f(-x,y)=f(x,y)\\0,& f(-x,y)=-f(x,y)\end{cases}$$
+    $$D\ \text{关于}\ y=x\ \text{对称（轮换）：}\iint_D f(x,y)\,d\sigma=\iint_D f(y,x)\,d\sigma$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"<b>关于谁对称就检验谁</b>：关于 y 轴看 x 的奇偶，关于 x 轴看 y 的奇偶；奇 ⇒ 直接为 0"。轮换对称最常用于 $\iint(x^2-y^2)$、$\iint x\,d\sigma=\iint y\,d\sigma$ 类。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选择填空秒杀（被积函数含 $xy$、$(x-y)$、$\sin$ 先看对称性）；大题用对称性砍掉一半区域（2015 解答(16)、2010 解答(16)、没咋了选填·对称思想例10）。</span></div>
+</div>
+
+<h3 id="f-ode">7 · 微分方程与差分方程</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>一阶方程识别表 + 通解公式<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\text{可分离：}\frac{dy}{dx}=f(x)g(y)\ \to\ \int\frac{dy}{g(y)}=\int f(x)dx;\qquad \text{齐次：}y'=\varphi\!\left(\frac yx\right)\ \to\ \text{令}\ u=\frac yx$$
+    $$\text{一阶线性：}y'+P(x)y=Q(x)\ \Longrightarrow\ y=e^{-\int P(x)dx}\left[\int Q(x)\,e^{\int P(x)dx}\,dx+C\right]$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">先认类型再动手。线性方程<b>别死记公式，记动作："两边乘积分因子 $e^{\int P dx}$，左边凑成 $(y\,e^{\int Pdx})'$"</b>，考场上永不遗忘。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">微分方程最高频题型：填空求通解（2022 解答(17)、2017 填空(14) 由全微分求原函数本质也是它）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>可降阶的二阶方程</div>
+  <div class="fml">
+    $$y''=f(x,y'):\ \text{令}\ p=y',\ \text{降为}\ p'=f(x,p);\qquad y''=f(y,y'):\ \text{令}\ p=y',\ y''=p\frac{dp}{dy}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"缺 y 令 $p=y'$（p 对 x 求导）；缺 x 令 $p=y'$（$y''=p\frac{dp}{dy}$）"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">数三大纲内考点，偶以填空/小题出现；识别特征：方程里 $y$ 与 $y'$ 不同时含 $x$。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>二阶常系数线性方程<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$y''+py'+qy=0,\quad \text{特征方程 } r^2+pr+q=0$$
+    $$r_1\ne r_2:\ y=C_1e^{r_1x}+C_2e^{r_2x};\qquad r_1=r_2=r:\ y=(C_1+C_2x)e^{rx}$$
+    $$r=\alpha\pm\beta i:\ y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"两个不等根直接写，重根多乘 x，复根变三角"。特征方程就是把 $y'',y',y$ 换成 $r^2,r,1$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">齐次通解是一切二阶题的地基；与级数结合（2017 解答(19) 幂级数与微分方程）、与拐点结合（2012 解答(19)）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>非齐次特解的设法（乘 x 法则）<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$y''+py'+qy=e^{\lambda x}P_n(x)\ \Longrightarrow\ \text{特解}\ y^*=x^k e^{\lambda x}Q_n(x)$$
+    $$k=\lambda\ \text{作为特征根的重数：不是根}\ k=0,\ \text{单根}\ k=1,\ \text{二重根}\ k=2$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v"><b>"乘 x 法则：λ 不是根不乘，单根乘 x，二重根乘 x²"</b>——最易错点。通解 = 齐次通解 + 特解。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">二阶非齐次大题；$\lambda$ 是否特征根要当场验证（如 $y''+y=e^x$：$r^2+1=0$ 的根是 $\pm i$，$\lambda=1$ 不是根，$k=0$）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>一阶差分方程（数三特有）<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$y_{t+1}+ay_t=0\ \Longrightarrow\ y_t=C(-a)^t;\qquad y_{t+1}+ay_t=b\ \text{的特解}\ y^*=\frac{b}{1+a}\quad(a\ne-1)$$
+    $$\text{通解}=\text{齐次通解}+\text{特解}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">特解就设常数 $c$ 代入：$c+ac=b\Rightarrow c=\frac{b}{1+a}$；$a=-1$ 时（$y_{t+1}-y_t=b$）改设 $y^*=bt$。类似二阶的"乘 x 法则"：$\frac{b}{1+a}$ 型失效就升级。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">数三独有的经济离散模型（价格、产量迭代），选择填空偶考；与经济应用（T13）配套记。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>定积分比大小与估值（选择高频）</div>
+  <div class="fml">
+    $$f(x)\le g(x)\ \text{在}\ [a,b]\ \Longrightarrow\ \int_a^bf\,dx\le\int_a^bg\,dx;\qquad m(b-a)\le\int_a^bf\,dx\le M(b-a)$$
+    $$\text{积分中值定理：}\int_a^bf\,dx=f(\xi)(b-a),\ \xi\in[a,b]\ (\text{连续})$$
+  </div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">比较两个定积分大小（2011 选择(4) 定积分大小比较类）：先比较被积函数在同区间的大小，再谈对称性。</span></div>
+</div>
+
+<h3 id="f-ser">8 · 无穷级数（数三招牌）</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>基准级数敛散表<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\text{p 级数 }\sum_{n=1}^\infty\frac1{n^p}:\ p\gt1\ \text{收敛},\ p\le1\ \text{发散（调和 }\sum\frac1n\ \text{发散）}$$
+    $$\text{等比 }\sum_{n=0}^\infty aq^n:\ |q|\lt1\ \text{收敛于}\ \frac{a}{1-q};\qquad \sum\frac{(-1)^{n-1}}{n^p}:\ p\gt0\ \text{均收敛（交错）}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">一切判敛最后都落到这张表：通项等价量是 $\frac{c}{n^p}$，就看 $p$ 与 1。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">比较判别法的参照物；幂级数端点判敛（$x=1$ 是调和级数发散、$x=-1$ 是交错调和收敛）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>级数基本性质（判敛前的"体检"）</div>
+  <div class="fml">
+    $$\text{收敛必要条件：}\sum u_n\ \text{收敛}\ \Rightarrow\ \lim_{n\to\infty}u_n=0\quad(\text{反之不然：调和级数})$$
+    $$\text{收敛}\pm\text{收敛}=\text{收敛};\qquad \text{收敛}\pm\text{发散}=\text{发散};\qquad \text{改变/增删有限项不改变敛散性}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">判敛第一步永远是"<b>看通项是否趋于 0</b>"——不趋于 0 直接发散，省掉所有判别法。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选择填空概念题（2023 选择(4) 级数收敛与绝对收敛的关系）；拆项判敛（收敛+发散=发散 是拆项法的理论依据）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>正项级数判别四法<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\text{比较（极限形式）：}\lim\frac{u_n}{v_n}=l\in(0,+\infty)\Rightarrow \sum u_n\ \text{与}\ \sum v_n\ \text{同敛散}$$
+    $$\text{比值（达朗贝尔）：}\lim\frac{u_{n+1}}{u_n}=\rho\lt1\ \text{收敛},\ \rho\gt1\ \text{发散};\qquad \text{根值（柯西）：}\lim\sqrt[n]{u_n}=\rho\lt1\ \text{收敛}$$
+    $$\text{积分判别：}\sum u_n\ \text{与}\ \int_1^{+\infty}f(x)dx\ \text{同敛散}\ \left(u_n=f(n)\right)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"见阶乘、$a^n$ 用比值；见 $n^n$、$(\cdots)^n$ 用根值；见多项式分式找 p 级数比较"。<b>$\rho=1$ 时比值/根值失效，必须换比较法</b>。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选择填空判敛（2019 选择(4)、2017 选择(4)）；第一步永远是"抓通项的等价量"。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>判敛选择器：通项长什么样 → 用哪招</div>
+  <div class="tscroll"><table>
+    <tr><th>通项形态</th><th>首选方法</th><th>一句话理由</th></tr>
+    <tr><td>含 $n!$、$a^n$、$3^n n!$</td><td>比值（达朗贝尔）</td><td>相邻项一比，阶乘/指数被消掉</td></tr>
+    <tr><td>含 $n^n$、$(\cdots)^n$</td><td>根值（柯西）</td><td>开 $n$ 次方直接出指数</td></tr>
+    <tr><td>有理分式 / 含 $\ln$、$\arctan$</td><td>等价量 + 比较 p 级数</td><td>抓最高次/主部，得 $\frac{c}{n^p}$</td></tr>
+    <tr><td>$\frac1n$ 的变体（$\ln(1+\frac1n)$、$e^{\frac1n}-1$）</td><td>等价替换或泰勒展开到次项</td><td>主部 $\frac1n$ 发散，看次项定条件收敛</td></tr>
+    <tr><td>含 $(-1)^{n-1}$</td><td>先查绝对值级数，再用莱布尼茨</td><td>区分"绝对收敛 / 条件收敛"</td></tr>
+    <tr><td>拆成两块的和</td><td>逐块判敛再合并（收敛+发散=发散）</td><td>2025 选择(3) 正是此法</td></tr>
+  </table></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>交错级数与绝对/条件收敛<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\text{莱布尼茨：}\sum(-1)^{n-1}u_n\ (u_n\gt0)\ \text{收敛}\iff u_n\ \text{单调不增且}\to0$$
+    $$\text{绝对收敛}\Rightarrow\text{收敛；}\ \sum|u_n|\ \text{发散时原级数仍可能收敛（条件收敛）}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"交错看单调趋零；先判绝对再判条件"。$u_n$ 单调性难验时可用"拆主部"：如 $\frac1n-\ln(1+\frac{k}{n^2})\sim\frac1n$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">选择题高频（2025 选择(3) 答 B 条件收敛、2023 选择(4)、2024 选择(3) 相关）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>幂级数端点判敛速查</div>
+  <div class="fml">
+    $$x=R\ \text{处代入得数项级数：等比}\to\text{收敛};\quad \sum\frac1n\to\text{发散};\quad \sum\frac{(-1)^{n-1}}{n}\to\text{收敛};\quad \sum\frac1{n^p}\to\text{看}\ p$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">端点判敛就是把"数项级数判敛"原地调用：<b>等比收、调和散、交错调和解、p 级数看 p</b>。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">收敛域最后一步；缺项级数（只含 $x^{2n}$）端点同理对 $x^2=R^2$ 判（T12）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>收敛半径与收敛域<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$R=\lim_{n\to\infty}\left|\frac{a_n}{a_{n+1}}\right|=\frac1\rho,\qquad \text{收敛域}=(-R,R)\ \text{再单独判两端点}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"$\rho$ 是后项比前项，$R=1/\rho$；<b>端点一定单独代进去判</b>（最容易丢分）"。系数含 $(\pm a)^n+1$ 型要先拆项再求 $R$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">幂级数大题第一问（2022 解答(20)、2016 解答(19)、2014 解答(18)）；缺项幂级数（只含 $x^{2n}$）直接对 $x^2$ 用比值。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>和函数套路（数三大题王牌）<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\text{逐项求导：}S'(x)=\sum_{n=1}^\infty n a_nx^{n-1};\qquad \text{逐项积分：}\int_0^x S(t)\,dt=\sum_{n=0}^\infty\frac{a_n}{n+1}x^{n+1}$$
+    $$\text{口诀：分母带}\ n\ \to\ \text{先求导消}\ n\ \text{化等比，再积分回来（用 } S(0)\ \text{定常数）};\ \ \text{分子带}\ n\ \to\ \text{先积分}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">流程固定：求 $R$ → 判端点 → 拆/求导化成等比 → 求和 → 积回去 → 写清收敛域。<b>练 3 道就形成肌肉记忆</b>。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">几乎年年出现的大题（2021 解答(20)、2022 解答(20)、2016/2014/2010 各有同款）；数项级数求和 = 在收敛域内代入特定 $x$。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>常用函数展开式（正反都要会用）<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\frac{1}{1-x}=\sum_{n=0}^\infty x^n\ (|x|\lt1);\qquad e^x=\sum_{n=0}^\infty\frac{x^n}{n!}\ (x\in\mathbb{R})$$
+    $$\ln(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n}x^n\ (-1\lt x\le1);\qquad \arctan x=\sum_{n=0}^\infty\frac{(-1)^n}{2n+1}x^{2n+1}\ (|x|\le1)$$
+    $$\sum_{n=1}^\infty\frac{x^n}{n}=-\ln(1-x)\ (-1\le x\lt1);\qquad \sum_{n=0}^\infty\frac{x^{2n+1}}{2n+1}=\frac12\ln\frac{1+x}{1-x}\ (|x|\lt1)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">四个基准展开，其余都是把 $x$ 换成 $x^2$、$-x$、$2x$ 的变形；<b>收敛域跟着记：等比 $|x|\lt1$、ln 是 $(-1,1]$、arctan 是 $[-1,1]$</b>。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">间接法展开函数、求数项级数和（$\sum\frac{(-1)^{n-1}}{n2^n}=\ln\frac32$）、幂级数反求 $f^{(n)}(0)$。</span></div>
+</div>
+
+<h3 id="f-econ">9 · 经济应用（数三独有）</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>边际函数<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\text{边际成本 } C'(Q),\quad \text{边际收益 } R'(Q),\quad \text{边际利润 } L'(Q)=R'(Q)-C'(Q)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"<b>边际就是导数</b>"：总函数求导即边际；边际意义是"再生产一单位，约增加多少"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">经济背景题里"求边际/解释意义"的问法；给 $C(Q),P(Q)$ 求 $L(Q)$ 的前置步骤。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>需求价格弹性<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$\eta=\frac{p}{Q}\cdot\frac{dQ}{dp}\qquad(\text{需求函数递减，}\eta\ \text{常为负；弹性大小看}\ |\eta|)$$
+    $$|\eta|\lt1\ \text{缺乏弹性：涨价增收};\qquad |\eta|\gt1\ \text{富有弹性：降价增收}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"<b>弹性 = 价格比产量 × 导数</b>"；有的教材定义带负号取正值——<b>按题干给的公式为准</b>。经济意义必会说："价格上涨 1%，需求下降约 $|\eta|$%"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">数三特色考题（精讲例 10：$Q=100-2p$，$p=20$ 时 $\eta=-\frac23$，缺乏弹性，涨价使总收益增加）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>利润最大化与连续复利<span class="tag tag-core">★必背</span></div>
+  <div class="fml">
+    $$L(Q)=R(Q)-C(Q)=P(Q)\,Q-C(Q),\qquad L'(Q)=0\ \text{且}\ L''(Q)\lt0\ \text{处取最大}$$
+    $$\text{连续复利：}A=Pe^{rt};\qquad \text{连续平均值：}\bar f=\frac{1}{b-a}\int_a^b f(x)\,dx$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"利润=收益−成本，最大值在边际利润为 0 处"；<b>分段价格要分段求最大再比较</b>。复利公式 $Pe^{rt}$ 与概率里指数分布 $e^{-\lambda x}$ 是一家人。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2024 填空(14) 分段价格最大利润 50 万元；定积分的经济应用（总产量、总收益用变限积分算）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">速配</span>经济问法 → 数学动作对照表</div>
+  <div class="tscroll"><table>
+    <tr><th>题目问法</th><th>数学动作</th></tr>
+    <tr><td>"求边际成本/收益/利润"</td><td>对总函数求导：$C'(Q),R'(Q),L'(Q)$</td></tr>
+    <tr><td>"求需求价格弹性 / 判断弹性大小"</td><td>$\eta=\frac pQ\frac{dQ}{dp}$，看 $|\eta|$ 与 1，写经济意义</td></tr>
+    <tr><td>"利润最大 / 最优产量 / 定价"</td><td>$L=P(Q)Q-C(Q)$，$L'=0$ 且 $L''\lt0$；分段价格分段求</td></tr>
+    <tr><td>"连续复利 / 现值"</td><td>$A=Pe^{rt}$（$t$ 年、利率 $r$）</td></tr>
+    <tr><td>"平均成本 / 平均值"</td><td>$\bar f=\frac1{b-a}\int_a^bf\,dx$</td></tr>
+    <tr><td>"总产量 / 总收益由变化率给出"</td><td>变限积分 $F(Q)=\int_0^Qf(t)dt$（积分应用与经济合流）</td></tr>
+    <tr><td>"逐年/逐期迭代的价格模型"</td><td>一阶差分方程 $y_{t+1}+ay_t=f(t)$（见微分方程模块）</td></tr>
+  </table></div>
+</div>
+
+<div class="tip"><b>公式全家桶自查：</b>以上 45 张卡覆盖数三高数全部 T0/T1 考点的"默写级"工具。检验标准：盖住公式只看标题，能 30 秒内在草稿纸上写出来 = 过关；写不出 = 回到对应题型卡里用它做一遍题再回来背。</div>
+<div class="divider"></div>
+
+<h2 id="types"><span class="no">三</span>必考题型清单：13 张卡吃透数三高数（重头戏）</h2>
+<p class="lead">每张卡 = 考频星级 + 命题样式 + 固定套路（编号步骤）+ 1 道代表真题（含精简解答与答案）+ 易错点 + 跳转链接。星标依据冲刺手册六年考频：<b>★★★★★ = T0 必考零失误；★★★★☆/★★★☆☆ = T1 稳定拿分。</b></p>
+
+<div class="tindex">
+  <a href="#t1">T1 极限计算</a><a href="#t2">T2 无穷小阶与参数</a><a href="#t3">T3 概念辨析</a><a href="#t4">T4 中值定理证明</a><a href="#t5">T5 单调极值与不等式</a><a href="#t6">T6 积分计算</a><a href="#t7">T7 反常积分</a><a href="#t8">T8 定积分应用</a><a href="#t9">T9 多元偏导与极值</a><a href="#t10">T10 二重积分</a><a href="#t11">T11 微分方程</a><a href="#t12">T12 级数与幂级数</a><a href="#t13">T13 经济应用</a>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">索引</span>13 张卡 × 冲刺手册真题库对照（挑题就按这张表）</div>
+  <div class="tscroll"><table>
+    <tr><th style="width:120px">题型卡</th><th>近年真题编号（见《数学三冲刺手册》题库）</th></tr>
+    <tr><td><a href="#t1">T1 极限计算</a></td><td>2025解答(18)、2022填空(11)、2021解答(17)、2018解答(15)、2017解答(17)、2016填空(10)、2016解答(15)、2012解答(15)、2011解答(15)、2010解答(15)、2010选择(1)、2008解答(15)</td></tr>
+    <tr><td><a href="#t2">T2 阶与参数</a></td><td>2024填空(11)、2021选择(1)、2019选择(1)、2015解答(15)、2014选择(3)、2013解答(15)、2010选择(4)</td></tr>
+    <tr><td><a href="#t3">T3 概念辨析</a></td><td>2024选择(1)、2023选择(1)、2020选择(1)、2013填空(9)、2009选择(1)、2008选择(1)、2008填空(9)、2006选择(8)</td></tr>
+    <tr><td><a href="#t4">T4 中值证明</a></td><td>2023解答(20)、冲刺压轴卡"中值三连证"（冲刺手册·压轴专项）、2006选择(7)</td></tr>
+    <tr><td><a href="#t5">T5 单调极值</a></td><td>2024解答(19)、2021选择(3)、2019选择(2)、2018填空(9)、2017解答(18)</td></tr>
+    <tr><td><a href="#t6">T6 积分计算</a></td><td>2025解答(17)、2018填空(10)、2017填空(9)、2017解答(15)、2011解答(17)、2021填空(12)、2014解答(15)</td></tr>
+    <tr><td><a href="#t7">T7 反常积分</a></td><td>2025填空(12)、2024填空(12)、2013填空(11)、2019解答(18)</td></tr>
+    <tr><td><a href="#t8">T8 定积分应用</a></td><td>2023解答(18)、2024解答(19)、2019解答(18)</td></tr>
+    <tr><td><a href="#t9">T9 多元偏导</a></td><td>2025填空(14)、2024解答(18)、2024填空(13)、2023解答(17)、2023填空(12)、2020解答(16)、2020填空(9)、2015填空(11)、2009解答(15)</td></tr>
+    <tr><td><a href="#t10">T10 二重积分</a></td><td>2025解答(19)、2025选择(4)、2024解答(17)、2024选择(3)、2023解答(19)、2022解答(19)、2021解答(19)、2020解答(18)、2018解答(16)、2016填空(12)、2015解答(16)、2014解答(16)、2013解答(17)、2012解答(16)、2010解答(16)</td></tr>
+    <tr><td><a href="#t11">T11 微分方程</a></td><td>2023填空(14)、2022解答(17)、2021解答(20)、2018填空(12)、2017解答(19)、2012解答(19)、2007填空(14)</td></tr>
+    <tr><td><a href="#t12">T12 级数</a></td><td>2025选择(3)、2024选择(4)、2023选择(4)、2023填空(13)、2022解答(20)、2021解答(20)、2020选择(4)、2019选择(4)、2018解答(18)、2017选择(4)、2017解答(19)、2016解答(19)、2014解答(18)、2009填空(11)</td></tr>
+    <tr><td><a href="#t13">T13 经济应用</a></td><td>2024填空(14)、2018解答(17)、冲刺手册精讲例10（需求弹性）</td></tr>
+  </table></div>
+</div>
+
+<div class="tcard" id="t1">
+  <div class="thead"><span class="tno">T1</span><span class="tname">极限计算（0/0 · 1^∞ · 数列和）</span><span class="stars">★★★★★</span><span class="ttag hot">T0 必考</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 25 题</span><span class="kb">11年全覆盖</span><span class="kb">早年29年(1987—2015) 49 次</span><span class="kb">现结构常驻 选1-2、填11-13、解17-18</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2025-18、2026-12、2026-13</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">填空未定式计算（2022 填空(11)、2012 填空(9)）；选择无穷小比阶；大题以"求极限"作第一问（2025 解答(18) 连续性+导数定义、2016 解答(15) $1^\infty$ 型与泰勒展开）；数列 n 项和式（2017 解答(17)、2016 填空(10)）。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>判型</b>：$\frac00,\frac\infty\infty,0\cdot\infty,\infty-\infty,1^\infty,0^0,\infty^0$——先看清楚再动手。</li>
+      <li><b>先化简</b>：提公因子、通分、约去非零因子；幂指型一律 $u^v=e^{v\ln u}$；连乘先取对数。</li>
+      <li><b>乘除因子用等价替换</b>（分母先等价化简：$x^2\tan x\sim x^3$）。</li>
+      <li><b>加减相消上泰勒</b>：展到与分母同阶/第一个非零项（如 $\sin x-x\cos x=\frac{x^3}{3}+o(x^3)$）。</li>
+      <li><b>洛必达兜底</b>：只对 $\frac00,\frac\infty\infty$，每求导一次先化简。</li>
+      <li><b>数列 n 项和</b>：能写成 $\frac1n\sum f(\frac kn)$ → 定积分定义；凑不出 → 夹逼（最小项×n 到最大项×n）。</li>
+    </ol>
+    <div class="tscroll"><table style="margin:8px 0 0">
+      <tr><th>数列极限长什么样</th><th>用什么</th></tr>
+      <tr><td>$n$ 项和，每项含 $\frac1n$，其余只依赖 $\frac kn$</td><td>定积分定义 $\int_0^1f\,dx$</td></tr>
+      <tr><td>$n$ 项和，分母还含 $k$（如 $\frac{1}{\sqrt{n^2+k}}$）</td><td>夹逼准则</td></tr>
+      <tr><td>连乘式 $\sqrt[n]{\cdots}$</td><td>取对数变连加，再走前两行</td></tr>
+      <tr><td>递推式 $x_{n+1}=g(x_n)$</td><td>单调有界 + 不动点（五步流程见极限工具箱）</td></tr>
+      <tr><td>幂指式 $u^n$ 型</td><td>$1^\infty$ 公式 $e^{\lim v(u-1)}$</td></tr>
+    </table></div>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2022 · 填空(11)</span>
+    <p>求 $\displaystyle\lim_{x\to0}\left(\frac{1+e^x}{2}\right)^{\cot x}$。</p>
+    <p><b>精简解答：</b>底数 $\to1$、指数 $\cot x\to\infty$，是 $1^\infty$ 型。设极限为 $L$，则 $\ln L=\lim\limits_{x\to0}\cot x\cdot\ln\frac{1+e^x}{2}$。底数写成 $1+\frac{e^x-1}{2}=1+\frac x2+o(x)$，故 $\ln\frac{1+e^x}{2}\sim\frac x2$；又 $\cot x=\frac{\cos x}{\sin x}\sim\frac1x$。于是 $\ln L=\lim\frac1x\cdot\frac x2=\frac12$，$L=e^{1/2}$。</p>
+    <div class="rans"><b>答案</b> $\sqrt{e}$</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①"底数趋于 1"不等于极限为 1——$1^\infty$ 是不定式；②等价无穷小不能拆加减项（把 $\sin x$ 直接换成 $x$ 会错出 $\frac12$）；③洛必达前不化简，计算量翻倍还易错。</span></div>
+  <div class="links"><a href="母题精练手册.html#g1">母题·极限与连续</a><a href="数学三冲刺手册.html#s21">冲刺·极限工具箱</a><a href="数学三冲刺手册.html#s52">冲刺·历年真题</a></div>
+</div>
+
+<div class="tcard" id="t2">
+  <div class="thead"><span class="tno">T2</span><span class="tname">无穷小阶比较与参数反求</span><span class="stars">★★★★☆</span><span class="ttag hot">T0 必考</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 17 题</span><span class="kb">11年全覆盖</span><span class="kb">早年29年(1987—2015) 16 次</span><span class="kb">现结构常驻 选1、填11-13、解18/20</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2025-18、2026-12、2026-13</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">填空"与 $x^k$ 同阶/等价，求 $k$"（2024 填空(11) 答 $k=3$、2019 选择(1)、2021 选择(1)）；选择比阶排序（2022 选择(1)、2010 选择(4)）；大题参数反求（2015 解答(15)、2013 解答(15)）。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>比阶三板斧</b>：等价替换抓主部 → 主部相消则泰勒到下一个非零项 → 与基准 $x^k,\ \frac1{n^p}$ 比。</li>
+      <li><b>变限积分让阶 +1</b>：被积函数 $\varphi(t)\sim ct^m\ \Rightarrow\ \int_0^x\varphi(t)dt\sim\frac{c}{m+1}x^{m+1}$。</li>
+      <li><b>参数反求通法</b>：$f(x)\sim kx^m\ (k\ne0)\iff$ 泰勒展开到 $m$ 阶，令<b>低于 $m$ 阶的系数全为 0</b>，$m$ 阶系数即 $k$。</li>
+      <li>若 $f$ 含变限积分或抽象函数：优先凑导数定义或拉格朗日中值定理（2025 解答(18)）。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2015 · 解答(15)</span>
+    <p>设 $f(x)=x+a\ln(1+x)+b\sin x$，$g(x)=kx^3$。若 $x\to0$ 时 $f(x)$ 与 $g(x)$ 是等价无穷小，求 $a,b,k$。</p>
+    <p><b>精简解答：</b>展开到 $x^3$：$\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)$，$\sin x=x-\frac{x^3}{6}+o(x^3)$，故
+    $f=(1+a+b)x-\frac a2x^2+\left(\frac a3-\frac b6\right)x^3+o(x^3)$。等价于 $kx^3$ 要求：$1+a+b=0$，$-\frac a2=0\Rightarrow a=0$，代回 $b=-1$；$k=\frac a3-\frac b6=\frac16$。</p>
+    <div class="rans"><b>答案</b> $a=0,\ b=-1,\ k=\dfrac16$</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①只令 $x$ 项系数为零而漏掉 $x^2$ 项；②忘掉 $k\ne0$ 这个条件；③$\sin t^2$ 与 $\sin^2t$ 都 $\sim t^2$ 没问题，但别把 $\sin(t^2)$ 求导对象搞混。</span></div>
+  <div class="links"><a href="母题精练手册.html#g1">母题·极限与连续</a><a href="数学三冲刺手册.html#s21">冲刺·极限工具箱</a><a href="数学三冲刺手册.html#s31">冲刺·典型精讲</a></div>
+</div>
+
+<div class="tcard" id="t3">
+  <div class="thead"><span class="tno">T3</span><span class="tname">连续 / 可导 / 可微 概念辨析</span><span class="stars">★★★★☆</span><span class="ttag hot">T0 必考</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 17 题</span><span class="kb">早年29年(1987—2015) 41 次</span><span class="kb">现结构常驻 选1-2/4、填12、解18</span><span class="kx">近例 2024-1、2025-18、2026-18</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">选择概念题：分段函数在分界点（2024 选择(1) 数列极限定义的函数、2009 选择(1) 可去间断点、2008 填空(9) 分段点连续性）；含绝对值的偏导（2023 选择(1)）；"数列极限定义的函数"类新面孔（2024 选择(1)）。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>一元关系链</b>：可导 $\Rightarrow$ 连续，反之不然；一元"可导 $\iff$ 可微"。</li>
+      <li><b>多元关系链</b>：偏导连续 $\Rightarrow$ 可微 $\Rightarrow$ 连续且偏导存在；<b>偏导存在推不出连续、推不出可微</b>。</li>
+      <li><b>含 $|x|$ 或分界点</b>：一律回到定义算差商的<b>左右极限</b>——$|x|$ 在 $x=0$ 不可导是命题首选题眼。</li>
+      <li><b>判可微</b>：验证 $\lim\limits_{\rho\to0}\dfrac{\Delta z-(z_x\Delta x+z_y\Delta y)}{\rho}=0$。</li>
+      <li><b>间断点分类</b>：左右极限都存在为第一类（相等→可去，不等→跳跃），否则第二类。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2023 · 选择(1)</span>
+    <p>已知 $f(x,y)=\ln\left(y+|x\sin y|\right)$，则在 $(0,1)$ 处（　）<br>（A）$\frac{\partial f}{\partial x}$ 不存在，$\frac{\partial f}{\partial y}$ 存在　（B）$\frac{\partial f}{\partial x}$ 存在，$\frac{\partial f}{\partial y}$ 不存在　（C）均存在　（D）均不存在</p>
+    <p><b>精简解答：</b>在 $(0,1)$ 附近 $\sin y\gt0$，$|x\sin y|=|x|\sin y$。对 $x$ 的差商 $\frac{\ln(1+|h|\sin1)}{h}$：$h\to0^+$ 时趋于 $\sin1$，$h\to0^-$ 时趋于 $-\sin1$，左右不等，故 $f_x$ 不存在。固定 $x=0$：$f(0,y)=\ln y$ 在 $y=1$ 可导且 $f_y=1$（$\lim\frac{\ln(1+k)}{k}=1$）。</p>
+    <div class="rans"><b>答案</b> （A）</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①"先去绝对值再求导"把 $|x|$ 当 $x$——$|x|$ 恰在 0 不可导；②把一元的"可导⇔可微"错误搬到二元；③可微$\Rightarrow$偏导存在但偏导存在$\nRightarrow$可微。</span></div>
+  <div class="links"><a href="母题精练手册.html#g1">母题·极限与连续</a><a href="母题精练手册.html#g2">母题·一元微分</a><a href="母题精练手册.html#g4">母题·多元微分</a><a href="数学三冲刺手册.html#s22">冲刺·导数与微分</a></div>
+</div>
+
+<div class="tcard" id="t4">
+  <div class="thead"><span class="tno">T4</span><span class="tname">中值定理证明（构造辅助函数）</span><span class="stars">★★★★☆</span><span class="ttag">T1 中频</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 6 题</span><span class="kb">早年29年(1987—2015) 21 次</span><span class="kb">现结构常驻 解20</span><span class="kb kb-press">压轴 ×5</span><span class="kx">近例 2023-20、2024-20、2025-20</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">解答压轴：存在 $\xi$ 使 $f'(\xi)=\cdots$（2023 解答(20) 泰勒中值；冲刺压轴卡 $f(0)=0,f(1)=1$ 三问连证）；常与单调性、极值结合出两问。</span></div>
+  <div class="taolu"><b>固定套路（构造机器，先背会用）</b>
+    <ol>
+      <li><b>要证 $f'(\xi)=h(\xi)$</b>：造 $F(x)=f(x)-H(x)$（$H'=h$），验证两端等值（$f(a)=f(b)$ 或代入端点恰好相等），罗尔定理收工。</li>
+      <li><b>结论含 $\xi$ 的一次式</b> $f'(\xi)+\lambda f(\xi)=g(\xi)$：乘 $e^{\lambda x}$ 凑导数 $(e^{\lambda x}f)'=e^{\lambda x}(f'+\lambda f)$。</li>
+      <li><b>要证二阶结论</b>：用带<b>拉格朗日余项</b>的泰勒公式在特殊点（端点/中点/极值点）展开，相加减消去一阶项，再用介值定理/放缩收尾。</li>
+      <li><b>两个中值点</b>：考虑柯西中值或分别用两次拉格朗日。</li>
+    </ol>
+    <div class="tscroll"><table style="margin:8px 0 0">
+      <tr><th>结论长什么样</th><th>构造谁</th></tr>
+      <tr><td>$f'(\xi)=h(\xi)$</td><td>$F=f-H$（$H'=h$）：$f'(\xi)=2\xi$ 造 $f-x^2$；$f'(\xi)=\frac{1}{2\sqrt\xi}$ 造 $f-\sqrt x$；$f'(\xi)=3\xi^2$ 造 $f-x^3$</td></tr>
+      <tr><td>$f'(\xi)+\lambda f(\xi)=0$</td><td>$F=e^{\lambda x}f(x)$，罗尔</td></tr>
+      <tr><td>$f'(\xi)g(\xi)=g'(\xi)f(\xi)$ 型（商式）</td><td>柯西中值（$F=f/g$）</td></tr>
+      <tr><td>含 $f(a),f(b)$ 与 $f'(\xi)$</td><td>拉格朗日中值一步到位</td></tr>
+      <tr><td>含 $f''(\xi)$、$a^2$ 系数</td><td>泰勒（拉格朗日余项）在端点/中点/极值点展开，相加减消 $f'$，介值/放缩收尾</td></tr>
+    </table></div>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2023 · 解答(20)</span>
+    <p>设 $f(x)$ 在 $[-a,a]$ 上具有二阶连续导数，证明：<br>（Ⅰ）若 $f(0)=0$，则存在 $\xi\in(-a,a)$ 使 $f''(\xi)=\dfrac{f(a)+f(-a)}{a^2}$；<br>（Ⅱ）若 $f$ 在 $(-a,a)$ 内取得极值，则存在 $\eta\in(-a,a)$ 使 $|f''(\eta)|\ge\dfrac{|f(a)-f(-a)|}{2a^2}$。</p>
+    <p><b>精简解答：</b>（Ⅰ）在 $x_0=0$ 处泰勒展开（拉格朗日余项）：$f(a)=f(0)+f'(0)a+\frac{f''(\xi_1)}2a^2$，$f(-a)=f(0)-f'(0)a+\frac{f''(\xi_2)}2a^2$，$\xi_1\in(0,a),\ \xi_2\in(-a,0)$。相加消去 $f'(0)$：$f(a)+f(-a)=\frac{a^2}{2}[f''(\xi_1)+f''(\xi_2)]$；由 $f''$ 连续取介值 $\xi$ 使 $f''(\xi)$ 等于两者平均，得证。（Ⅱ）极值点 $x_0$ 处 $f'(x_0)=0$（费马定理），在 $x_0$ 展开：$f(a)-f(-a)=\frac12[f''(\xi_1)(a-x_0)^2-f''(\xi_2)(a+x_0)^2]$。记 $M=\max\{|f''(\xi_1)|,|f''(\xi_2)|\}$，放缩 $|f(a)-f(-a)|\le\frac M2[(a-x_0)^2+(a+x_0)^2]=M(a^2+x_0^2)\lt2Ma^2$，取 $|f''(\eta)|=M$ 即得。</p>
+    <div class="rans"><b>答案</b> 两问均得证（详见冲刺手册原卡）。</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①用佩亚诺余项无法"定位 $\xi$ 在开区间内"——必须拉格朗日余项；②罗尔定理前忘验证端值相等；③（Ⅱ）的放缩要精确到 $(a-x_0)^2+(a+x_0)^2\le4a^2$，系数写错结论就悬空。</span></div>
+  <div class="links"><a href="母题精练手册.html#g2">母题·一元微分与中值定理</a><a href="数学三冲刺手册.html#s51">冲刺·压轴专项</a><a href="数学三冲刺手册.html#s31">冲刺·典型精讲</a></div>
+</div>
+
+<div class="tcard" id="t5">
+  <div class="thead"><span class="tno">T5</span><span class="tname">单调性 · 极值拐点 · 不等式证明</span><span class="stars">★★★★★</span><span class="ttag hot">T0 必考</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 19 题</span><span class="kb">早年29年(1987—2015) 41 次</span><span class="kb">现结构常驻 选2-4、填14、解17/19-20</span><span class="kb kb-press">压轴 ×3</span><span class="kx">近例 2024-19、2025-2、2025-20</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">大题：讨论方程根个数/参数范围（2017 解答(18)、2019 选择(2)、2021 选择(3)）、证明不等式（精讲例 12：$x\gt0$ 时 $\ln(1+x)\lt x$）；填空：拐点与切线（2018 填空(9)）；选择：极值拐点判断（2025 选择(2)）。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>证不等式</b>：移项造 $F$ → 验 $F$ 在端点值 → 证 $F'$ 定号（一次求导不定号就再求导，或用熟悉不等式 $\ln(1+x)\lt x,\ x\gt\sin x$ 等）→ 得 $F\gt0$。</li>
+      <li><b>方程根个数</b>：造 $F$ → 求导定单调区间 → 每个单调区间用"端点/极值符号 + 零点定理"数根；含参数时按极值符号分参讨论。</li>
+      <li><b>极值/拐点</b>：$f'=0$ 且变号→极值；$f''=0$ 且变号→拐点；边界点、不可导点单独查。</li>
+      <li><b>"值域反求参数"</b>：方程 $F(x)=k$ 在区间 $(a,b)$ 有根 $\iff k\in F$ 的值域——求两端极限+单调性即答案（开区间端点取不到）。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2017 · 解答(18)</span>
+    <p>已知方程 $\dfrac{1}{\ln(1+x)}-\dfrac1x=k$ 在区间 $(0,1)$ 内有实根，确定 $k$ 的取值范围。</p>
+    <p><b>精简解答：</b>令 $f(x)=\frac{1}{\ln(1+x)}-\frac1x$，$k$ 的范围即 $f$ 在 $(0,1)$ 的值域。①左端：$\lim\limits_{x\to0^+}f=\lim\frac{x-\ln(1+x)}{x\ln(1+x)}$，泰勒 $x-\ln(1+x)\sim\frac{x^2}{2}$，$x\ln(1+x)\sim x^2$，极限 $=\frac12$（取不到）。②右端：$f(1)=\frac1{\ln2}-1\approx0.443$（取不到）。③单调性：$f'(x)=\frac1{x^2}-\frac1{(1+x)\ln^2(1+x)}\lt0$（需证 $(1+x)\ln^2(1+x)\lt x^2$，令 $t=\sqrt{1+x}$ 化为 $2\ln t\lt t-\frac1t$，构造 $\varphi(t)$ 得证），故 $f$ 严格递减。值域 $\left(\frac1{\ln2}-1,\ \frac12\right)$。</p>
+    <div class="rans"><b>答案</b> $\dfrac{1}{\ln 2}-1\lt k\lt\dfrac12$（开区间）</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①区间是开区间，两端点取不到，答案必须开区间；②证明单调所需的不等式要"再构造一层"函数，不要硬说"显然"；③极值点不一定是驻点（不可导点也可能是极值点）。</span></div>
+  <div class="links"><a href="母题精练手册.html#g2">母题·一元微分与中值定理</a><a href="数学三冲刺手册.html#s22">冲刺·导数与微分</a><a href="数学三冲刺手册.html#s31">冲刺·典型精讲</a></div>
+</div>
+
+<div class="tcard" id="t6">
+  <div class="thead"><span class="tno">T6</span><span class="tname">积分计算（换元分部 / 点火 / 区间再现 / 有理函数）</span><span class="stars">★★★★★</span><span class="ttag hot">T0 必考</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 20 题</span><span class="kb">早年29年(1987—2015) 25 次</span><span class="kb">现结构常驻 选2、填11-12、解17-20</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2026-11、2026-18、2026-20</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">解答题第 17 题常客：有理函数（2025 解答(17)）；填空：三角换元（2018 填空(10)）、对称区间秒杀（2017 填空(9) $\frac{\pi^3}2$）、含绝对值定积分（2021 填空(12)）、不定积分技巧（2011 解答(17)）。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>有理函数</b>：因式分解 → 部分分式（一次因式→ln；二次因式→"凑分子导数 + arctan"）→ 分项积分。</li>
+      <li><b>三角幂</b>：$\int_0^{\pi/2}\sin^nx$ 直接点火公式（偶 π 奇 1）；$\sin^n\cos^m$ 一奇一偶先凑微分；均偶倍角降幂。</li>
+      <li><b>对称区间先判奇偶</b>；$\int_0^\pi xf(\sin x)dx$ 用区间再现；$\frac{1}{1+e^x}$ 型区间再现配对相加。</li>
+      <li><b>分部积分</b>：按"反对幂指三"选 u；循环型（$e^x\sin x$）分部两次移项。</li>
+      <li><b>根式</b>：令根式 $=t$ 或三角换元，<b>换元必换限</b>。</li>
+      <li><b>含绝对值</b>：分段去绝对值分别积分。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2025 · 解答(17)</span>
+    <p>计算 $\displaystyle\int_0^1\frac{1}{(x+1)(x^2-2x+2)}\,dx$。</p>
+    <p><b>精简解答：</b>设 $\frac{1}{(x+1)(x^2-2x+2)}=\frac{A}{x+1}+\frac{Bx+C}{x^2-2x+2}$，通分比系数（或令 $x=-1$ 得 $A=\frac15$）：$A=\frac15,\ B=-\frac15,\ C=\frac35$。第二项分子拆为 $-\frac12(2x-2)+2$：积分 $=\frac15\ln(x+1)-\frac1{10}\ln(x^2-2x+2)+\frac25\arctan(x-1)$。代入 $F(1)=\frac15\ln2$，$F(0)=-\frac1{10}\ln2-\frac{\pi}{10}$（注意 $\arctan(-1)=-\frac\pi4$），相减得 $\frac3{10}\ln2+\frac{\pi}{10}$。</p>
+    <div class="rans"><b>答案</b> $\dfrac{3}{10}\ln 2+\dfrac{\pi}{10}$</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①二次因式的分子必须设 $Bx+C$ 而非常数；②$\arctan(-1)=-\frac\pi4$ 符号错是最常见翻车点；③点火公式"偶 π 奇 1"用反；④换元忘了换限或漏 $dx$ 里的系数。</span></div>
+  <div class="links"><a href="母题精练手册.html#g3">母题·一元积分学</a><a href="数学三冲刺手册.html#s23">冲刺·积分工具箱</a><a href="数学三冲刺手册.html#s31">冲刺·典型精讲</a></div>
+</div>
+
+<div class="tcard" id="t7">
+  <div class="thead"><span class="tno">T7</span><span class="tname">反常积分判敛与计算</span><span class="stars">★★★☆☆</span><span class="ttag">T1 中频</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 9 题</span><span class="kb">早年29年(1987—2015) 8 次</span><span class="kb">现结构常驻 填12-13、解18/22</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2025-12、2025-22、2026-13</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">填空计算型连考两年（2024 填空(12)、2025 填空(12)）；选择判敛（p 积分、比较判别）；应用题中"无穷区域"嵌入（2019 解答(18) 广义积分与面积、2023 解答(18)）。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>判敛先于计算</b>："无穷看大 p（$p\gt1$ 收敛），瑕点看小 p（$p\lt1$ 收敛）"；拿被积函数与 $\frac1{x^p}$ 比阶。</li>
+      <li><b>查奇点</b>：积分区间内部有瑕点必须分段；本题 $\int_2^{+\infty}$ 从 2 起步避开 $x=1$。</li>
+      <li><b>计算</b>：先求原函数，再写 $\lim\limits_{b\to+\infty}[F(b)-F(a)]$（规范取限步骤）。</li>
+      <li><b>常用武器</b>：$\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|$、$\int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa$、裂项 $\frac1{x^2(1+x^2)}=\frac1{x^2}-\frac1{1+x^2}$、高斯积分 $\frac{\sqrt\pi}{2}$。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2024 · 填空(12)</span>
+    <p>求 $\displaystyle\int_2^{+\infty}\frac{5}{x^4+3x^2-4}\,dx$。</p>
+    <p><b>精简解答：</b>把 $x^4+3x^2-4$ 看作关于 $x^2$ 的二次式：$x^4+3x^2-4=(x^2+4)(x^2-1)$，裂项 $\frac{5}{(x^2+4)(x^2-1)}=\frac1{x^2-1}-\frac1{x^2+4}$。于是
+    $\int_2^{+\infty}\frac{dx}{x^2-1}=\frac12\left[\ln\frac{x-1}{x+1}\right]_2^{+\infty}=\frac12\ln3$；$\int_2^{+\infty}\frac{dx}{x^2+4}=\frac12\left[\arctan\frac x2\right]_2^{+\infty}=\frac12\left(\frac\pi2-\frac\pi4\right)=\frac\pi8$。相减即得。</p>
+    <div class="rans"><b>答案</b> $\dfrac12\ln 3-\dfrac{\pi}{8}$</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①不判敛直接硬算，发散的也凑出个数；②区间内有瑕点没分段；③取极限过程省略，答题步骤不完整扣分；④$\left[\arctan\frac x2\right]_2^{+\infty}$ 上限代 $\frac\pi2$ 别代错。</span></div>
+  <div class="links"><a href="母题精练手册.html#g3">母题·一元积分学</a><a href="数学三冲刺手册.html#s23">冲刺·积分工具箱（p 积分）</a><a href="数学三冲刺手册.html#s31">冲刺·典型精讲</a></div>
+</div>
+<div class="tcard" id="t8">
+  <div class="thead"><span class="tno">T8</span><span class="tname">定积分应用（面积 / 旋转体 / 平均值）</span><span class="stars">★★★★★</span><span class="ttag hot">T0 必考</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 17 题</span><span class="kb">早年29年(1987—2015) 35 次</span><span class="kb">现结构常驻 选2/4、填13、解17-18/20</span><span class="kb kb-press">压轴 ×3</span><span class="kx">近例 2024-2、2024-20、2026-17</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">大题"面积+旋转体"连招（2023 解答(18)、2019 解答(18)）；经济嵌入（总收益=变限积分）；填空平均值。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>画图定交点</b>：联立曲线方程求交点，确定"上−下 / 右−左"。</li>
+      <li><b>面积</b>：$S=\int_a^b[\text{上曲线}-\text{下曲线}]\,dx$；对 $y$ 积分时右减左。</li>
+      <li><b>旋转体</b>：绕 $x$ 轴圆盘法 $V=\pi\int_a^b y^2\,dx$；绕 $y$ 轴柱壳法 $V=2\pi\int_a^b x\,|y|\,dx$（$a\ge0$）。</li>
+      <li><b>反常区域</b>（如 $x\ge1$ 无限延伸）：先算有限区间再取极限，$V$ 的敛散与 $S$ 可以不同。</li>
+      <li><b>平均值</b>：$\bar f=\frac{1}{b-a}\int_a^b f(x)dx$。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2023 · 解答(18)</span>
+    <p>平面区域 $D=\left\{(x,y)\ \middle|\ 0\le y\le\dfrac{1}{x\sqrt{1+x^2}},\ x\ge1\right\}$。（Ⅰ）求 $D$ 的面积；（Ⅱ）求 $D$ 绕 $x$ 轴旋转的旋转体体积。</p>
+    <p><b>精简解答：</b>（Ⅰ）$S=\int_1^{+\infty}\frac{dx}{x\sqrt{1+x^2}}$。令 $t=\frac1x$（$dx=-\frac{dt}{t^2}$，$\frac1{x\sqrt{1+x^2}}=\frac{t^2}{\sqrt{1+t^2}}$），换限后 $S=\int_0^1\frac{dt}{\sqrt{1+t^2}}=\ln(t+\sqrt{1+t^2})\big|_0^1=\ln(1+\sqrt2)$。（Ⅱ）$V=\pi\int_1^{+\infty}\frac{dx}{x^2(1+x^2)}$，裂项 $\frac1{x^2(1+x^2)}=\frac1{x^2}-\frac1{1+x^2}$，得 $V=\pi\left[-\frac1x-\arctan x\right]_1^{+\infty}=\pi\left(1-\frac\pi4\right)$。</p>
+    <div class="rans"><b>答案</b> （Ⅰ）$\ln(1+\sqrt2)$；（Ⅱ）$\pi\left(1-\dfrac\pi4\right)$</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①换元 $t=1/x$ 后上下限 $1\to+\infty$ 变成 $1\to0$，要交换并处理负号；②体积必须裂项，硬找原函数找不到；③反常积分答题要写 $\lim\limits_{b\to+\infty}$ 的规范步骤。</span></div>
+  <div class="links"><a href="母题精练手册.html#g3">母题·一元积分学</a><a href="数学三冲刺手册.html#s23">冲刺·积分工具箱</a><a href="数学三冲刺手册.html#s52">冲刺·历年真题</a></div>
+</div>
+
+<div class="tcard" id="t9">
+  <div class="thead"><span class="tno">T9</span><span class="tname">多元偏导与极值（含隐函数）</span><span class="stars">★★★★★</span><span class="ttag hot">T0 必考</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 19 题</span><span class="kb">11年全覆盖</span><span class="kb">早年29年(1987—2015) 45 次</span><span class="kb">现结构常驻 选1-4、填12-14、解18-19</span><span class="kx">近例 2025-14、2026-19、2026-2</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">大题：隐函数二阶偏导（2024 解答(18)、2023 解答(17) 隐函数+极值）、无条件极值（2020 解答(16)）；填空：极值点（2024 填空(13) 答"极大值点 $(1,2)$"）、全微分（2020 填空(9)）、隐函数全微分（2015 填空(11)）。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>隐函数求偏导</b>：先由方程定出特殊点的函数值（如 $z(0,0)=-1$），再用 $z_x=-\frac{F_x}{F_z},\ z_y=-\frac{F_y}{F_z}$。</li>
+      <li><b>二阶偏导</b>：对一阶恒等式（如 $F_x+F_zz_x=0$）<b>再</b>求导，牢记 $z$ 仍是 $x,y$ 的函数——会出现 $z_x,z_y$ 项与 $F_{zz}z_x^2$ 项。</li>
+      <li><b>全微分</b>：$dz=z_xdx+z_ydy$；数值代入前先把一阶偏导算成常数。</li>
+      <li><b>无条件极值三步</b>：解 $z_x=0,z_y=0$ 找驻点 → 算 $A,B,C$ → $\Delta=AC-B^2$：$\Delta\gt0,A\lt0$ 极大、$\Delta\gt0,A\gt0$ 极小、$\Delta\lt0$ 非极值。</li>
+      <li><b>条件极值</b>：设 $F=f+\lambda\varphi$，三方程联立；两式相减常直接出关系。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2024 · 解答(18)</span>
+    <p>函数 $z=z(x,y)$ 由 $z+e^x-y\ln(1+z^2)=0$ 确定，求 $\left.\left(z_{xx}+z_{yy}\right)\right|_{(0,0)}$。</p>
+    <p><b>精简解答：</b>$(0,0)$ 代入方程得 $z(0,0)=-1$。记 $F=z+e^x-y\ln(1+z^2)$：$F_x=e^x=1$，$F_y=-\ln(1+z^2)=-\ln2$，$F_z=1-\frac{2yz}{1+z^2}=1$（在 $(0,0,-1)$）。故 $z_x=-1,\ z_y=\ln2$。对 $F_x+F_zz_x=0$ 再求 $x$ 偏导：$F_{xx}+2F_{xz}z_x+F_{zz}z_x^2+F_zz_{xx}=0$，此处 $F_{xx}=1$，$F_{xz}=0$，$y=0$ 处 $F_{zz}=0$，得 $z_{xx}=-1$。对 $F_y+F_zz_y=0$ 再求 $y$ 偏导：$F_{yy}=0$，$F_{yz}=-\frac{2z}{1+z^2}\big|_{z=-1}=1$，$F_{zz}=0$，得 $2\ln2+z_{yy}=0$，$z_{yy}=-2\ln2$。相加 $=-1-2\ln2$。</p>
+    <div class="rans"><b>答案</b> $-1-2\ln 2$</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①先定 $z(0,0)=-1$ 是起点，跳过直接求导会乱；②二阶求导漏乘 $z_x,z_y$ 或漏 $F_{yz}z_y$ 交叉项；③$F_{yz}$ 的符号（$z=-1$ 使其为 $+1$）最易错；④驻点必须用 $\Delta$ 判定，不能只解出就下结论。</span></div>
+  <div class="links"><a href="母题精练手册.html#g4">母题·多元函数微分学</a><a href="数学三冲刺手册.html#s24">冲刺·多元与二重积分</a><a href="数学三冲刺手册.html#s52">冲刺·历年真题</a></div>
+</div>
+
+<div class="tcard" id="t10">
+  <div class="thead"><span class="tno">T10</span><span class="tname">二重积分（换序 / 极坐标 / 对称性）</span><span class="stars">★★★★★</span><span class="ttag hot">T0 必考·雷打不动</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 15 题</span><span class="kb">早年29年(1987—2015) 37 次</span><span class="kb">现结构常驻 选3-4、填14、解17/19-20</span><span class="kb kb-press">压轴 ×1</span><span class="kx">近例 2025-19、2025-4、2026-20</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">年年必考解答题（2022 解答(19) 极坐标、2023 解答(19) 极坐标+绝对值、2024 解答(17) 变量代换、2021 解答(19) 坐标变换、2025 解答(19)）；选择/填空：交换次序（2025 选择(4)、2024 选择(3)）、对称性秒杀。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>画区域图</b>（保命习惯）：联立边界求交点，标出每条边。</li>
+      <li><b>选坐标系</b>：圆/扇形/环形/被积函数含 $x^2+y^2$ → 极坐标（<b>别漏 r</b>）；原函数非初等（$\frac{\sin y}{y},e^{-x^2}$）→ 换序。</li>
+      <li><b>定限</b>：直角坐标"先积谁，谁的限就含另一个变量"；极坐标射线从原点出发"先碰谁，$r$ 积到谁"（原点在区域内则 $r$ 从 0 起，$\theta$ 分段）。</li>
+      <li><b>对称性</b>：区域对称 + 函数奇偶 → 直接砍半或归零；轮换对称 $\iint f(x,y)=\iint f(y,x)$。</li>
+      <li><b>分段/含 max/绝对值</b>：分区域拆开分别积。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2022 · 解答(19)</span>
+    <p>已知 $D=\left\{(x,y)\ \middle|\ y-2\le x\le\sqrt{4-y^2},\ 0\le y\le2\right\}$，计算 $I=\iint_D\dfrac{(x-y)^2}{x^2+y^2}\,dxdy$。</p>
+    <p><b>精简解答：</b>极坐标下右边界圆为 $r=2$；左边界直线 $x=y-2$ 化为 $r=\frac{2}{\sin\theta-\cos\theta}$。$\theta\in[0,\frac\pi2]$ 时射线直达圆：$0\le r\le2$；$\theta\in[\frac\pi2,\pi]$ 时射线到直线：$0\le r\le\frac{2}{\sin\theta-\cos\theta}$。被积函数 $(\cos\theta-\sin\theta)^2=1-\sin2\theta$ 与 $r$ 无关。
+    $I_1=\int_0^{\pi/2}(1-\sin2\theta)\cdot\frac{2^2}{2}d\theta=2\left[\theta+\frac{\cos2\theta}{2}\right]_0^{\pi/2}=\pi-2$；
+    $I_2=\int_{\pi/2}^{\pi}(1-\sin2\theta)\cdot\frac12\cdot\frac{4}{(\sin\theta-\cos\theta)^2}d\theta=\int_{\pi/2}^{\pi}2\,d\theta=\pi$。
+    故 $I=I_1+I_2=2\pi-2$。</p>
+    <div class="rans"><b>答案</b> $2\pi-2$</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①极坐标漏乘雅可比 $r$；②$\theta\in[\frac\pi2,\pi]$ 段"先碰直线还是先碰圆"判断错（原点在区域内，$r$ 从 0 积到边界）；③恒等式 $(\sin\theta-\cos\theta)^2=1-\sin2\theta$ 是提速关键，记不住现场推。</span></div>
+  <div class="links"><a href="母题精练手册.html#g5">母题·二重积分</a><a href="数学三冲刺手册.html#s24">冲刺·多元与二重积分</a><a href="数学三冲刺手册.html#s51">冲刺·压轴专项</a></div>
+</div>
+
+<div class="tcard" id="t11">
+  <div class="thead"><span class="tno">T11</span><span class="tname">微分方程（一阶 / 二阶常系数 / 差分）</span><span class="stars">★★★★☆</span><span class="ttag hot">T0 必考</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 16 题</span><span class="kb">早年29年(1987—2015) 35 次</span><span class="kb">现结构常驻 选3、填13-14、解17/20</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2023-3、2025-13、2026-14</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">填空：一阶线性求通解（高频）；大题：通解+初值+几何应用（2022 解答(17) 求解后求渐近线、2012 解答(19) 微分方程+拐点）；交叉：积分方程化微分方程（2023 填空(14)）、由导数定义建立方程（2018 填空(12)）；数三独有：一阶差分方程。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>认类型</b>：可分离（$y'=f(x)g(y)$）→ 分离积分；齐次（$y'=\varphi(\frac yx)$）→ 令 $u=\frac yx$；一阶线性 → 积分因子。</li>
+      <li><b>一阶线性</b>：两边乘 $e^{\int Pdx}$，左边凑 $(ye^{\int Pdx})'$，直接积分（比背公式稳）。</li>
+      <li><b>二阶常系数</b>：特征方程 $r^2+pr+q=0$ → 三种通解；非齐次特解 $y^*=x^ke^{\lambda x}Q_n(x)$，$k$ = $\lambda$ 作为特征根的重数（不是根 0、单根 1、重根 2）。</li>
+      <li><b>初值定常数</b>：解出通解立即代入初值。</li>
+      <li><b>一阶差分</b>（数三特有）：$y_{t+1}+ay_t=0\Rightarrow y_t=C(-a)^t$；右端常数 $b$ 时特解 $y^*=\frac{b}{1+a}$（$a\ne-1$）。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2022 · 解答(17)</span>
+    <p>设 $y(x)$ 是微分方程 $y'+\dfrac{1}{2\sqrt x}\,y=2+\sqrt x$ 满足 $y(1)=3$ 的解，求曲线 $y=y(x)$ 的渐近线。</p>
+    <p><b>精简解答：</b>$P=\frac1{2\sqrt x}$，积分因子 $e^{\int\frac{1}{2\sqrt x}dx}=e^{\sqrt x}$。方程化为 $(ye^{\sqrt x})'=(2+\sqrt x)e^{\sqrt x}$。令 $t=\sqrt x$（$dx=2t\,dt$）：<b>别忘了 $dx=2t\,dt$</b>，右端 $\int(2+t)e^t\cdot2t\,dt=2\int(t^2+2t)e^t\,dt=2t^2e^t+C$（$\int(t^2+2t)e^t dt=t^2e^t$，逐项分部可验）。代回：$ye^{\sqrt x}=2xe^{\sqrt x}+C$，通解 $y=2x+Ce^{-\sqrt x}$。由 $y(1)=3$：$C=e$，故 $y=2x+e^{1-\sqrt x}$。$x\to+\infty$ 时 $e^{1-\sqrt x}\to0$，$\frac yx\to2$ 且 $\lim(y-2x)=0$，得斜渐近线 $y=2x$；定义域 $x\ge0$，$x\to0^+$ 时 $y\to e$ 有限，无垂直渐近线。</p>
+    <div class="rans"><b>答案</b> 渐近线为 $y=2x$（解为 $y=2x+e^{1-\sqrt x}$）</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①换元 $t=\sqrt x$ 漏 $dx=2t\,dt$（本题最常见计算错误）；②积分因子忘乘到右端；③定义域端点 $x=0$ 函数值有限，不是垂直渐近线；④"乘 x 法则"判断 $\lambda$ 是否特征根想当然。</span></div>
+  <div class="links"><a href="母题精练手册.html#g6">母题·微分方程</a><a href="数学三冲刺手册.html#s25">冲刺·微分方程</a><a href="数学三冲刺手册.html#s52">冲刺·历年真题</a></div>
+</div>
+
+<div class="tcard" id="t12">
+  <div class="thead"><span class="tno">T12</span><span class="tname">级数判敛与幂级数和函数（数三招牌）</span><span class="stars">★★★★★</span><span class="ttag hot">T0 必考·数三招牌</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 17 题</span><span class="kb">11年全覆盖</span><span class="kb">早年29年(1987—2015) 36 次</span><span class="kb">现结构常驻 选3-4、填13、解17/20</span><span class="kb kb-press">压轴 ×4</span><span class="kx">近例 2024-4、2025-3、2026-17</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">大题"收敛域+和函数"几乎年年出现（2022 解答(20)、2016 解答(19)、2014 解答(18)、2021 解答(20) 微分方程+级数、2017 解答(19) 幂级数与微分方程）；选择：敛散性（2025 选择(3) 交错级数条件收敛、2019 选择(4)、2017 选择(4)）；填空：收敛半径（2009 填空(11)）、幂级数求和函数（2023 填空(13)）。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>收敛半径</b>：$R=\lim\left|\frac{a_n}{a_{n+1}}\right|$；系数含 $(\pm a)^n+1$ 型先<b>拆项</b>（比值极限为 1 时比值法失效），收敛域取两个子级数的<b>交集</b>；缺项级数（只含 $x^{2n}$）对 $x^2$ 用比值。</li>
+      <li><b>端点单独判</b>：代 $x=\pm R$ 回数项级数（等比/调和/交错调和）。</li>
+      <li><b>和函数</b>：分母带 $n$ → 先逐项求导消 $n$ 化等比 → 求和 → 积分回来（$S(0)$ 定常数）；分子带 $n$ → 先积分。最后<b>写清收敛域并在端点用连续性（阿贝尔定理）延拓</b>。</li>
+      <li><b>数项级数求和</b>：代特定 $x$（如 $x=\frac12$）进和函数。</li>
+      <li><b>判敛题</b>：正项抓通项等价量比 p 级数（$\rho=1$ 时换比较法）；交错级数验证单调趋零（莱布尼茨）；再查绝对值级数定"绝对/条件"。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2022 · 解答(20)</span>
+    <p>求幂级数 $\displaystyle\sum_{n=0}^{\infty}\frac{(-4)^n+1}{4^n(2n+1)}x^{2n}$ 的收敛域及和函数 $S(x)$。</p>
+    <p><b>精简解答：</b>拆项：$\frac{(-4)^n+1}{4^n(2n+1)}=\frac{(-1)^n}{2n+1}+\frac{1}{4^n(2n+1)}$，即 $S=S_1+S_2$。第一部分在 $|x|\lt1$ 收敛、$x=\pm1$ 时为交错级数 $\sum\frac{(-1)^n}{2n+1}$ 收敛；第二部分在 $|x|\lt2$ 收敛、$x=\pm2$ 时 $\sum\frac1{2n+1}$ 发散。取交集得收敛域 $[-1,1]$。$x\ne0$ 时：$S_1=\sum\frac{(-1)^nx^{2n}}{2n+1}=\frac{\arctan x}{x}$（用 arctan 展开式除以 $x$）；$S_2$ 令 $t=\frac x2$：$\sum\frac{t^{2n}}{2n+1}=\frac{1}{2t}\ln\frac{1+t}{1-t}=\frac1x\ln\frac{2+x}{2-x}$。故 $S(x)=\frac{\arctan x}{x}+\frac1x\ln\frac{2+x}{2-x}$；$x=0$ 处两项均趋于 1，故 $S(0)=2$；端点由阿贝尔定理延拓：$S(\pm1)=\frac\pi4+\ln3$。</p>
+    <div class="rans"><b>答案</b> 收敛域 $[-1,1]$；$S(x)=\begin{cases}\dfrac{\arctan x}{x}+\dfrac1x\ln\dfrac{2+x}{2-x},&x\neq0\\[4pt]2,&x=0\end{cases}$</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①系数含 $(\pm a)^n+1$ 不拆项，比值法 $\rho=1$ 失效；②收敛域忘取交集；③$x=0$ 处和函数要单独定义，不能直接代分式；④端点判完要用阿贝尔定理把结果延拓到端点再写最终收敛域。</span></div>
+  <div class="links"><a href="母题精练手册.html#g7">母题·无穷级数</a><a href="数学三冲刺手册.html#s26">冲刺·无穷级数</a><a href="数学三冲刺手册.html#s51">冲刺·压轴专项</a></div>
+</div>
+
+<div class="tcard" id="t13">
+  <div class="thead"><span class="tno">T13</span><span class="tname">经济数学应用（边际 / 弹性 / 最优利润 / 复利）</span><span class="stars">★★★☆☆</span><span class="ttag">T1 中频·数三独有</span></div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 9 题</span><span class="kb">早年29年(1987—2015) 23 次</span><span class="kb">现结构常驻 选4、填14、解18</span><span class="kx">近例 2023-14、2024-14、2026-4</span></div>
+  <div class="row"><span class="k">命题样式</span><span class="v">填空：分段价格求最大利润（2024 填空(14)）、需求弹性；解答：经济背景最优化（2018 解答(17) 条件极值与最值应用）；渗透在导数/积分应用题中"边际、收益"的问法。</span></div>
+  <div class="taolu"><b>固定套路</b>
+    <ol>
+      <li><b>翻译</b>：边际=导数（$C'(Q),R'(Q)$）；收益 $R=P(Q)\cdot Q$；利润 $L=R-C$。</li>
+      <li><b>弹性</b>：$\eta=\dfrac pQ\dfrac{dQ}{dp}$（按题干定义的公式为准）；$|\eta|\lt1$ 缺乏弹性涨价增收、$|\eta|\gt1$ 富有弹性降价增收；会写经济意义（"价格上涨 1%，需求约降 $|\eta|$%"）。</li>
+      <li><b>最优</b>：$L'(Q)=0$ 且 $L''\lt0$；<b>分段价格分段求最大再比较</b>（含不可导点/端点）。</li>
+      <li><b>连续复利</b> $A=Pe^{rt}$；<b>平均值</b> $\bar f=\frac{1}{b-a}\int_a^bf\,dx$；总量问题用变限积分 $F(Q)=\int_0^Q f(t)dt$。</li>
+    </ol>
+  </div>
+  <div class="realq">
+    <span class="rq-head">2024 · 填空(14)</span>
+    <p>某商品价格 $P=\begin{cases}25-0.25Q,&Q\le20\\35-0.75Q,&Q\gt20\end{cases}$（$Q$ 为产量），总成本 $C=150+5Q+0.25Q^2$，则利润的最大值为 ___ 万元。</p>
+    <p><b>精简解答：</b>$L(Q)=PQ-C$。$Q\le20$：$L=20Q-0.5Q^2-150$，顶点 $Q=20$，$L(20)=400-200-150=50$。$Q\gt20$：$L=30Q-Q^2-150$，$L'=30-2Q=0\Rightarrow Q=15$ 不在区间内，故该段单调减，$Q\to20^+$ 时 $L\to600-400-150=50$。两段最大值都是 50（在 $Q=20$ 处取得）。</p>
+    <div class="rans"><b>答案</b> 50 万元（$Q=20$）</div>
+  </div>
+  <div class="row"><span class="k">易错点</span><span class="v">①分段价格只在各自区间内求驻点，$Q=15$ 不属于 $Q\gt20$ 就不能用；②忘比较段间衔接点（$Q=20$）的函数值；③弹性符号按题干定义来，解释经济意义时用 $|\eta|$。</span></div>
+  <div class="links"><a href="数学三冲刺手册.html#s31">冲刺·典型精讲（经济例10）</a><a href="#t5">本手册·T5 极值套路</a><a href="#f-econ">本手册·经济公式卡</a></div>
+</div>
+
+<div class="note"><b>压轴三连 · 速览（来源：冲刺手册"高频压轴大题专项"，答案均已独立验算）。</b>压轴题不靠新知识点，靠"识别是哪几个模块交叉 + 套路调用"。以下三题是数三高数压轴的典型代表，做完 13 卡后拿它们当"毕业考"。</div>
+
+<div class="realq">
+  <span class="rq-head">压轴 · 高数级数（★★★★☆）</span>
+  <p>求幂级数 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}x^n$ 的收敛域与和函数 $S(x)$，并求数项级数 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n\,2^n}$ 的和。</p>
+  <p><b>精简解答：</b>ρ=lim n/(n+1)=1，R=1；端点 $x=1$ 交错调和收敛、$x=-1$ 发散，收敛域 $(-1,1]$。逐项求导：$S'(x)=\sum(-1)^{n-1}x^{n-1}=\frac{1}{1+x}$，积分并用 $S(0)=0$ 得 $S(x)=\ln(1+x)$（Abel 定理延拓到 $(-1,1]$）。数项级数和 $=S(\frac12)=\ln\frac32$。</p>
+  <div class="rans"><b>答案</b> 收敛域 $(-1,1]$；$S(x)=\ln(1+x)$；$\sum\frac{(-1)^{n-1}}{n2^n}=\ln\dfrac32$</div>
+</div>
+
+<div class="realq">
+  <span class="rq-head">压轴 · 二重积分换序（★★★★☆）</span>
+  <p>计算 $I=\displaystyle\iint_D\frac{\sin y}{y}\,dxdy$，$D$ 由 $y=\sqrt{x}$ 与 $y=x$ 围成。</p>
+  <p><b>精简解答：</b>交点 $(0,0),(1,1)$；$\frac{\sin y}{y}$ 的原函数非初等——<b>积不出来就是换序的强信号</b>。换成先 $x$ 后 $y$：$D=\{(x,y)\mid0\le y\le1,\ y^2\le x\le y\}$，$I=\int_0^1\frac{\sin y}{y}(y-y^2)dy=\int_0^1(1-y)\sin y\,dy=(1-\cos1)-(-\cos1+\sin1)=1-\sin1$。</p>
+  <div class="rans"><b>答案</b> $1-\sin 1$</div>
+</div>
+
+<div class="realq">
+  <span class="rq-head">压轴 · 微分方程综合（★★★★☆）</span>
+  <p>求微分方程 $y''-2y'-3y=e^{3x}$ 的通解。</p>
+  <p><b>精简解答：</b>特征方程 $r^2-2r-3=0$ 得 $r_1=3,r_2=-1$，齐次通解 $Y=C_1e^{3x}+C_2e^{-x}$。自由项 $e^{3x}$ 中 $\lambda=3$ 是<b>单特征根</b>，特解设 $y^*=Axe^{3x}$（乘 x 法则 $k=1$）。代入后 $xe^{3x}$ 项系数 $9A-6A-3A=0$ 自动消去，$e^{3x}$ 项 $6A-2A=4A=1\Rightarrow A=\frac14$。</p>
+  <div class="rans"><b>答案</b> $y=C_1e^{3x}+C_2e^{-x}+\dfrac14xe^{3x}$</div>
+</div>
+
+<h3>加练三题 · 近年真题速训（做完上面 13 卡 + 压轴三连后再来）</h3>
+
+<div class="realq">
+  <span class="rq-head">2017 · 填空(9)</span>
+  <p>求 $\displaystyle\int_{-\pi}^{\pi}\left(\sin^3x+\sqrt{\pi^2-x^2}\right)dx$。</p>
+  <p><b>精简解答：</b>拆两项。$\sin^3x$ 是奇函数，对称区间积分为 0；$\sqrt{\pi^2-x^2}$ 是偶函数，$\int_{-\pi}^{\pi}\sqrt{\pi^2-x^2}dx$ = 上半圆面积 $=\frac{\pi\cdot\pi^2}{2}=\frac{\pi^3}{2}$（半径为 $\pi$，几何意义秒杀）。</p>
+  <div class="rans"><b>答案</b> $\dfrac{\pi^3}{2}$。提速点：奇偶性 + 几何意义，30 秒出结果。</div>
+</div>
+
+<div class="realq">
+  <span class="rq-head">2024 · 填空(13)</span>
+  <p>求 $z=2x^3-9x^2-6y^2+12x+24y$ 的极值点。</p>
+  <p><b>精简解答：</b>$z_x=6x^2-18x+12=6(x-1)(x-2)=0\Rightarrow x=1,2$；$z_y=-12y+24=0\Rightarrow y=2$。驻点 $(1,2),(2,2)$。$A=z_{xx}=12x-18,\ B=z_{xy}=0,\ C=z_{yy}=-12$。$(1,2)$：$A=-6$，$\Delta=AC-B^2=72\gt0$ 且 $A\lt0$ → 极大值点；$(2,2)$：$A=6$，$\Delta=-72\lt0$ → 非极值。</p>
+  <div class="rans"><b>答案</b> 极大值点 $(1,2)$。注意问的是"极值点"不是"极值"。</div>
+</div>
+
+<div class="realq">
+  <span class="rq-head">2025 · 选择(3)</span>
+  <p>级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^n\left[\frac1n-\ln\left(1+\frac{k}{n^2}\right)\right]$（　）(A) 绝对收敛 (B) 条件收敛 (C) 发散 (D) 与 $k$ 相关。</p>
+  <p><b>精简解答：</b>记 $b_n=\frac1n-\ln(1+\frac{k}{n^2})$，展开 $\ln(1+\frac{k}{n^2})=\frac{k}{n^2}+O(\frac1{n^4})$，故 $b_n=\frac1n-\frac{k}{n^2}+O(\frac1{n^4})\sim\frac1n\gt0$ 且单调趋零 → 莱布尼茨收敛；但 $|b_n|\sim\frac1n$，调和级数发散 → 不绝对收敛。对任意 $k$ 都条件收敛。</p>
+  <div class="rans"><b>答案</b> B。题眼：$\ln(1+\frac{k}{n^2})$ 是 $O(1/n^2)$ 高阶小量，主项仍是 $\frac1n$。</div>
+</div>
+
+<h3>冲刺手册"典型精讲"12 例速览（考点 → 一句话打法 → 答案）</h3>
+<div class="fcard">
+  <div class="tscroll"><table>
+    <tr><th style="width:130px">考点</th><th>题目与打法</th><th style="width:170px">答案</th></tr>
+    <tr><td>极限·泰勒</td><td>$\lim\limits_{x\to0}\frac{\sin x-x\cos x}{x^2\tan x}$：分母先等价成 $x^3$，分子相减上泰勒展到 $x^3$：$\sin x-x\cos x=\frac{x^3}{3}+o(x^3)$</td><td>$\dfrac13$</td></tr>
+    <tr><td>导数定义</td><td>$f(0)=0$ 且 $\lim\limits_{x\to0}\frac{f(x)-f(\ln(1+x))}{x^2}=1$：拉格朗日 + $x-\ln(1+x)\sim\frac{x^2}{2}$</td><td>$f'(0)=2$</td></tr>
+    <tr><td>点火公式</td><td>$\int_0^{\pi/2}\sin^4x\,dx\cdot\int_0^{\pi/2}\sin^5x\,dx$：偶 π 奇 1，$I_4=\frac{3\pi}{16},\ I_5=\frac8{15}$</td><td>$\dfrac{\pi}{10}$</td></tr>
+    <tr><td>二重积分</td><td>$\iint_Dxy\,d\sigma$，$D$ 由 $y=x^2$ 与 $y=x$ 围成：X 型定限 $\int_0^1dx\int_{x^2}^xxy\,dy$</td><td>$\dfrac1{24}$</td></tr>
+    <tr><td>拉格朗日乘数</td><td>$z=x^2+y^2$ 在 $x+y=1$ 下最小值：$F=x^2+y^2+\lambda(x+y-1)$，三偏导联立得 $x=y=\frac12$</td><td>最小值 $\dfrac12$</td></tr>
+    <tr><td>一阶线性</td><td>$y'+y\cos x=e^{-\sin x}$：乘积分因子 $e^{\sin x}$，$(ye^{\sin x})'=1$</td><td>$y=(x+C)e^{-\sin x}$</td></tr>
+    <tr><td>幂级数求和</td><td>$\sum\limits_{n=1}^\infty\frac{x^n}{n}$：分母带 n 先求导化等比，$S'=\frac1{1-x}$，积分回来，端点单独判</td><td>$-\ln(1-x),\ x\in[-1,1)$</td></tr>
+    <tr><td>中值构造</td><td>$f(0)=0,f(1)=1$ 证 $f'(\xi)=2\xi$：造 $g=f-x^2$，$g(0)=g(1)=0$，罗尔</td><td>得证</td></tr>
+    <tr><td>变限积分奇偶</td><td>$f$ 奇，$F(x)=\int_0^xf(t)dt$：换元 $t=-u$ 验证 $F(-x)=F(x)$</td><td>$F$ 为偶函数</td></tr>
+    <tr><td>经济弹性</td><td>$Q=100-2p$，$p=20$：$\eta=\frac pQ\cdot Q'(p)=\frac{20}{60}\times(-2)$</td><td>$\eta=-\dfrac23$，缺乏弹性涨价增收</td></tr>
+    <tr><td>p 积分判敛</td><td>$\int_1^{+\infty}\frac{dx}{x^p}$：无穷看大 p</td><td>$p\gt1$ 收敛于 $\dfrac1{p-1}$</td></tr>
+    <tr><td>不等式证明</td><td>证 $x\gt0$ 时 $\ln(1+x)\lt x$：造 $f=x-\ln(1+x)$，$f'(x)=\frac{x}{1+x}\gt0$</td><td>得证（单调性法）</td></tr>
+  </table></div>
+</div>
+
+<div class="tip"><b>13 卡总复盘：</b>T1–T3 是选填主粮，T4–T8 是解答题前段得分主力，T9–T12 是大题骨架（二重积分+多元+方程+级数=解答题四件套），T13 是数三身份卡。若时间只够练六样：<b>T1、T6、T10、T12、T9、T5</b>——这是分值权重最高的六张卡。</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">刷题</span>母题手册刷题地图（题型卡 → 该练哪一章）</div>
+  <div class="tscroll"><table>
+    <tr><th style="width:150px">母题章节</th><th>章节主线（母题手册原话摘要）</th><th style="width:190px">对应本册题型卡</th></tr>
+    <tr><td><a href="母题精练手册.html#g1">一 · 极限与连续</a></td><td>从夹逼、单调有界到间断点与渐近线，把求极限的工具按优先级排成一条流水线</td><td>T1、T2、T3</td></tr>
+    <tr><td><a href="母题精练手册.html#g2">二 · 一元微分与中值定理</a></td><td>求导是基本功，中值定理是证明题的骨架：先识别"要证什么"，再选构造哪种辅助函数</td><td>T3、T4、T5</td></tr>
+    <tr><td><a href="母题精练手册.html#g3">三 · 一元积分学</a></td><td>换元、分部、对称、反常四条主线，配合变限积分把"算"与"证"打通</td><td>T6、T7、T8</td></tr>
+    <tr><td><a href="母题精练手册.html#g4">四 · 多元函数微分学</a></td><td>链式法则画树图、隐函数求偏导、拉格朗日乘数，核心是搞清楚"谁是谁的函数"</td><td>T9、T13</td></tr>
+    <tr><td><a href="母题精练手册.html#g5">五 · 二重积分</a></td><td>先画区域再定限；换序、对称、极坐标是三把钥匙</td><td>T10</td></tr>
+    <tr><td><a href="母题精练手册.html#g6">六 · 微分方程</a></td><td>认类型 → 选通解结构 → 定特解 → 用初值，四步走完不慌</td><td>T11</td></tr>
+    <tr><td><a href="母题精练手册.html#g7">七 · 无穷级数</a></td><td>判敛看通项阶，求和看和函数；端点与缺项是最高频的失分点</td><td>T12</td></tr>
+  </table></div>
+  <div class="row"><span class="k use">刷题建议</span><span class="v">每张题型卡练 2–3 道母题：先做 ★★ 题找手感，再做 ★★★/★★★★ 题对齐真题难度；每题务必先看「固定套路」再动笔，做完对照「常见变式」和「思维点睛」。</span></div>
+</div>
+
+<div class="divider"></div>
+
+<h2 id="sec2"><span class="no">四</span>二级结论速查（选填秒杀 · 大题提速）</h2>
+<p class="lead">从基础公式推出来的"捷径"。选择填空直接套，大题用来快速化简。考前一天把这张表单独默写一遍，性价比极高。</p>
+
+<div class="tscroll">
+<table>
+  <tr><th style="width:150px">场景</th><th>二级结论</th><th style="width:210px">用法</th></tr>
+  <tr><td>数列极限 Stolz</td><td>$\lim\dfrac{x_n}{y_n}=\lim\dfrac{x_n-x_{n-1}}{y_n-y_{n-1}}$（$y_n$ 单调增趋于 $\infty$）</td><td>数列版洛必达；$\frac{\text{和式}}{n}$ 型直接套</td></tr>
+  <tr><td>$1^\infty$ 型</td><td>$\lim u^v=e^{\lim v(u-1)}$</td><td>底数写成 $1+\alpha$，指数乘 $\alpha$</td></tr>
+  <tr><td>常用极限值</td><td>$\lim\limits_{n\to\infty}\sqrt[n]{n}=1$；$\lim\limits_{x\to0}\dfrac{\arcsin x-x}{x^3}=\dfrac16$；$\lim\limits_{x\to0}\dfrac{\tan x-\sin x}{x^3}=\dfrac12$</td><td>选择题直接判断，省去推导</td></tr>
+  <tr><td>最大项收敛</td><td>$\lim\limits_{n\to\infty}\sqrt[n]{a_1^n+\cdots+a_k^n}=\max a_i$（$a_i\gt0$）</td><td>n 次根号下多项和</td></tr>
+  <tr><td>变限积分奇偶</td><td>$f$ 奇 $\Rightarrow\int_0^xf(t)dt$ 偶；$f$ 偶 $\Rightarrow$ 奇（<b>两条均无条件成立</b>）</td><td>选填秒判奇偶性</td></tr>
+  <tr><td>积分让阶 +1</td><td>$\varphi(t)\sim ct^m\Rightarrow\int_0^x\varphi(t)dt\sim\frac{c}{m+1}x^{m+1}$</td><td>无穷小阶比较填空（2024 填空(11)）</td></tr>
+  <tr><td>区间再现</td><td>$\int_a^bf(x)dx=\int_a^bf(a+b-x)dx$</td><td>含 $xf(\sin x)$、$\frac{1}{1+e^x}$ 的积分</td></tr>
+  <tr><td>对称区间构造</td><td>$\int_{-a}^axf(x^2)dx=0$（$f$ 连续）；$\int_{-a}^a\frac{f(x)}{1+e^x}dx=\int_0^af(x)dx$（$f$ 偶）</td><td>构造奇偶直接得 0 / 化简</td></tr>
+  <tr><td>三角定积分</td><td>$\int_0^{\pi/2}\dfrac{\sin x}{\sin x+\cos x}dx=\dfrac{\pi}{4}$；$\int_0^{\pi}xf(\sin x)dx=\dfrac{\pi}{2}\int_0^\pi f(\sin x)dx$</td><td>区间再现+对称性，填空常见</td></tr>
+  <tr><td>四分之一圆</td><td>$\int_0^R\sqrt{R^2-x^2}\,dx=\dfrac{\pi R^2}{4}$</td><td>根式积分按几何意义秒杀（2017 填空(9)）</td></tr>
+  <tr><td>点火公式</td><td>$I_1=1,\ I_2=\frac\pi4,\ I_3=\frac23,\ I_4=\frac{3\pi}{16},\ I_5=\frac8{15}$；奇次 $\cos$ 全周期为 0</td><td>三角幂积分直接写答案</td></tr>
+  <tr><td>p 积分</td><td>$\int_1^{+\infty}\frac{dx}{x^p}$：$p\gt1$ 收敛；$\int_0^1\frac{dx}{x^p}$：$p\lt1$ 收敛</td><td>反常积分判敛的基准尺</td></tr>
+  <tr><td>幂级数和</td><td>$\sum\limits_{n=1}^\infty\dfrac{x^n}{n}=-\ln(1-x)\ (-1\le x\lt1)$；$\sum\limits_{n=0}^\infty\dfrac{x^{2n+1}}{2n+1}=\dfrac12\ln\dfrac{1+x}{1-x}$</td><td>和函数高频结果直接记</td></tr>
+  <tr><td>数项级数和</td><td>$\sum\limits_{n=1}^\infty\dfrac{(-1)^{n-1}}{n\,2^n}=\ln\dfrac32$（和函数代 $x=\frac12$）</td><td>填空求数项级数和</td></tr>
+  <tr><td>非齐次特解</td><td>$y''+py'+qy=e^{\alpha x}P_n(x)$：特解 $x^ke^{\alpha x}Q_n(x)$，$\alpha$ 是单特征根 $k=1$、重根 $k=2$</td><td>二阶非齐次特解设定</td></tr>
+  <tr><td>齐次型方程</td><td>$y'=\varphi\left(\dfrac yx\right)$：令 $u=\dfrac yx$ 化可分离变量</td><td>一阶方程识别</td></tr>
+  <tr><td>多元条件极值</td><td>圆域 $x^2+y^2=r^2$ 上条件极值：设 $x=r\cos\theta,\ y=r\sin\theta$ 化一元</td><td>条件极值提速</td></tr>
+  <tr><td>极值拐点快判</td><td>变限积分函数泰勒展开后：最低阶为<b>偶次幂</b>→极值点非拐点；<b>奇次幂</b>→单调穿过、是拐点</td><td>2025 选择(2) 类题目的题眼</td></tr>
+  <tr><td>条件收敛经典结构</td><td>$\sum(-1)^n\left[\frac1n-\ln\left(1+\frac{k}{n^2}\right)\right]$：括号内 $\sim\frac1n$，莱布尼茨收敛但取绝对值发散</td><td>对任意 $k$ 条件收敛（2025 选择(3)）</td></tr>
+  <tr><td>差分方程特解</td><td>$y_{t+1}+ay_t=b$：特解 $y^*=\dfrac{b}{1+a}$（$a\ne-1$）；齐次通解 $C(-a)^t$</td><td>数三特有一阶差分填空</td></tr>
+  <tr><td>零点定理</td><td>$f\in C[a,b]$ 且 $f(a)f(b)\lt0\ \Rightarrow\ \exists\,\xi\in(a,b),\ f(\xi)=0$</td><td>方程根个数的"存在性"半边（配合单调性定唯一）</td></tr>
+</table>
+</div>
+
+<div class="note"><b>四大速解方法（选填专用）：</b>① 特值法——选项含抽象参数时首选，用满足条件的特殊函数/数值代进去；② 逻辑分析——分析选项间互斥/包含关系缩小范围；③ 代入验证——把选项代回题干检验，比正解快；④ 图解法——函数性质、积分区域画草图数形结合。五大思想：对称（对称区间先判奇偶）、整体（不拆开看）、方程（设未知量建方程反求参数）、化归（陌生化熟悉）、数形结合。</div>
+
+<h3>选填速解示范两例（源自冲刺手册"选填技巧"专项，答案已验算）</h3>
+
+<div class="realq">
+  <span class="rq-head">示范 · 对称思想（判无穷小阶）</span>
+  <p>$x\to0$ 时 $f(x)=\ln\dfrac{1+x}{1-x}-2\ln\left(x+\sqrt{1+x^2}\right)$ 是 $x$ 的 $n$ 阶无穷小，则 $n=$（A）1（B）2（C）3（D）4。</p>
+  <p><b>速解：</b>两个对数都是<b>奇函数</b>，故 $f$ 是奇函数，展开只含奇次幂——先排除 B、D。再展开一次项：$\ln\frac{1+x}{1-x}=2(x+\frac{x^3}{3}+\cdots)$，$\ln(x+\sqrt{1+x^2})=x-\frac{x^3}{6}+\cdots$，相减得 $f(x)=2x+\frac{2x^3}{3}-2x+\frac{x^3}{3}+o(x^3)=x^3+o(x^3)$，一次项恰好抵消，故 $n=3$。</p>
+  <div class="rans"><b>答案</b> C（$n=3$）。提速点：先看奇偶排除一半选项，再只算到 $x^3$。</div>
+</div>
+
+<div class="realq">
+  <span class="rq-head">示范 · 轮换对称（二重积分秒杀）</span>
+  <p>$D=\{(x,y)\mid|x|+|y|\le1\}$，$f$ 为正值连续函数，求 $\displaystyle\iint_D\frac{af(x)+bf(y)}{f(x)+f(y)}\,d\sigma$。</p>
+  <p><b>速解：</b>$D$ 关于 $y=x$ 对称（交换 $x,y$ 区域不变）。记原积分为 $I$，交换 $x\leftrightarrow y$ 得第二式，两式<b>相加</b>：$2I=\iint_D\frac{(a+b)[f(x)+f(y)]}{f(x)+f(y)}d\sigma=(a+b)\iint_D1\,d\sigma$。$f$ 正值保证约分合法；$D$ 是对角线为 2 的菱形，面积 2。</p>
+  <div class="rans"><b>答案</b> $a+b$。提速点："区域关于 $y=x$ 对称 + $x,y$ 成对出现"就交换变量相加，复杂的 $f$ 自动约掉。</div>
+</div>
+
+<div class="divider"></div>
+
+<h2 id="qa"><span class="no">五</span>高频概念 37 问快答（考前最后过一遍）</h2>
+<p class="lead">每问一句话答死，全部是本册前文的浓缩。答不上来的，按括号里的指引回炉对应模块。</p>
+
+<div class="fcard">
+  <div class="tscroll"><table>
+    <tr><th style="width:40px">#</th><th style="width:230px">问</th><th>一句话答死</th></tr>
+    <tr><td>1</td><td>见到极限第一步做什么？</td><td>判型，按顺序掏工具：等价（乘除）→ 泰勒（加减）→ 洛必达 → 夹逼/单调有界（#f-lim）</td></tr>
+    <tr><td>2</td><td>等价无穷小能用在加减里吗？</td><td>不能，加减相消必须上泰勒（灵魂②）</td></tr>
+    <tr><td>3</td><td>泰勒展开到几阶？</td><td>展到与分母同阶 / 第一个非零项</td></tr>
+    <tr><td>4</td><td>$1^\infty$ 怎么秒？</td><td>底数写成 $1+\alpha$，答案 $e^{\lim v\alpha}$</td></tr>
+    <tr><td>5</td><td>数列 n 项和求极限？</td><td>提 $\frac1n$ 凑 $\frac k n$ 化积分；凑不出用夹逼；连乘先取对数（T1）</td></tr>
+    <tr><td>6</td><td>递推数列 $x_{n+1}=g(x_n)$？</td><td>单调有界五步：猜界（解不动点）→归纳证界→证单调→取极限→取舍根（#f-lim）</td></tr>
+    <tr><td>7</td><td>给极限反求 $f'(x_0)$？</td><td>凑导数定义，或拉格朗日中值定理（#f-der）</td></tr>
+    <tr><td>8</td><td>含 $|x|$ 的求导点？</td><td>回定义算左右差商，$|x|$ 在 0 不可导（T3）</td></tr>
+    <tr><td>9</td><td>渐近线最多几条？怎么找？</td><td>水平/斜各至多 2 条（x→±∞ 分别算），垂直看间断点与定义域端点（端点函数值有限则不是）</td></tr>
+    <tr><td>10</td><td>间断点怎么分类？</td><td>左右极限都存在→第一类（相等可去/不等跳跃），否则第二类（无穷/振荡）（#f-lim）</td></tr>
+    <tr><td>11</td><td>要证 $f'(\xi)=h(\xi)$？</td><td>造 $F=f-H$，验端值相等，罗尔（灵魂③）</td></tr>
+    <tr><td>12</td><td>结论含 $f'(\xi)+\lambda f(\xi)$？</td><td>乘 $e^{\lambda x}$ 凑导数（T4）</td></tr>
+    <tr><td>13</td><td>结论含 $f''(\xi)$？</td><td>泰勒拉格朗日余项在特殊点展开，加减消 $f'$，介值/放缩收尾（T4）</td></tr>
+    <tr><td>14</td><td>证明不等式三板斧？</td><td>单调性法（造 F 证 F' 定号）、最值法、拉格朗日中值法（T5）</td></tr>
+    <tr><td>15</td><td>方程根个数怎么讨论？</td><td>单调区间 + 零点定理 + 极值符号；含参按极值符号分段（T5）</td></tr>
+    <tr><td>16</td><td>点火公式口诀？</td><td>偶 π 奇 1，分子追分母；奇次 cos 全周期积分为 0（#f-int）</td></tr>
+    <tr><td>17</td><td>$\int_0^{\pi/2}\sin^nx\cos^mx\,dx$？</td><td>一奇一偶凑微分化成点火；均偶倍角降幂（T6）</td></tr>
+    <tr><td>18</td><td>什么信号必须换序？</td><td>$\frac{\sin y}{y},e^{-x^2},\frac{\ln(1+x)}{x}$ 等原函数非初等（T10）</td></tr>
+    <tr><td>19</td><td>什么时候切极坐标？</td><td>圆/扇形/环形、被积函数含 $x^2+y^2$；千万别漏 r（#f-dbl）</td></tr>
+    <tr><td>20</td><td>二重积分对称性怎么用？</td><td>区域对称 + 函数奇偶→砍半或归零；关于 $y=x$ 对称交换 x,y 相加（#f-dbl）</td></tr>
+    <tr><td>21</td><td>条件极值套路？</td><td>$F=f+\lambda\varphi$，三个偏导为零联立，两式相减常出关系（#f-multi）</td></tr>
+    <tr><td>22</td><td>二元极值判定？</td><td>$\Delta=AC-B^2$：$\Delta\gt0$ 看 A（负极大正极小），$\Delta\lt0$ 鞍点，$\Delta=0$ 另判（#f-multi）</td></tr>
+    <tr><td>23</td><td>变限积分的奇偶？</td><td>$f$ 奇 $\Rightarrow F$ 偶、$f$ 偶 $\Rightarrow F$ 奇，两条均无条件成立（灵魂⑤）</td></tr>
+    <tr><td>24</td><td>变限积分的阶？</td><td>被积函数 $\sim ct^m$ 则积分 $\sim\frac{c}{m+1}x^{m+1}$，阶 +1（T2）</td></tr>
+    <tr><td>25</td><td>一阶线性方程怎么解？</td><td>两边乘 $e^{\int Pdx}$，左边凑 $(ye^{\int Pdx})'$（#f-ode）</td></tr>
+    <tr><td>26</td><td>非齐次特解乘 x 法则？</td><td>$\lambda$ 不是特征根不乘、单根乘 $x$、二重根乘 $x^2$（#f-ode）</td></tr>
+    <tr><td>27</td><td>一阶差分方程通解？</td><td>齐次 $C(-a)^t$ + 特解；右端常数 $b$ 时特解 $\frac{b}{1+a}$（#f-ode）</td></tr>
+    <tr><td>28</td><td>级数判敛第一步？</td><td>看 $u_n\to0$；再抓通项等价量与 p 级数比阶（#f-ser）</td></tr>
+    <tr><td>29</td><td>比值/根值 $\rho=1$ 怎么办？</td><td>失效，换比较判别法（抓主部比 p 级数）（T12）</td></tr>
+    <tr><td>30</td><td>幂级数求和全流程？</td><td>求 R → 端点单独判 → 分母带 n 先求导/分子带 n 先积分 → 积回定常数 → 写清收敛域（T12）</td></tr>
+    <tr><td>31</td><td>拐点的判定条件？</td><td>$f''(x_0)=0$ 且 $f''$ 在 $x_0$ 两侧<b>变号</b>；二阶不可导点也可能是拐点（#f-der）</td></tr>
+    <tr><td>32</td><td>驻点=极值点吗？</td><td>不一定（$y=x^3$ 在原点是驻点非极值）；极值点还可能是不可导点（#f-der）</td></tr>
+    <tr><td>33</td><td>经济题拿到手先做什么？</td><td>翻译：边际=导数、$L=R-C$、弹性 $\frac pQ\frac{dQ}{dp}$、复利 $Pe^{rt}$（#f-econ）</td></tr>
+    <tr><td>34</td><td>两个定积分比大小？</td><td>同区间先比被积函数大小（$f\le g\Rightarrow\int f\le\int g$），再考虑对称性（#f-int）</td></tr>
+    <tr><td>35</td><td>分部积分 u 怎么选？</td><td>"反对幂指三"靠前的作 u（求导变简单）；循环型分部两次移项（#f-int）</td></tr>
+    <tr><td>36</td><td>换元积分最容易丢什么？</td><td>换限与 $dx$ 里的系数（$t=\sqrt x\Rightarrow dx=2t\,dt$）（T6）</td></tr>
+    <tr><td>37</td><td>反常积分答题规范？</td><td>先判敛（看大/小 p）→ 求原函数 → 取极限写 $\lim\limits_{b\to+\infty}$ 步骤（T7）</td></tr>
+  </table></div>
+</div>
+
+<div class="divider"></div>
+
+<h2 id="tpl17"><span class="no">＋</span>大题步骤分点位表：解 17—20 怎么写才拿分（数据锚定）</h2>
+<p class="lead">高数大题约 45—50 分，而阅卷按<b>步骤给分</b>——方法对、公式在，算错数也能拿大半。本表由 2021—2026 六年解 17—20 共 24 道真题的"第一步动作"与考点布局汇总而成。</p>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">通用</span>六条书写铁律（每道大题都适用）</div>
+  <div class="row"><span class="k">1. 解+设</span><span class="v">第一行写"解："，随后<b>设出全部记号</b>（"设 $F(x)=\cdots$"、"令 $D$ 为…"），全文只用这套记号——设了不用的记号不给分。</span></div>
+  <div class="row"><span class="k">2. 一等一步</span><span class="v">每个等号都有依据：换元必写新限、求导必写法则名（"由链式法则"）、分部写"设 $u=\cdots,\ \mathrm dv=\cdots$"。</span></div>
+  <div class="row"><span class="k">3. 不跳步</span><span class="v">压轴第一问/第一动作通常是送分点：代点定值、画区域、写公式——<b>写出来就是分</b>，跳过去等于白扔。</span></div>
+  <div class="row"><span class="k">4. 落格收尾</span><span class="v">结论用"故 …"单独成行；分段函数写全所有分支（含端点单独定义）；求收敛域写成区间。</span></div>
+  <div class="row"><span class="k">5. 先框架后数值</span><span class="v">框架（公式、方法、定限）先写对，数值最后算——计算错只丢数值分，不丢方法分。</span></div>
+  <div class="row"><span class="k">6. 不留空白</span><span class="v">最后一问做不完也把"设 …、第一步 …"写上：压轴第一问平均 4—5 分，是全卷性价比最高的"半成品分"。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">解17</span>入门计算席 <span class="tag tag-mid">6 年考过：极限(21)·一阶线性(22)·极值+求导(23)·二重对称(24)·部分分式(25)·幂级数展开(26)</span></div>
+  <div class="row"><span class="k">第一动作</span><span class="v">六年实录：两侧极限分别算（21）→ 认出线性方程写积分因子（22）→ 由初值代回列方程（23）→ 先检验区域对称性（24）→ 设部分分式比较系数（25）→ 把未知积分设为常数 A 建立方程（26）。</span></div>
+  <div class="row"><span class="k">步骤点位</span><span class="v">①认型（"此方程为一阶线性，积分因子 $e^{\int P}$ 为…"）②公式完整落地（不口算）③初值/边界代入定常数单独一行 ④"故 y=…"收尾。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">解18</span>多元主场 <span class="tag tag-mid">6 年考过：多元极值×2(21·22)·几何应用(23)·隐函数(24)·导数定义(25)·连续+变限(26)</span></div>
+  <div class="row"><span class="k">第一动作</span><span class="v">六年实录：令 $f_x=f_y=0$ 先解 $y$（21）→ 写利润函数再求两偏导（22）→ 写面积积分选换元（23）→ 先由方程定出 $z(0,0)$（24）→ 由极限存在性先推 $f(0)$（25）→ 换元把被积函数里的 $x$ 移出（26）。</span></div>
+  <div class="row"><span class="k">步骤点位</span><span class="v">①凡"隐函数/含抽象函数"先代点定值再求导 ②驻点写成方程组并说明求解顺序 ③极值判别把 $A,B,C$ 三个二阶偏导逐个写值再判 $AC-B^2$ ④几何应用先画草图标交点。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">解19</span>二重积分固定席 <span class="tag tag-mid">6 年考过：极坐标×3(21·22·23)·变限(24)·对称(25)·多元极值(26)</span></div>
+  <div class="row"><span class="k">第一动作</span><span class="v">六年实录：写极坐标变量分离形式（21）→ 边界直线与圆写成极坐标方程（22）→ 画两圆交线并分区域（23）→ 写 $S(t)$ 的变限积分并求导（24）→ 用 $y=x$ 轮换对称化简（25）→ 识别内层凑微分结构（26）。</span></div>
+  <div class="row"><span class="k">步骤点位</span><span class="v">①草图保命（交点、边界逐条标）②每条边界方程单独写 ③定限句式完整："$\theta\in[\cdots]$，$0\le r\le \cdots$" ④雅可比 $r$ 写在第一个等号里 ⑤能用对称先砍半——写"由对称性，原式 $=2\iint_{D_1}$"。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">解20</span>压轴席 <span class="tag tag-mid">6 年考过：幂级数 4/6 年(21·22)·泰勒×2(23·24)·中值(25)·直角二重(26)</span></div>
+  <div class="row"><span class="k">第一动作</span><span class="v">六年实录：分离变量解含参 ODE（21）→ 把系数 $(−4)^n$ 拆成两项（22）→ 写带拉格朗日余项的泰勒公式（23·24 在端点分别展开）→ 对三点用拉格朗日中值（25）→ 凑微分结构识别（26）。</span></div>
+  <div class="row"><span class="k">步骤点位</span><span class="v">①幂级数四步法每步一行：收敛域（端点单独判）→ 逐项微积分并注明"在收敛域内"→ 化基准 → $S(0)$ 定常数+端点延拓 ②泰勒题把"展开点、阶数、余项形式"写成第一句 ③中值题先验证定理条件（连续、可导、端点等值各写一句）再构造 $F$ ④做不完：把第一问完整拿下+第二问"设…"起手。</span></div>
+</div>
+<div class="note"><b>怎么练：</b>对照《新结构模拟卷》整卷练习时，大题严格按本表点位的顺序写——写完对答案时逐点位自评"这步写了没"，没写的点位就是你的丢分点，回题型卡补。</div>
+
+
+<h2 id="last7"><span class="no">六</span>考前 7 天清单（高数部分）</h2>
+<p class="lead">最后一周不铺新内容，按清单每天过一遍，把公式从"眼熟"变成"手到擒来"。</p>
+
+<div class="fcard">
+  <div class="row"><span class="k">每天必翻</span><span class="v">等价无穷小表、泰勒展开七条、点火公式、二重积分对称性——<b>这四个在数三出现频率最高</b>，每天早晨 15 分钟过一遍。</span></div>
+  <div class="row"><span class="k">隔天轮换</span><span class="v">第 1/3/5/7 天：极限 + 积分（T1/T2/T6/T7/T8）；第 2/4/6 天：导数 + 级数 + 方程 + 经济（T3/T4/T5/T9/T10/T11/T12/T13）；第 7 天只翻折角处。</span></div>
+  <div class="row"><span class="k">动笔验证</span><span class="v">每个"记不住"的公式<b>亲手推一遍</b>（不是看一遍），记忆留存翻倍。重点手推：积分因子法解一阶线性、$\sum\frac{x^n}{n}=-\ln(1-x)$ 全流程、$(\sin\theta-\cos\theta)^2=1-\sin2\theta$。</span></div>
+  <div class="row"><span class="k">成对记忆</span><span class="v">"偶 π 奇 1（点火）"；"无穷看大 p、瑕点看小 p"；"sin 小 1/6、tan 大 1/3"；"分母带 n 先求导、分子带 n 先积分"；"不是根不乘 x、单根乘 x、重根乘 x²"；"Δ&gt;0 才有极值，A 负极大 A 正极小"。</span></div>
+  <div class="row"><span class="k">限时模考</span><span class="v">第 2、5 天各做一套近年真题（严格 180 分钟）：选填控制在 70 分钟内完成，给解答题留足时间；错题回到对应题型卡重做一遍<b>固定套路</b>，不刷新题。</span></div>
+  <div class="row"><span class="k">考场策略</span><span class="v">选填优先用技巧（特值/对称/代入/图解），公式兜底；大题先写公式再代数，<b>步骤分先拿</b>；后 3 道大题抢第一问，别空着；时间到了没思路的选填，用"极限位置/特殊值"猜一个不留空。</span></div>
+  <div class="row"><span class="k">最后提醒</span><span class="v">最后 5 天<b>不碰偏题怪题</b>——数三近六年全程无超纲偏题，难题都是"基础考点+计算量"。稳住手感比攻克难题更重要。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">日程</span>考前 7 天逐日安排（高数线）</div>
+  <div class="tscroll"><table>
+    <tr><th style="width:90px">天数</th><th>上午（2.5h）</th><th>晚上（1.5h）</th></tr>
+    <tr><td>第 1 天</td><td>通读本册：地图 + 六个灵魂 + 13 卡「固定套路」速览</td><td>背极限工具箱全部必背卡；T1、T2 代表题动手做</td></tr>
+    <tr><td>第 2 天</td><td><b>限时模考 ①</b>（近年真题，180 分钟）</td><td>对答案，错题回翻对应题型卡，标注折角</td></tr>
+    <tr><td>第 3 天</td><td>积分线：T6 / T7 / T8 套路 + 背积分必背卡</td><td>点火公式默写 + 有理函数流程默写</td></tr>
+    <tr><td>第 4 天</td><td>多元线：T9 / T10 套路 + 背多元与二重必背卡</td><td>极坐标定限、换序各亲手画 2 张区域图</td></tr>
+    <tr><td>第 5 天</td><td><b>限时模考 ②</b>（近年真题，180 分钟）</td><td>错题回炉；对照"交卷前自查"逐条核错因</td></tr>
+    <tr><td>第 6 天</td><td>方程与级数线：T11 / T12 / T13 套路 + 背必背卡</td><td>幂级数求和全流程手推一遍 + 差分方程公式</td></tr>
+    <tr><td>第 7 天</td><td>只看「二级结论速查」全表 + 各卡折角处</td><td>过「交卷前 60 秒自查」+ 睡前翻 T0 七考点易错点</td></tr>
+  </table></div>
+  <div class="row"><span class="k use">配合</span><span class="v">线代、概率按各自《线代突击手册》《概率突击手册》的 7 天清单同步轮换（高数占上午、另两科占午后，别串）。</span></div>
+</div>
+
+<div class="tip"><b>三册突击 + 三份工具的配合：</b>《高数突击手册》（本册）管"考什么、套路是什么"；《线代突击手册》《概率突击手册》同样管各自科目；刷题进《母题精练手册》对应章（本册每张题型卡末尾有跳转链接）；查冷门公式用《公式速记手册》；看全年份真题与规律用《数学三冲刺手册》。<b>考前一夜：只看本册「二级结论速查」+ 三册的"考前 7 天清单"折角处。</b>稳住，120+ 在向你招手。</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">自查</span>交卷前 60 秒检查清单（高数专属）</div>
+  <div class="row"><span class="k">数值类</span><span class="v">arctan/ln 的符号（$\arctan(-1)=-\frac\pi4$）；开闭区间（$k$ 的范围、收敛域端点）；最终结果量纲/数量级合理吗。</span></div>
+  <div class="row"><span class="k">积分类</span><span class="v">极坐标的 $r$ 写了没；换元换限没；$dx$ 里的系数（$t=\sqrt x\Rightarrow dx=2t\,dt$）带上没；反常积分取极限步骤写了没。</span></div>
+  <div class="row"><span class="k">导数类</span><span class="v">驻点用 $\Delta=AC-B^2$ 判了没；"乘 x 法则"的 $k$ 验过特征根没；极值/拐点"变号"依据写了没。</span></div>
+  <div class="row"><span class="k">级数类</span><span class="v">收敛域端点单独判了没；和函数在 $x=0$ 单独定义了没；"条件/绝对收敛"答的是哪一问。</span></div>
+  <div class="row"><span class="k">书写类</span><span class="v">证明题有结论句（"得证 / 即 $f'(\xi)=\cdots$"）；分段函数分段号写全；第一问结论被第二问用到时显式引用。</span></div>
+</div>
+
+<div class="divider"></div>
+<div style="text-align:center;color:var(--sub);font-size:12.5px;padding:20px 0">
+  高数突击手册 · 数学三 20 天突击系列 · 配合《母题精练手册》《数学三冲刺手册》《公式速记手册》使用效果最佳
+</div>
+
+</div>
+
+<button class="backtop" id="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:"$$",right:"$$",display:true},
+      {left:"$",right:"$",display:false}
+    ],throwOnError:false});
+  }
+});
+window.addEventListener('scroll',function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  document.getElementById('bar').style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  document.getElementById('backtop').classList.toggle('show',h.scrollTop>400);
+});
+function toggleToc(){
+  document.getElementById('tocPanel').classList.toggle('open');
+  document.getElementById('tocMask').classList.toggle('show');
+}
+function doSearch(){
+  var q=document.getElementById('searchBox').value.trim().toLowerCase();
+  document.querySelectorAll('.fcard,.tcard,.soul').forEach(function(c){
+    c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>=0)?'':'none';
+  });
+}
+</script>
+
+<style id="st-style">
+/* ===== 自测模式引擎样式 ===== */
+#st-bar{position:fixed;left:16px;bottom:16px;z-index:9998;background:#15324f;color:#fff;
+  border-radius:12px;padding:10px 12px;box-shadow:0 6px 20px rgba(10,30,60,.35);
+  font-size:12px;font-family:inherit;max-width:280px}
+#st-bar .st-row{display:flex;gap:6px;align-items:center;margin:3px 0;flex-wrap:wrap}
+#st-bar button{cursor:pointer;border:none;border-radius:7px;padding:4px 10px;font-size:12px;
+  font-weight:700;background:rgba(255,255,255,.14);color:#fff}
+#st-bar button:hover{background:rgba(255,255,255,.26)}
+#st-bar button.st-active{background:#c1121f}
+#st-bar button.st-warn{background:rgba(255,255,255,.08)}
+#st-count{font-weight:700;white-space:nowrap}
+.st-credit{color:rgba(255,255,255,.55);font-size:10.5px;margin-left:auto}
+.st-markwrap{display:inline-block;margin-left:8px}
+.st-mark{display:inline-flex;gap:4px;vertical-align:middle}
+.st-mark button{cursor:pointer;border:1px solid #cfd8e0;background:#fff;border-radius:6px;
+  padding:1px 7px;font-size:11px;font-weight:700;color:#5b6675}
+.st-mark .st-yes.st-on{background:#0f7355;color:#fff;border-color:#0f7355}
+.st-mark .st-no.st-on{background:#c1121f;color:#fff;border-color:#c1121f}
+.st-card.st-known{box-shadow:0 0 0 2px #0f7355 inset;border-radius:12px}
+.st-card.st-unknown{box-shadow:0 0 0 2px #c1121f inset;border-radius:12px}
+.st-reveal{display:none;cursor:pointer;border:1px dashed #8fa3b8;background:#eef3f8;color:#15324f;
+  border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:700;margin:8px 0}
+.st-reveal:hover{background:#e2ebf4}
+body.st-exam .st-reveal{display:inline-block}
+body.st-exam .st-ans:not(.st-open){display:none}
+body.st-filter .st-card.st-known{display:none}
+@media print{ #st-bar,.st-reveal,.st-markwrap{display:none!important} body.st-exam .st-ans{display:block!important} }
+</style>
+<script id="st-cfg">window.ST_CFG={"name": "高数突击手册", "cards": [{"sel": ".tcard", "keySel": ".tname"}], "headSel": ".tcard > .thead", "answers": [".rans"], "solScan": [{"root": ".realq", "matchSource": "^(（?精简）?解答|【?解(析|答)】?)", "flags": ""}]};</script>
+<script id="st-engine">/* 自测模式引擎 v1 —— 2026-11-22
+ * 依赖 window.ST_CFG = {name, cards:[{sel,keySel?,prefix?}], answers:[sel...],
+ *   solScan:[{root, matchSource, flags?}], headSel, examDefault?}
+ * 行为：①考试模式（解答/答案折叠，逐题点击展开）②会/没会标记（localStorage 持久）
+ *      ③只看未掌握过滤 ④进度统计 ⑤重置
+ */
+(function () {
+  "use strict";
+  var CFG = window.ST_CFG || {};
+  var NAME = CFG.name || document.title || "manual";
+  var LS = "stkv3:" + NAME + ":";
+  var LS_MODE = "stmode3:" + NAME;
+
+  function $(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setItem(k, v) { try { if (v === null) localStorage.removeItem(LS + k); else localStorage.setItem(LS + k, v); } catch (e) {} }
+  function getItem(k) { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }
+  function getMode() { try { return localStorage.getItem(LS_MODE) || "off"; } catch (e) { return "off"; } }
+  function setMode(v) { try { localStorage.setItem(LS_MODE, v); } catch (e) {} }
+
+  /* ---------- 收集卡片 ---------- */
+  var cards = [];
+  (CFG.cards || []).forEach(function (c) {
+    $(c.sel).forEach(function (el, i) {
+      var key = null;
+      if (c.keySel) {
+        var kn = el.querySelector(c.keySel);
+        if (kn) key = (kn.textContent || "").trim().replace(/\s+/g, " ");
+      }
+      if (!key && el.id) key = el.id;
+      if (!key) key = (c.prefix || "card") + "-" + i;
+      el.classList.add("st-card");
+      el.setAttribute("data-stk", key);
+      cards.push({ el: el, key: key });
+    });
+  });
+
+  /* ---------- 标记解答/答案元素 ---------- */
+  (CFG.answers || []).forEach(function (sel) {
+    $(sel).forEach(function (el) { el.classList.add("st-ans"); });
+  });
+  (CFG.solScan || []).forEach(function (sc) {
+    var re = new RegExp(sc.matchSource, sc.flags || "");
+    $(sc.root).forEach(function (root) {
+      Array.prototype.forEach.call(root.children, function (ch) {
+        var t = (ch.textContent || "").replace(/\s+/g, "");
+        if (t && re.test(t)) ch.classList.add("st-ans");
+      });
+    });
+  });
+
+  /* ---------- 解答展开按钮 ---------- */
+  var ansAll = $(".st-ans");
+  ansAll.forEach(function (el) {
+    if (el.previousElementSibling && el.previousElementSibling.classList &&
+        el.previousElementSibling.classList.contains("st-reveal")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "st-reveal";
+    btn.textContent = "👁 先自己写，再看解答";
+    btn.addEventListener("click", function () {
+      var open = el.classList.toggle("st-open");
+      btn.textContent = open ? "▲ 收起解答" : "👁 先自己写，再看解答";
+    });
+    el.parentNode.insertBefore(btn, el);
+  });
+
+  /* ---------- 掌握度标记 ---------- */
+  function applyMark(card) {
+    var v = getItem(card.key);
+    card.el.classList.remove("st-known", "st-unknown");
+    if (v === "1") card.el.classList.add("st-known");
+    else if (v === "0") card.el.classList.add("st-unknown");
+    var w = card.el.querySelector(":scope > .st-markwrap > .st-mark, .st-mark");
+    if (w) {
+      w.setAttribute("data-v", v === null ? "" : v);
+      var b1 = w.querySelector(".st-yes"), b0 = w.querySelector(".st-no");
+      if (b1 && b0) {
+        b1.classList.toggle("st-on", v === "1");
+        b0.classList.toggle("st-on", v === "0");
+      }
+    }
+  }
+  var heads = CFG.headSel ? $(CFG.headSel) : [];
+  var headByCard = {};
+  cards.forEach(function (card) {
+    var el = card.el, h = null, dist = 1e9;
+    heads.forEach(function (hd) {
+      if (el.contains(hd)) {
+        var d = 0, p = hd;
+        while (p && p !== el) { p = p.parentElement; d++; }
+        if (d < dist) { dist = d; h = hd; }
+      }
+    });
+    if (!h) h = el;
+    var wrap = h.querySelector(":scope > .st-markwrap");
+    if (!wrap) {
+      wrap = document.createElement("span");
+      wrap.className = "st-markwrap";
+      wrap.innerHTML = '<span class="st-mark">' +
+        '<button type="button" class="st-yes" title="标记为已掌握">✓ 会</button>' +
+        '<button type="button" class="st-no" title="标记为没掌握">✗ 没会</button></span>';
+      if (h === el) el.insertBefore(wrap, el.firstChild);
+      else h.appendChild(wrap);
+      wrap.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t.classList.contains("st-yes") && !t.classList.contains("st-no")) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var v = t.classList.contains("st-yes") ? "1" : "0";
+        var cur = getItem(card.key);
+        setItem(card.key, cur === v ? null : v);
+        applyMark(card); refreshCount();
+      });
+    }
+    headByCard[card.key] = wrap;
+    applyMark(card);
+  });
+
+  /* ---------- 工具条 ---------- */
+  var bar = document.createElement("div");
+  bar.id = "st-bar";
+  bar.innerHTML =
+    '<div class="st-row">' +
+    '<button type="button" id="st-exam">考试模式：关</button>' +
+    '<button type="button" id="st-filter">只看未掌握：关</button></div>' +
+    '<div class="st-row"><span id="st-count">统计中…</span></div>' +
+    '<div class="st-row"><button type="button" id="st-reset" class="st-warn">重置标记</button>' +
+    '<span class="st-credit">自测引擎</span></div>';
+  document.body.appendChild(bar);
+
+  function refreshCount() {
+    var y = 0, n = 0;
+    cards.forEach(function (c) {
+      var v = getItem(c.key);
+      if (v === "1") y++; else if (v === "0") n++;
+    });
+    document.getElementById("st-count").textContent =
+      "✓ 会 " + y + " · ✗ 没会 " + n + " / 共 " + cards.length + " 卡";
+  }
+
+  function setExam(on) {
+    document.body.classList.toggle("st-exam", on);
+    document.getElementById("st-exam").textContent = "考试模式：" + (on ? "开" : "关");
+    document.getElementById("st-exam").classList.toggle("st-active", on);
+    setMode((on ? "exam" : "noexam") + (getFilter() ? "+filter" : ""));
+  }
+  function getFilter() { return document.body.classList.contains("st-filter"); }
+  function setFilter(on) {
+    document.body.classList.toggle("st-filter", on);
+    document.getElementById("st-filter").textContent = "只看未掌握：" + (on ? "开" : "关");
+    document.getElementById("st-filter").classList.toggle("st-active", on);
+    var base = document.body.classList.contains("st-exam") ? "exam" : "noexam";
+    setMode(base + (on ? "+filter" : ""));
+  }
+
+  document.getElementById("st-exam").addEventListener("click", function () { setExam(!document.body.classList.contains("st-exam")); });
+  document.getElementById("st-filter").addEventListener("click", function () { setFilter(!getFilter()); });
+  document.getElementById("st-reset").addEventListener("click", function () {
+    if (!window.confirm("确定清除本手册全部" + cards.length + "条掌握度标记？")) return;
+    cards.forEach(function (c) { setItem(c.key, null); applyMark(c); });
+    refreshCount();
+  });
+
+  /* ---------- 恢复状态 ---------- */
+  var mode = getMode();
+  if (mode.indexOf("exam") === 0) setExam(true); else if (CFG.examDefault) setExam(true);
+  if (mode.indexOf("filter") >= 0) setFilter(true);
+  refreshCount();
+})();
+</script>
+
+
+
+<style id="qnav-style">
+a.qlink{cursor:pointer;color:#6b3fa0;font-weight:700;text-decoration:none;
+  border-bottom:1px dashed #b79ae0;padding:0 1px}
+a.qlink:hover{color:#c1121f;border-bottom-color:#c1121f;background:var(--f0e9f8,#f0e9f8)}
+.qlink-flash{animation:qnavflash 2.2s ease-out 1}
+@keyframes qnavflash{0%{box-shadow:0 0 0 3px #6b3fa0;background:#f0e9f8}
+  70%{box-shadow:0 0 0 3px rgba(107,63,160,.35)}100%{box-shadow:none}}
+#qnav-btn{display:none;position:fixed;right:20px;bottom:70px;z-index:9999;cursor:pointer;
+  border:none;border-radius:999px;background:#6b3fa0;color:#fff;font-weight:800;font-size:13px;
+  padding:10px 16px;box-shadow:0 6px 18px rgba(60,20,120,.35)}
+#qnav-btn:hover{background:#54327f}
+@media print{#qnav-btn{display:none!important}a.qlink{color:inherit;font-weight:inherit}}
+</style>
+<script id="qnav-cfg">window.QNAV={"mode": "cross", "crossLocal": "数学三真题按题号整理.html", "crossOld": "数学三真题按年份整理.html", "skip": ".katex,.katex-display,script,style,textarea,a,button,.qlink,.st-reveal,.st-markwrap,.tagline,.qhead,.nav,.banner"};</script>
+<script id="qnav-engine">/* 题号跳转引擎 v1 —— 2026-11-22
+ * window.QNAV = {mode:"local"|"cross", crossLocal, crossOld, skip}
+ * local：本文件内 "2017-21"/"2017 年第 21 题" → #y2017-21 卡片，支持"返回刚才的位置"（多级栈）
+ * cross：手册里的题号 → 跳到 按题号整理(2016—2026)/按年份整理(更早)
+ */
+(function () {
+  "use strict";
+  var CFG = window.QNAV || {};
+  var MODE = CFG.mode || "local";
+  var SKIP = CFG.skip || ".katex,.katex-display,script,style,textarea,a,button,.qlink,.st-reveal,.st-markwrap";
+  var P1 = /((?:19|20)\d{2})\s*[-–]\s*(\d{1,2})(?!\d)/g;  // (?!) 排除年段 2016—2020
+  var P2 = /((?:19|20)\d{2})\s*年第\s*(\d{1,2})\s*题/g;
+  var stack = [];
+
+  function findTarget(y, n) {
+    if (MODE === "local") {
+      return document.getElementById("y" + y + "-" + n);
+    }
+    return null; // cross 模式目标在外部文件
+  }
+  function crossHref(y, n) {
+    var pool = parseInt(y, 10) >= 2016 ? (CFG.crossLocal || "数学三真题按题号整理.html") : (CFG.crossOld || "数学三真题按年份整理.html");
+    return pool + "#y" + y + "-" + n;
+  }
+
+  /* ---------- 文本节点链接化 ---------- */
+  function skipNode(node) {
+    var p = node.parentElement;
+    while (p) {
+      if (p.id === "st-bar" || p.id === "qnav-btn") return true;
+      if (SKIP && p.closest && p.closest(SKIP)) return true;
+      p = p.parentElement;
+    }
+    return false;
+  }
+  function linkifyNode(node) {
+    var text = node.nodeValue;
+    if (!text || text.length < 6) return;
+    P1.lastIndex = 0; P2.lastIndex = 0;
+    var m, hits = [];
+    while ((m = P1.exec(text))) hits.push({ s: m.index, e: m.index + m[0].length, y: m[1], n: m[2] });
+    while ((m = P2.exec(text))) hits.push({ s: m.index, e: m.index + m[0].length, y: m[1], n: m[2] });
+    // P3：卡片内"年份：2016、2017、…"——同一题号跨年清单，逐年链接到同槽位其他年份卡
+    if (MODE === "local") {
+      var iy = text.indexOf("年份：");
+      if (iy >= 0 && node.parentElement) {
+        var card = node.parentElement.closest(".q,article");
+        if (card && card.id) {
+          var num0 = card.id.split("-")[1];
+          var runRe = /(?:19|20)\d{2}/g;
+          runRe.lastIndex = iy;
+          var mm;
+          while ((mm = runRe.exec(text))) {
+            var yr = mm[0];
+            if (findTarget(yr, num0) && card.id !== "y" + yr + "-" + num0) {
+              hits.push({ s: mm.index, e: mm.index + yr.length, y: yr, n: num0 });
+            }
+            if (runRe.lastIndex === mm.index) runRe.lastIndex++;
+          }
+        }
+      }
+    }
+    if (!hits.length) return;
+    hits.sort(function (a, b) { return a.s - b.s; });
+    // 去重叠
+    var clean = [], last = -1;
+    hits.forEach(function (h) { if (h.s >= last) { clean.push(h); last = h.e; } });
+    var frag = document.createDocumentFragment();
+    var pos = 0, made = 0;
+    clean.forEach(function (h) {
+      if (MODE === "local") {
+        if (!findTarget(h.y, h.n)) return;
+        var card = node.parentElement && node.parentElement.closest(".q,article");
+        if (card && card.id === "y" + h.y + "-" + h.n) return; // 卡片自身标题不链接
+      }
+      if (h.s > pos) frag.appendChild(document.createTextNode(text.slice(pos, h.s)));
+      var a = document.createElement("a");
+      a.className = "qlink";
+      a.textContent = text.slice(h.s, h.e);
+      a.setAttribute("data-y", h.y);
+      a.setAttribute("data-n", h.n);
+      a.title = MODE === "local" ? "跳到本题（↩ 可返回）" : "查看该题完整解析（浏览器后退可返回本页）";
+      frag.appendChild(a);
+      made++;
+      pos = h.e;
+    });
+    if (!made) return;
+    if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function linkifyAll() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || node.nodeValue.length < 6) return NodeFilter.FILTER_REJECT;
+        if (skipNode(node)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(linkifyNode);
+  }
+
+  /* ---------- 跳转与返回栈 ---------- */
+  function flash(el) {
+    if (!el) return;
+    el.classList.remove("qlink-flash");
+    void el.offsetWidth;
+    el.classList.add("qlink-flash");
+    setTimeout(function () { el.classList.remove("qlink-flash"); }, 2200);
+  }
+  function jumpLocal(y, n, a) {
+    var t = findTarget(y, n);
+    if (!t) return;
+    stack.push({ y: window.scrollY, label: a ? a.textContent : "" });
+    if (stack.length > 40) stack.shift();
+    location.hash = "y" + y + "-" + n;
+    t.scrollIntoView({ behavior: "smooth", block: "start" });
+    flash(t);
+    updateBtn();
+  }
+  function goBack() {
+    var rec = stack.pop();
+    updateBtn();
+    if (!rec) return;
+    window.scrollTo({ top: rec.y, behavior: "smooth" });
+  }
+  var btn = document.createElement("button");
+  btn.id = "qnav-btn";
+  btn.type = "button";
+  btn.textContent = "↩ 返回刚才的位置";
+  btn.title = "回到跳转前的位置（Esc 也可以）";
+  btn.addEventListener("click", goBack);
+  document.body.appendChild(btn);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && stack.length) goBack();
+  });
+  function updateBtn() {
+    btn.style.display = stack.length ? "block" : "none";
+    btn.textContent = "↩ 返回刚才的位置" + (stack.length > 1 ? "（" + stack.length + "）" : "");
+  }
+  updateBtn();
+
+  /* ---------- 点击委托 ---------- */
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest ? ev.target.closest("a.qlink") : null;
+    if (!a) return;
+    ev.preventDefault();
+    var y = a.getAttribute("data-y"), n = a.getAttribute("data-n");
+    if (MODE === "local") jumpLocal(y, n, a);
+    else window.location.href = crossHref(y, n);
+  });
+
+  /* ---------- 启动（等 KaTeX 渲染完再挂链接） ---------- */
+  function start() {
+    try { linkifyAll(); } catch (e) { /* 忽略单个失败 */ }
+    // 跨文件到达：URL 带 #y2023-21 时等渲染完成后重新定位并闪烁
+    var hm = location.hash.match(/y((?:19|20)\d{2})-(\d{1,2})/);
+    if (hm) {
+      var t = document.getElementById("y" + hm[1] + "-" + hm[2]);
+      if (t) setTimeout(function () {
+        t.scrollIntoView({ block: "start" });
+        flash(t);
+      }, 400);
+    }
+  }
+  if (document.readyState === "complete") setTimeout(start, 300);
+  else window.addEventListener("load", function () { setTimeout(start, 300); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三 · 微分方程与差分方程专题手册（本质版）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --paper:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --red:#c1121f; --red-soft:#fdecec; --navy:#15324f; --navy-soft:#e8eff6;
+    --amber:#a8600a; --amber-soft:#fdf1e0; --green:#0f7355; --green-soft:#e5f4ee;
+    --purple:#6b3fa0; --purple-soft:#f0e9f8;
+    --line:#e2e6ea; --shadow:0 2px 12px rgba(20,40,70,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .katex{font-size:1.02em;position:relative}
+  .banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 45%,#6b3fa0 100%);
+    color:#fff;padding:36px 20px 32px;position:relative;overflow:hidden}
+  .banner .in{max-width:1000px;margin:auto;position:relative;z-index:1}
+  .banner h1{margin:0 0 6px;font-size:28px;letter-spacing:1px;font-weight:800}
+  .banner .sub{font-size:14.5px;opacity:.9}
+  .banner .metaline{margin-top:12px;font-size:13px;opacity:.88}
+  .banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{max-width:1000px;margin:auto;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+  .nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:7px;white-space:nowrap;font-weight:600}
+  .nav a:hover{background:var(--navy-soft)}
+  .nav .spacer{flex:1}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 70px}
+  h2{font-size:22px;margin:44px 0 4px;padding-bottom:9px;border-bottom:3px solid var(--purple);
+    color:var(--navy);font-weight:800;scroll-margin-top:60px}
+  h2 .no{color:var(--purple);margin-right:9px}
+  h2 .star{font-size:14px;color:var(--amber);margin-left:8px;letter-spacing:2px}
+  h3{font-size:16.5px;margin:26px 0 10px;color:var(--navy);padding-left:11px;
+    border-left:4px solid var(--amber);scroll-margin-top:60px}
+  h4{font-size:15px;margin:20px 0 8px;color:var(--navy)}
+  .lead{color:var(--sub);font-size:13.5px;margin:4px 0 14px}
+  .fml{background:#fbfaf7;border:1px dashed #d3ccbc;border-radius:9px;
+    padding:9px 14px;margin:10px 0;overflow-x:auto;text-align:center}
+  .fml .katex{font-size:1.06em}
+  .steps ol{margin:6px 0;padding-left:24px}
+  .steps li{margin:6px 0;font-size:14px}
+  .note{border-left:4px solid var(--navy);background:var(--navy-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .tip{border-left:4px solid var(--green);background:var(--green-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-weight:700;white-space:nowrap}
+  td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#f7f9fb}
+  .tblwrap{overflow-x:auto;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper);margin:12px 0}
+  td.ctr{text-align:center}
+  td.stars{color:var(--amber);letter-spacing:1px;white-space:nowrap}
+  td.sno{font-weight:800;color:var(--navy);white-space:nowrap}
+  td.kpn{font-weight:700;color:var(--navy)}
+  .kstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px;
+    padding:6px 10px;background:#f2f6fb;border:1px solid #dde6ef;border-radius:8px;font-size:12px}
+  .kstat .klabel{font-weight:800;color:var(--navy);letter-spacing:1px}
+  .kb{background:#fff;border:1px solid #d5dde5;border-radius:5px;padding:1px 7px;color:#3c4956;font-weight:600}
+  .kb-hot{background:var(--red-soft);border-color:#eec6c9;color:var(--red)}
+  .kb-press{background:var(--purple-soft);border-color:#dcc8ef;color:var(--purple)}
+  .kx{color:var(--sub)}
+  .qbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+  .qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .qt{background:#eef2f6;border:1px solid #d9e1e8;border-radius:5px;padding:1px 8px;font-size:12px;font-weight:700;color:#3c4956}
+  .qt-y{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .qt-press{background:var(--purple-soft);border-color:#dcc8ef;color:var(--purple)}
+  .qt-kp{background:var(--red-soft);border-color:#eec6c9;color:var(--red)}
+  .qt-x{background:var(--amber-soft);border-color:#ecd3ae;color:var(--amber)}
+  .qcross{border-left:4px solid var(--amber);background:var(--amber-soft);
+    padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0;font-size:13px}
+  .qstem{background:#fbfaf7;border:1px solid #e6e2d8;border-radius:9px;padding:10px 14px;font-size:14.5px}
+  .qstem .opt{margin-top:5px}
+  .qrow{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;margin-top:9px;font-size:13.8px}
+  .qk{font-weight:800;color:var(--navy);white-space:nowrap}
+  .qk-sol{color:var(--green)}
+  .qv{color:#33404f}
+  .qans{margin-top:9px;background:var(--green-soft);border:1px solid #cfe6dc;border-radius:8px;padding:7px 12px;font-size:13.8px}
+  .qrow-pit .qv{color:#8a3324}
+  .lmap{border-left:4px solid var(--purple);background:var(--purple-soft);padding:8px 13px;border-radius:0 8px 8px 0;margin:4px 0 10px;font-size:13px;color:#4a2d70}
+  .flowmap{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;margin:14px 0}
+  .fl-title{font-weight:800;color:var(--navy);font-size:14px;margin:4px 0 10px}
+  .fl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fl-node{background:var(--navy-soft);border:1px solid #c7d6e5;border-radius:9px;padding:6px 12px;font-size:12.8px;font-weight:700;color:var(--navy);text-align:center;line-height:1.5}
+  .fl-node i{font-weight:400;color:var(--sub);font-style:normal;font-size:11.5px}
+  .fl-arrow{color:var(--purple);font-weight:800;font-size:16px}
+  .fl-tag{margin-top:8px;font-size:12.5px;color:var(--sub)}
+  .fl-tag a{color:var(--purple);text-decoration:none;font-weight:700;margin-right:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){
+    body{font-size:14.5px}
+    .banner h1{font-size:23px}
+    .grid2{grid-template-columns:1fr}
+    .nav .in{padding:8px 12px}
+    .qrow{grid-template-columns:1fr;gap:2px}
+    .wrap{padding:0 12px 60px}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner"><div class="in">
+  <h1>数学三 · 微分方程与差分方程专题手册（本质版）</h1>
+  <div class="sub">一个本质，两条平行线 —— 解方程就是“已知变化规律，反推原来的函数”，40 年 52 道真题全纳入</div>
+  <div class="metaline">
+    <span>40 年 52 题 · 10 个考点全覆盖</span><span>认类型 → 消导数 → 定常数</span>
+    <span>微分与差分一一对照 · 每题一句话本质 + 精解 + 易错</span>
+  </div>
+</div></div>
+
+<div class="nav"><div class="in">
+  <a href="#top">首页</a><a href="#s1">主线</a><a href="#s2">本质</a><a href="#s3">考情</a>
+  <a href="#s4">一阶</a><a href="#s5">二阶</a><a href="#s6">差分</a><a href="#s7">交叉</a>
+  <a href="#s8">结论</a><a href="#s9">考前</a>
+  <span class="spacer"></span>
+  <a href="公式速记手册.html">公式速记</a>
+  <a href="数学三无穷级数专题手册.html">级数专题</a>
+</div></div>
+
+<div class="wrap" id="top">
+
+
+<h2 id="s1"><span class="no">一</span>全章只有一条主线</h2>
+<p class="lead">这一章的公式看着多，其实只做一件事：<b>已知导数（变化率）满足的式子，把原来的函数找回来</b>。先看地图，再学细节。</p>
+
+<div class="flowmap">
+<div class="fl-title">① 微分方程是什么 —— 求导的逆问题</div>
+<div class="fl-row"><span class="fl-node">已知函数 y<br><i>正向：求导</i></span><span class="fl-arrow">⇄</span><span class="fl-node">已知关于 y′ 的式子<br><i>逆向：解方程</i></span><span class="fl-arrow">→</span><span class="fl-node">找回 y<br><i>解 = 一族函数</i></span></div>
+<div class="fl-title" style="margin-top:14px">② 解题只有三个动作</div>
+<div class="fl-row"><span class="fl-node">认类型<br><i>可分离·齐次·线性·二阶</i></span><span class="fl-arrow">→</span><span class="fl-node">把导数“消掉”<br><i>积分 / 换元 / 特征方程</i></span><span class="fl-arrow">→</span><span class="fl-node">定常数<br><i>初值·边界·连续</i></span></div>
+<div class="fl-title" style="margin-top:14px">③ 差分方程是什么 —— 同一件事的离散版</div>
+<div class="fl-row"><span class="fl-node">Δy<sub>t</sub>=y<sub>t+1</sub>−y<sub>t</sub><br><i>离散的导数</i></span><span class="fl-arrow">⇄</span><span class="fl-node">a<sup>t</sup><br><i>对应 e<sup>rx</sup></i></span><span class="fl-arrow">⇄</span><span class="fl-node">共振乘 t<br><i>对应乘 x</i></span></div>
+</div>
+
+<div class="note"><b>一句话总纲：</b>微分方程 = 已知变化规律反推函数；解法 = 按类型把导数化为可积分或可代数的形式；差分方程 = 把这套逻辑从连续搬到离散。<b>背下这三句，等于背下了全章目录。</b></div>
+
+<h3>总表：五种方程，五把钥匙</h3>
+<div class="tblwrap"><table>
+<tr><th>方程长什么样</th><th>认它的信号</th><th>用什么钥匙</th><th>解的形状</th></tr>
+<tr><td>$y'=f(x)g(y)$</td><td>右边能拆成“只含 x × 只含 y”</td><td>两边除以 $g(y)$ 再积分</td><td>隐式关系 $G(y)=F(x)+C$</td></tr>
+<tr><td>$y'=\varphi(y/x)$</td><td>只依赖比值 $y/x$（如 $x^2+y^2$、$xy$）</td><td>令 $u=y/x$，得 $y'=u+xu'$，化为可分离</td><td>先解 $u$，再乘回 $x$</td></tr>
+<tr><td>$y'+P(x)y=Q(x)$</td><td>$y$ 与 $y'$ 都只是一次方</td><td>乘积分因子 $e^{\int Pdx}$</td><td>$y=e^{-\int Pdx}\left(\int Qe^{\int Pdx}dx+C\right)$</td></tr>
+<tr><td>$ay''+by'+cy=f(x)$</td><td>二阶常系数、线性</td><td>先写特征方程求齐次通解，再设特解</td><td>由特征根形状决定（见第五章）</td></tr>
+<tr><td>$y_{t+1}-ay_t=f(t)$</td><td>未知函数是数列，出现下标 $t+1,t$</td><td>齐次解 $Ca^t$ + 特解（共振乘 $t$）</td><td>$y_t=Ca^t+y_t^*$</td></tr>
+</table></div>
+
+<div class="tip"><b>最小公式集：</b>真正常用的公式只有两条——一阶线性通解公式、二阶特征根三种情形。其余全部是“积分”“换元”“待定系数”这些你已经会的动作。<b>不要背十几种方程的套路表，只练“认类型”这一个判断。</b></div>
+
+
+<h2 id="s2"><span class="no">二</span>从定义讲起：方程、解、通解到底是什么</h2>
+<p class="lead">看不懂“通解”“结构定理”，通常不是技巧问题，而是定义没落地。这一章先把四个词讲人话。</p>
+
+<h3>2.1 阶、通解、特解、初始条件</h3>
+<div class="steps"><ol>
+<li><b>阶</b>：方程里出现的最高阶导数的阶数。$y'+y=0$ 是一阶，$y''+y=0$ 是二阶。</li>
+<li><b>解</b>：一个函数 $y(x)$，代进方程后等式恒成立。注意<b>解是函数，不是数</b>。</li>
+<li><b>通解</b>：含任意常数的解族，常数的个数等于方程的阶数。</li>
+<li><b>特解</b>：给常数赋了确定值的某一个解；用来定值的条件叫<b>初始条件</b>（如 $y(0)=1,\ y'(0)=2$）。</li>
+</ol></div>
+
+<div class="note"><b>为什么常数个数 = 阶数？</b>解一阶方程本质上要积分一次，积分就冒出一个常数；解二阶方程要积分两次，冒出两个。<b>不是规定，是积分的次数。</b>所以要确定一个 $n$ 阶方程的解，也恰好需要 $n$ 个条件（初值、极值、连续、某点函数值都算）。</div>
+
+<h3>2.2 “线性”和“齐次”在说什么</h3>
+<p>线性方程就是：把 $y,y',y''$ 都看成未知量，它们<b>只以一次方的形式出现</b>，系数只允许依赖 $x$（或为常数）。$yy'$、$(y')^2$、$\sin y$ 一出现，就不是线性的。</p>
+<p>记 $L(y)=y''+py'+qy$，这是一个<b>线性算子</b>，满足两条极简单但极有用的性质：</p>
+<div class="fml">$L(y_1+y_2)=L(y_1)+L(y_2)$，$L(Cy)=C\,L(y)$</div>
+<p>“齐次”指自由项为 0，即 $L(y)=0$；“非齐次”指 $L(y)=f(x)\neq0$。全部解的结构定理，都是这两条性质的直接结果。</p>
+
+<h3>2.3 解的结构：三条结论，每条一行证明</h3>
+<div class="tblwrap"><table>
+<tr><th>结论</th><th>最简推理</th></tr>
+<tr><td>齐次解的线性组合还是齐次解</td><td>$L(C_1y_1+C_2y_2)=C_1L(y_1)+C_2L(y_2)=0+0=0$</td></tr>
+<tr><td>非齐次的两个解之差是齐次解</td><td>$L(y_1-y_2)=L(y_1)-L(y_2)=f-f=0$</td></tr>
+<tr><td>非齐次通解 = 特解 + 齐次通解</td><td>任取一解 $y$，则 $y-y^*$ 满足齐次方程，故 $y=y^*+$ 齐次通解</td></tr>
+<tr><td>两个特解的线性组合 $\lambda y_1+\mu y_2$ 仍是原方程的解 ⇔ $\lambda+\mu=1$</td><td>$L(\lambda y_1+\mu y_2)=(\lambda+\mu)f$，要等于 $f$ 就必须 $\lambda+\mu=1$</td></tr>
+</table></div>
+<div class="tip">这四条就是 2006-10、2010-2 两道选择题的全部内容。<b>不要再背“结构定理”的文字，只记 $L$ 是线性的</b>，现场一行就能推出来。差分方程的解结构完全一样，把 $L$ 换成差分算子即可。</div>
+
+<div class="qbox" id="q2006-10">
+<div class="qmeta"><span class="qt qt-y">2006 · 选10</span><span class="qt">选择题</span><span class="qt qt-kp">解的结构</span></div>
+<div class="qstem">设非齐次线性微分方程 $y'+P(x)y=Q(x)$ 有两个不同的解 $y_1(x)$、$y_2(x)$，$C$ 为任意常数，则该方程的通解是（ ）<div class="opt">A. $C[y_1(x)-y_2(x)]$　B. $y_1(x)+C[y_1(x)-y_2(x)]$　C. $C[y_1(x)+y_2(x)]$　D. $y_1(x)+C[y_1(x)+y_2(x)]$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">两个特解之差满足齐次方程，加上一个特解就是通解。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由线性微分方程解的结构定理，两个特解之差 $y_1(x)-y_2(x)$ 满足对应齐次方程 $y'+P(x)y=0$，且因 $y_1\neq y_2$ 它是一个非零解，故 $C[y_1(x)-y_2(x)]$ 是齐次方程的通解。再加上原非齐次方程的一个特解 $y_1(x)$，即得通解 $y=y_1(x)+C[y_1(x)-y_2(x)]$，选 B。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">两个解“不同”才保证差非零、能作齐次通解的基。</span></div>
+</div>
+
+<div class="qbox" id="q2010-2">
+<div class="qmeta"><span class="qt qt-y">2010 · 选2</span><span class="qt">选择题</span><span class="qt qt-kp">解的结构</span></div>
+<div class="qstem">设 $y_1$，$y_2$ 是一阶线性非齐次微分方程 $y'+p(x)y=q(x)$ 的两个特解，若常数 $\lambda$，$\mu$ 使 $\lambda y_1+\mu y_2$ 是该方程的解，$\lambda y_1-\mu y_2$ 是该方程对应的齐次方程的解，则（ ）<div class="opt">A. $\lambda=\frac12,\ \mu=\frac12$　B. $\lambda=-\frac12,\ \mu=-\frac12$　C. $\lambda=\frac23,\ \mu=\frac13$　D. $\lambda=\frac23,\ \mu=\frac23$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">用 L 的线性性分别代入两个条件：差是齐次解给 λ=μ，和是解给 λ+μ=1。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因 $\lambda y_1-\mu y_2$ 是齐次方程 $y'+p(x)y=0$ 的解，故 $(\lambda y_1-\mu y_2)'+p(x)(\lambda y_1-\mu y_2)=0$，即 $\lambda\left[y_1'+p(x)y_1\right]-\mu\left[y_2'+p(x)y_2\right]=0$；而由已知 $y_1'+p(x)y_1=q(x)$，$y_2'+p(x)y_2=q(x)$，代入得 $(\lambda-\mu)q(x)=0$ ①。又由于方程 $y'+p(x)y=q(x)$ 是非齐次的，可知 $q(x)\neq0$，所以 $\lambda-\mu=0$。再由 $\lambda y_1+\mu y_2$ 是非齐次方程的解，代入得 $\lambda\left[y_1'+p(x)y_1\right]+\mu\left[y_2'+p(x)y_2\right]=q(x)$，即 $(\lambda+\mu)q(x)=q(x)$，由 $q(x)\neq0$ 知 $\lambda+\mu=1$ ②。由①②解得 $\lambda=\mu=\frac{1}{2}$，故选 (A)。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">两个条件缺一不可，只用一个会选错。</span></div>
+</div>
+
+
+<h2 id="s3"><span class="no">三</span>考情统计：40 年考了什么，哪里最难</h2>
+<p class="lead">统计口径：40 年真题去重后共 <b>52 道</b>与本章相关（含只把微分方程当工具的题）；近 11 年（2016—2026）本章共 17 题，平均难度 52.1，高于高数整体水平。</p>
+
+<h3>3.1 十个考点的频次表</h3>
+<div class="tblwrap"><table>
+<tr><th>考点</th><th>40 年主考</th><th>涉及</th><th>近 11 年（题数/难度）</th><th>主考年份</th><th>重要度</th></tr>
+<tr><td class="kpn">一阶线性微分方程</td><td class="ctr">16</td><td class="ctr">18</td><td class="ctr">5 题 / 56.8</td><td>1990、1992、1993、1995、1997、1999、2001、2003、2004、2006、2009、2014、2016、2019、2022、2023、2025</td><td class="stars">★★★★★</td></tr>
+<tr><td class="kpn">可分离变量方程</td><td class="ctr">7</td><td class="ctr">13</td><td class="ctr">4 题 / 58.5</td><td>1987、1988、1996、2005、2007、2008、2010、2011、2015—2018、2021</td><td class="stars">★★★★</td></tr>
+<tr><td class="kpn">一阶常系数线性差分方程</td><td class="ctr">6</td><td class="ctr">6</td><td class="ctr">3 题 / 42.7</td><td>1997、1998、2001、2017、2018、2021</td><td class="stars">★★★★</td></tr>
+<tr><td class="kpn">二阶常系数齐次方程</td><td class="ctr">6</td><td class="ctr">10</td><td class="ctr">4 题 / 45.2</td><td>1989、1994、2000、2012、2013、2015、2019、2020、2023、2026</td><td class="stars">★★★★</td></tr>
+<tr><td class="kpn">二阶常系数非齐次方程</td><td class="ctr">5</td><td class="ctr">5</td><td class="ctr">2 题 / 41.0</td><td>1989、2000、2002、2019、2026</td><td class="stars">★★★</td></tr>
+<tr><td class="kpn">齐次微分方程（$y/x$ 型）</td><td class="ctr">4</td><td class="ctr">5</td><td class="ctr">1 题 / 48.0</td><td>1991、1996、1998、2007、2025</td><td class="stars">★★★</td></tr>
+<tr><td class="kpn">线性方程解的结构</td><td class="ctr">3</td><td class="ctr">6</td><td class="ctr">1 题 / 32.0</td><td>1997、1998、2006、2010、2012、2019</td><td class="stars">★★★</td></tr>
+<tr><td class="kpn">微分方程的经济应用</td><td class="ctr">1</td><td class="ctr">2</td><td class="ctr">1 题 / 61.0</td><td>1988、2016</td><td class="stars">★★</td></tr>
+<tr><td class="kpn">微分方程的基本概念</td><td class="ctr">0</td><td class="ctr">8</td><td class="ctr">6 题 / 57.2</td><td>全部作为工具出现，很少单独设问</td><td class="stars">★★</td></tr>
+<tr><td class="kpn">差分与差分方程的概念</td><td class="ctr">0</td><td class="ctr">1</td><td class="ctr">1 题 / 42.0</td><td>2018（$\Delta^2$ 展开）</td><td class="stars">★★</td></tr>
+</table></div>
+
+<h3>3.2 四条命题规律</h3>
+<div class="steps"><ol>
+<li><b>一阶线性是绝对核心。</b>16 次主考，且常藏在积分方程、几何、经济、幂级数的外壳里。看到“连续函数满足某个积分等式”，十有八九要化成一阶线性方程。</li>
+<li><b>差分方程几乎只考一阶常系数。</b>6 次主考全是填空，套路固定：写齐次解、设特解、遇到共振乘 $t$。2018 年多考了一步 $\Delta^2$ 的展开。</li>
+<li><b>二阶的重点正在从“求解”转向“反推”。</b>2019、2023、2026 连续三年从通解形状或解的有界性反求系数；单纯照套路求解反而变少。</li>
+<li><b>本章是大题的跳板，不总是主角。</b>近 11 年 17 题里 9 题是整合题、5 题只把微分方程当工具：先解出 $f(x)$，再去求级数、体积、渐近线、拐点。所以<b>解方程要快，后面的跨章内容才是难点</b>。</li>
+</ol></div>
+
+<div class="note"><b>重点难点排序（按你的投入产出比）：</b>① 一阶线性的积分因子与“凑商法则”；② 二阶特征根三种形状 + 反推系数；③ 积分方程/应用题的“翻译”；④ 差分的共振乘 $t$；⑤ 齐次方程的 $u=y/x$ 换元。第 ⑤ 项近 11 年只考 1 次，掌握基本动作即可，不必深挖。</div>
+
+
+<h2 id="s4"><span class="no">四</span>一阶方程：把导数积掉 <span class="star">★★★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">40 年 34 题涉及</span><span class="kb kb-press">一阶线性主考 16 次</span><span class="kx">解答题主力 + 填空题快刀</span></div>
+<div class="lmap">📍 主线位置：第一站。一阶方程的全部技巧只有一个目的——<b>把 $y'$ 变成能积分的东西</b>：要么分离变量，要么换元，要么乘一个因子凑成乘积的导数。</div>
+
+<h3>4.1 可分离变量：把 x 和 y 分居两边</h3>
+<p>形如 $y'=f(x)g(y)$。本质是：导数等于“只含 $x$ 的部分 × 只含 $y$ 的部分”，那就除以 $g(y)$，让左边只剩 $y$，右边只剩 $x$，然后两边积分：</p>
+<div class="fml">$\dfrac{dy}{g(y)}=f(x)\,dx\quad\Longrightarrow\quad \int\dfrac{dy}{g(y)}=\int f(x)\,dx+C$</div>
+<div class="tip">易漏点：除以 $g(y)$ 时丢掉了 $g(y)=0$ 对应的常数解。填空题一般不影响，证明题要注意。弹性、增长率类建模题（1987、2010、2016）都是先写出弹性定义，再化成这个形状。</div>
+
+<h3>4.2 齐次方程（$y/x$ 型）：只认比值，就换元成比值</h3>
+<p>若右端能写成 $\varphi(y/x)$（判断技巧：把 $x,y$ 同时放大 $k$ 倍，式子不变），令 $u=\dfrac yx$，则 $y=ux$，$y'=u+xu'$。代进去一定化成可分离方程：</p>
+<div class="fml">$u+x\dfrac{du}{dx}=\varphi(u)\quad\Longrightarrow\quad \dfrac{du}{\varphi(u)-u}=\dfrac{dx}{x}$</div>
+<p>识别信号：$x^2+y^2$、$xy$、$\sqrt{x^2+y^2}$、$y/x$ 的组合出现时优先想到它（1991、1996、1998、2007）。<b>2018 年后又出现了“凑商法则”的写法</b>（2025-13）：$\dfrac{xy'-y}{x^2}=\left(\dfrac yx\right)'$，本质与积分因子相同，见下一节。</p>
+
+<h3>4.3 一阶线性：本质是乘积求导法则的逆用（重中之重）</h3>
+<p>方程 $y'+P(x)y=Q(x)$。别先背通解公式，先问一个问题：<b>能不能找一个因子 $\mu(x)$，使左边整体变成 $(\mu y)'$？</b></p>
+<div class="steps"><ol>
+<li>$(\mu y)'=\mu y'+\mu' y$；要它等于 $\mu(y'+Py)$，只需 $\mu'=\mu P$。</li>
+<li>于是 $\mu=e^{\int Pdx}$（<b>这就是积分因子，公式的唯一来源</b>）。</li>
+<li>方程两边乘 $\mu$：$(\mu y)'=\mu Q$，两边积分即可。</li>
+</ol></div>
+<div class="fml">$y=e^{-\int Pdx}\left(\int Q\,e^{\int Pdx}\,dx+C\right)$</div>
+<div class="note"><b>另一个高频变形：凑商法则。</b>当 $P(x)=-1/x$ 时，方程 $y'-\dfrac yx=Q$ 两边除以 $x$ 就是 $\left(\dfrac yx\right)'=\dfrac Qx$（2025-13）。当 $P=2/x$ 时两边乘 $x$ 凑 $(x^2y)'$。 识别的关键是：<b>积分因子 $e^{\int Pdx}$ 常常就是一个简单的幂函数或指数函数</b>，先把它算出来，再决定乘还是除。</div>
+<div class="tip"><b>做题流水线：</b>① 化标准形 $y'+Py=Q$；② 算 $\int Pdx$ 和因子 $\mu=e^{\int Pdx}$；③ 两边乘 $\mu$ 写成 $(\mu y)'=\mu Q$；④ 积分、除回 $\mu$；⑤ 用条件定 $C$。式子复杂时别硬套公式，按这五步走出错率最低。</div>
+
+<h3>4.4 积分方程 → 微分方程：一次或两次求导</h3>
+<p>题目给的不是 $y'$ 的式子，而是含 $\int$ 的等式（1992、1993、1995、1997、2011、2016、2023）。处理只有三招：</p>
+<div class="steps"><ol>
+<li><b>两边求导</b>（微积分基本定理）：$\dfrac{d}{dx}\int_a^x f(t)dt=f(x)$；变上限是 $\varphi(x)$ 时再乘 $\varphi'(x)$。</li>
+<li><b>先看 $x=0$（或下限处）的等式</b>：它免费送你初值，如 2016-18 的 $f(0)=-1$。</li>
+<li><b>卷积型先换元</b>：$\int_0^x f(x-t)dt$ 令 $u=x-t$ 变成 $\int_0^x f(u)du$；二重积分先化累次（1997-16、2011-19）。</li>
+</ol></div>
+<div class="tip">如果求导一次后右边还残留积分（2009-19、2016-18），就<b>再求一次</b>。每次求导后都要回头看原式是否提供初值。</div>
+
+<h3>4.5 应用题的翻译词典</h3>
+<div class="tblwrap"><table>
+<tr><th>题目里的文字</th><th>翻译成数学</th></tr>
+<tr><td>需求弹性 $\eta$（数三约定 $\eta>0$）</td><td>$\eta=-\dfrac pQ\dfrac{dQ}{dp}$，于是 $\dfrac{dQ}{Q}=-\eta\,\dfrac{dp}{p}$，可分离</td></tr>
+<tr><td>收益弹性、增长率</td><td>$\dfrac pR\dfrac{dR}{dp}=\eta$，同样化为 $\dfrac{dR}{R}=\cdots$</td></tr>
+<tr><td>切线斜率与 $OP$ 斜率之差</td><td>$y'-\dfrac yx=\text{给定的量}$，一阶线性</td></tr>
+<tr><td>面积 / 体积等于某式</td><td>写成变上限积分等式，再求导（旋转体 $V=\pi\int f^2$）</td></tr>
+<tr><td>“平均”等于某式</td><td>$\dfrac1t\int_0^t f(s)ds=\cdots$，两边乘 $t$ 再求导（2023-14）</td></tr>
+<tr><td>价格随供需差变化</td><td>$\dfrac{dp}{dt}=k[D(p)-S(p)]$，可分离（1988-16）</td></tr>
+</table></div>
+
+<h3>真题精讲 · 一阶方程（19 题）</h3>
+<div class="qbox" id="q1990-14">
+<div class="qmeta"><span class="qt qt-y">1990 · 解14</span><span class="qt">解答题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">求微分方程 $y'+y\cos x=(\ln x)\,\mathrm{e}^{-\sin x}$ 的通解.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">一阶线性标准题：积分因子是 e^{sin x}，乘完左边立刻是 (ye^{sin x})'。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">方法1：所给方程为一阶线性微分方程，可直接利用通解公式求解：$y=\mathrm{e}^{-\int\cos x\,dx}\left[\int\mathrm{e}^{-\sin x}\ln x\cdot\mathrm{e}^{\int\cos x\,dx}\,dx+C\right]=\mathrm{e}^{-\sin x}\left[\int\ln x\,dx+C\right]=\mathrm{e}^{-\sin x}\left[x\ln x-x+C\right]$。方法2：用函数 $\mathrm{e}^{\int P(x)dx}=\mathrm{e}^{\sin x}$ 同乘方程两端，构造全微分方程：$\mathrm{e}^{\sin x}y'+y\,\mathrm{e}^{\sin x}\cos x=\left(y\,\mathrm{e}^{\sin x}\right)'=\ln x$，再积分一次得 $y\,\mathrm{e}^{\sin x}=C+\int\ln x\,dx=C+x\ln x-x$，最后用 $\mathrm{e}^{-\sin x}$ 同乘两端即得通解 $y=\mathrm{e}^{-\sin x}[x\ln x-x+C]$。</span></div>
+<div class="qans"><b>答案</b>　$y=\mathrm{e}^{-\sin x}(x\ln x-x+C)$（$C$ 为任意常数）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">∫ln x dx 需要分部，结果是 x ln x − x。</span></div>
+</div>
+
+<div class="qbox" id="q1991-13">
+<div class="qmeta"><span class="qt qt-y">1991 · 解13</span><span class="qt">解答题</span><span class="qt qt-kp">齐次方程</span></div>
+<div class="qstem">求微分方程 $xy\frac{dy}{dx}=x^{2}+y^{2}$ 满足条件 $y\big|_{x=e}=2e$ 的特解.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">齐次方程：右端只含 y/x，令 u=y/x 化为可分离。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】将原方程化为 $\frac{dy}{dx}=\frac{x^{2}+y^{2}}{xy}=\frac{1+\left(\frac{y}{x}\right)^{2}}{\frac{y}{x}}$，由此可见原方程是齐次微分方程。令 $y=ux$，有 $\frac{dy}{dx}=u+x\frac{du}{dx}$，将其代入上式，得 $u+x\frac{du}{dx}=\frac{1+u^{2}}{u}$，化简得 $x\frac{du}{dx}=\frac{1}{u}$，即 $u\,du=\frac{dx}{x}$。积分得 $\frac{1}{2}u^{2}=\ln|x|+C$。将 $u=\frac{y}{x}$ 代入上式，得通解 $y^{2}=2x^{2}(\ln|x|+C)$。由条件 $y\big|_{x=e}=2e$，即 $4e^{2}=2e^{2}(\ln e+C)$，求得 $C=1$。所以 $y^{2}=2x^{2}(\ln|x|+1)$ 为所求微分方程的特解。</span></div>
+<div class="qans"><b>答案</b>　$y^{2}=2x^{2}(\ln|x|+1)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">初值在 x=e 处，先解出 u 再代回 y。</span></div>
+</div>
+
+<div class="qbox" id="q1992-14">
+<div class="qmeta"><span class="qt qt-y">1992 · 解14</span><span class="qt">解答题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">求连续函数 $f(x)$，使它满足 $f(x)+2\int_0^x f(t)\,\mathrm{d}t=x^{2}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">积分方程两边求导变一阶线性；原式令 x=0 免费得到初值。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">两端对 $x$ 求导（$f$ 连续保证 $\int_0^x f(t)\,\mathrm{d}t$ 可导），得 $f'(x)+2f(x)=2x$。这是一阶线性非齐次方程，记 $P(x)=2$，$Q(x)=2x$，通解为 $f(x)=\mathrm{e}^{-\int P(x)\mathrm{d}x}\left(\int Q(x)\mathrm{e}^{\int P(x)\mathrm{d}x}\,\mathrm{d}x+C\right)=\mathrm{e}^{-2x}\left(\int 2x\,\mathrm{e}^{2x}\,\mathrm{d}x+C\right)=C\mathrm{e}^{-2x}+x-\dfrac{1}{2}$。由原方程易见 $f(0)=0$（令 $x=0$，积分项为零），代入求得 $C=\dfrac{1}{2}$。从而所求函数 $f(x)=\dfrac{1}{2}\mathrm{e}^{-2x}+x-\dfrac{1}{2}$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=\dfrac{1}{2}\mathrm{e}^{-2x}+x-\dfrac{1}{2}$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">只求导不定初值，常数 C 无法 closure。</span></div>
+</div>
+
+<div class="qbox" id="q1995-12">
+<div class="qmeta"><span class="qt qt-y">1995 · 解12</span><span class="qt">解答题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">已知连续函数 $f(x)$ 满足条件 $f(x)=\int_{0}^{3x}f\left(\dfrac{t}{3}\right)dt+e^{2x}$，求 $f(x)$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">先把 ∫_0^{3x} 的变量换成 ∫_0^x，再求导化一阶线性。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">首先在变上限积分中引入新变量 $s=\dfrac{t}{3}$，则 $\int_{0}^{3x}f\left(\dfrac{t}{3}\right)dt=3\int_{0}^{x}f(s)ds$，代入得 $f(x)=3\int_{0}^{x}f(s)ds+e^{2x}$。在上式中令 $x=0$ 得 $f(0)=1$；两端对 $x$ 求导得 $f'(x)=3f(x)+2e^{2x}$，即一阶线性方程 $f'(x)-3f(x)=2e^{2x}$。用 $e^{-3x}$ 同乘方程两端，得 $\left(f(x)e^{-3x}\right)'=2e^{-x}$，积分即得 $f(x)e^{-3x}=-2e^{-x}+C$，即 $f(x)=Ce^{3x}-2e^{2x}$。由 $f(0)=1$ 可确定常数 $C=3$，于是所求函数为 $f(x)=3e^{3x}-2e^{2x}$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=3e^{3x}-2e^{2x}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">换元带来因子 3，漏掉会导致方程系数错误。</span></div>
+</div>
+
+<div class="qbox" id="q1996-16">
+<div class="qmeta"><span class="qt qt-y">1996 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">齐次方程</span></div>
+<div class="qstem">求微分方程 $\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{y-\sqrt{x^2+y^2}}{x}$ 的通解。（本题满分 6 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">含 √(x²+y²) 仍是齐次方程：提出 x 后令 z=y/x。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $z=\frac{y}{x}$，则 $\frac{\mathrm{d}y}{\mathrm{d}x}=z+x\frac{\mathrm{d}z}{\mathrm{d}x}$。当 $x\gt 0$ 时，$\sqrt{x^2+y^2}=x\sqrt{1+z^2}$，原方程化为 $z+x\frac{\mathrm{d}z}{\mathrm{d}x}=z-\sqrt{1+z^2}$，即 $\frac{\mathrm{d}z}{\sqrt{1+z^2}}=-\frac{\mathrm{d}x}{x}$，其通解为 $\ln\left(z+\sqrt{1+z^2}\right)=-\ln x+C_1$ 或 $z+\sqrt{1+z^2}=\frac{C}{x}$。代回原变量得 $y+\sqrt{x^2+y^2}=C$（$x\gt 0$）。当 $x\lt 0$ 时，令 $t=-x\gt 0$，则 $\frac{\mathrm{d}y}{\mathrm{d}t}=\frac{\mathrm{d}y}{\mathrm{d}x}\cdot\frac{\mathrm{d}x}{\mathrm{d}t}=-\frac{\mathrm{d}y}{\mathrm{d}x}=-\frac{y-\sqrt{x^2+y^2}}{x}=\frac{y-\sqrt{t^2+y^2}}{t}$，与 $x\gt 0$ 的情形形式相同，故有通解 $y+\sqrt{t^2+y^2}=C$（$t\gt 0$），即 $y+\sqrt{x^2+y^2}=C$（$x\lt 0$）。综合得，方程的通解为 $y+\sqrt{x^2+y^2}=C$。</span></div>
+<div class="qans"><b>答案</b>　$y+\sqrt{x^2+y^2}=C$（$C$ 为任意常数）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">x&lt;0 时 √x²=−x，符号要单独讨论。</span></div>
+</div>
+
+<div class="qbox" id="q1997-16">
+<div class="qmeta"><span class="qt qt-y">1997 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">设函数 $f(t)$ 在 $[0,+\infty)$ 上连续，且满足方程 $f(t)=e^{4\pi t^2}+\iint_{x^2+y^2\le4t^2}f\left(\frac12\sqrt{x^2+y^2}\right)dxdy$，求 $f(t)$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">二重积分化累次，再换元成一阶线性方程。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">用极坐标 $x=r\cos\theta,\,y=r\sin\theta$，积分区域为 $0\le r\le2t,\,0\le\theta\le2\pi$，故二重积分 $=\int_0^{2\pi}d\theta\int_0^{2t}f(r/2)r\,dr=2\pi\int_0^{2t}rf(r/2)dr$。作换元 $s=r/2$ 得 $2\pi\cdot4\int_0^t sf(s)ds=8\pi\int_0^t sf(s)ds$，于是 $f(t)=8\pi\int_0^t sf(s)ds+e^{4\pi t^2}$。令 $t=0$ 得 $f(0)=1$；两边对 $t$ 求导：$f'(t)=8\pi t f(t)+8\pi t e^{4\pi t^2}$，即 $f'-8\pi t f=8\pi t e^{4\pi t^2}$。乘积分因子 $e^{-4\pi t^2}$ 得 $(fe^{-4\pi t^2})'=8\pi t$，故 $f(t)=(4\pi t^2+C)e^{4\pi t^2}$；由 $f(0)=1$ 得 $C=1$，即 $f(t)=(4\pi t^2+1)e^{4\pi t^2}$。</span></div>
+<div class="qans"><b>答案</b>　$f(t)=(4\pi t^2+1)e^{4\pi t^2}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">极坐标的 r 与换元 s=r/2 带来的 4 倍因子别丢。</span></div>
+</div>
+
+<div class="qbox" id="q1999-14">
+<div class="qmeta"><span class="qt qt-y">1999 · 解14</span><span class="qt">解答题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">设有微分方程 $y'-2y=\varphi(x)$，其中 $\varphi(x)=\begin{cases}2,&amp;x\lt1,\\0,&amp;x\gt1,\end{cases}$ 试求在 $(-\infty,+\infty)$ 内的连续函数 $y=y(x)$，使之在 $(-\infty,1)$ 和 $(1,+\infty)$ 内都满足所给方程，且满足条件 $y(0)=0$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">自由项分段，就分段求解，再用 y 在 x=1 连续把两段接起来。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">在两个区间上分别求解：(1) 当 $x\lt1$ 时 $y'-2y=2$，通解 $y=-1+C_1e^{2x}$；(2) 当 $x\gt1$ 时 $y'-2y=0$，通解 $y=C_2e^{2x}$。由 $y(0)=0$（$0\lt1$）得 $-1+C_1=0$，即 $C_1=1$，故 $x\lt1$ 时 $y=e^{2x}-1$。又 $y(x)$ 在 $(-\infty,+\infty)$ 内连续，在 $x=1$ 处有 $\lim_{x\to1^-}(e^{2x}-1)=e^2-1=\lim_{x\to1^+}C_2e^{2x}=C_2e^2$，得 $C_2=1-e^{-2}$，且 $y(1)=e^2-1$。所以 $y(x)=\begin{cases}e^{2x}-1,&amp;x\leqslant1,\\(1-e^{-2})e^{2x},&amp;x\gt1.\end{cases}$</span></div>
+<div class="qans"><b>答案</b>　$y(x)=\begin{cases}e^{2x}-1,&amp;x\leqslant1,\\(1-e^{-2})e^{2x},&amp;x\gt1.\end{cases}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">连续性只约束函数值，导函数在 x=1 不必连续。</span></div>
+</div>
+
+<div class="qbox" id="q2005-2">
+<div class="qmeta"><span class="qt qt-y">2005 · 填2</span><span class="qt">填空题</span><span class="qt qt-kp">可分离变量</span></div>
+<div class="qstem">微分方程 $xy'+y=0$ 满足初始条件 $y(1)=2$ 的特解为______.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">xy'+y 就是 (xy)'，一步积分出 xy=C。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">原方程可化为 $(xy)'=0$，积分得 $xy=C$。代入初始条件 $y(1)=2$ 得 $C=1\times2=2$，故所求特解为 $xy=2$（即 $y=\dfrac{2}{x}$）。</span></div>
+<div class="qans"><b>答案</b>　$xy=2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">初值代进去之前先写成 xy=C 最省事。</span></div>
+</div>
+
+<div class="qbox" id="q2006-18">
+<div class="qmeta"><span class="qt qt-y">2006 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">在 $xOy$ 坐标平面上，连续曲线 $L$ 过点 $M(1,0)$，其上任意点 $P(x,y)$（$x\neq0$）处的切线斜率与直线 $OP$ 的斜率之差等于 $ax$（常数 $a\gt0$）。（Ⅰ）求 $L$ 的方程；（Ⅱ）当 $L$ 与直线 $y=ax$ 所围成平面图形的面积为 $\dfrac{8}{3}$ 时，确定 $a$ 的值。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">切线斜率减 OP 斜率 = ax 翻译成 y'−y/x=ax，一阶线性。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）设曲线方程为 $y=y(x)$。由题意 $y'-\dfrac{y}{x}=ax$，且过 $M(1,0)$ 即 $y(1)=0$。这是一阶线性微分方程，通解为 $y=e^{\int\frac{1}{x}dx}\left[\int ax e^{-\int\frac{1}{x}dx}dx+C\right]=x\left[\int a\,dx+C\right]=x(ax+C)=ax^2+Cx$。由 $y(1)=0$ 得 $C=-a$，故 $L$ 的方程为 $y=ax(x-1)$，因解须连续且过 $x=1$，取 $x\gt0$。（Ⅱ）直线 $y=ax$ 与曲线 $y=ax(x-1)$ 的交点为 $(0,0)$ 与 $(2,2a)$。所围面积 $S=\int_0^2\left[ax-ax(x-1)\right]dx=\int_0^2(2ax-ax^2)dx=\left(ax^2-\dfrac{a}{3}x^3\right)\bigg|_0^2=\dfrac{4}{3}a$。由 $\dfrac{4}{3}a=\dfrac{8}{3}$ 得 $a=2$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$y=ax(x-1)\ (a\gt0)$；（Ⅱ）$a=2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">几何文字要先翻译成方程，再谈求解。</span></div>
+</div>
+
+<div class="qbox" id="q2007-14">
+<div class="qmeta"><span class="qt qt-y">2007 · 填14</span><span class="qt">填空题</span><span class="qt qt-kp">齐次方程</span></div>
+<div class="qstem">微分方程 $\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{y}{x}-\frac12\left(\frac{y}{x}\right)^3$ 满足 $y|_{x=1}=1$ 的特解为 $y=\underline{\qquad}$</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">齐次方程令 u=y/x，分离后得 1/u²=ln x+C。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $u=\frac{y}{x}$，则 $y=ux$，$\frac{\mathrm{d}y}{\mathrm{d}x}=u+x\frac{\mathrm{d}u}{\mathrm{d}x}$。原方程化为 $u+x\frac{\mathrm{d}u}{\mathrm{d}x}=u-\frac12u^3$，即 $\frac{2\mathrm{d}u}{u^3}=-\frac{\mathrm{d}x}{x}$。积分得 $-\frac{1}{u^2}=-\ln x+C_1$，即 $\frac{x^2}{y^2}=\ln|x|+C$。由 $y|_{x=1}=1$ 知应取 $x\gt0,y\gt0$ 且 $C=1$，故特解 $y=\frac{x}{\sqrt{1+\ln x}}$。</span></div>
+<div class="qans"><b>答案</b>　$\frac{x}{\sqrt{1+\ln x}}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">代初值时 y(1)=1，开方后取正根。</span></div>
+</div>
+
+<div class="qbox" id="q2008-12">
+<div class="qmeta"><span class="qt qt-y">2008 · 填12</span><span class="qt">填空题</span><span class="qt qt-kp">可分离变量</span></div>
+<div class="qstem">微分方程 $xy'+y=0$ 满足条件 $y(1)=1$ 的解是 $y=$______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">方程即 (xy)'=0；分离变量也能做。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">方程可写为 $\frac{\mathrm{d}y}{\mathrm{d}x}=-\frac{y}{x}$，分离变量得 $\frac{\mathrm{d}y}{y}=-\frac{\mathrm{d}x}{x}$，两端积分得 $\ln|y|=-\ln|x|+C_1$，即 $\frac{1}{|y|}=|x|+C$。由 $y(1)=1$ 得 $C=0$，故 $y=\frac1x$。</span></div>
+<div class="qans"><b>答案</b>　$\frac1x$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">y=1/x 的符号由初值确定。</span></div>
+</div>
+
+<div class="qbox" id="q2009-19">
+<div class="qmeta"><span class="qt qt-y">2009 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">可分离变量</span></div>
+<div class="qstem">设曲线 $y=f(x)$，其中 $f(x)$ 是可导函数，且 $f(x)\gt0$。已知曲线 $y=f(x)$ 与直线 $y=0$，$x=1$ 及 $x=t$（$t\gt1$）所围成的曲边梯形绕 $x$ 轴旋转一周所得的立体体积值是该曲边梯形面积值的 $\pi t$ 倍，求该曲线的方程。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">体积=πt×面积 写成积分等式，连续两次求导得到可解的方程。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">旋转体体积 $V=\pi\displaystyle\int_1^t f^2(x)dx$，曲边梯形面积 $S=\displaystyle\int_1^t f(x)dx$。由题意 $V=\pi tS$，即 $\pi\int_1^t f^2(x)dx=\pi t\int_1^t f(x)dx$。两边对 $t$ 求导：$f^2(t)=\int_1^t f(x)dx+tf(t)$，即 $f^2(t)-tf(t)=\int_1^t f(x)dx$。再对 $t$ 求导：$2f(t)f'(t)-f(t)-tf'(t)=f(t)$，化简得 $(2f(t)-t)f'(t)=2f(t)$。视 $y=f(t)$，即 $\dfrac{dt}{dy}+\dfrac{1}{2y}t=1$，为一阶线性方程，解得 $t=Cy^{-1/2}+\dfrac23y$。在上式中令 $t=1$，由 $f^2(1)-f(1)=\int_1^1 f(x)dx=0$ 及 $f(x)\gt0$ 得 $f(1)=1$，代入得 $C=\dfrac13$。故 $x=\dfrac13\left(\dfrac{1}{\sqrt y}+2y\right)$，即曲线方程为 $2y+\dfrac{1}{\sqrt y}-3x=0$。</span></div>
+<div class="qans"><b>答案</b>　$2y+\dfrac{1}{\sqrt{y}}-3x=0$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">第一次求导后右边还留积分，必须再求一次。</span></div>
+</div>
+
+<div class="qbox" id="q2014-17">
+<div class="qmeta"><span class="qt qt-y">2014 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">（本题满分 10 分）设函数 $f(u)$ 具有连续导数，且 $z = f\left(e^x \cos y\right)$ 满足 $\cos y\,\frac{\partial z}{\partial x} - \sin y\,\frac{\partial z}{\partial y} = \left(4z + e^x \cos y\right)e^x$。若 $f(0) = 0$，求 $f(u)$ 的表达式。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">复合函数求偏导把 PDE 化为关于 f 的一阶线性 ODE。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因为 $\frac{\partial z}{\partial x} = f'\left(e^x \cos y\right)e^x\cos y$，$\frac{\partial z}{\partial y} = -f'\left(e^x \cos y\right)e^x\sin y$，所以 $\cos y\,\frac{\partial z}{\partial x} - \sin y\,\frac{\partial z}{\partial y} = f'\left(e^x \cos y\right)e^x\left(\cos^2 y + \sin^2 y\right) = f'\left(e^x \cos y\right)e^x$。原方程化为 $f'\left(e^x \cos y\right)e^x = \left[4f\left(e^x \cos y\right) + e^x\cos y\right]e^x$，即函数 $f(u)$ 满足方程 $f'(u) - 4f(u) = u$。该方程的通解为 $f(u) = Ce^{4u} - \frac{u}{4} - \frac{1}{16}$（$C$ 为任意常数）。又 $f(0) = 0$，得 $C = \frac{1}{16}$，故 $f(u) = \frac{1}{16}\left(e^{4u} - 4u - 1\right)$。</span></div>
+<div class="qans"><b>答案</b>　$f(u) = \frac{1}{16}\left(e^{4u} - 4u - 1\right)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">链式法则的因子 e^x 别漏，合并后左边恰是 e^x f'(u)。</span></div>
+</div>
+
+<div class="qbox" id="q2016-18">
+<div class="qmeta"><span class="qt qt-y">2016 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">设函数 $f(x)$ 连续，且满足 $\int_0^x f(x-t)\,dt=\int_0^x (x-t)f(t)\,dt+e^{-x}-1$，求 $f(x)$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">卷积型积分先换元成 ∫f，两次求导得一阶线性；原式给 f(0)=−1。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $u=x-t$，则 $\int_0^x f(x-t)dt=\int_0^x f(u)du$，原式化为 $\int_0^xf(u)du=x\int_0^xf(t)dt-\int_0^xtf(t)dt+e^{-x}-1$。两边对 $x$ 求导得 $f(x)=\int_0^xf(t)dt-e^{-x}$，且由原式令 $x=0$ 得 $f(0)=-1$。再对 $x$ 求导得 $f'(x)=f(x)+e^{-x}$，即 $f'(x)-f(x)=e^{-x}$，解得 $f(x)=e^{\int dx}\left[C+\int e^{-x}e^{-\int dx}dx\right]=e^x\left[C+\int e^{-2x}dx\right]=Ce^{x}-\frac{1}{2}e^{-x}$。由 $f(0)=-1$ 得 $C-\frac12=-1$，$C=-\frac12$，故 $f(x)=-\frac{1}{2}\left(e^{x}+e^{-x}\right)$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=-\frac{1}{2}\left(e^{x}+e^{-x}\right)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">第一次求导后是 f=∫f−e^{−x}，还要再求导。</span></div>
+</div>
+
+<div class="qbox" id="q2018-12">
+<div class="qmeta"><span class="qt qt-y">2018 · 填12</span><span class="qt">填空题</span><span class="qt qt-kp">可分离变量</span></div>
+<div class="qstem">设函数 $f(x)$ 满足 $f(x+\Delta x)-f(x)=2xf(x)\Delta x+o(\Delta x)$（$\Delta x\to0$），且 $f(0)=2$，则 $f(1)=$____。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">增量式除以 Δx 取极限，得到 f'=2xf，可分离。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">移项得 $f(x+\Delta x)-f(x)=2xf(x)\Delta x+o(\Delta x)$，两边除以 $\Delta x$ 并令 $\Delta x\to0$，得 $f'(x)=2xf(x)$，即 $\frac{f'(x)}{f(x)}=2x$。积分得 $\ln|f(x)|=x^2+C_1$，故 $f(x)=Ce^{x^{2}}$；由 $f(0)=2$ 得 $C=2$，所以 $f(x)=2e^{x^{2}}$，$f(1)=2e$。</span></div>
+<div class="qans"><b>答案</b>　$2e$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">o(Δx)/Δx→0；f(0)=2 定常数。</span></div>
+</div>
+
+<div class="qbox" id="q2019-17">
+<div class="qmeta"><span class="qt qt-y">2019 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">设函数 $y(x)$ 是微分方程 $y'-xy=\frac{1}{2\sqrt x}e^{x^2}$ 满足条件 $y(1)=\sqrt e$ 的特解。（Ⅰ）求 $y(x)$；（Ⅱ）设平面区域 $D=\{(x,y)\mid 1\le x\le2,\ 0\le y\le y(x)\}$，求 $D$ 绕 $x$ 轴旋转所得旋转体的体积。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">一阶线性标准题，积分因子 e^{x²/2}；解完再算旋转体体积。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）这是一阶线性非齐次方程，$P(x)=-x$，$Q(x)=\frac{1}{2\sqrt x}e^{x^2}$。由通解公式 $y=e^{\int xdx}\left(C+\int\frac{1}{2\sqrt x}e^{x^2}e^{-\int xdx}dx\right)=e^{\frac{x^2}{2}}\left(C+\int\frac{1}{2\sqrt x}dx\right)=e^{\frac{x^2}{2}}(\sqrt x+C)$。由 $y(1)=\sqrt e$ 得 $e^{\frac12}(1+C)=e^{\frac12}$，故 $C=0$，$y(x)=\sqrt x\,e^{\frac{x^2}{2}}$。（Ⅱ）$V=\pi\int_1^2y^2dx=\pi\int_1^2xe^{x^2}dx=\frac{\pi}{2}e^{x^2}\Big|_1^2=\frac{\pi}{2}(e^4-e)$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$y(x)=\sqrt x\,e^{\frac{x^2}{2}}$；（Ⅱ）$V=\frac{\pi}{2}(e^4-e)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">Q 中的 e^{x²} 与因子约掉后只剩 1/(2√x)。</span></div>
+</div>
+
+<div class="qbox" id="q2022-17">
+<div class="qmeta"><span class="qt qt-y">2022 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">设函数 $y(x)$ 是微分方程 $y'+\frac{1}{2\sqrt x}y=2+\sqrt x$ 的满足条件 $y(1)=3$ 的解，求曲线 $y=y(x)$ 的渐近线。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">积分因子 e^{√x}，解为 2x+Ce^{−√x}；x→∞ 时指数项消失，渐近线 y=2x。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">一阶线性方程，$P(x)=\frac1{2\sqrt x}$，$\int Pdx=\sqrt x$，积分因子 $e^{\sqrt x}$。通解 $y=e^{-\sqrt x}\left[\int(2+\sqrt x)e^{\sqrt x}dx+C\right]$。令 $u=\sqrt x$，$dx=2udu$，则 $\int(2+u)e^u\cdot2udu=2\int(2u+u^2)e^udu=2u^2e^u+C_1=2xe^{\sqrt x}+C_1$，故 $y=2x+Ce^{-\sqrt x}$。由 $y(1)=3$ 得 $2+Ce^{-1}=3$，$C=e$，即 $y=2x+e^{1-\sqrt x}$。定义域 $x\gt0$，$x\to0^+$ 时 $y\to e$ 为有限值，无铅直渐近线；$x\to+\infty$ 时 $y\to+\infty$，无水平渐近线。又 $\lim\limits_{x\to+\infty}\frac{y}{x}=2$，$\lim\limits_{x\to+\infty}(y-2x)=\lim\limits_{x\to+\infty}e^{1-\sqrt x}=0$，故 $y=2x$ 是斜渐近线，也是唯一渐近线。</span></div>
+<div class="qans"><b>答案</b>　$y=2x$（曲线为 $y=2x+e^{1-\sqrt x}$，只有这一条斜渐近线）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">Ce^{−√x} 是指数小量，不是渐近线。</span></div>
+</div>
+
+<div class="qbox" id="q2023-14">
+<div class="qmeta"><span class="qt qt-y">2023 · 填14</span><span class="qt">填空题</span><span class="qt qt-kp">一阶线性</span></div>
+<div class="qstem">设某公司在 $t$ 时刻的资产为 $f(t)$，从 $0$ 时刻到 $t$ 时刻的平均资产等于 $\frac{f(t)}{t}-t$。假设 $f(t)$ 连续且 $f(0)=0$，则 $f(t)=$______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">“平均资产”写成积分等式，乘 t 后求导得 f'−f=2t。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由平均资产的定义，$\frac{1}{t}\int_0^tf(s)ds=\frac{f(t)}{t}-t$，两边乘 $t$ 得 $\int_0^tf(s)ds=f(t)-t^2$。两端对 $t$ 求导：$f(t)=f'(t)-2t$，即 $f'(t)-f(t)=2t$。解一阶线性方程：$f(t)=e^t\left(C+\int2te^{-t}dt\right)=e^t\left(C-2(t+1)e^{-t}\right)=Ce^t-2t-2$。由 $f(0)=0$ 得 $C-2=0$，即 $C=2$，故 $f(t)=2e^t-2t-2$。</span></div>
+<div class="qans"><b>答案</b>　$2e^t-2t-2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">均值定义中的分母 t 要先乘掉。</span></div>
+</div>
+
+<div class="qbox" id="q2025-13">
+<div class="qmeta"><span class="qt qt-y">2025 · 填13</span><span class="qt">填空题</span><span class="qt qt-kp">凑商法则</span></div>
+<div class="qstem">微分方程 $xy'-y+x^{2}e^{x}=0$ 满足条件 $y(1)=-e$ 的解为 $y=$______.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">除以 x² 凑商法则 (y/x)'=−e^x，一步积分。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">方程两边除以 $x^{2}$（$x\ne0$）得 $\frac{xy'-y}{x^{2}}=-e^{x}$，即 $\left(\frac{y}{x}\right)'=-e^{x}$，积分得 $\frac{y}{x}=-e^{x}+C$，故通解 $y=x(C-e^{x})$。代入 $y(1)=-e$ 得 $C-e=-e$，$C=0$，所以 $y=-xe^{x}$。（也可化为标准形 $y'-\frac1x y=-xe^{x}$，积分因子 $\frac1x$，得 $y=e^{\int\frac{dx}{x}}\left[\int(-xe^{x})e^{-\int\frac{dx}{x}}dx+C\right]=x\left(-\int e^{x}dx+C\right)=x(C-e^{x})$。）</span></div>
+<div class="qans"><b>答案</b>　$-xe^{x}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">x=0 不在定义域；初值 y(1)=−e 定出 C=0。</span></div>
+</div>
+
+
+<h2 id="s5"><span class="no">五</span>二阶常系数线性：猜指数，化代数 <span class="star">★★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">40 年主考 11 题</span><span class="kb kb-press">近 3 年连续考“反推”</span><span class="kx">小题为主，常与级数/拐点绑定</span></div>
+<div class="lmap">📍 主线位置：第二站。为什么能“猜”？因为<b>指数函数求导还是自己</b>，把 $y=e^{rx}$ 代进方程，微分方程就变成了代数方程。</div>
+
+<h3>5.1 齐次方程：特征根的三种形状</h3>
+<p>对 $ay''+by'+cy=0$，代入 $y=e^{rx}$ 得特征方程 $ar^2+br+c=0$。它的根直接决定通解：</p>
+<div class="tblwrap"><table>
+<tr><th>特征根</th><th>通解</th><th>为什么是这个形状</th></tr>
+<tr><td>两个不等实根 $r_1\ne r_2$</td><td>$y=C_1e^{r_1x}+C_2e^{r_2x}$</td><td>每个根给一个解，线性组合仍为解</td></tr>
+<tr><td>二重根 $r$</td><td>$y=(C_1+C_2x)e^{rx}$</td><td>降阶公式给出第二个解 $y_2=y_1\int\dfrac{e^{-\int Pdx}}{y_1^2}dx=xe^{rx}$（此处 $P=-2r$），所以要多乘一个 $x$</td></tr>
+<tr><td>共轭复根 $\alpha\pm i\beta$</td><td>$y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$</td><td>$e^{(\alpha+i\beta)x}$ 与 $e^{(\alpha-i\beta)x}$ 由欧拉公式化为三角函数，取实部和虚部仍是解</td></tr>
+</table></div>
+<div class="tip"><b>只需要记“根的形状 → 解的形状”这张表。</b>不要去背判别式的三种文字描述；现场算 $\Delta=b^2-4ac$ 的符号就能对上。</div>
+
+<h3>5.2 非齐次方程：待定系数只需判断“共振”</h3>
+<p>通解 = 齐次通解 + 一个特解。特解的形状由自由项 $f(x)$ 决定，唯一要判断的是：<b>$f(x)$ 里的指数（或 $\alpha\pm i\beta$）是不是特征根？</b>是，就乘 $x$（二重根乘 $x^2$）。</p>
+<div class="tblwrap"><table>
+<tr><th>自由项 $f(x)$</th><th>设特解 $y^*$</th><th>乘 $x^k$ 的规则</th></tr>
+<tr><td>$P_m(x)e^{\lambda x}$</td><td>$x^k Q_m(x)e^{\lambda x}$</td><td>$k=\lambda$ 作为特征根的重数（0/1/2）</td></tr>
+<tr><td>$e^{\alpha x}(A\cos\beta x+B\sin\beta x)$</td><td>$x^k e^{\alpha x}(M\cos\beta x+N\sin\beta x)$</td><td>$k=\alpha\pm i\beta$ 作为特征根的重数（通常 0 或 1）</td></tr>
+<tr><td>两项相加（如 $e^x+x$）</td><td>分别设特解再相加</td><td>利用 $L$ 的线性性</td></tr>
+</table></div>
+<div class="note"><b>“为什么共振要乘 $x$”的最简推理：</b>把微分算子写成 $D$，则 $L(D)[e^{\lambda x}P(x)]=e^{\lambda x}L(D+\lambda)P(x)$。当 $\lambda$ 不是特征根时 $L(D+\lambda)$ 的常数项非零，可以匹配任意多项式；当 $\lambda$ 是特征根时常数项为 0，算子会让多项式<b>降一次</b>，所以要把待定多项式<b>提高一次</b>——也就是乘 $x$。二重根降两次，就乘 $x^2$。<b>这一句话能推出整张表，不必死记。</b></div>
+
+<h3>5.3 反推题：从解的形状倒着读方程</h3>
+<div class="steps"><ol>
+<li>看到 $e^{-x}(C_1+C_2x)$：重根 $-1$ ⇒ 特征方程 $(r+1)^2=r^2+2r+1$，故 $a=2,b=1$（2019-3）。</li>
+<li>非齐次部分要<b>单独代回原方程</b>定自由项系数：把 $y^*=e^x$ 代入 $y''+2y'+y=ce^x$，得 $c=4$。</li>
+<li>看到“全体解在 $(-\infty,+\infty)$ 有界”：需要所有特征根实部为 0 且为单根。实根必须 $r=0$（单根），复根必须是纯虚数且单根；只要出现非零实部的根或重根，就一定无界（2023-3 选 $a=0,b>0$）。</li>
+<li>极值条件翻译成两个初值：$y(0)=3,\ y'(0)=0$（2015-12）；两个方程联立时先用一个消掉 $f''$ 再比较系数（2012-19）。</li>
+</ol></div>
+
+<h3>真题精讲 · 二阶与反推（11 题）</h3>
+<div class="qbox" id="q1989-13">
+<div class="qmeta"><span class="qt qt-y">1989 · 解13</span><span class="qt">解答题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">求微分方程 $y''+5y'+6y=2e^{-x}$ 的通解。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">二阶非齐次模板题：特征根定齐次通解，e^{−x} 不共振设 Ae^{−x}。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">特征方程 $r^2+5r+6=(r+2)(r+3)=0$，特征根 $r_1=-2$，$r_2=-3$，对应齐次方程的通解为 $\overline{y}(x)=C_1e^{-2x}+C_2e^{-3x}$。右端 $2e^{-x}$ 的指数 $-1$ 不是特征根，设特解 $y^*(x)=Ae^{-x}$，代入原方程得 $(1-5+6)Ae^{-x}=2Ae^{-x}=2e^{-x}$，故 $A=1$，特解为 $y^*=e^{-x}$。所求通解为 $y(x)=C_1e^{-2x}+C_2e^{-3x}+e^{-x}$。</span></div>
+<div class="qans"><b>答案</b>　$y(x)=C_1e^{-2x}+C_2e^{-3x}+e^{-x}$（$C_1,C_2$ 为任意常数）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">自由项指数 −1 与特征根 −2、−3 不同，不要误判共振。</span></div>
+</div>
+
+<div class="qbox" id="q1994-12">
+<div class="qmeta"><span class="qt qt-y">1994 · 解12</span><span class="qt">解答题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">设函数 $y = y(x)$ 满足条件 $\begin{cases} y'' + 4y' + 4y = 0, \\ y(0) = 2,\ y'(0) = -4, \end{cases}$ 求广义积分 $\int_{0}^{+\infty} y(x)\,\mathrm{d}x$．</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">先解二阶重根方程得 y=2e^{−2x}，再算反常积分。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">先解出 $y(x)$：方程为常系数二阶线性齐次方程，特征方程 $\lambda^{2} + 4\lambda + 4 = 0$，解得 $\lambda_{1} = \lambda_{2} = -2$，故通解为 $y = (C_{1} + C_{2}x)e^{-2x}$。由初始条件 $y(0) = 2$ 得 $C_{1} = 2$；求导 $y' = (C_{2} - 2C_{1} - 2C_{2}x)e^{-2x}$，由 $y'(0) = C_{2} - 2C_{1} = -4$ 得 $C_{2} = 0$。因此微分方程的特解为 $y = 2e^{-2x}$。再求广义积分：$\int_{0}^{+\infty} y(x)\,\mathrm{d}x = \int_{0}^{+\infty} 2e^{-2x}\,\mathrm{d}x = \lim\limits_{b \to +\infty}\int_{0}^{b} e^{-2x}\,\mathrm{d}(2x) = \lim\limits_{b \to +\infty}\left(-e^{-2x}\right)\Big|_{0}^{b} = 0 - (-1) = 1$．</span></div>
+<div class="qans"><b>答案</b>　$1$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">C₂=0 要由两个初值算出，不能一开始就丢掉 x 项。</span></div>
+</div>
+
+<div class="qbox" id="q2000-11">
+<div class="qmeta"><span class="qt qt-y">2000 · 解11</span><span class="qt">解答题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">求微分方程 $y''-2y'-e^{2x}=0$ 满足条件 $y(0)=1,y'(0)=1$ 的解。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">λ=2 是单特征根，特解必须乘 x：y*=Axe^{2x}。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">对应齐次方程 $y''-2y'=0$ 的特征方程为 $r^2-2r=0$，特征根 $r_1=0,r_2=2$，齐次通解为 $Y=C_1+C_2e^{2x}$。因 $\lambda=2$ 是单特征根，设特解 $y^*=Axe^{2x}$，代入方程得 $2Ae^{2x}=e^{2x}$，故 $A=\frac12$。通解为 $y=C_1+C_2e^{2x}+\frac12xe^{2x}$。由 $y(0)=1$ 得 $C_1+C_2=1$；$y'(0)=1$ 得 $2C_2+\frac12=1$，即 $C_2=\frac14,C_1=\frac34$。故所求特解为 $y=\frac34+\frac14e^{2x}+\frac12xe^{2x}$。</span></div>
+<div class="qans"><b>答案</b>　$y=\frac{3}{4}+\frac{1}{4}e^{2x}+\frac{1}{2}xe^{2x}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">漏乘 x 会把共振特解设错。</span></div>
+</div>
+
+<div class="qbox" id="q2002-15">
+<div class="qmeta"><span class="qt qt-y">2002 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">(1) 验证函数 $y(x)=1+\dfrac{x^{3}}{3!}+\dfrac{x^{6}}{6!}+\dfrac{x^{9}}{9!}+\cdots+\dfrac{x^{3n}}{(3n)!}+\cdots\ (-\infty\lt x\lt+\infty)$ 满足微分方程 $y''+y'+y=\mathrm{e}^{x}$；(2) 利用 (1) 的结果求幂级数 $\sum\limits_{n=0}^{\infty}\dfrac{x^{3n}}{(3n)!}$ 的和函数。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">逐项求导验证 y''+y'+y=e^x，再由初值与解的唯一性认出和函数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">(1) 幂级数收敛半径为 $+\infty$，可在收敛区间内逐项求导：$y'(x)=\sum\limits_{n=1}^{\infty}\dfrac{x^{3n-1}}{(3n-1)!}$，$y''(x)=\sum\limits_{n=1}^{\infty}\dfrac{x^{3n-2}}{(3n-2)!}$。于是 $y''+y'+y=\sum\limits_{n=1}^{\infty}\dfrac{x^{3n-2}}{(3n-2)!}+\sum\limits_{n=1}^{\infty}\dfrac{x^{3n-1}}{(3n-1)!}+\left(1+\sum\limits_{n=1}^{\infty}\dfrac{x^{3n}}{(3n)!}\right)=1+\sum\limits_{m=1}^{\infty}\dfrac{x^{m}}{m!}=\mathrm{e}^{x}$，且 $y(0)=1,\ y'(0)=0$。(2) 解方程 $y''+y'+y=\mathrm{e}^{x}$。齐次方程特征方程 $\lambda^{2}+\lambda+1=0$，根为 $-\dfrac12\pm\dfrac{\sqrt3}{2}\mathrm{i}$，齐次通解 $y_h=\mathrm{e}^{-x/2}\left[C_1\cos\dfrac{\sqrt3}{2}x+C_2\sin\dfrac{\sqrt3}{2}x\right]$；设特解 $y^{*}=c\mathrm{e}^{x}$，代入得 $3c=1$，即 $c=\dfrac13$。由 $y(0)=1,\ y'(0)=0$ 得 $C_1=\dfrac23,\ C_2=0$。由微分方程解的唯一性，和函数为 $\dfrac{2}{3}\mathrm{e}^{-x/2}\cos\dfrac{\sqrt3}{2}x+\dfrac{1}{3}\mathrm{e}^{x}$。（解析 p07—p09）</span></div>
+<div class="qans"><b>答案</b>　$\sum\limits_{n=0}^{\infty}\dfrac{x^{3n}}{(3n)!}=\dfrac{2}{3}\mathrm{e}^{-x/2}\cos\dfrac{\sqrt{3}}{2}x+\dfrac{1}{3}\mathrm{e}^{x}\quad(-\infty\lt x\lt+\infty)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">复根 −1/2±i√3/2 的通解形状要写对；常数由 y(0)=1,y'(0)=0 定。</span></div>
+</div>
+
+<div class="qbox" id="q2012-19">
+<div class="qmeta"><span class="qt qt-y">2012 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">（本题满分 10 分）已知函数 $f(x)$ 满足方程 $f''(x)+f'(x)-2f(x)=0$ 及 $f''(x)+f(x)=2e^x$。（Ⅰ）求 $f(x)$ 的表达式；（Ⅱ）求曲线 $y=f(x^2)\int_0^x f(-t^2)dt$ 的拐点。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">两个方程联立，用第一个把 f'' 换成 2f−f'，再比较系数定常数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）特征方程 $r^2+r-2=0$ 的根为 $r_1=1$，$r_2=-2$，故 $f(x)=C_1e^x+C_2e^{-2x}$，$f'(x)=C_1e^x-2C_2e^{-2x}$。由第一方程得 $f''=2f-f'$，代入第二方程 $f''+f=2e^x$ 得 $3f-f'=2e^x$，即 $2C_1e^x+5C_2e^{-2x}=2e^x$，比较得 $C_1=1$，$C_2=0$，故 $f(x)=e^x$。（Ⅱ）曲线为 $y=e^{x^2}\int_0^x e^{-t^2}dt$。求导：$y'=2xe^{x^2}\int_0^x e^{-t^2}dt+e^{x^2}e^{-x^2}=1+2xe^{x^2}\int_0^x e^{-t^2}dt$，$y''=2(1+2x^2)e^{x^2}\int_0^x e^{-t^2}dt+2x$。当 $x\gt 0$ 时右端两项均为正，$y''\gt 0$；当 $x\lt 0$ 时两项均为负，$y''\lt 0$，故 $y''=0$ 仅有解 $x=0$，且两侧凹凸性相反，$(0,0)$ 是曲线唯一的拐点。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$f(x)=e^x$；（Ⅱ）拐点为 $(0,0)$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">不要重新设非齐次特解，直接消元更快。</span></div>
+</div>
+
+<div class="qbox" id="q2013-12">
+<div class="qmeta"><span class="qt qt-y">2013 · 填12</span><span class="qt">填空题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">微分方程 $y'' - y' + \frac{1}{4}y = 0$ 的通解为 $y = $ ______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">判别式为 0，二重根 1/2 ⇒ e^{x/2}(C₁x+C₂)。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】特征方程为 $\lambda^2 - \lambda + \frac{1}{4} = 0$，判别式 $\Delta = 1 - 1 = 0$，得二重根 $\lambda = \frac{1}{2}$，所以通解为 $y = e^{\frac{1}{2}x}(C_1 x + C_2)$。</span></div>
+<div class="qans"><b>答案</b>　$e^{\frac{1}{2}x}(C_1 x + C_2)$（$C_1$，$C_2$ 为任意常数）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">漏乘 x 是这题唯一的失分点。</span></div>
+</div>
+
+<div class="qbox" id="q2015-12">
+<div class="qmeta"><span class="qt qt-y">2015 · 填12</span><span class="qt">填空题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">设函数 $y=y(x)$ 是微分方程 $y''+y'-2y=0$ 的解，且在 $x=0$ 处 $y(x)$ 取得极值 3，则 $y(x)=$______.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">“在 x=0 取极值 3”翻译成两个条件 y(0)=3, y'(0)=0。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因 $y(x)$ 在 $x=0$ 处取得极值 3 且 $y(x)$ 可导，则 $y(0)=3$，$y'(0)=0$。特征方程 $\lambda^2+\lambda-2=0$，解得 $\lambda_1=1$，$\lambda_2=-2$，故通解为 $y=C_1e^{x}+C_2e^{-2x}$。代入条件：$y(0)=C_1+C_2=3$，$y'(0)=C_1-2C_2=0$，解得 $C_1=2$，$C_2=1$，故 $y(x)=2e^{x}+e^{-2x}$。</span></div>
+<div class="qans"><b>答案</b>　$2e^{x}+e^{-2x}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">只用 y(0)=3 解不出两个常数。</span></div>
+</div>
+
+<div class="qbox" id="q2019-3">
+<div class="qmeta"><span class="qt qt-y">2019 · 选3</span><span class="qt">选择题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">已知微分方程 $y''+ay'+by=ce^x$ 的通解为 $y=(C_1+C_2x)e^{-x}+e^x$，则 $a,b,c$ 依次为（ ）<div class="opt">A. $1,0,1$　B. $1,0,2$　C. $2,1,3$　D. $2,1,4$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">从通解形状反推：e^{−x}(C₁+C₂x) ⇒ 二重根 −1 ⇒ a=2,b=1；特解 e^x 代回定 c=4。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">齐次通解 $(C_1+C_2x)e^{-x}$ 表明特征方程 $\lambda^2+a\lambda+b=0$ 有二重根 $\lambda=-1$，即 $(\lambda+1)^2=\lambda^2+2\lambda+1=0$，故 $a=2,b=1$。$y=e^x$ 是非齐次方程的特解，代入得 $e^x(1+a+b)=ce^x$，即 $c=1+2+1=4$，选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">别误以为 e^x 说明 1 也是特征根；c 必须代回原方程。</span></div>
+</div>
+
+<div class="qbox" id="q2020-17">
+<div class="qmeta"><span class="qt qt-y">2020 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">设函数 $y=f(x)$ 满足 $y''+2y'+5y=0$，$f(0)=1$，$f'(0)=-1$。（I）求 $f(x)$ 的表达式；（II）设 $a_n=\int_n^{+\infty}f(x)\,dx$，求 $\sum\limits_{n=1}^{\infty}a_n$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">复根 −1±2i 得 e^{−x}(C₁cos2x+C₂sin2x)，初值定 C₂=0；随后求级数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（I）特征方程 $\lambda^2+2\lambda+5=0$，$\lambda=-1\pm2i$，通解 $f(x)=e^{-x}(C_1\cos2x+C_2\sin2x)$。由 $f(0)=C_1=1$，$f'(0)=-C_1+2C_2=-1$ 得 $C_2=0$，故 $f(x)=e^{-x}\cos2x$。（II）$\int e^{-x}\cos2x\,dx=\frac15(2\sin2x-\cos2x)e^{-x}+C$，因 $n$ 为正整数有 $\cos2n=1,\sin2n=0$，故 $a_n=\left[\frac15(2\sin2x-\cos2x)e^{-x}\right]_n^{+\infty}=\frac15e^{-n}$。于是 $\sum\limits_{n=1}^{\infty}a_n=\frac15\sum\limits_{n=1}^{\infty}e^{-n}=\frac15\cdot\frac{e^{-1}}{1-e^{-1}}=\frac{1}{5(e-1)}$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=e^{-x}\cos2x$；$\sum\limits_{n=1}^{\infty}a_n=\frac{1}{5(e-1)}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">整数点 sin2n=0, cos2n=1，反常积分的值要化简。</span></div>
+</div>
+
+<div class="qbox" id="q2023-3">
+<div class="qmeta"><span class="qt qt-y">2023 · 选3</span><span class="qt">选择题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">设微分方程 $y''+ay'+by=0$ 的解在 $(-\infty,+\infty)$ 上有界，则<div class="opt">A. $a\lt 0,\ b\gt 0$　B. $a\gt 0,\ b\gt 0$　C. $a=0,\ b\gt 0$　D. $a=0,\ b\lt 0$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">全体解有界要求特征根实部为 0 且为单根，对应 a=0,b&gt;0。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">特征方程 $\lambda^2+a\lambda+b=0$，$\lambda_{1,2}=\frac{-a\pm\sqrt{a^2-4b}}{2}$。若 $a^2-4b\gt0$，两不同实根，通解 $C_1e^{\lambda_1x}+C_2e^{\lambda_2x}$ 中至少一个指数非零，在 $\mathbf{R}$ 上无界；若 $a^2-4b=0$，重根 $\lambda=-\frac a2$，通解 $(C_1+C_2x)e^{-\frac a2x}$ 无界；若 $a^2-4b\lt0$，通解为 $e^{-\frac a2x}\left(C_1\cos\frac{\sqrt{4b-a^2}}{2}x+C_2\sin\frac{\sqrt{4b-a^2}}{2}x\right)$，有界当且仅当 $-\frac a2=0$，即 $a=0$，此时由 $a^2-4b\lt0$ 得 $b\gt0$。故 $a=0,b\gt0$，选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">e^{−x} 在 x→−∞ 也无界；有非零实部或重根都不行。</span></div>
+</div>
+
+<div class="qbox" id="q2026-14">
+<div class="qmeta"><span class="qt qt-y">2026 · 填14</span><span class="qt">填空题</span><span class="qt qt-kp">二阶常系数</span></div>
+<div class="qstem">已知微分方程 $y''-2y'=e^{x}$ 满足条件 $y(0)=1$，$y'(0)=1$ 的解为 $y=$ ______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">特征根 0,2；e^x 不共振设 Ae^x 得 A=−1。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">特征方程 $r^{2}-2r=0$，得 $r_1=0$，$r_2=2$，齐次通解 $y=C_1+C_2e^{2x}$。因 $1$ 不是特征根，设特解 $y^{*}=Ae^{x}$，代入得 $A-2A=1$，即 $A=-1$，特解为 $-e^{x}$。故 $y=C_1+C_2e^{2x}-e^{x}$。由 $y(0)=C_1+C_2-1=1$ 与 $y'(0)=2C_2-1=1$ 解得 $C_2=1$，$C_1=1$，即 $y=1+e^{2x}-e^{x}$。</span></div>
+<div class="qans"><b>答案</b>　$y=1+e^{2x}-e^{x}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">两个初值是联立方程，别把 y'(0)=1 当 y(0)=1。</span></div>
+</div>
+
+
+<h2 id="s6"><span class="no">六</span>差分方程：把连续的套路搬到离散 <span class="star">★★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">40 年主考 6 题</span><span class="kb">几乎全是填空题</span><span class="kx">套路固定，性价比极高</span></div>
+<div class="lmap">📍 主线位置：与一阶方程平行的一条线。把 $x$ 换成整数下标 $t$，把导数换成差分 $\Delta$，所有结论都能“翻译”过来。</div>
+
+<h3>6.1 定义：差分就是离散的导数</h3>
+<div class="fml">$\Delta y_t=y_{t+1}-y_t$，$\quad \Delta^2 y_t=\Delta y_{t+1}-\Delta y_t=y_{t+2}-2y_{t+1}+y_t$</div>
+<p>导数刻画连续变化率，差分刻画“一步的变化量”。因此 $y_{t+1}-y_t=t$ 就是离散版的 $y'=t$（2021-14）；$\Delta^2y_x-y_x=5$ 先展开成 $y_{x+2}-2y_{x+1}=5$ 再解（2018-11）。</p>
+
+<h3>6.2 一阶常系数线性差分：齐次 + 特解，共振乘 t</h3>
+<p>标准形 $y_{t+1}-ay_t=f(t)$：</p>
+<div class="steps"><ol>
+<li><b>齐次解</b>：$y_{t+1}=ay_t$ 意味着每走一步乘 $a$，所以 $Y_t=Ca^t$（对应微分方程里的 $e^{rx}$）。</li>
+<li><b>特解</b>：若 $f(t)=b^tP_m(t)$，设 $y_t^*=b^tQ_m(t)$；<b>若 $b=a$（共振），乘一个 $t$</b>（对应微分方程里的乘 $x$）。</li>
+<li><b>通解</b>：$y_t=Ca^t+y_t^*$，结构与微分方程完全相同。</li>
+</ol></div>
+<div class="tblwrap"><table>
+<tr><th>题目</th><th>$a$</th><th>$f(t)$ 里的 $b$</th><th>是否共振</th><th>特解设法</th></tr>
+<tr><td>1997-3　$y_{t+1}-y_t=t2^t$</td><td>1</td><td>2</td><td>否</td><td>$y^*=(At+B)2^t$</td></tr>
+<tr><td>1998-3　$y_{t+1}+5y_t=\frac52t$</td><td>$-5$</td><td>1</td><td>否</td><td>$y^*=At+B$</td></tr>
+<tr><td>2017-10　$y_{t+1}-2y_t=2^t$</td><td>2</td><td>2</td><td><b>是</b></td><td>$y^*=kt2^t$</td></tr>
+</table></div>
+<div class="note"><b>为什么共振乘 $t$：</b>把差分算子作用在 $b^t$ 上会得到 $(b-a)b^t$。$b\ne a$ 时这个因子非零，可以匹配任意多项式；$b=a$ 时它变成 0，多项式被“降一次”，于是要把特解提高一次——乘 $t$。<b>和微分方程乘 $x$ 是同一个道理。</b></div>
+
+<h3>6.3 微分 ⇄ 差分 对照表（一张图记两章）</h3>
+<div class="tblwrap"><table>
+<tr><th>概念</th><th>连续（微分）</th><th>离散（差分）</th></tr>
+<tr><td>变化率</td><td>$y'$</td><td>$\Delta y_t=y_{t+1}-y_t$</td></tr>
+<tr><td>齐次方程</td><td>$y'=ry$</td><td>$y_{t+1}=ay_t$</td></tr>
+<tr><td>齐次解的形状</td><td>$Ce^{rx}$</td><td>$Ca^t$</td></tr>
+<tr><td>一阶线性</td><td>$y'+Py=Q$，乘积分因子</td><td>$y_{t+1}-ay_t=f(t)$，直接设特解</td></tr>
+<tr><td>共振时的修正</td><td>特解乘 $x$（二重根乘 $x^2$）</td><td>特解乘 $t$</td></tr>
+<tr><td>通解结构</td><td>特解 + 齐次通解</td><td>特解 + 齐次通解</td></tr>
+</table></div>
+<div class="tip"><b>建模题例外：</b>2001-2 只要求把“每年增加 20% 再追加 2 百万”写成递推式 $W_t=1.2W_{t-1}+2$，不必求解。读题时看清下标对应哪一年。</div>
+
+<h3>真题精讲 · 差分方程（6 题）</h3>
+<div class="qbox" id="q1997-3">
+<div class="qmeta"><span class="qt qt-y">1997 · 填3</span><span class="qt">填空题</span><span class="qt qt-kp">差分方程</span></div>
+<div class="qstem">差分方程 $y_{t+1}-y_t=t2^t$ 的通解为______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">a=1、右端底数 2，不共振；设 (At+B)2^t。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">对应的齐次差分方程为 $y_{t+1}-y_t=0$，有不恒为零的特解 $\bar y_t=1$，故齐次通解为常数 $C$。因方程右端 $f(t)=t2^t$，设非齐次特解 $y_t^*=(At+B)2^t$，代入得 $(At+2A+B)2^t=t2^t$；由于 $2^t\neq0$，故 $At+2A+B=t$，比较系数得 $A=1$，$B=-2$，即特解 $y_t^*=(t-2)2^t$。从而通解为 $y_t=C+(t-2)2^t$。</span></div>
+<div class="qans"><b>答案</b>　$y_t=C+(t-2)2^t$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">齐次解是常数 C，不是 C·2^t。</span></div>
+</div>
+
+<div class="qbox" id="q1998-3">
+<div class="qmeta"><span class="qt qt-y">1998 · 填3</span><span class="qt">填空题</span><span class="qt qt-kp">差分方程</span></div>
+<div class="qstem">差分方程 $2y_{t+1}+10y_t-5t=0$ 的通解为______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">先化标准形 y_{t+1}+5y_t=5t/2；1 不是特征根 −5。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">化为标准形式 $y_{t+1}+5y_t=\frac{5}{2}t$。齐次方程的特征方程为 $r+5=0$，特征根 $r=-5$，齐次通解 $Y_t=C(-5)^t$。非齐次项 $\frac{5}{2}t=\frac{5}{2}t\cdot1^t$，因 $1$ 不是特征根，设特解 $y_t^*=At+B$。代入方程得 $A(t+1)+B+5(At+B)=\frac{5}{2}t$，比较系数得 $6A=\frac{5}{2}$，$A+6B=0$，故 $A=\frac{5}{12}$，$B=-\frac{5}{72}$。通解为 $y_t=C(-5)^t+\frac{5}{12}t-\frac{5}{72}=C(-5)^t+\frac{5}{12}(t-\frac{1}{6})$。</span></div>
+<div class="qans"><b>答案</b>　$y_t=C(-5)^t+\frac{5}{12}(t-\frac{1}{6})$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">化标准形时先两边同除以 2。</span></div>
+</div>
+
+<div class="qbox" id="q2001-2">
+<div class="qmeta"><span class="qt qt-y">2001 · 填2</span><span class="qt">填空题</span><span class="qt qt-kp">差分方程</span></div>
+<div class="qstem">某公司每年的工资总额在比上一年增加 $20\%$ 的基础上再追加 $2$ 百万元。若以 $W_t$ 表示第 $t$ 年的工资总额（单位：百万元），则 $W_t$ 满足的差分方程是______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">“增 20% 再追加 2 百万”就是 W_t=1.2W_{t−1}+2。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">设 $W_{t-1}$ 表示第 $t-1$ 年的工资总额。由题意，每年工资总额在上一年基础上增加 $20\%$ 后再追加 $2$ 百万元，故 $W_t=(1+20\%)W_{t-1}+2=1.2W_{t-1}+2$。</span></div>
+<div class="qans"><b>答案</b>　$W_t=1.2W_{t-1}+2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">下标对应：今年对上年，别写成 W_{t+1}。</span></div>
+</div>
+
+<div class="qbox" id="q2017-10">
+<div class="qmeta"><span class="qt qt-y">2017 · 填10</span><span class="qt">填空题</span><span class="qt qt-kp">差分方程</span></div>
+<div class="qstem">差分方程 $y_{t+1}-2y_{t}=2^{t}$ 的通解为 $y_{t}=$ ______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">右端底数 2 恰等于特征根 2，共振 ⇒ 特解 kt·2^t。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">对应齐次方程 $y_{t+1}-2y_{t}=0$ 的特征方程为 $\lambda^{t+1}-2\lambda^{t}=0$，特征根 $\lambda=2$，齐次通解 $Y_{t}=A2^{t}$。设特解 $y_{t}^{*}=kt2^{t}$，代入得 $k(t+1)2^{t+1}-2kt2^{t}=2^{t}$，即 $2k\cdot2^{t}=2^{t}$，故 $k=\dfrac{1}{2}$，$y_{t}^{*}=\dfrac{1}{2}t2^{t}=t2^{t-1}$。由差分方程解的结构得通解 $y_{t}=A2^{t}+t2^{t-1}$。</span></div>
+<div class="qans"><b>答案</b>　$A2^{t}+t2^{t-1}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">k=1/2，答案写 t·2^{t−1}。</span></div>
+</div>
+
+<div class="qbox" id="q2018-11">
+<div class="qmeta"><span class="qt qt-y">2018 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">差分方程</span></div>
+<div class="qstem">差分方程 $\Delta^2y_x-y_x=5$ 的通解为____。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">先展开 Δ² 化为 y_{x+2}−2y_{x+1}=5；齐次根 0,2。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由二阶差分定义 $\Delta^2y_x=\Delta y_{x+1}-\Delta y_x=(y_{x+2}-y_{x+1})-(y_{x+1}-y_x)=y_{x+2}-2y_{x+1}+y_x$，原方程化为 $y_{x+2}-2y_{x+1}=5$。对应齐次方程 $y_{x+2}-2y_{x+1}=0$ 的特征方程为 $\lambda^2-2\lambda=0$，特征根 $\lambda=0,2$，齐次通解 $y_x=C2^{x}$；因 $1$ 不是特征根，设特解 $y_x=A$，代入得 $A-2A=5$，$A=-5$。故通解 $y_x=C2^{x}-5$。</span></div>
+<div class="qans"><b>答案</b>　$y_x=C2^{x}-5$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">根 0 只给常数解，最终通解是 C·2^x−5。</span></div>
+</div>
+
+<div class="qbox" id="q2021-14">
+<div class="qmeta"><span class="qt qt-y">2021 · 填14</span><span class="qt">填空题</span><span class="qt qt-kp">差分方程</span></div>
+<div class="qstem">差分方程 $\Delta y_t=t$ 的通解为 $y_t=$ ______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">Δy_t=t 即 y_{t+1}−y_t=t，特解设 at²+bt。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\Delta y_t=y_{t+1}-y_t=t$。先求特解，设 $y_t^*=at^2+bt$，则 $\Delta y_t^*=\left[a(t+1)^2+b(t+1)\right]-(at^2+bt)=2at+a+b$，与 $t$ 比较得 $2a=1$，$a+b=0$，即 $a=\frac12,b=-\frac12$，$y_t^*=\frac12t^2-\frac12t$。齐次方程 $y_{t+1}-y_t=0$ 的通解为任意常数 $C$。故 $y_t=\frac12t^2-\frac12t+C=\frac{t(t-1)}{2}+C$。</span></div>
+<div class="qans"><b>答案</b>　$y_t=\dfrac{1}{2}t^2-\dfrac{1}{2}t+C$（即 $\dfrac{t(t-1)}{2}+C$，$C$ 为任意常数）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">齐次解是常数；一次项系数 b=−1/2 别算漏。</span></div>
+</div>
+
+
+<h2 id="s7"><span class="no">七</span>交叉综合：解方程只是第一步 <span class="star">★★★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-press">近 11 年 9 道整合题</span><span class="kb">5 道只把微分方程当工具</span><span class="kx">真正的难点在后面的跨章动作</span></div>
+<div class="lmap">📍 主线位置：终点站。这里微分方程不再是题目问的东西，而是<b>通往答案的一道门</b>：解出 $f(x)$ 之后，还要去求级数、体积、渐近线、拐点。</div>
+
+<h3>7.1 三种常见搭档</h3>
+<div class="steps"><ol>
+<li><b>微分方程 + 幂级数</b>：先解出 $f_n(x)$ 的通项（常是一阶线性或可分离），再识别等比级数或用 $\sum nx^{n-1}=\frac1{(1-x)^2}$ 求和（2001、2002、2004、2017、2021、2026）。反向也考：逐项求导发现和函数满足一个微分方程，解它得到和函数（2004-19）。</li>
+<li><b>微分方程 + 几何/积分</b>：切线斜率、面积、旋转体体积都先翻译成积分等式，求导得方程；解完再回头算面积或体积（1998、2006、2009、2015、2019、2022）。</li>
+<li><b>微分方程 + 经济</b>：弹性、边际、平均量先翻译成方程；解出需求或收益函数后再求边际、极限（1987、1988、2010、2016、2023）。</li>
+</ol></div>
+<div class="note"><b>应试节奏：</b>这类题不要一上来就在方程上纠缠。<b>先把“要求的东西”看清楚</b>——如果最终只问体积、渐近线或级数和，那么解方程时只要算到够用的精度即可。例如 2022-17 解出 $y=2x+Ce^{-\sqrt x}$ 后，渐近线立刻读出 $y=2x$。</div>
+
+<h3>真题精讲 · 建模与跨章（14 题）</h3>
+<div class="qbox" id="q1987-18">
+<div class="qmeta"><span class="qt qt-y">1987 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">已知某商品的需求量 $x$ 对价格 $p$ 的弹性 $\eta = -3p^3$，而市场对该商品的最大需求量为 $1$（万件），求需求函数．</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">弹性定义给出可分离方程；最大需求量就是 p=0 时的定常数条件。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由弹性的定义，$\eta = \dfrac{p}{x} \dfrac{dx}{dp} = -3p^3$，即 $\dfrac{dx}{x} = -3p^2\,dp$。两边积分得 $\ln x = -p^3 + C_0$，即 $x = c\,e^{-p^3}$（$c$ 为待定常数）。由题意，$p = 0$ 时需求量取最大值 $x = 1$，代入得 $c = 1$，故需求函数为 $x = e^{-p^3}$。</span></div>
+<div class="qans"><b>答案</b>　需求函数为 $x = e^{-p^3}$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">数三约定 η&gt;0 时，公式里带负号。</span></div>
+</div>
+
+<div class="qbox" id="q1988-16">
+<div class="qmeta"><span class="qt qt-y">1988 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">已知某商品的需求量 $D$ 和供给量 $S$ 都是价格 $p$ 的函数：$D=D(p)=\frac{a}{p^{2}}$，$S=S(p)=bp$，其中 $a\gt0$ 和 $b\gt0$ 为常数；价格 $p$ 是时间 $t$ 的函数且满足方程 $\frac{dp}{dt}=k[D(p)-S(p)]$（$k$ 为正的常数）。假设当 $t=0$ 时价格为 1，试求：(1) 需求量等于供给量时的均衡价格 $p_{e}$；(2) 价格函数 $p(t)$；(3) 极限 $\lim_{t\to+\infty}p(t)$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">价格随供需差变化 ⇒ 可分离；先对 p³ 建立方程。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">(1) 均衡价格满足 $D(p)=S(p)$：$\frac{a}{p^{2}}=bp$，即 $p^{3}=\frac{a}{b}$，故 $p_{e}=\left(\frac{a}{b}\right)^{1/3}$。(2) 将 $D$、$S$ 代入价格方程并配方：$\frac{dp}{dt}=k\left(\frac{a}{p^{2}}-bp\right)=\frac{kb}{p^{2}}\left(\frac{a}{b}-p^{3}\right)=\frac{kb}{p^{2}}(p_{e}^{3}-p^{3})$。分离变量：$\frac{p^{2}dp}{p^{3}-p_{e}^{3}}=-kb\,dt$，两边积分得 $\frac{1}{3}\ln\left|p^{3}-p_{e}^{3}\right|=-kbt+C_{1}$，即 $p^{3}=p_{e}^{3}+Ce^{-3kbt}$。由初始条件 $p(0)=1$ 得 $C=1-p_{e}^{3}$，故价格函数为 $p(t)=\left[p_{e}^{3}+(1-p_{e}^{3})e^{-3kbt}\right]^{1/3}$。(3) 因 $k\gt0$，$b\gt0$，当 $t\to+\infty$ 时 $e^{-3kbt}\to0$，故 $\lim_{t\to+\infty}p(t)=\left(p_{e}^{3}\right)^{1/3}=p_{e}$，即价格随时间趋于均衡价格。</span></div>
+<div class="qans"><b>答案</b>　(1) $p_{e}=\left(\frac{a}{b}\right)^{1/3}$；(2) $p(t)=\left[p_{e}^{3}+(1-p_{e}^{3})e^{-3kbt}\right]^{1/3}$；(3) $\lim_{t\to+\infty}p(t)=p_{e}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">极限要由解的指数衰减读出，趋向均衡价格。</span></div>
+</div>
+
+<div class="qbox" id="q1993-14">
+<div class="qmeta"><span class="qt qt-y">1993 · 解14</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">假设：（1）函数 $y=f(x)$（$0\leqslant x\lt+\infty$）满足条件 $f(0)=0$ 和 $0\leqslant f(x)\leqslant\mathrm{e}^{x}-1$；（2）平行于 $y$ 轴的动直线 $MN$ 与曲线 $y=f(x)$ 和 $y=\mathrm{e}^{x}-1$ 分别相交于点 $P_{1}$ 和 $P_{2}$；（3）曲线 $y=f(x)$、直线 $MN$ 与 $x$ 轴所围封闭图形的面积 $S$ 恒等于线段 $P_{1}P_{2}$ 的长度。求函数 $y=f(x)$ 的表达式。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">面积=线段长 写成积分方程，求导得 y'+y=e^x。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由题设（解析页附示意图：第一象限内 $y=f(x)$ 在下、$y=e^{x}-1$ 在上，竖直动直线 $MN$ 自下而上交两曲线于 $P_{1},P_{2}$，两曲线与 $x$ 轴及动直线围出面积 $S$）：设 $P_{1}(x,f(x))$，$P_{2}(x,\mathrm{e}^{x}-1)$，则面积 $S=\displaystyle\int_{0}^{x}f(t)\,\mathrm{d}t$，线段长 $|P_{1}P_{2}|=\mathrm{e}^{x}-1-f(x)$，由 $S=|P_{1}P_{2}|$ 得积分方程 $\displaystyle\int_{0}^{x}f(t)\,\mathrm{d}t=\mathrm{e}^{x}-1-f(x)$。两端求导，得 $f(x)=\mathrm{e}^{x}-f'(x)$，即 $f'(x)+f(x)=\mathrm{e}^{x}$。由一阶线性非齐次方程通解公式 $f(x)=e^{-\int\mathrm{d}x}\left(\int e^{x}e^{\int\mathrm{d}x}\,\mathrm{d}x+C\right)=\left(\int e^{2x}\mathrm{d}x+C\right)e^{-x}=Ce^{-x}+\dfrac{1}{2}e^{x}$。由初始条件 $f(0)=0$ 得 $C=-\dfrac{1}{2}$，因此所求函数为 $f(x)=\dfrac{1}{2}(\mathrm{e}^{x}-\mathrm{e}^{-x})$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=\dfrac{1}{2}(\mathrm{e}^{x}-\mathrm{e}^{-x})$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">面积是 ∫_0^x f，线段长是 e^x−1−f(x)。</span></div>
+</div>
+
+<div class="qbox" id="q1998-16">
+<div class="qmeta"><span class="qt qt-y">1998 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">设函数 $f(x)$ 在 $[1,+\infty)$ 上连续。若由曲线 $y=f(x)$，直线 $x=1$，$x=t(t\gt1)$ 与 $x$ 轴所围成的平面图形绕 $x$ 轴旋转一周所成的旋转体体积为 $V(t)=\frac{\pi}{3}\left[t^2f(t)-f(1)\right]$。试求 $y=f(x)$ 所满足的微分方程，并求该微分方程满足条件 $y\big|_{x=2}=\frac{2}{9}$ 的解。（本题满分 7 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">旋转体体积等式求导得齐次方程 x²y'=3y²−2xy，再令 u=y/x。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由绕 $x$ 轴旋转的旋转体体积公式 $V(t)=\pi\int_1^t f^2(x)dx$，与题设比较得 $\pi\int_1^tf^2(x)dx=\frac{\pi}{3}[t^2f(t)-f(1)]$，即 $3\int_1^tf^2(x)dx=t^2f(t)-f(1)$。两边对 $t$ 求导：$3f^2(t)=2tf(t)+t^2f'(t)$。以 $x$ 为自变量、$y=f(x)$，得 $x^2y'=3y^2-2xy$，即 $\frac{dy}{dx}=3(\frac{y}{x})^2-2\frac{y}{x}$，为一阶齐次方程。令 $y=ux$，则 $\frac{dy}{dx}=u+x\frac{du}{dx}$，代入得 $u+x\frac{du}{dx}=3u^2-2u$，即 $x\frac{du}{dx}=3u(u-1)$。$u=0$ 或 $u=1$ 均不满足初值 $y|_{x=2}=\frac29$，故 $u\neq0$ 且 $u\neq1$。分离变量 $\frac{du}{u(u-1)}=\frac{3dx}{x}$，积分得 $\frac{u-1}{u}=Cx^3$，即 $y-x=Cx^3y$。代入 $y|_{x=2}=\frac29$：$\frac29-2=C\cdot8\cdot\frac29$，得 $C=-1$。故 $y-x=-x^3y$，即 $y=\frac{x}{1+x^3}\ (x\ge1)$。</span></div>
+<div class="qans"><b>答案</b>　微分方程为 $x^2y'=3y^2-2xy$，即 $\frac{dy}{dx}=3\left(\frac{y}{x}\right)^2-2\frac{y}{x}$；满足 $y|_{x=2}=\frac29$ 的解为 $y=\frac{x}{1+x^3}\ (x\ge1)$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先求导再换元，别急着代初值。</span></div>
+</div>
+
+<div class="qbox" id="q2001-16">
+<div class="qmeta"><span class="qt qt-y">2001 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">已知 $f_n(x)$ 满足 $f_n'(x)=f_n(x)+x^{n-1}e^x$（$n$ 为正整数），且 $f_n(1)=\dfrac en$，求函数项级数 $\sum\limits_{n=1}^{\infty}f_n(x)$ 之和。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">解一阶线性得 f_n=x^n e^x/n，再用 −e^x ln(1−x) 求和。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">方程 $f_n'-f_n=x^{n-1}e^x$ 是一阶线性微分方程，通解为 $f_n(x)=e^{\int dx}\left(\int x^{n-1}e^x e^{-\int dx}dx+C\right)=e^x\left(\int x^{n-1}dx+C\right)=e^x\left(\dfrac{x^n}{n}+C\right)$。由 $f_n(1)=e\left(\dfrac1n+C\right)=\dfrac en$ 得 $C=0$，故 $f_n(x)=\dfrac{x^ne^x}{n}$。于是 $\sum_{n=1}^{\infty}f_n(x)=e^x\sum_{n=1}^{\infty}\dfrac{x^n}{n}$。幂级数 $\sum\dfrac{x^n}{n}$ 的收敛半径 $R=1$；逐项求导得 $\left(\sum\dfrac{x^n}{n}\right)'=\sum x^{n-1}=\dfrac{1}{1-x}$，从 $0$ 到 $x$ 积分并利用 $\sum\dfrac{x^n}{n}\big|_{x=0}=0$，得 $\sum\dfrac{x^n}{n}=-\ln(1-x)$（$x\in[-1,1)$；在 $x=-1$ 处级数收敛且右边连续）。故级数和为 $-e^x\ln(1-x),\ x\in[-1,1)$。</span></div>
+<div class="qans"><b>答案</b>　$\sum\limits_{n=1}^{\infty}f_n(x)=-e^x\ln(1-x),\quad x\in[-1,1)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">初值 f_n(1)=e/n 定出 C=0。</span></div>
+</div>
+
+<div class="qbox" id="q2003-17">
+<div class="qmeta"><span class="qt qt-y">2003 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">设 $F(x)=f(x)g(x)$，其中 $f(x),g(x)$ 在 $(-\infty,+\infty)$ 内满足以下条件：$f'(x)=g(x)$，$g'(x)=f(x)$ 且 $f(0)=0$，$f(x)+g(x)=2e^{x}$。\n(1) 求 $F(x)$ 所满足的一阶微分方程；\n(2) 求出 $F(x)$ 的表达式。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">用 (f+g)² 把 F'=g²+f² 写成 F'+2F=4e^{2x}。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">(1) $F'(x)=f'(x)g(x)+f(x)g'(x)=g^{2}(x)+f^{2}(x)=[f(x)+g(x)]^{2}-2f(x)g(x)=(2e^{x})^{2}-2F(x)=4e^{2x}-2F(x)$，故一阶微分方程为 $F'(x)+2F(x)=4e^{2x}$。(2) 解此一阶线性方程：$F(x)=e^{-2x}\left[\int 4e^{2x}\cdot e^{2x}\mathrm{d}x+C\right]=e^{-2x}(e^{4x}+C)=e^{2x}+Ce^{-2x}$。由 $f(0)=0$ 及 $f(0)+g(0)=2$ 得 $g(0)=2$，故 $F(0)=f(0)g(0)=0$，代入得 $1+C=0$，即 $C=-1$。所以 $F(x)=e^{2x}-e^{-2x}$。</span></div>
+<div class="qans"><b>答案</b>　(1) $F'(x)+2F(x)=4e^{2x}$；(2) $F(x)=e^{2x}-e^{-2x}$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">系数 2 来自展开式中的 −2F。</span></div>
+</div>
+
+<div class="qbox" id="q2004-19">
+<div class="qmeta"><span class="qt qt-y">2004 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">设级数 $\dfrac{x^{4}}{2\times4}+\dfrac{x^{6}}{2\times4\times6}+\dfrac{x^{8}}{2\times4\times6\times8}+\cdots\ (-\infty\lt x\lt+\infty)$ 的和函数为 $S(x)$。求：（Ⅰ）$S(x)$ 所满足的一阶微分方程；（Ⅱ）$S(x)$ 的表达式。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">逐项求导发现 S'=xS+x³/2，构造初值问题再解。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）显然 $S(0)=0$。逐项求导：$S'(x)=\dfrac{x^{3}}{2}+\dfrac{x^{5}}{2\times4}+\dfrac{x^{7}}{2\times4\times6}+\cdots=x\left(\dfrac{x^{2}}{2}+\dfrac{x^{4}}{2\times4}+\cdots\right)=x\left(\dfrac{x^{2}}{2}+S(x)\right)$。故 $S$ 满足初值问题 $y'=xy+\dfrac{x^{3}}{2},\ y(0)=0$。（Ⅱ）一阶线性方程通解为 $y=e^{\int xdx}\left[\int\dfrac{x^{3}}{2}e^{-\int xdx}dx+C\right]=-\dfrac{x^{2}}{2}-1+Ce^{\frac{x^{2}}{2}}$。由 $y(0)=0$ 得 $C=1$，故 $S(x)=e^{\frac{x^{2}}{2}}-1-\dfrac{x^{2}}{2}$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$y'=xy+\dfrac{x^{3}}{2},\ y(0)=0$；（Ⅱ）$S(x)=e^{\frac{x^{2}}{2}}-1-\dfrac{x^{2}}{2}$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">S(0)=0 提供初值；x³/2 别漏。</span></div>
+</div>
+
+<div class="qbox" id="q2010-11">
+<div class="qmeta"><span class="qt qt-y">2010 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">设某商品的收益函数为 $R(p)$，收益弹性为 $1+p^{3}$，其中 $p$ 为价格，且 $R(1)=1$，则 $R(p)=$ ______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">收益弹性给 dR/R=(1/p+p²)dp，可分离。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由弹性的定义，得 $\frac{\mathrm{d}R}{\mathrm{d}p}\cdot\frac{p}{R}=1+p^{3}$，所以 $\frac{\mathrm{d}R}{R}=\left(\frac{1}{p}+p^{2}\right)\mathrm{d}p$，即 $\ln R=\ln p+\frac{1}{3}p^{3}+C$。又 $R(1)=1$，所以 $C=-\frac{1}{3}$，故 $\ln R=\ln p+\frac{1}{3}p^{3}-\frac{1}{3}$，因此 $R=p\cdot e^{\frac{1}{3}(p^{3}-1)}$。</span></div>
+<div class="qans"><b>答案</b>　$p\cdot e^{\frac{1}{3}(p^{3}-1)}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">R(1)=1 定积分常数。</span></div>
+</div>
+
+<div class="qbox" id="q2011-19">
+<div class="qmeta"><span class="qt qt-y">2011 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">设函数 $f(x)$ 在区间 $[0, 1]$ 上具有连续导数，$f(0) = 1$，且满足 $\iint_{D_t} f'(x + y)\,\mathrm{d}x\mathrm{d}y = \iint_{D_t} f(t)\,\mathrm{d}x\mathrm{d}y$，其中 $D_t = \left\{(x, y) \mid 0 \leq y \leq t - x,\ 0 \leq x \leq t\right\}\ (0 \lt t \leq 1)$。求 $f(x)$ 的表达式。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">二重积分先化累次并算出含 ∫f 的等式，求导得一阶线性。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】$D_t$ 是直线 $x + y = t$ 与两坐标轴围成的三角形，面积为 $\frac{t^2}{2}$，故 $\iint_{D_t} f(t)\,\mathrm{d}x\mathrm{d}y = \frac{1}{2}t^2 f(t)$。而 $\iint_{D_t} f'(x + y)\,\mathrm{d}x\mathrm{d}y = \int_0^t \mathrm{d}x\int_0^{t - x} f'(x + y)\,\mathrm{d}y = \int_0^t \left[f(t) - f(x)\right]\mathrm{d}x = tf(t) - \int_0^t f(x)\,\mathrm{d}x$。由题设有 $tf(t) - \int_0^t f(x)\,\mathrm{d}x = \frac{1}{2}t^2 f(t)$，上式两端对 $t$ 求导（变上限积分求导）：$f(t) + tf'(t) - f(t) = tf(t) + \frac{1}{2}t^2 f'(t)$，整理得 $(2 - t)f'(t) = 2f(t)$。这是变量可分离微分方程：$\frac{\mathrm{d}f}{f} = \frac{2\,\mathrm{d}t}{2 - t}$，积分得 $\ln f(t) = -2\ln(2 - t) + C_1$，即 $f(t) = \frac{C}{(t - 2)^2}$。带入 $f(0) = 1$，得 $C = 4$。所以 $f(x) = \frac{4}{(x - 2)^2},\ 0 \leq x \leq 1$。</span></div>
+<div class="qans"><b>答案</b>　$f(x) = \frac{4}{(x - 2)^2},\ 0 \leq x \leq 1$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">D_t 是三角形，步长积分后还有 ∫_0^t f(x)dx。</span></div>
+</div>
+
+<div class="qbox" id="q2015-18">
+<div class="qmeta"><span class="qt qt-y">2015 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">设函数 $f(x)$ 在定义域 $I$ 上的导数大于零。若对任意的 $x_0\in I$，曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处的切线与直线 $x=x_0$ 及 $x$ 轴所围成区域的面积恒为 4，且 $f(0)=2$，求 $f(x)$ 的表达式.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">切线三角形面积写成 f²/f'=8，可分离。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处的切线方程为 $y=f(x_0)+f'(x_0)(x-x_0)$，该切线与 $x$ 轴的交点为 $\left(x_0-\frac{f(x_0)}{f'(x_0)},0\right)$。由题设，切线、直线 $x=x_0$ 与 $x$ 轴围成的直角三角形面积 $\frac{1}{2}\cdot\left|\frac{f(x_0)}{f'(x_0)}\right|\cdot|f(x_0)|=4$，即 $\frac{f^2(x_0)}{f'(x_0)}=8$（$f'(x_0)\gt 0$）。该式对任意 $x_0\in I$ 成立，即 $y=f(x)$ 满足微分方程 $y'=\frac{y^2}{8}$。分离变量解得 $y=-\frac{8}{x+8C}$。因为 $f(0)=2$，所以 $C=-\frac{1}{2}$，故 $f(x)=\frac{8}{4-x}$，$x\in I$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=\frac{8}{4-x}$（$x\in I$）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">f'&gt;0 保证去绝对值；定义域由解的正性确定。</span></div>
+</div>
+
+<div class="qbox" id="q2016-16">
+<div class="qmeta"><span class="qt qt-y">2016 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">设某商品的最大需求量为 $1200$ 件，该商品的需求函数 $Q=Q(p)$，需求弹性 $\eta=\frac{p}{120-p}$（$\eta\gt 0$），$p$ 为单价（万元）。（Ⅰ）求需求函数的表达式；（Ⅱ）求 $p=100$ 万元时的边际收益，并说明其经济意义。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">弹性分离变量得 Q=C(120−p)，最大需求量定 C。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）由需求弹性的定义 $\eta=-\frac{p}{Q}\cdot\frac{dQ}{dp}=\frac{p}{120-p}\gt 0$，得 $\frac{dQ}{Q}=-\frac{dp}{120-p}$，积分得 $\ln Q=\ln(120-p)+\ln C$，即 $Q=C(120-p)$。又最大需求量为 $1200$，即 $p=0$ 时 $Q=1200$，故 $C=10$，需求函数为 $Q=1200-10p$。（Ⅱ）由（Ⅰ）知 $p=120-\frac{Q}{10}$，收益 $R=pQ=120Q-\frac{1}{10}Q^2$，边际收益 $R'(Q)=120-\frac{1}{5}Q$。当 $p=100$ 时 $Q=200$，故 $R'(200)=120-40=80$，其经济意义为：在价格为 $100$ 万元（销量 $200$ 件）的水平上，再多销售 $1$ 件商品（即销售第 $201$ 件）所增加的收益为 $80$ 万元。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$Q=1200-10p$；（Ⅱ）$R'(200)=80$，即销售第 $201$ 件商品所得的收益为 $80$ 万元。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">第Ⅱ问要先由 Q 反解 p 再求边际收益。</span></div>
+</div>
+
+<div class="qbox" id="q2017-19">
+<div class="qmeta"><span class="qt qt-y">2017 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">若 $a_0=1$，$a_1=0$，$a_{n+1}=\dfrac{1}{n+1}(na_n+a_{n-1})$ $(n=1,2,3,\cdots)$，$S(x)$ 为幂级数 $\sum_{n=0}^{\infty}a_nx^{n}$ 的和函数。（Ⅰ）证明 $\sum_{n=0}^{\infty}a_nx^{n}$ 的收敛半径不小于 1；（Ⅱ）证明 $(1-x)S'(x)-xS(x)=0$ $(x\in(-1,1))$，并求 $S(x)$ 的表达式（本题满分 10 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">递推式乘 (n+1)x^n 后求和，化出 (1−x)S'−xS=0。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）由 $a_0=1$、$a_1=0$ 及递推式可归纳得 $0\le a_{n+1}\le1$，于是 $|a_nx^{n}|\le|x|^{n}$，当 $|x|\lt1$ 时 $\sum_{n=0}^{\infty}|x|^{n}$ 收敛，故 $\sum_{n=0}^{\infty}a_nx^{n}$ 绝对收敛，$(-1,1)\subseteq(-R,R)$，即 $R\ge1$。（Ⅱ）在 $|x|\lt1$ 内逐项求导：$S'(x)=\sum_{n=1}^{\infty}na_nx^{n-1}=\sum_{n=0}^{\infty}(n+1)a_{n+1}x^{n}$，于是 $(1-x)S'(x)-xS(x)=\sum_{n=0}^{\infty}(n+1)a_{n+1}x^{n}-\sum_{n=0}^{\infty}(n+1)a_{n+1}x^{n+1}-\sum_{n=0}^{\infty}a_nx^{n+1}=a_1+\sum_{n=1}^{\infty}\left[(n+1)a_{n+1}-na_n-a_{n-1}\right]x^{n}=0$。解微分方程 $(1-x)S'(x)-xS(x)=0$，即 $\dfrac{S'}{S}=\dfrac{x}{1-x}=\dfrac{1}{1-x}-1$，得 $S(x)=\dfrac{Ce^{-x}}{1-x}$；由 $S(0)=a_0=1$ 得 $C=1$，故 $S(x)=\dfrac{e^{-x}}{1-x}$，$x\in(-1,1)$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）收敛半径 $R\ge1$；（Ⅱ）$S(x)=\dfrac{e^{-x}}{1-x}$，$x\in(-1,1)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">指标平移时别漏 n=0 项。</span></div>
+</div>
+
+<div class="qbox" id="q2021-20">
+<div class="qmeta"><span class="qt qt-y">2021 · 解20</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">设 $n$ 为正整数，$y=y_n(x)$ 是微分方程 $xy'-(n+1)y=0$ 的满足条件 $y_n(1)=\frac{1}{n(n+1)}$ 的解。（Ⅰ）求 $y_n(x)$；（Ⅱ）求级数 $\sum\limits_{n=1}^{\infty}y_n(x)$ 的收敛域及和函数。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">分离变量解出 y_n=x^{n+1}/[n(n+1)]，再求和函数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）方程即 $y'-\frac{n+1}{x}y=0$，分离变量得 $\frac{y'}{y}=\frac{n+1}{x}$，故 $y=Cx^{n+1}$。由 $y_n(1)=C=\frac{1}{n(n+1)}$ 得 $y_n(x)=\frac{x^{n+1}}{n(n+1)}$。（Ⅱ）$\sum\limits_{n=1}^\infty\frac{x^{n+1}}{n(n+1)}$ 的收敛半径 $R=1$；$x=\pm1$ 时 $\sum\frac{1}{n(n+1)}$ 收敛，故收敛域为 $[-1,1]$。当 $|x|\lt1$ 时，$S(x)=\sum\limits_{n=1}^\infty\frac{x^{n+1}}{n}-\sum\limits_{n=1}^\infty\frac{x^{n+1}}{n+1}=x\sum\limits_{n=1}^\infty\frac{x^n}{n}-\left[-\ln(1-x)-x\right]=(1-x)\ln(1-x)+x$。级数在 $[-1,1]$ 上一致收敛，$S(x)$ 连续，故 $S(1)=\lim\limits_{x\to1^-}S(x)=1$，即和函数如上。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$y_n(x)=\dfrac{x^{n+1}}{n(n+1)}$；（Ⅱ）收敛域 $[-1,1]$，和函数 $S(x)=\begin{cases}(1-x)\ln(1-x)+x,&amp;x\in[-1,1),\\1,&amp;x=1\end{cases}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">初值 y_n(1)=1/[n(n+1)] 给出常数。</span></div>
+</div>
+
+<div class="qbox" id="q2026-17">
+<div class="qmeta"><span class="qt qt-y">2026 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">建模·跨章</span></div>
+<div class="qstem">已知函数 $f(x)$ 满足 $f(x)=\frac{1}{(2-x)^{2}}-\int_0^1f(x)dx$，将 $f(x)$ 展开成 $x$ 的幂级数。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">∫_0^1 f(x)dx 是常数 A，先解代数方程求 A，再展开 1/(2−x)²。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">第一步，求 $f(x)$ 的表达式。令 $A=\int_0^1f(x)dx$，则 $f(x)=\frac{1}{(2-x)^{2}}-A$。两边在 $[0,1]$ 上积分：$A=\int_0^1\frac{dx}{(2-x)^{2}}-A=\frac12-A$，故 $A=\frac14$，$f(x)=\frac{1}{(2-x)^{2}}-\frac14$。第二步，展开。由 $\frac{1}{2-x}=\frac12\sum_{n=0}^{+\infty}\left(\frac x2\right)^{n}$，两边求导得 $\frac{1}{(2-x)^{2}}=\frac12\sum_{n=1}^{+\infty}\frac{n}{2^{n}}x^{n-1}=\sum_{n=1}^{+\infty}\frac{n}{2^{n+1}}x^{n-1}$。故 $f(x)=\sum_{n=1}^{+\infty}\frac{n}{2^{n+1}}x^{n-1}-\frac14$，其中 $n=1$ 的项为 $\frac14$，与 $-\frac14$ 相消，于是 $f(x)=\sum_{n=1}^{+\infty}\frac{n+1}{2^{n+2}}x^{n}$。第三步，收敛域。由 $\lim_{n\to\infty}\sqrt[n]{\frac{n+1}{2^{n+2}}}=\frac{|x|}{2}\lt1$ 得 $|x|\lt2$；$x=\pm2$ 时通项不趋于 $0$，故收敛域为 $(-2,2)$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)=\sum_{n=1}^{+\infty}\frac{n+1}{2^{n+2}}x^{n},\ x\in(-2,2)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">A 出现在等式两边，积分后 A=1/2−A ⇒ A=1/4。</span></div>
+</div>
+
+
+<h2 id="s8"><span class="no">八</span>结论清单：每一条都能现场推出来</h2>
+<p class="lead">这些结论散落在各题里，看着像一堆要背的公式。其实它们全部来自同一台“推理机器”：<b>线性性 + 积分/求导 + 指数函数的形状</b>。每条后面都给出一句话推理，看懂就不用背。</p>
+
+<div class="tblwrap"><table>
+<tr><th>序号</th><th>结论</th><th>最简推理</th></tr>
+<tr><td>①</td><td>$n$ 阶方程的通解含 $n$ 个任意常数</td><td>求解等价于积分 $n$ 次，每积一次产生一个常数</td></tr>
+<tr><td>②</td><td>齐次解的线性组合仍是齐次解</td><td>$L(C_1y_1+C_2y_2)=C_1\cdot0+C_2\cdot0=0$</td></tr>
+<tr><td>③</td><td>非齐次的两个解之差是齐次解</td><td>$L(y_1-y_2)=f-f=0$</td></tr>
+<tr><td>④</td><td>非齐次通解 = 特解 + 齐次通解</td><td>任解 $y$ 满足 $L(y-y^*)=0$，故 $y-y^*$ 落在齐次解空间</td></tr>
+<tr><td>⑤</td><td>$\lambda y_1+\mu y_2$ 仍是原非齐次方程的解 ⇔ $\lambda+\mu=1$</td><td>$L(\lambda y_1+\mu y_2)=(\lambda+\mu)f$，等于 $f$ 需 $\lambda+\mu=1$</td></tr>
+<tr><td>⑥</td><td>可分离方程可能漏掉常数解 $g(y)=0$</td><td>除以 $g(y)$ 的操作在 $g(y)=0$ 处不合法</td></tr>
+<tr><td>⑦</td><td>$y'=\varphi(y/x)$ 令 $u=y/x$ 必化为可分离</td><td>$y=ux\Rightarrow y'=u+xu'$，原式变成 $x u'=\varphi(u)-u$</td></tr>
+<tr><td>⑧</td><td>一阶线性的积分因子是 $e^{\int Pdx}$</td><td>令 $(\mu y)'=\mu(y'+Py)$ 得 $\mu'=\mu P$，解出 $\mu=e^{\int Pdx}$</td></tr>
+<tr><td>⑨</td><td>$\left(\frac yx\right)'=\frac{xy'-y}{x^2}$，$\left(\frac{y}{x^2}\right)'$ 等凑商法则可代替积分因子</td><td>商的求导法则；当 $P=-1/x$ 时积分因子就是 $1/x$</td></tr>
+<tr><td>⑩</td><td>二阶齐次通解由特征方程 $ar^2+br+c=0$ 决定</td><td>$y=e^{rx}$ 代入后 $e^{rx}(ar^2+br+c)=0$，指数恒不为 0</td></tr>
+<tr><td>⑪</td><td>二重根 $r$ 的通解是 $(C_1+C_2x)e^{rx}$</td><td>降阶公式给出第二个解 $y_2=y_1\int\frac{dx}{y_1^2}=xe^{rx}$</td></tr>
+<tr><td>⑫</td><td>复根 $\alpha\pm i\beta$ 的通解是 $e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$</td><td>欧拉公式把 $e^{(\alpha\pm i\beta)x}$ 展开，取实、虚部</td></tr>
+<tr><td>⑬</td><td>非齐次特解“共振乘 $x$”</td><td>$L(D)[e^{\lambda x}P]=e^{\lambda x}L(D+\lambda)P$，$\lambda$ 为根时算子降一次幂，需补偿一次</td></tr>
+<tr><td>⑭</td><td>由通解可反推方程的系数</td><td>$e^{rx}\leftrightarrow r$ 是特征根，$xe^{rx}\leftrightarrow r$ 是重根，$e^x$ 特解代回定自由项</td></tr>
+<tr><td>⑮</td><td>全体解在 $\mathbf R$ 上有界 ⇔ 特征根实部为 0 且都是单根</td><td>实部非 0 的 $e^{\alpha x}$ 一侧无界；重根带来 $xe^{\alpha x}$ 也无界</td></tr>
+<tr><td>⑯</td><td>积分方程两边求导可化微分方程</td><td>微积分基本定理：$\frac{d}{dx}\int_a^x f=f(x)$</td></tr>
+<tr><td>⑰</td><td>$\int_0^x f(x-t)dt=\int_0^x f(u)du$</td><td>换元 $u=x-t$，上限从 $t=x$ 变到 $u=x$</td></tr>
+<tr><td>⑱</td><td>弹性条件总能化成可分离方程</td><td>$\eta=-\frac pQ\frac{dQ}{dp}\Rightarrow \frac{dQ}{Q}=-\eta\frac{dp}{p}$</td></tr>
+<tr><td>⑲</td><td>$\Delta^2y_t=y_{t+2}-2y_{t+1}+y_t$</td><td>把 $\Delta y_t=y_{t+1}-y_t$ 定义连用两次</td></tr>
+<tr><td>⑳</td><td>$y_{t+1}-ay_t=0$ 的齐次解是 $Ca^t$</td><td>每前进一步乘 $a$，走 $t$ 步就是 $a^t$</td></tr>
+<tr><td>㉑</td><td>差分特解与微分特解同构；$b=a$ 时乘 $t$</td><td>$\Delta[b^t]=b^t(b-a)$，$b=a$ 时降次，补偿一次乘 $t$</td></tr>
+<tr><td>㉒</td><td>差分与微分的通解结构相同</td><td>差分算子也是线性的，第三章四条结构定理逐字适用</td></tr>
+</table></div>
+
+<div class="tip">这 22 条里，真正“独立”的只有三条：<b>线性性（②③④⑤）、积分因子（⑧）、指数函数求导不变（⑩⑬）</b>。其余都是它们的改写。考前如果只复习一页，就复习这一节。</div>
+
+
+<h2 id="s9"><span class="no">九</span>考前速记与易错清单</h2>
+
+<h3>9.1 一页纸</h3>
+<div class="steps"><ol>
+<li><b>本质</b>：解方程 = 已知变化规律反推函数；通解常数个数 = 阶数（积分次数）。</li>
+<li><b>一阶判断顺序</b>：能分离？→ 只依赖 $y/x$？→ 是 $y'+Py=Q$？→ 含积分先求导。</li>
+<li><b>一阶线性唯一公式</b>：积分因子 $e^{\int Pdx}$，乘上去左边变 $(\mu y)'$。</li>
+<li><b>二阶三形状</b>：两根 → $C_1e^{r_1x}+C_2e^{r_2x}$；重根 → $(C_1+C_2x)e^{rx}$；复根 → $e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$。</li>
+<li><b>非齐次</b>：特解形状跟着自由项走；指数撞特征根就乘 $x$（撞二重根乘 $x^2$）。</li>
+<li><b>差分</b>：把 $e^{rx}$ 换成 $a^t$，把“乘 $x$”换成“乘 $t$”；$\Delta^2$ 先展开。</li>
+<li><b>反推题</b>：从解的形状读特征根，从特解代回定系数；有界性查实部与重根。</li>
+<li><b>综合题</b>：先看清最终要求什么，解方程只是路上的一道门。</li>
+</ol></div>
+
+<h3>9.2 最高频的八个坑</h3>
+<div class="tblwrap"><table>
+<tr><th>坑</th><th>正确做法</th></tr>
+<tr><td>二阶重根只写 $Ce^{rx}$</td><td>必须写 $(C_1+C_2x)e^{rx}$，这是 2013-12 的唯一考点</td></tr>
+<tr><td>自由项 $e^{2x}$ 撞特征根 $2$ 仍设 $Ae^{2x}$</td><td>设 $Axe^{2x}$；二重根设 $Ax^2e^{2x}$（2000-11）</td></tr>
+<tr><td>一阶线性求完导忘定初值</td><td>原方程代入下限处（常为 $x=0$）拿初值（1992、2016）</td></tr>
+<tr><td>弹性符号搞反</td><td>数三约定 $\eta>0$ 时写作 $\eta=-\frac pQ\frac{dQ}{dp}$</td></tr>
+<tr><td>差分共振忘记乘 $t$</td><td>只在 $f(t)$ 的底数 $b$ 等于特征根 $a$ 时乘（2017-10）</td></tr>
+<tr><td>$\Delta^2y_x$ 展开错</td><td>$y_{x+2}-2y_{x+1}+y_x$，三项一个不能少（2018-11）</td></tr>
+<tr><td>从通解读自由项系数</td><td>$e^x$ 是特解只说明它的指数不是特征根，$c$ 必须代回原方程（2019-3）</td></tr>
+<tr><td>有界性只看“根是负数”</td><td>在整条实轴上，$e^{-x}$ 在 $x\to-\infty$ 也无界；必须实部为 0 且单根（2023-3）</td></tr>
+</table></div>
+
+<div class="note"><b>最后一句：</b>这一章的题做多了会有一种“每道都遇到新结论”的错觉。其实结论就那么多，而且每一条都能在两行内推出来。<b>把第八章那张表看熟，做题时先认类型再动手</b>，比多刷十道题更有效。</div>
+
+</div>
+<script id="st-cfg">window.ST_CFG={"name": "微分方程与差分方程专题手册", "cards": [{"sel": ".qbox", "keySel": ".qt-y"}], "headSel": ".qbox > .qmeta", "answers": [".q-idearow", ".q-solrow", ".qans"]};</script>
+<script id="st-engine">/* 自测模式引擎 v1 */
+(function () {
+  "use strict";
+  var CFG = window.ST_CFG || {};
+  var NAME = CFG.name || document.title || "manual";
+  var LS = "stkv3:" + NAME + ":";
+  var LS_MODE = "stmode3:" + NAME;
+  function $(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setItem(k, v) { try { if (v === null) localStorage.removeItem(LS + k); else localStorage.setItem(LS + k, v); } catch (e) {} }
+  function getItem(k) { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }
+  function getMode() { try { return localStorage.getItem(LS_MODE) || "off"; } catch (e) { return "off"; } }
+  function setMode(v) { try { localStorage.setItem(LS_MODE, v); } catch (e) {} }
+  var cards = [];
+  (CFG.cards || []).forEach(function (c) {
+    $(c.sel).forEach(function (el, i) {
+      var key = null;
+      if (c.keySel) { var kn = el.querySelector(c.keySel); if (kn) key = (kn.textContent || "").trim().replace(/\s+/g, " "); }
+      if (!key && el.id) key = el.id;
+      if (!key) key = (c.prefix || "card") + "-" + i;
+      el.classList.add("st-card"); el.setAttribute("data-stk", key);
+      cards.push({ el: el, key: key });
+    });
+  });
+  (CFG.answers || []).forEach(function (sel) { $(sel).forEach(function (el) { el.classList.add("st-ans"); }); });
+  var ansAll = $(".st-ans");
+  ansAll.forEach(function (el) {
+    if (el.previousElementSibling && el.previousElementSibling.classList && el.previousElementSibling.classList.contains("st-reveal")) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "st-reveal"; btn.textContent = "👁 先自己写，再看解答";
+    btn.addEventListener("click", function () {
+      var open = el.classList.toggle("st-open");
+      btn.textContent = open ? "▲ 收起解答" : "👁 先自己写，再看解答";
+    });
+    el.parentNode.insertBefore(btn, el);
+  });
+  function applyMark(card) {
+    var v = getItem(card.key);
+    card.el.classList.remove("st-known", "st-unknown");
+    if (v === "1") card.el.classList.add("st-known");
+    else if (v === "0") card.el.classList.add("st-unknown");
+    var w = card.el.querySelector(".st-mark");
+    if (w) {
+      w.setAttribute("data-v", v === null ? "" : v);
+      var b1 = w.querySelector(".st-yes"), b0 = w.querySelector(".st-no");
+      if (b1 && b0) { b1.classList.toggle("st-on", v === "1"); b0.classList.toggle("st-on", v === "0"); }
+    }
+  }
+  var heads = CFG.headSel ? $(CFG.headSel) : [];
+  cards.forEach(function (card) {
+    var el = card.el, h = null, dist = 1e9;
+    heads.forEach(function (hd) {
+      if (el.contains(hd)) { var d = 0, p = hd; while (p && p !== el) { p = p.parentElement; d++; } if (d < dist) { dist = d; h = hd; } }
+    });
+    if (!h) h = el;
+    var wrap = h.querySelector(".st-markwrap");
+    if (!wrap) {
+      wrap = document.createElement("span"); wrap.className = "st-markwrap";
+      wrap.innerHTML = '<span class="st-mark"><button type="button" class="st-yes" title="标记为已掌握">✓ 会</button><button type="button" class="st-no" title="标记为没掌握">✗ 没会</button></span>';
+      if (h === el) el.insertBefore(wrap, el.firstChild); else h.appendChild(wrap);
+      wrap.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t.classList.contains("st-yes") && !t.classList.contains("st-no")) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var v = t.classList.contains("st-yes") ? "1" : "0";
+        var cur = getItem(card.key);
+        setItem(card.key, cur === v ? null : v);
+        applyMark(card); refreshCount();
+      });
+    }
+    applyMark(card);
+  });
+  var bar = document.createElement("div");
+  bar.id = "st-bar";
+  bar.innerHTML = '<div class="st-row"><button type="button" id="st-exam">考试模式：关</button><button type="button" id="st-filter">只看未掌握：关</button></div>' +
+    '<div class="st-row"><span id="st-count">统计中…</span></div>' +
+    '<div class="st-row"><button type="button" id="st-reset" class="st-warn">重置标记</button><span class="st-credit">自测引擎</span></div>';
+  document.body.appendChild(bar);
+  function refreshCount() {
+    var y = 0, n = 0;
+    cards.forEach(function (c) { var v = getItem(c.key); if (v === "1") y++; else if (v === "0") n++; });
+    document.getElementById("st-count").textContent = "✓ 会 " + y + " · ✗ 没会 " + n + " / 共 " + cards.length + " 卡";
+  }
+  function getFilter() { return document.body.classList.contains("st-filter"); }
+  function setExam(on) {
+    document.body.classList.toggle("st-exam", on);
+    document.getElementById("st-exam").textContent = "考试模式：" + (on ? "开" : "关");
+    document.getElementById("st-exam").classList.toggle("st-active", on);
+    setMode((on ? "exam" : "noexam") + (getFilter() ? "+filter" : ""));
+  }
+  function setFilter(on) {
+    document.body.classList.toggle("st-filter", on);
+    document.getElementById("st-filter").textContent = "只看未掌握：" + (on ? "开" : "关");
+    document.getElementById("st-filter").classList.toggle("st-active", on);
+    setMode((document.body.classList.contains("st-exam") ? "exam" : "noexam") + (on ? "+filter" : ""));
+  }
+  document.getElementById("st-exam").addEventListener("click", function () { setExam(!document.body.classList.contains("st-exam")); });
+  document.getElementById("st-filter").addEventListener("click", function () { setFilter(!getFilter()); });
+  document.getElementById("st-reset").addEventListener("click", function () {
+    if (!window.confirm("确定清除本手册全部" + cards.length + "条掌握度标记？")) return;
+    cards.forEach(function (c) { setItem(c.key, null); applyMark(c); }); refreshCount();
+  });
+  var mode = getMode();
+  if (mode.indexOf("exam") === 0) setExam(true); else if (CFG.examDefault) setExam(true);
+  if (mode.indexOf("filter") >= 0) setFilter(true);
+  refreshCount();
+})();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {delimiters: [
+      {left: "234", right: "234", display: true},
+      {left: "$", right: "$", display: false}
+    ], throwOnError: false});
+  }
+});
+</script>
+</body>
+</html>

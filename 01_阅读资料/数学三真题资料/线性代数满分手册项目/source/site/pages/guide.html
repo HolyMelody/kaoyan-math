@@ -1,0 +1,96 @@
+<h1>全局导读：四条主线如何拼成一张图</h1>
+
+<p class="lead">线性代数在数学三里只占约五分之一的分值，却几乎每年都出现一道综合解答题。它难在概念彼此等价：可逆、满秩、行列式非零、齐次只有零解、特征值全非零，说的是同一件事。把这件事拆成四种语言，就是本书的四条主线。</p>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>全书要回答的四个问题</h2>
+<div class="question-chain">
+<div class="q-item"><b>一</b><span>方程组能不能解、解有多少？为此要研究列空间、零空间与秩。</span></div>
+<div class="q-item"><b>二</b><span>矩阵是什么、操作能否撤回？为此要研究复合、逆、初等矩阵与伴随矩阵。</span></div>
+<div class="q-item"><b>三</b><span>换一种坐标描述以后，什么没有变？为此要研究行列式、迹、特征值、相似与对角化。</span></div>
+<div class="q-item"><b>四</b><span>一个对称矩阵怎样刻画不同方向上的平方量？为此要研究合同、正交变换、惯性指数与正定。</span></div>
+</div>
+<p>四条主线不是四个章节目录，而是四种提问方式。同一道题往往要依次用上两到三种语言：先用秩判断解的结构，再用初等变换完成计算，最后用特征值或正定性回答题目真正问的量。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>全书知识地图</h2>
+<figure class="figure">
+<svg viewBox="0 0 680 300" role="img" aria-label="四条主线知识关系图">
+  <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#0b7d78"/></marker></defs>
+  <rect x="18" y="18" width="150" height="62" rx="9" fill="#e8f5f3" stroke="#0b7d78"/>
+  <text x="93" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#103452">① 方程组与空间</text>
+  <text x="93" y="63" text-anchor="middle" font-size="12" fill="#456">列空间 · 零空间 · 秩</text>
+  <rect x="192" y="18" width="150" height="62" rx="9" fill="#e8f5f3" stroke="#0b7d78"/>
+  <text x="267" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#103452">② 矩阵与变换</text>
+  <text x="267" y="63" text-anchor="middle" font-size="12" fill="#456">复合 · 逆 · 初等矩阵</text>
+  <rect x="366" y="18" width="150" height="62" rx="9" fill="#e8f5f3" stroke="#0b7d78"/>
+  <text x="441" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#103452">③ 不变量与分解</text>
+  <text x="441" y="63" text-anchor="middle" font-size="12" fill="#456">行列式 · 特征值 · 相似</text>
+  <rect x="540" y="18" width="122" height="62" rx="9" fill="#e8f5f3" stroke="#0b7d78"/>
+  <text x="601" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#103452">④ 二次型</text>
+  <text x="601" y="63" text-anchor="middle" font-size="12" fill="#456">合同 · 正交 · 正定</text>
+  <path d="M168,49 H190" stroke="#0b7d78" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M342,49 H364" stroke="#0b7d78" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M516,49 H538" stroke="#0b7d78" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="70" y="128" width="540" height="52" rx="9" fill="#fff" stroke="#b9cede"/>
+  <text x="340" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#103452">同一事实的四种说法：信息没有丢失</text>
+  <text x="340" y="169" text-anchor="middle" font-size="12.5" fill="#456">A 可逆 ⇔ det A ≠ 0 ⇔ r(A)=n ⇔ Ax=0 只有零解 ⇔ 特征值全非零</text>
+  <path d="M93,80 V126" stroke="#b9cede" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M267,80 V126" stroke="#b9cede" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M441,80 V126" stroke="#b9cede" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M601,80 V126" stroke="#b9cede" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="70" y="212" width="540" height="62" rx="9" fill="#f7fafb" stroke="#d9e2e9"/>
+  <text x="340" y="234" text-anchor="middle" font-size="13.5" font-weight="700" fill="#103452">解题时反复切换的四个动作</text>
+  <text x="340" y="256" text-anchor="middle" font-size="12.5" fill="#456">判断解的结构（秩）→ 完成计算（初等变换）→ 换坐标化简（相似/合同）→ 回答所问量（特征值、正定、最值）</text>
+</svg>
+<figcaption>图 0-1　四条主线的关系。上方是提问顺序，中间是贯穿全书的等价条件，下方是解题动作。</figcaption>
+</figure>
+<p>这张图要配合后面的每个主题反复回看。特别是中间那一行等价条件，它是数学三线性代数绝大多数选择题与填空题的命题母体。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>四十年频次：先学什么</h2>
+<p>下表取自本地《考点 40 年统一频率表（1987—2026）》中线性代数部分，口径为命中该考点的题目数。频次不是难度，但足以决定复习顺序。</p>
+<div class="table-scroll"><table><thead><tr><th>考点</th><th>40 年总题数</th><th>主考次数</th><th>所属主线</th></tr></thead><tbody>
+<tr><td>矩阵的秩 <code>matrix.rank</code></td><td>67</td><td>21</td><td>① ②</td></tr>
+<tr><td>行列式的计算 <code>det.compute</code></td><td>65</td><td>8</td><td>③</td></tr>
+<tr><td>特征值与特征向量 <code>eigen.value</code></td><td>56</td><td>33</td><td>③</td></tr>
+<tr><td>齐次线性方程组 <code>system.homogeneous</code></td><td>43</td><td>13</td><td>①</td></tr>
+<tr><td>逆矩阵与伴随矩阵 <code>matrix.inverse</code></td><td>34</td><td>18</td><td>② ③</td></tr>
+<tr><td>线性相关与线性无关 <code>vector.dependence</code></td><td>30</td><td>20</td><td>①</td></tr>
+<tr><td>矩阵的运算 <code>matrix.operation</code></td><td>27</td><td>6</td><td>②</td></tr>
+<tr><td>非齐次线性方程组 <code>system.nonhomogeneous</code></td><td>26</td><td>18</td><td>①</td></tr>
+<tr><td>初等变换与初等矩阵 <code>matrix.elementary</code></td><td>20</td><td>6</td><td>②</td></tr>
+<tr><td>相似矩阵 <code>eigen.similarity</code></td><td>19</td><td>16</td><td>③</td></tr>
+<tr><td>标准形与规范形 <code>quad.standard</code></td><td>18</td><td>14</td><td>④</td></tr>
+<tr><td>矩阵可相似对角化 <code>eigen.diagonalization</code></td><td>18</td><td>11</td><td>③</td></tr>
+<tr><td>正定二次型 <code>quad.positive</code></td><td>10</td><td>8</td><td>④</td></tr>
+</tbody></table></div>
+<p>真题不是孤立附录。本书把 2016—2026 年 55 道线性代数题的定位记录按知识点嵌入对应章节，并在<a href="review.html">真题与自测</a>页按年份汇总；1987—2015 年真题按《考点题号索引》按专题检索，不逐题复制。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="4">
+<h2>两套阅读路径</h2>
+<p><b>零基础路径：</b>主题一 → 主题二 → 主题三 → 主题四。先建立"方程组是要找输入"，再建立"矩阵是操作"，然后才谈不变量与二次型。每个主题的第一节都从具体问题出发，不预设已学过线性空间。</p>
+<p><b>考前复习路径：</b>先做<a href="review.html">真题与自测</a>，按错题定位到具体知识点，再回到对应主题看"易错边界"与"真题案例"。四个主题的最后一节都给出与其他主线的连接，便于顺藤摸瓜。</p>
+<p>电脑互动版与手机阅读版使用同一套四主题内容语义。电脑版额外提供 11 个可操作实验；每个实验都写明它服务于哪个概念、动哪个控件会改变什么、以及结论如何复算。交互不能替代推导，图形只用来建立直觉，最终仍以定义和代数运算为准。</p>
+</section>
+
+<section class="kb" data-level="B" data-star="4">
+<h2>内容分层与边界</h2>
+<p><b>A 层（数学三必考）：</b>定义、公式、条件、题型与真题，必须完整掌握。页面可用"只看核心"筛选快速聚焦。</p>
+<p><b>B 层（高频综合与本质理解）：</b>行图像与列图像、四个基本子空间、矩阵四视角、秩一矩阵、几何直觉。它们帮助识别综合题，但不额外增加考纲要求。</p>
+<div class="extension"><b>C 层（理解拓展，非数学三必考）：</b>更完整的投影理论、Gram–Schmidt 全过程、LU/QR/SVD、Jordan 标准形、最小二乘。仅在标注为"拓展"的段落出现，可用筛选按钮隐藏，不得冲淡必考主线。</div>
+<p>所有结论都写明矩阵维数、方阵条件与可逆条件。涉及初等变换时特别注意：初等变换不改变秩，但通常改变行列式，也不保持特征值；相似与合同解决的是不同问题。</p>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>从这里开始</h2>
+<div class="next-grid">
+<a href="space.html"><b>主题一　方程组与空间</b><span>从"有没有解"走到秩、零空间与基础解系</span></a>
+<a href="matrix.html"><b>主题二　矩阵与线性变换</b><span>把矩阵读成操作，把求逆读成撤销</span></a>
+<a href="labs.html"><b>交互实验室</b><span>11 个可操作实验，先看对象怎么变，再给公式</span></a>
+<a href="review.html"><b>真题与自测</b><span>2016—2026 线代题定位、易错清单、自测题</span></a>
+</div>
+</section>

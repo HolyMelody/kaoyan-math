@@ -1,0 +1,17 @@
+d |kA|=k^n|A|,\qquad |A^{-1}|=|A|^{-1},\qquad |A^*|=|A|^{n-1}, \] \[ |A|=\prod_{i=1}^n\lambda_i,\qquad \operatorname{tr}(A)=\sum_{i=1}^n\lambda_i. \] <p><b>三类初等变换对行列式的影响：</b>交换两行变号；某行乘 \(k\) 则行列式乘 \(k\)；某行加另一行的 \(k\) 倍不变。按行（列）展开 \( |A|=\sum_j 
+====
+ data-lab="eigen" data-title="实验 3-2　特征方向：单位圆如何变成椭圆"></div> <p><b>矩阵多项式：</b>若 \(Ax=\lambda x\)，则 \(A^kx=\lambda^kx\)，\(f(A)x=f(\lambda)x\)；\(A^{-1}\) 的特征值为 \(1/\lambda\)，\(A^{\mathrm T}\) 与 \(A\) 有相同特征值，\(A^*\) 的特征值为 \(|A|/\lambda\)（\(A\) 可逆时）
+====
+\[ A^k=P\Lambda^kP^{-1}=P\operatorname{diag}(\lambda_1^k,\ldots,\lambda_n^k)P^{-1}. \] <p>高次幂计算因此从矩阵连乘变成逐元取幂。对多项式同样有 \(f(A)=P f(\Lambda)P^{-1}\)。</p> <div class="lab" data-lab="power" data-title="实验 3-3　对角化之后计算 Aᵏ"></div> <p><b>判定顺序：</b>先求特征多项
+====
+互实验室 →</a></p> </section>  <section class="proof-ladder"><h2>证明阶梯：从行列式到特征结构</h2><div class="proof-card"><h3>基础：为什么 \(det(A)=0\) 等价于齐次方程有非零解</h3><p>若 \(det(A)=0\)，则 (A) 不可逆，齐次方程 \(Ax=0\) 的系数矩阵秩小于未知数个数，因此存在自由变量和非零解。反过来，若存在非零 (x) 使 \(Ax=0\)，则 (A)
+====
+n class="proof-ladder"><h2>证明阶梯：从行列式到特征结构</h2><div class="proof-card"><h3>基础：为什么 \(det(A)=0\) 等价于齐次方程有非零解</h3><p>若 \(det(A)=0\)，则 (A) 不可逆，齐次方程 \(Ax=0\) 的系数矩阵秩小于未知数个数，因此存在自由变量和非零解。反过来，若存在非零 (x) 使 \(Ax=0\)，则 (A) 不可能可逆，否则左乘 \(A^{-1}\) 会得到 \(x=0\)
+====
+roof-ladder"><h2>证明阶梯：从行列式到特征结构</h2><div class="proof-card"><h3>基础：为什么 \(det(A)=0\) 等价于齐次方程有非零解</h3><p>若 \(det(A)=0\)，则 (A) 不可逆，齐次方程 \(Ax=0\) 的系数矩阵秩小于未知数个数，因此存在自由变量和非零解。反过来，若存在非零 (x) 使 \(Ax=0\)，则 (A) 不可能可逆，否则左乘 \(A^{-1}\) 会得到 \(x=0\)。</p><div 
+====
+(A)=0\) 等价于齐次方程有非零解</h3><p>若 \(det(A)=0\)，则 (A) 不可逆，齐次方程 \(Ax=0\) 的系数矩阵秩小于未知数个数，因此存在自由变量和非零解。反过来，若存在非零 (x) 使 \(Ax=0\)，则 (A) 不可能可逆，否则左乘 \(A^{-1}\) 会得到 \(x=0\)。</p><div class="display-math">\[det(A)=0\Longleftrightarrow A\text{ 不可逆}\Longleftrigh
+====
+于未知数个数，因此存在自由变量和非零解。反过来，若存在非零 (x) 使 \(Ax=0\)，则 (A) 不可能可逆，否则左乘 \(A^{-1}\) 会得到 \(x=0\)。</p><div class="display-math">\[det(A)=0\Longleftrightarrow A\text{ 不可逆}\Longleftrightarrow Ax=0\text{ 有非零解}.\]</div></div><div class="proof-card"><h3>进阶：为什么特
+====
+AP=\Lambda\)。这一步就是完整的“特征方程 → 特征空间 → 重数 → 组装 (P) → 验证”。</p></div><div class="proof-card"><h3>逆向题</h3><p>若 \(A^2=A\) 且 \(r(A)=2\)，则对特征向量有 \(\lambda^2=\lambda\)，所以特征值只能是 0、1。三阶矩阵秩为 2，说明特征值 1 的个数为 2，另一个为 0，因此 \(\det A=0\)。若 \(A\sim B\)，且 A 的特征值为 1

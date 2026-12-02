@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三 · 新结构模拟卷（真题重排 4 套）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{--bg:#f5f6f8;--paper:#fff;--ink:#1f2733;--sub:#5b6675;--red:#c1121f;--red-soft:#fdecec;
+    --navy:#15324f;--navy-soft:#e8eff6;--green:#0f7355;--green-soft:#e5f4ee;--amber:#a8600a;
+    --purple:#6b3fa0;--line:#e2e6ea;--shadow:0 2px 12px rgba(20,40,70,.06)}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .katex{font-size:1.02em;position:relative}
+  .banner{background:linear-gradient(125deg,#0f2942,#15324f 55%,#0f7355);color:#fff;padding:34px 20px}
+  .banner .in{max-width:1000px;margin:auto}
+  .banner h1{margin:0 0 6px;font-size:27px;font-weight:800}
+  .banner .sub{font-size:14.5px;opacity:.9}
+  .banner .metaline{margin-top:10px;font-size:13px;opacity:.85}
+  .banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+    padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{max-width:1000px;margin:auto;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+  .nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:7px;font-weight:600}
+  .nav a:hover{background:var(--navy-soft)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 70px}
+  h2{font-size:22px;margin:44px 0 4px;padding-bottom:9px;border-bottom:3px solid var(--green);color:var(--navy);font-weight:800;scroll-margin-top:60px}
+  h2 .no{color:var(--green);margin-right:9px}
+  .lead{color:var(--sub);font-size:13.5px;margin:4px 0 14px}
+  .note{border-left:4px solid var(--navy);background:var(--navy-soft);padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .qbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+  .qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+  .qt{background:#eef2f6;border:1px solid #d9e1e8;border-radius:5px;padding:1px 8px;font-size:12px;font-weight:700;color:#3c4956}
+  .qt-y{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .qt-src{background:#fff7ed;border-color:#ecd3ae;color:var(--amber)}
+  .qstem{background:#fbfaf7;border:1px solid #e6e2d8;border-radius:9px;padding:10px 14px;font-size:14.5px}
+  .qstem .opt{margin-top:5px}
+  .qrow{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;margin-top:9px;font-size:13.8px}
+  .qk{font-weight:800;color:var(--navy);white-space:nowrap}
+  .qk-sol{color:var(--green)}
+  .qv{color:#33404f}
+  .qans{margin-top:9px;background:var(--green-soft);border:1px solid #cfe6dc;border-radius:8px;padding:7px 12px;font-size:13.8px}
+  #st-bar{position:fixed;left:16px;bottom:16px;z-index:9998;background:#15324f;color:#fff;border-radius:12px;padding:10px 12px;
+    box-shadow:0 6px 20px rgba(10,30,60,.35);font-size:12px;max-width:280px}
+  #st-bar .st-row{display:flex;gap:6px;align-items:center;margin:3px 0;flex-wrap:wrap}
+  #st-bar button{cursor:pointer;border:none;border-radius:7px;padding:4px 10px;font-size:12px;font-weight:700;background:rgba(255,255,255,.14);color:#fff}
+  #st-bar button.st-active{background:#c1121f}
+  #st-bar button.st-warn{background:rgba(255,255,255,.08)}
+  #st-count{font-weight:700;white-space:nowrap}
+  .st-credit{color:rgba(255,255,255,.55);font-size:10.5px;margin-left:auto}
+  .st-markwrap{display:inline-block;margin-left:8px}
+  .st-mark{display:inline-flex;gap:4px}
+  .st-mark button{cursor:pointer;border:1px solid #cfd8e0;background:#fff;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;color:#5b6675}
+  .st-mark .st-yes.st-on{background:#0f7355;color:#fff;border-color:#0f7355}
+  .st-mark .st-no.st-on{background:#c1121f;color:#fff;border-color:#c1121f}
+  .st-card.st-known{box-shadow:0 0 0 2px #0f7355 inset;border-radius:12px}
+  .st-card.st-unknown{box-shadow:0 0 0 2px #c1121f inset;border-radius:12px}
+  .st-reveal{display:none;cursor:pointer;border:1px dashed #8fa3b8;background:#eef3f8;color:#15324f;border-radius:8px;
+    padding:5px 12px;font-size:12.5px;font-weight:700;margin:8px 0}
+  .st-reveal:hover{background:#e2ebf4}
+  body.st-exam .st-reveal{display:inline-block}
+  body.st-exam .st-ans:not(.st-open){display:none}
+  body.st-filter .st-card.st-known{display:none}
+  @media print{#st-bar,.st-reveal,.st-markwrap{display:none!important}body.st-exam .st-ans{display:block!important}}
+  @media(max-width:720px){body{font-size:14.5px}.banner h1{font-size:22px}.nav .in{padding:8px 12px}.wrap{padding:0 12px 60px}}
+</style>
+</head>
+<body>
+
+<div class="banner"><div class="in">
+  <h1>数学三 · 新结构模拟卷 <span style="font-size:14px;opacity:.8">真题重排 · 4 套</span></h1>
+  <div class="sub">每题都是 2021—2026 真题，但按新结构槽位重新组卷 —— 你没做过的"新卷"</div>
+  <div class="metaline">
+    <span>22 题 · 选 10×5 + 填 6×5 + 解 70 = 150 分</span>
+    <span>每题保持原槽位（选3 还在选3）</span>
+    <span>年份错开 → 组合全新</span>
+    <span>考试模式已默认开启</span>
+  </div>
+</div></div>
+
+<div class="nav"><div class="in">
+  <a href="#p1">卷一</a><a href="#p2">卷二</a><a href="#p3">卷三</a><a href="#p4">卷四</a>
+  <span style="flex:1"></span>
+  <a href="公式速记手册.html">公式速记</a>
+  <a href="复习总导航.html">总导航</a>
+</div></div>
+
+<div class="wrap">
+
+<div class="note"><b>怎么用（比做新题更重要是按考试节奏）：</b>① 隔天一套、严格 180 分钟、答题写在纸上；② 卷面按真实顺序做——选 1—10 → 填 11—16 → 解 17—22，卡住先跳；③ 对答案只按"步骤分"给自己算分：会的方法写了公式就给分，算错代入不整题扣光；④ 分数记进本页工具条（会/没会标记会保存在本机），错题回对应手册：高数→高数突击、线代→线代突击、概率→概率突击、级数→级数专题。</div>
+<div class="note"><b>四卷的组成规则（可核查）：</b>每道题保持它 2021—2026 年在新结构里的原槽位与科目，四卷之间同一槽位年份轮转（卷一→卷四依次错开），因此每卷 22 题的"考点布局"与真卷同分布、但组合从未一起出现过。卷面题号后标注了原出处（对答案后可回原卷核对）。</div>
+
+<h2 id="p1"><span class="no">一</span>卷一（2021—2026 真题重排 · 每题保持原槽位）</h2>
+<p class="lead">建议严格 3 小时限时完成：选填 5 分/题，解答题共 70 分（10—12 分/题），满分 150。页面默认<b>考试模式</b>——解答与答案已折叠，写完点"先自己写，再看解答"逐题对答；右上工具条可关掉考试模式、标记会/没会（保存到本机）。</p>
+<div class="qbox" id="p1">
+<div class="qmeta"><span class="qt qt-y">选1</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2021·选1</span></div>
+<div class="qstem">当 $x\to 0$ 时，$\int_0^{x^2}(e^{t^3}-1)\,dt$ 是 $x^7$ 的（　）<div class="opt"><b>A.</b> 低阶无穷小</div><div class="opt"><b>B.</b> 等价无穷小</div><div class="opt"><b>C.</b> 高阶无穷小</div><div class="opt"><b>D.</b> 同阶但非等价无穷小</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">变限积分求导：$\frac{d}{dx}\int_0^{\varphi(x)}f(t)\,dt=f(\varphi(x))\varphi'(x)$，本题 $\varphi(x)=x^2$；等价无穷小 $e^u-1\sim u\ (u\to0)$，此处 $u=x^6$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">记 $F(x)=\int_0^{x^2}(e^{t^3}-1)\,dt$。由变限积分求导 $F'(x)=2x(e^{x^6}-1)$，而 $e^{x^6}-1\sim x^6$，故 $F'(x)\sim 2x^7$，进而 $F(x)\sim\frac{1}{4}x^8$。于是 $\lim\limits_{x\to0}\frac{F(x)}{x^7}=\lim\limits_{x\to0}\frac{x}{4}=0$，$F(x)$ 是 $x^7$ 的高阶无穷小，选 C。</span></div>
+<div class="qans st-ans"><b>答案</b>　C</div>
+</div>
+<div class="qbox" id="p2">
+<div class="qmeta"><span class="qt qt-y">选2</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2022·选2</span></div>
+<div class="qstem">已知 $a_n=\sqrt[n]{n}-\frac{(-1)^n}{n}\ (n=1,2,\cdots)$，则 $\{a_n\}$（　）<div class="opt"><b>A.</b> 有最大值，有最小值</div><div class="opt"><b>B.</b> 有最大值，没有最小值</div><div class="opt"><b>C.</b> 没有最大值，有最小值</div><div class="opt"><b>D.</b> 没有最大值，没有最小值</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\lim\limits_{n\to\infty}\sqrt[n]{n}=1$；$f(x)=x^{1/x}$ 在 $x\gt e$ 时单调递减，故 $n\ge3$ 时 $\sqrt[n]{n}$ 递减；极限存在时，极限邻域外只有有限项，最值只需在这有限项中比较</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\lim\limits_{n\to\infty}a_n=\lim\sqrt[n]{n}-\lim\frac{(-1)^n}{n}=1-0=1$。由极限定义，在 $1$ 的邻域如 $(0.99,1.01)$ 之外只有有限项，故最值若存在必在有限项中取得。$a_1=1+1=2\gt1.01$，$a_2=\sqrt2-\frac12\approx0.914\lt0.99$，所以最大值、最小值都存在。奇数项 $a_{2k-1}=\sqrt[2k-1]{2k-1}+\frac1{2k-1}\gt1$，且 $n\ge3$ 时 $\sqrt[n]{n}$ 单调递减，故奇数项最大者为 $a_1=2$；偶数项中 $a_2\approx0.914$，而 $n\ge4$ 时 $\sqrt[n]{n}-\frac1n\gt1$（如 $a_4=\sqrt2-\frac14\approx1.164$），故偶数项最小者为 $a_2$。因此最大值为 $a_1=2$，最小值为 $a_2=\sqrt2-\frac12$，选 A。</span></div>
+<div class="qans st-ans"><b>答案</b>　A</div>
+</div>
+<div class="qbox" id="p3">
+<div class="qmeta"><span class="qt qt-y">选3</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2023·选3</span></div>
+<div class="qstem">设微分方程 $y''+ay'+by=0$ 的解在 $(-\infty,+\infty)$ 上有界，则<div class="opt"><b>A.</b> $a\lt 0,\ b\gt 0$</div><div class="opt"><b>B.</b> $a\gt 0,\ b\gt 0$</div><div class="opt"><b>C.</b> $a=0,\ b\gt 0$</div><div class="opt"><b>D.</b> $a=0,\ b\lt 0$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">二阶常系数齐次线性方程的特征根 $\lambda_{1,2}=\frac{-a\pm\sqrt{a^2-4b}}{2}$ 及三种通解形式；$a^2-4b\lt0$ 时 $\lambda=-\frac a2\pm i\frac{\sqrt{4b-a^2}}{2}$，解含因子 $e^{-\frac a2x}$；$e^{\alpha x}\cos\beta x$ 在 $\mathbf{R}$ 上有界 $\iff\alpha=0$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">特征方程 $\lambda^2+a\lambda+b=0$，$\lambda_{1,2}=\frac{-a\pm\sqrt{a^2-4b}}{2}$。若 $a^2-4b\gt0$，两不同实根，通解 $C_1e^{\lambda_1x}+C_2e^{\lambda_2x}$ 中至少一个指数非零，在 $\mathbf{R}$ 上无界；若 $a^2-4b=0$，重根 $\lambda=-\frac a2$，通解 $(C_1+C_2x)e^{-\frac a2x}$ 无界；若 $a^2-4b\lt0$，通解为 $e^{-\frac a2x}\left(C_1\cos\frac{\sqrt{4b-a^2}}{2}x+C_2\sin\frac{\sqrt{4b-a^2}}{2}x\right)$，有界当且仅当 $-\frac a2=0$，即 $a=0$，此时由 $a^2-4b\lt0$ 得 $b\gt0$。故 $a=0,b\gt0$，选 C。</span></div>
+<div class="qans st-ans"><b>答案</b>　C</div>
+</div>
+<div class="qbox" id="p4">
+<div class="qmeta"><span class="qt qt-y">选4</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2024·选4</span></div>
+<div class="qstem">设幂级数 $\sum\limits_{n=0}^{\infty}a_nx^n$ 的和函数为 $\ln(2+x)$，则 $\sum\limits_{n=0}^{\infty}na_{2n}=$（　）<div class="opt"><b>A.</b> $-\frac{1}{6}$</div><div class="opt"><b>B.</b> $-\frac{1}{3}$</div><div class="opt"><b>C.</b> $\frac{1}{6}$</div><div class="opt"><b>D.</b> $\frac{1}{3}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\ln(1+u)=\sum\limits_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}u^n,\ -1\lt u\le1$；等比级数求和 $\sum\limits_{n=1}^{\infty}q^n=\frac{q}{1-q}\ (|q|\lt1)$，此处 $q=\frac14$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\ln(2+x)=\ln2+\ln\left(1+\frac{x}{2}\right)=\ln2+\sum\limits_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}\left(\frac{x}{2}\right)^n$，$-2\lt x\le2$。故 $a_0=\ln2$，$a_n=\frac{(-1)^{n-1}}{n\cdot2^n}\ (n=1,2,\cdots)$，从而 $a_{2n}=\frac{(-1)^{2n-1}}{2n\cdot2^{2n}}=-\frac{1}{2n\cdot4^n}$。于是 $\sum\limits_{n=0}^{\infty}na_{2n}=\sum\limits_{n=1}^{\infty}n\left(-\frac{1}{2n\cdot4^n}\right)=-\frac12\sum\limits_{n=1}^{\infty}\frac{1}{4^n}=-\frac12\cdot\frac{1/4}{1-1/4}=-\frac16$。故选 A。</span></div>
+<div class="qans st-ans"><b>答案</b>　A</div>
+</div>
+<div class="qbox" id="p5">
+<div class="qmeta"><span class="qt qt-y">选5</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2025·选5</span></div>
+<div class="qstem">已知 $A$ 是 $m\times n$ 的矩阵，$\beta$ 是 $m$ 维非零向量。若 $A$ 有 $k$ 阶非零子式，则（　）<div class="opt"><b>A.</b> 当 $k=m$ 时 $Ax=\beta$ 有解</div><div class="opt"><b>B.</b> 当 $k=m$ 时 $Ax=\beta$ 无解</div><div class="opt"><b>C.</b> 当 $k\lt m$ 时 $Ax=\beta$ 有解</div><div class="opt"><b>D.</b> 当 $k\lt m$ 时 $Ax=\beta$ 无解</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$Ax=\beta$ 有解 $\iff r(A)=r(A,\beta)$；$k$ 阶非零子式 $\iff r(A)\ge k$；$r(A)\le\min\{m,n\}$；$A$ 行满秩（$r(A)=m$）$\iff$ 对任意 $\beta\in\mathbb{R}^{m}$，$Ax=\beta$ 有解</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$A$ 有 $k$ 阶非零子式等价于 $r(A)\ge k$。当 $k=m$ 时由 $r(A)\ge m$ 及 $r(A)\le m$（$A$ 只有 $m$ 行）得 $r(A)=m$，即 $A$ 行满秩，列空间为 $\mathbb{R}^{m}$，故对任意 $\beta$ 有 $r(A)=r(A,\beta)=m$，$Ax=\beta$ 有解，A 正确、B 错误。当 $k\lt m$ 时只能得到 $r(A)\ge k$：例如 $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$（$m=2$，$k=1$）与 $\beta=(0,1)^{T}$ 无解，而 $A=\begin{pmatrix}1&0\\0&1\end{pmatrix}$ 时对任意 $\beta$ 有解，故 C、D 均不能断言。故选 A。</span></div>
+<div class="qans st-ans"><b>答案</b>　A</div>
+</div>
+<div class="qbox" id="p6">
+<div class="qmeta"><span class="qt qt-y">选6</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2026·选6</span></div>
+<div class="qstem">设 $A$ 为 3 阶非零矩阵，$A^{*}$ 为 $A$ 的伴随矩阵。若 $A^{*}=-2A$，则 $A^{2}=$（　）<div class="opt"><b>A.</b> $\begin{pmatrix}-4&0&0\\0&-4&0\\0&0&-4\end{pmatrix}$</div><div class="opt"><b>B.</b> $\begin{pmatrix}-4&0&0\\0&-4&0\\0&0&4\end{pmatrix}$</div><div class="opt"><b>C.</b> $\begin{pmatrix}-4&0&0\\0&4&0\\0&0&4\end{pmatrix}$</div><div class="opt"><b>D.</b> $\begin{pmatrix}4&0&0\\0&4&0\\0&0&4\end{pmatrix}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$AA^{*}=A^{*}A=|A|E$；$|A^{*}|=|A|^{n-1}$，$n=3$ 时为 $|A|^{2}$；$|kA|=k^{n}|A|$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$A^{*}=-2A$ 两边左乘 $A$ 得 $AA^{*}=-2A^{2}$，而 $AA^{*}=|A|E$，故 $A^{2}=-\frac{|A|}{2}E$。再取行列式：$|A^{*}|=|-2A|=(-2)^{3}|A|=-8|A|$，又 $|A^{*}|=|A|^{3-1}=|A|^{2}$，得 $|A|^{2}=-8|A|$，故 $|A|=-8$ 或 $|A|=0$。若 $|A|=0$，则 $A^{*}=O$，由 $A^{*}=-2A$ 得 $A=O$，与 $A$ 非零矛盾，故 $|A|=-8$，$A^{2}=4E$。选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p7">
+<div class="qmeta"><span class="qt qt-y">选7</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2021·选7</span></div>
+<div class="qstem">已知矩阵 $A=\begin{pmatrix}1&0&-1\\2&-1&1\\-1&2&-5\end{pmatrix}$，若存在下三角可逆矩阵 $P$ 和上三角可逆矩阵 $Q$，使 $PAQ$ 为对角矩阵，则 $P,Q$ 可以分别取（　）<div class="opt"><b>A.</b> $P=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},\ Q=\begin{pmatrix}1&0&1\\0&1&3\\0&0&1\end{pmatrix}$</div><div class="opt"><b>B.</b> $P=\begin{pmatrix}1&0&0\\2&-1&0\\-3&2&1\end{pmatrix},\ Q=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}$</div><div class="opt"><b>C.</b> $P=\begin{pmatrix}1&0&0\\2&-1&0\\-3&2&1\end{pmatrix},\ Q=\begin{pmatrix}1&0&1\\0&1&3\\0&0&1\end{pmatrix}$</div><div class="opt"><b>D.</b> $P=\begin{pmatrix}1&0&0\\0&1&0\\1&3&1\end{pmatrix},\ Q=\begin{pmatrix}1&2&-3\\0&-1&2\\0&0&1\end{pmatrix}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">左乘初等矩阵实现行变换、右乘初等矩阵实现列变换；$P$ 下三角对应只做向下消元，$Q$ 上三角对应只做向右消元；$PAQ=\mathrm{diag}(1,1,0)$ 即 $A$ 的等价标准形，$r(A)=2$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">先只用行变换把 $A$ 化为行阶梯形，并把行变换累积到 $P$：$(A,E)=\begin{pmatrix}1&0&-1&1&0&0\\2&-1&1&0&1&0\\-1&2&-5&0&0&1\end{pmatrix}\to\begin{pmatrix}1&0&-1&1&0&0\\0&-1&3&-2&1&0\\0&2&-6&1&0&1\end{pmatrix}\to\begin{pmatrix}1&0&-1&1&0&0\\0&1&-3&2&-1&0\\0&0&0&-3&2&1\end{pmatrix}$，故 $P=\begin{pmatrix}1&0&0\\2&-1&0\\-3&2&1\end{pmatrix}$，$PA=\begin{pmatrix}1&0&-1\\0&1&-3\\0&0&0\end{pmatrix}$。再只用列变换消去第 3 列：$C_3\leftarrow C_3+C_1+3C_2$，即 $Q=\begin{pmatrix}1&0&1\\0&1&3\\0&0&1\end{pmatrix}$，得 $PAQ=\mathrm{diag}(1,1,0)$。逐项验证：A 中 $AQ$ 第 3 列为 $A(1,3,1)^T=(2,0,-6)^T\neq0$；B 中 $PA$ 非对角；D 中 $PA$ 第 3 行为 $(6,-1,-3)\neq0$。故选 C。</span></div>
+<div class="qans st-ans"><b>答案</b>　C</div>
+</div>
+<div class="qbox" id="p8">
+<div class="qmeta"><span class="qt qt-y">选8</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2022·选8</span></div>
+<div class="qstem">设随机变量 $X\sim N(0,4)$，随机变量 $Y\sim B\left(3,\frac13\right)$，且 $X,Y$ 不相关，则 $D(X-3Y+1)=$（　）<div class="opt"><b>A.</b> $2$</div><div class="opt"><b>B.</b> $4$</div><div class="opt"><b>C.</b> $6$</div><div class="opt"><b>D.</b> $10$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$D(aX+bY+c)=a^2D(X)+b^2D(Y)+2ab\,\mathrm{Cov}(X,Y)$；二项分布 $B(n,p)$：$D=np(1-p)$；正态 $N(\mu,\sigma^2)$：$D=\sigma^2$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $X\sim N(0,4)$ 得 $D(X)=4$；由 $Y\sim B\left(3,\frac13\right)$ 得 $D(Y)=3\cdot\frac13\cdot\left(1-\frac13\right)=\frac23$。$X,Y$ 不相关故 $\mathrm{Cov}(X,Y)=0$，于是 $D(X-3Y+1)=D(X)+9D(Y)-6\mathrm{Cov}(X,Y)=4+9\cdot\frac23-0=10$，选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p9">
+<div class="qmeta"><span class="qt qt-y">选9</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2023·选9</span></div>
+<div class="qstem">设 $X_1,X_2,\cdots,X_n$ 为来自总体 $N(\mu_1,\sigma^2)$ 的简单随机样本，$Y_1,Y_2,\cdots,Y_m$ 为来自总体 $N(\mu_2,2\sigma^2)$ 的简单随机样本，且两样本相互独立。记 $\bar X=\frac{1}{n}\sum\limits_{i=1}^{n}X_i$，$\bar Y=\frac{1}{m}\sum\limits_{i=1}^{m}Y_i$，$S_1^2=\frac{1}{n-1}\sum\limits_{i=1}^{n}(X_i-\bar X)^2$，$S_2^2=\frac{1}{m-1}\sum\limits_{i=1}^{m}(Y_i-\bar Y)^2$，则<div class="opt"><b>A.</b> $\frac{S_1^2}{S_2^2}\sim F(n,m)$</div><div class="opt"><b>B.</b> $\frac{S_1^2}{S_2^2}\sim F(n-1,m-1)$</div><div class="opt"><b>C.</b> $\frac{2S_1^2}{S_2^2}\sim F(n,m)$</div><div class="opt"><b>D.</b> $\frac{2S_1^2}{S_2^2}\sim F(n-1,m-1)$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$；$F=\frac{\chi^2(n_1)/n_1}{\chi^2(n_2)/n_2}\sim F(n_1,n_2)$，要求两个 $\chi^2$ 变量独立；$F$ 的自由度是分子、分母 $\chi^2$ 的自由度，即 $n-1$、$m-1$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由正态总体样本方差的性质，$\frac{(n-1)S_1^2}{\sigma^2}\sim\chi^2(n-1)$，$\frac{(m-1)S_2^2}{2\sigma^2}\sim\chi^2(m-1)$，且两样本独立故二者独立。按 $F$ 分布定义作商：$\frac{\frac{(n-1)S_1^2}{\sigma^2}/(n-1)}{\frac{(m-1)S_2^2}{2\sigma^2}/(m-1)}=\frac{S_1^2/\sigma^2}{S_2^2/(2\sigma^2)}=\frac{2S_1^2}{S_2^2}\sim F(n-1,m-1)$，选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p10">
+<div class="qmeta"><span class="qt qt-y">选10</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2024·选10</span></div>
+<div class="qstem">设随机变量 $X,Y$ 相互独立，且均服从参数为 $\lambda$ 的指数分布，令 $Z=|X-Y|$，则下列随机变量与 $Z$ 同分布的是（　）<div class="opt"><b>A.</b> $X+Y$</div><div class="opt"><b>B.</b> $\frac{X+Y}{2}$</div><div class="opt"><b>C.</b> $2X$</div><div class="opt"><b>D.</b> $X$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">指数分布：$f(x)=\lambda e^{-\lambda x}\ (x\gt0)$，$F(x)=1-e^{-\lambda x}\ (x\ge0)$；独立性：$f(x,y)=f_X(x)f_Y(y)$；$\int_0^{+\infty}\lambda e^{-2\lambda y}dy=\frac12$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$X$ 与 $Y$ 独立，联合密度 $f(x,y)=\lambda^{2}e^{-\lambda(x+y)}\ (x\gt0,y\gt0)$。设 $Z$ 的分布函数为 $F_Z(z)$，当 $z\lt0$ 时 $F_Z(z)=0$；当 $z\ge0$ 时 $F_Z(z)=P\{|X-Y|\le z\}=2P\{0\le X-Y\le z\}=2\int_0^{+\infty}\lambda e^{-\lambda y}dy\int_y^{y+z}\lambda e^{-\lambda x}dx=2\int_0^{+\infty}\lambda e^{-\lambda y}\left(e^{-\lambda y}-e^{-\lambda(y+z)}\right)dy=2\int_0^{+\infty}\lambda e^{-2\lambda y}dy-2e^{-\lambda z}\int_0^{+\infty}\lambda e^{-2\lambda y}dy=1-e^{-\lambda z}$。故 $Z\sim E(\lambda)$，与 $X$ 同分布。故选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p11">
+<div class="qmeta"><span class="qt qt-y">填11</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2025·填11</span></div>
+<div class="qstem">设 $g(x)$ 是函数 $f(x)=\frac{1}{2}\ln\frac{3+x}{3-x}$ 的反函数，则曲线 $y=g(x)$ 的渐近线方程为______.</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">反函数：由 $y=f(x)$ 解出 $x=g(y)$，再交换字母；水平渐近线 $y=\lim_{x\to+\infty}g(x)$、$y=\lim_{x\to-\infty}g(x)$；$\frac{3+x}{3-x}=1+\frac{2x}{3-x}$，故 $f$ 在 $x\to3^{-}$ 时 $f\to+\infty$，在 $x\to-3^{+}$ 时 $f\to-\infty$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $y=\frac12\ln\frac{3+x}{3-x}$ 得 $\frac{3+x}{3-x}=e^{2y}$，解出 $x=\frac{3(e^{2y}-1)}{1+e^{2y}}$，即 $g(x)=\frac{3(e^{2x}-1)}{1+e^{2x}}$。当 $x\to+\infty$ 时 $g(x)=\frac{3(1-e^{-2x})}{1+e^{-2x}}\to3$，当 $x\to-\infty$ 时 $g(x)\to-3$，故曲线 $y=g(x)$ 有两条水平渐近线 $y=3$ 与 $y=-3$。（$f$ 的值域为 $(-\infty,+\infty)$，$g$ 无竖直渐近线。）</span></div>
+<div class="qans st-ans"><b>答案</b>　$y=3$ 和 $y=-3$</div>
+</div>
+<div class="qbox" id="p12">
+<div class="qmeta"><span class="qt qt-y">填12</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2026·填12</span></div>
+<div class="qstem">$\lim_{x\to0}\frac1x\left(\frac{\sqrt{1+x^{2}}}{\sin x}-\frac{1}{\tan x}\right)=$ ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\sqrt{1+u}-1\sim\frac u2$，故 $\sqrt{1+x^{2}}-1\sim\frac{x^{2}}{2}$；$1-\cos x\sim\frac{x^{2}}{2}$；$\sin x\sim x$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">先通分：$\frac{\sqrt{1+x^{2}}}{\sin x}-\frac{1}{\tan x}=\frac{\sqrt{1+x^{2}}}{\sin x}-\frac{\cos x}{\sin x}=\frac{\sqrt{1+x^{2}}-\cos x}{\sin x}$。故原式 $=\lim_{x\to0}\frac{\sqrt{1+x^{2}}-\cos x}{x\sin x}=\lim_{x\to0}\frac{\sqrt{1+x^{2}}-\cos x}{x^{2}}$。拆成两段：$\lim_{x\to0}\frac{\sqrt{1+x^{2}}-1}{x^{2}}+\lim_{x\to0}\frac{1-\cos x}{x^{2}}=\frac12+\frac12=1$。</span></div>
+<div class="qans st-ans"><b>答案</b>　1</div>
+</div>
+<div class="qbox" id="p13">
+<div class="qmeta"><span class="qt qt-y">填13</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2021·填13</span></div>
+<div class="qstem">设平面区域 $D$ 由曲线 $y=\sqrt x\sin\pi x\ (0\le x\le 1)$ 与 $x$ 轴围成，则 $D$ 绕 $x$ 轴旋转所成的旋转体的体积为 ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">绕 $x$ 轴旋转体体积 $V=\pi\int_a^b y^2dx$；$\sin^2\pi x=\frac{1-\cos2\pi x}{2}$，$\int_0^\pi t\cos2t\,dt=0$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">用圆盘法：$V=\pi\int_0^1 y^2dx=\pi\int_0^1 x\sin^2\pi x\,dx$。令 $t=\pi x$，则 $V=\frac{1}{\pi}\int_0^{\pi}t\sin^2t\,dt=\frac{1}{2\pi}\int_0^{\pi}t(1-\cos2t)dt$。其中 $\int_0^\pi t\cos2t\,dt=\left[\frac{t\sin2t}{2}+\frac{\cos2t}{4}\right]_0^\pi=0$，$\int_0^\pi t\,dt=\frac{\pi^2}{2}$，故 $V=\frac{1}{2\pi}\cdot\frac{\pi^2}{2}=\frac{\pi}{4}$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\dfrac{\pi}{4}$</div>
+</div>
+<div class="qbox" id="p14">
+<div class="qmeta"><span class="qt qt-y">填14</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2022·填14</span></div>
+<div class="qstem">已知函数 $f(x)=\begin{cases}e^x,&0\le x\le1,\\0,&\text{其他},\end{cases}$ 则 $\int_{-\infty}^{+\infty}dx\int_{-\infty}^{+\infty}f(x)f(y-x)dy=$ ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$f(x)f(y-x)\neq0$ 的区域由 $0\le x\le1$ 与 $0\le y-x\le1$ 的交集确定；$\int e^y dy=e^y$，$e^xe^{y-x}=e^y$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">被积函数非零需 $0\le x\le1$ 且 $0\le y-x\le1$，即 $0\le x\le1,\ x\le y\le x+1$。原式 $=\int_0^1dx\int_x^{x+1}e^xe^{y-x}dy=\int_0^1dx\int_x^{x+1}e^ydy=\int_0^1\left(e^{x+1}-e^x\right)dx=(e-1)\int_0^1e^xdx=(e-1)^2=e^2-2e+1$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$e^2-2e+1$</div>
+</div>
+<div class="qbox" id="p15">
+<div class="qmeta"><span class="qt qt-y">填15</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2023·填15</span></div>
+<div class="qstem">已知线性方程组 $\begin{cases}ax_1+x_3=1,\\ x_1+ax_2+x_3=0,\\ x_1+2x_2+ax_3=0,\\ ax_1+bx_2=2\end{cases}$ 有解，其中 $a,b$ 为常数。若 $\begin{vmatrix}a&0&1\\1&a&1\\1&2&a\end{vmatrix}=4$，则 $\begin{vmatrix}1&a&1\\1&2&a\\a&b&0\end{vmatrix}=$______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">方程组有解 $\iff r(A)=r(A|b)$；行列式按列展开：$|B|=-\begin{vmatrix}1&a&1\\1&2&a\\a&b&0\end{vmatrix}+2\begin{vmatrix}a&0&1\\1&a&1\\1&2&a\end{vmatrix}$；$|A|=a^3-3a+2=(a-2)(a+1)^2$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">记系数矩阵的前三级行构成 $A$，增广矩阵为 $B$。由 $\begin{vmatrix}a&0&1\\1&a&1\\1&2&a\end{vmatrix}=a^3-3a+2=4$ 得 $a^3-3a-2=0$，即 $(a-2)(a+1)^2=0$。又 $|A|=4\ne0$，故 $r(A)=3$；方程组有解给出 $r(B)=r(A)=3$，而 $B$ 为 $4\times4$ 矩阵，故 $|B|=0$。按第 4 列展开：$|B|=-\begin{vmatrix}1&a&1\\1&2&a\\a&b&0\end{vmatrix}+2\begin{vmatrix}a&0&1\\1&a&1\\1&2&a\end{vmatrix}=0$，于是所求行列式 $=2\times4=8$。（也可取 $a=2$ 得 $b=-4$，或 $a=-1$ 得 $b=\frac72$，分别代入验证均得 $8$。）</span></div>
+<div class="qans st-ans"><b>答案</b>　$8$</div>
+</div>
+<div class="qbox" id="p16">
+<div class="qmeta"><span class="qt qt-y">填16</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2024·填16</span></div>
+<div class="qstem">设随机试验每次成功的概率为 $p$，进行 $3$ 次独立重复试验，在至少试验成功 $1$ 次的条件下三次试验全部成功的概率为 $\frac{4}{13}$，则 $p=$____。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">条件概率 $P(A\mid B)=\frac{P(AB)}{P(B)}$；二项分布：$P\{3\ \text{次中恰有}\ k\ \text{次成功}\}=C_3^{k}p^{k}(1-p)^{3-k}$，$1-(1-p)^{3}=3p-3p^{2}+p^{3}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">设 $A$ 为“三次全部成功”，$B$ 为“至少成功 $1$ 次”，则 $P(A)=p^{3}$，$P(B)=1-(1-p)^{3}$，且 $A\subset B$，故 $P(A\mid B)=\frac{p^{3}}{1-(1-p)^{3}}=\frac{4}{13}$。即 $13p^{3}=4\left[1-(1-p)^{3}\right]=4(3p-3p^{2}+p^{3})$，整理得 $9p^{3}+12p^{2}-12p=0$，即 $3p(p+2)(3p-2)=0$，由 $0\lt p\lt1$ 得 $p=\frac23$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\frac23$</div>
+</div>
+<div class="qbox" id="p17">
+<div class="qmeta"><span class="qt qt-y">解17</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2025·解17</span></div>
+<div class="qstem">（本题满分 10 分）计算 $\int_0^1\frac{1}{(x+1)(x^{2}-2x+2)}dx$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">部分分式分解：一次因子配常数、不可约二次因子配一次多项式 $bx+c$；$\int\frac{2x-2}{x^{2}-2x+2}dx=\ln(x^{2}-2x+2)$；$\int\frac{dx}{(x-1)^{2}+1}=\arctan(x-1)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">设 $\frac{1}{(x+1)(x^{2}-2x+2)}=\frac{a}{x+1}+\frac{bx+c}{x^{2}-2x+2}=\frac{(a+b)x^{2}+(-2a+b+c)x+2a+c}{(x+1)(x^{2}-2x+2)}$，比较系数得 $a+b=0$，$-2a+b+c=0$，$2a+c=1$，解得 $a=\frac15$，$b=-\frac15$，$c=\frac35$。于是原式 $=\frac15\int_0^1\frac{dx}{x+1}-\frac15\int_0^1\frac{x-3}{x^{2}-2x+2}dx=\frac15\ln2-\frac15\left[\frac12\int_0^1\frac{d(x^{2}-2x+2)}{x^{2}-2x+2}-\int_0^1\frac{2}{(x-1)^{2}+1}dx\right]=\frac15\ln2-\frac{1}{10}\left[\ln(x^{2}-2x+2)\right]_0^1+\frac25\left[\arctan(x-1)\right]_0^1=\frac15\ln2-\frac{1}{10}(0-\ln2)+\frac25\left(0+\frac{\pi}{4}\right)=\frac{3}{10}\ln2+\frac{\pi}{10}$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\frac{3}{10}\ln2+\frac{\pi}{10}$</div>
+</div>
+<div class="qbox" id="p18">
+<div class="qmeta"><span class="qt qt-y">解18</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2026·解18</span></div>
+<div class="qstem">已知函数 $g(x)$ 连续，设 $f(x)=\int_0^{x^{2}}g(xt)dt$，求 $f'(x)$ 的表达式，并判断 $f'(x)$ 在 $x=0$ 处的连续性。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">变上限求导 $\frac{d}{dx}\int_0^{\varphi(x)}g(u)du=g(\varphi(x))\varphi'(x)$；换元 $u=xt$ 时 $dt=\frac{du}{x}$（$x\neq0$），上限 $t=x^{2}$ 对应 $u=x^{3}$；洛必达法则处理 $\frac{0}{0}$ 型 $\lim_{x\to0}\frac{\int_0^{x^{3}}g(u)du}{x^{2}}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$x=0$ 时 $f(0)=0$。$x\neq0$ 时令 $u=xt$，得 $f(x)=\frac1x\int_0^{x^{3}}g(u)du$。由导数定义，$f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x}=\lim_{x\to0}\frac{\int_0^{x^{3}}g(u)du}{x^{2}}=\lim_{x\to0}\frac{3x^{2}g(x^{3})}{2x}=0$。$x\neq0$ 时用商法则，$f'(x)=\frac{3x^{2}g(x^{3})\cdot x-\int_0^{x^{3}}g(u)du}{x^{2}}=3xg(x^{3})-\frac{1}{x^{2}}\int_0^{x^{3}}g(u)du$。又 $\lim_{x\to0}f'(x)=\lim_{x\to0}3xg(x^{3})-\lim_{x\to0}\frac{\int_0^{x^{3}}g(u)du}{x^{2}}=0-0=0=f'(0)$，故 $f'(x)$ 在 $x=0$ 处连续。</span></div>
+<div class="qans st-ans"><b>答案</b>　$f'(x)=\begin{cases}3xg(x^{3})-\frac{\int_0^{x^{3}}g(u)du}{x^{2}},&x\neq0,\\0,&x=0,\end{cases}$，且 $f'(x)$ 在 $x=0$ 处连续</div>
+</div>
+<div class="qbox" id="p19">
+<div class="qmeta"><span class="qt qt-y">解19</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2021·解19</span></div>
+<div class="qstem">设有界区域 $D$ 是圆 $x^2+y^2=1$ 和直线 $y=x$ 以及 $x$ 轴在第一象限围成的部分，计算二重积分 $\iint\limits_D e^{(x+y)^2}(x^2-y^2)\,dxdy$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">极坐标 $x=r\cos\theta,y=r\sin\theta$，$dxdy=r\,dr\,d\theta$，$x^2-y^2=r^2\cos2\theta$；$\int ue^{ku}du=\frac{e^{ku}}{k^2}(ku-1)$；$\int\frac{e^t}{t}dt-\int\frac{e^t}{t^2}dt=\frac{e^t}{t}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">用极坐标：$D$ 为 $0\le\theta\le\frac{\pi}{4}$，$0\le r\le1$；$x^2-y^2=r^2\cos2\theta$，$(x+y)^2=r^2(\cos\theta+\sin\theta)^2$，$dxdy=r\,dr\,d\theta$。原式 $=\int_0^{\pi/4}\cos2\theta\,d\theta\int_0^1 r^3e^{r^2(\cos\theta+\sin\theta)^2}dr$。记 $s=\cos\theta+\sin\theta$，令 $u=r^2$，则 $r^3dr=\frac{u}{2}du$，内层 $=\frac12\int_0^1 ue^{us^2}du=\frac{1}{2s^4}\left[s^2e^{s^2}-e^{s^2}+1\right]$。再令 $w=\sin2\theta$，则 $s^2=1+w$，$\cos2\theta\,d\theta=\frac{dw}{2}$，$w$ 从 $0$ 到 $1$，于是原式 $=\frac14\int_0^1\left[\frac{e^{1+w}}{1+w}-\frac{e^{1+w}}{(1+w)^2}+\frac{1}{(1+w)^2}\right]dw$。其中 $\int_1^2\frac{e^t}{t}dt-\int_1^2\frac{e^t}{t^2}dt=\left[\frac{e^t}{t}\right]_1^2=\frac{e^2}{2}-e$，$\int_0^1\frac{dw}{(1+w)^2}=\frac12$，故原式 $=\frac14\left(\frac{e^2}{2}-e+\frac12\right)=\frac{e^2}{8}-\frac{e}{4}+\frac18$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\dfrac{1}{8}e^2-\dfrac{1}{4}e+\dfrac{1}{8}$</div>
+</div>
+<div class="qbox" id="p20">
+<div class="qmeta"><span class="qt qt-y">解20</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2022·解20</span></div>
+<div class="qstem">求幂级数 $\sum_{n=0}^{\infty}\frac{(-4)^n+1}{4^n(2n+1)}x^{2n}$ 的收敛域及和函数 $S(x)$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">比值法：$\rho(x)=\lim\left|\frac{u_{n+1}}{u_n}\right|=x^2$，$|x|\lt1$ 收敛；端点 $x=\pm1$ 单独判敛；逐项求导 $\left(\sum a_nx^{2n+1}\right)'=\sum(2n+1)a_nx^{2n}$；$\int_0^x\frac{dt}{1+t^2}=\arctan x$，$\int_0^x\frac{4dt}{4-t^2}=\ln\frac{2+x}{2-x}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">记 $u_n(x)=\frac{(-4)^n+1}{4^n(2n+1)}x^{2n}$，则 $\left|\frac{u_{n+1}}{u_n}\right|\to x^2$，故 $|x|\lt1$ 时收敛、$|x|\gt1$ 时发散，收敛半径为 $1$。当 $x=\pm1$ 时，原级数化为 $\sum_{n=0}^{\infty}\frac{(-1)^n}{2n+1}+\sum_{n=0}^{\infty}\frac{1}{4^n(2n+1)}$，两个级数都收敛，故收敛域为 $[-1,1]$。求和：$S(x)=S_1(x)+S_2(x)$，其中 $S_1=\sum\frac{(-1)^n}{2n+1}x^{2n}$，$S_2=\sum\frac{1}{4^n(2n+1)}x^{2n}$。由 $xS_1=\sum\frac{(-1)^n}{2n+1}x^{2n+1}$ 逐项求导得 $(xS_1)'=\sum(-1)^nx^{2n}=\frac1{1+x^2}$，故 $xS_1=\int_0^x\frac{dt}{1+t^2}=\arctan x$，$S_1=\frac{\arctan x}{x}\ (x\neq0)$。由 $xS_2=\sum\frac{x^{2n+1}}{4^n(2n+1)}$ 逐项求导得 $(xS_2)'=\sum\frac{x^{2n}}{4^n}=\frac{1}{1-x^2/4}=\frac1{2-x}+\frac1{2+x}$，故 $xS_2=\int_0^x\left(\frac1{2-t}+\frac1{2+t}\right)dt=\ln\frac{2+x}{2-x}$，$S_2=\frac1x\ln\frac{2+x}{2-x}\ (x\neq0)$。又 $S(0)$ 等于原级数首项 $\frac{1+1}{1}=2$。综上，收敛域为 $[-1,1]$，和函数如上。</span></div>
+<div class="qans st-ans"><b>答案</b>　收敛域 $[-1,1]$；$S(x)=\begin{cases}\frac{\arctan x}{x}+\frac1x\ln\frac{2+x}{2-x},&x\in[-1,0)\cup(0,1],\\2,&x=0\end{cases}$</div>
+</div>
+<div class="qbox" id="p21">
+<div class="qmeta"><span class="qt qt-y">解21</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2023·解21</span></div>
+<div class="qstem">设矩阵 $A$ 满足：对任意 $x_1,x_2,x_3$，均有 $A\begin{bmatrix}x_1\\x_2\\x_3\end{bmatrix}=\begin{bmatrix}x_1+x_2+x_3\\2x_1-x_2+x_3\\x_2-x_3\end{bmatrix}$。（Ⅰ）求 $A$；（Ⅱ）求可逆矩阵 $P$ 与对角矩阵 $\Lambda$，使得 $P^{-1}AP=\Lambda$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$A$ 的第 $j$ 列为 $Ae_j$，即取 $x$ 为单位坐标向量读出矩阵；$|\lambda E-A|=0$ 求特征值；$(A-\lambda E)x=0$ 求特征向量；$P^{-1}AP=\Lambda$ 中 $P$ 的列向量顺序须与 $\Lambda$ 对角元顺序一致</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）取 $(x_1,x_2,x_3)=(1,0,0),(0,1,0),(0,0,1)$，所得即为 $A$ 的三列，故 $A=\begin{bmatrix}1&1&1\\2&-1&1\\0&1&-1\end{bmatrix}$。（Ⅱ）$|\lambda E-A|=\begin{vmatrix}\lambda-1&-1&-1\\-2&\lambda+1&-1\\0&-1&\lambda+1\end{vmatrix}=-(\lambda+2)(\lambda-1)(\lambda+1)$，特征值为 $\lambda_1=-1,\lambda_2=-2,\lambda_3=2$。解 $(A+E)x=0$ 得特征向量 $\xi_1=(-1,0,2)^T$；解 $(A+2E)x=0$ 得 $\xi_2=(0,1,-1)^T$；解 $(A-2E)x=0$ 得 $\xi_3=(4,3,1)^T$。令 $P=[\xi_1,\xi_2,\xi_3]=\begin{bmatrix}-1&0&4\\0&1&3\\2&-1&1\end{bmatrix}$，则 $P^{-1}AP=\Lambda=\mathrm{diag}(-1,-2,2)$。</span></div>
+<div class="qans st-ans"><b>答案</b>　（Ⅰ）$A=\begin{bmatrix}1&1&1\\2&-1&1\\0&1&-1\end{bmatrix}$；（Ⅱ）$P=\begin{bmatrix}-1&0&4\\0&1&3\\2&-1&1\end{bmatrix}$，$\Lambda=\begin{bmatrix}-1&0&0\\0&-2&0\\0&0&2\end{bmatrix}$</div>
+</div>
+<div class="qbox" id="p22">
+<div class="qmeta"><span class="qt qt-y">解22</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2024·解22</span></div>
+<div class="qstem">（本题满分 $12$ 分）设总体 $X$ 服从 $[0,\theta]$ 上的均匀分布，其中 $\theta\in(0,+\infty)$ 为未知参数，$X_1,X_2,\cdots,X_n$ 是来自总体 $X$ 的简单随机样本，记 $X_{(n)}=\max\{X_1,X_2,\cdots,X_n\}$，$T_c=cX_{(n)}$。（1）求 $c$，使得 $E(T_c)=\theta$；（2）记 $h(c)=E(T_c-\theta)^{2}$，求 $c$ 使得 $h(c)$ 最小。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">最大次序统计量的密度：$f_{(n)}(x)=n\left[F(x)\right]^{n-1}f(x)$；$\int_0^{\theta}x^{n}dx=\frac{\theta^{n+1}}{n+1}$，$\int_0^{\theta}x^{n+1}dx=\frac{\theta^{n+2}}{n+2}$；二次函数 $Ac^{2}-2Bc+C\ (A\gt0)$ 在 $c=\frac BA$ 处取最小值</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$X$ 的分布函数 $F(x)=\begin{cases}0,&x\lt0,\\ \frac x\theta,&0\le x\lt\theta,\\ 1,&x\ge\theta,\end{cases}$ 故 $X_{(n)}$ 的密度为 $f_{(n)}(x)=n\left[F(x)\right]^{n-1}F'(x)=\begin{cases}\frac{n}{\theta^{n}}x^{n-1},&0\le x\le\theta,\\ 0,&\text{其他}.\end{cases}$（1）$EX_{(n)}=\int_0^{\theta}x\cdot\frac{n}{\theta^{n}}x^{n-1}dx=\frac{n}{\theta^{n}}\cdot\frac{\theta^{n+1}}{n+1}=\frac{n}{n+1}\theta$，于是 $E(T_c)=\frac{cn}{n+1}\theta=\theta$ 当且仅当 $c=\frac{n+1}{n}$。（2）$EX_{(n)}^{2}=\int_0^{\theta}x^{2}\cdot\frac{n}{\theta^{n}}x^{n-1}dx=\frac{n}{n+2}\theta^{2}$，故 $h(c)=E(T_c-\theta)^{2}=c^{2}EX_{(n)}^{2}-2c\theta EX_{(n)}+\theta^{2}=\theta^{2}\left(\frac{n}{n+2}c^{2}-\frac{2n}{n+1}c+1\right)$，这是关于 $c$ 的二次函数，当 $c=\frac{n/(n+1)}{n/(n+2)}=\frac{n+2}{n+1}$ 时 $h(c)$ 最小。</span></div>
+<div class="qans st-ans"><b>答案</b>　（1）$c=\frac{n+1}{n}$；（2）$c=\frac{n+2}{n+1}$</div>
+</div>
+<h2 id="p2"><span class="no">二</span>卷二（2021—2026 真题重排 · 每题保持原槽位）</h2>
+<p class="lead">建议严格 3 小时限时完成：选填 5 分/题，解答题共 70 分（10—12 分/题），满分 150。页面默认<b>考试模式</b>——解答与答案已折叠，写完点"先自己写，再看解答"逐题对答；右上工具条可关掉考试模式、标记会/没会（保存到本机）。</p>
+<div class="qbox" id="p1">
+<div class="qmeta"><span class="qt qt-y">选1</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2022·选1</span></div>
+<div class="qstem">当 $x\to 0$ 时，$\alpha(x),\beta(x)$ 是非零无穷小量，则以下的命题中，① 若 $\alpha(x)\sim\beta(x)$，则 $\alpha^2(x)\sim\beta^2(x)$；② 若 $\alpha^2(x)\sim\beta^2(x)$，则 $\alpha(x)\sim\beta(x)$；③ 若 $\alpha(x)\sim\beta(x)$，则 $\alpha(x)-\beta(x)=o(\alpha(x))$；④ 若 $\alpha(x)-\beta(x)=o(\alpha(x))$，则 $\alpha(x)\sim\beta(x)$，真命题的序号为（　）<div class="opt"><b>A.</b> ①③</div><div class="opt"><b>B.</b> ①④</div><div class="opt"><b>C.</b> ①③④</div><div class="opt"><b>D.</b> ②③④</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">等价无穷小的定义：$\alpha\sim\beta\iff\lim\frac{\alpha}{\beta}=1$；$o(\alpha)$ 的定义：$\lim\frac{\alpha-\beta}{\alpha}=0$，即 $\alpha-\beta=o(\alpha)$；极限的四则运算法则（分母极限非零时商可拆）</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">①：由 $\alpha\sim\beta$ 得 $\lim\frac{\alpha}{\beta}=1$，故 $\lim\frac{\alpha^2}{\beta^2}=1$，即 $\alpha^2\sim\beta^2$，真。②：取 $\beta=-\alpha$，则 $\alpha^2\sim\beta^2$，但 $\frac{\alpha}{\beta}=-1$，$\alpha$ 与 $\beta$ 只是同阶而不等价，假。③：$\frac{\alpha-\beta}{\alpha}=1-\frac{\beta}{\alpha}\to0$，故 $\alpha-\beta=o(\alpha)$，真。④：$\frac{\beta}{\alpha}=1-\frac{\alpha-\beta}{\alpha}\to1$，故 $\alpha\sim\beta$，真。故选 C。</span></div>
+<div class="qans st-ans"><b>答案</b>　C</div>
+</div>
+<div class="qbox" id="p2">
+<div class="qmeta"><span class="qt qt-y">选2</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2023·选2</span></div>
+<div class="qstem">函数 $f(x)=\begin{cases}\frac{1}{\sqrt{1+x^2}},&x\le 0,\\ (x+1)\cos x,&x\gt 0\end{cases}$ 的一个原函数为<div class="opt"><b>A.</b> $F(x)=\begin{cases}\ln(\sqrt{1+x^2}-x),&x\le 0,\\ (x+1)\cos x-\sin x,&x\gt 0\end{cases}$</div><div class="opt"><b>B.</b> $F(x)=\begin{cases}\ln(\sqrt{1+x^2}-x)+1,&x\le 0,\\ (x+1)\cos x-\sin x,&x\gt 0\end{cases}$</div><div class="opt"><b>C.</b> $F(x)=\begin{cases}\ln(\sqrt{1+x^2}+x),&x\le 0,\\ (x+1)\sin x+\cos x,&x\gt 0\end{cases}$</div><div class="opt"><b>D.</b> $F(x)=\begin{cases}\ln(\sqrt{1+x^2}+x)+1,&x\le 0,\\ (x+1)\sin x+\cos x,&x\gt 0\end{cases}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\int\frac{dx}{\sqrt{1+x^2}}=\ln(x+\sqrt{1+x^2})+C$；$\int(x+1)\cos x\,dx=(x+1)\sin x+\cos x+C$（由 $\int x\cos x\,dx=x\sin x+\cos x$）；原函数在分段点必须连续：$\lim\limits_{x\to0^-}F(x)=\lim\limits_{x\to0^+}F(x)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">分段积分：$x\le0$ 时 $\int\frac{dx}{\sqrt{1+x^2}}=\ln(x+\sqrt{1+x^2})+C_1$；$x\gt0$ 时 $\int(x+1)\cos x\,dx=(x+1)\sin x+\cos x+C_2$。原函数须在 $x=0$ 处连续：左值 $C_1$，右值 $1+C_2$，故 $C_1=1+C_2$，取 $C_2=0$、$C_1=1$ 得 D。验证：左支导数在 $0$ 处为 $1$，右支导数 $(x+1)\cos x$ 在 $0$ 处为 $1$，均等于 $f(0)=1$，故 D 确为原函数。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p3">
+<div class="qmeta"><span class="qt qt-y">选3</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2024·选3</span></div>
+<div class="qstem">已知 $f(x,y)$ 连续，则 $\int_{\pi/6}^{\pi/2}dx\int_{\sin x}^{1}f(x,y)dy=$（　）<div class="opt"><b>A.</b> $\int_{1/2}^{1}dy\int_{\pi/6}^{\arcsin y}f(x,y)dx$</div><div class="opt"><b>B.</b> $\int_{1/2}^{1}dy\int_{\arcsin y}^{\pi/2}f(x,y)dx$</div><div class="opt"><b>C.</b> $\int_{0}^{1/2}dy\int_{\pi/6}^{\arcsin y}f(x,y)dx$</div><div class="opt"><b>D.</b> $\int_{0}^{1/2}dy\int_{\arcsin y}^{\pi/2}f(x,y)dx$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">交换积分次序：$\int_a^b dx\int_{y_1(x)}^{y_2(x)}f\,dy=\int_c^d dy\int_{x_1(y)}^{x_2(y)}f\,dx$；$y=\sin x$ 在 $\left[\frac{\pi}{6},\frac{\pi}{2}\right]$ 上的反函数为 $x=\arcsin y$，$y$ 从 $\sin\frac{\pi}{6}=\frac12$ 到 $\sin\frac{\pi}{2}=1$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">积分区域 $D=\{(x,y)\mid \frac{\pi}{6}\le x\le\frac{\pi}{2},\ \sin x\le y\le1\}$，即由 $y=\sin x$、$x=\frac{\pi}{6}$、$x=\frac{\pi}{2}$、$y=1$ 围成的曲边梯形。当 $x$ 从 $\frac{\pi}{6}$ 变到 $\frac{\pi}{2}$ 时 $y=\sin x$ 从 $\frac12$ 单调增到 $1$，故 $y$ 的范围是 $\left[\frac12,1\right]$；对固定的 $y\in\left[\frac12,1\right]$，$x$ 从竖线 $x=\frac{\pi}{6}$ 到曲线 $x=\arcsin y$，即 $\frac{\pi}{6}\le x\le\arcsin y$。所以原式 $=\int_{1/2}^{1}dy\int_{\pi/6}^{\arcsin y}f(x,y)dx$。故选 A。</span></div>
+<div class="qans st-ans"><b>答案</b>　A</div>
+</div>
+<div class="qbox" id="p4">
+<div class="qmeta"><span class="qt qt-y">选4</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2025·选4</span></div>
+<div class="qstem">设函数 $f(x)$ 连续，则 $\int_0^1dy\int_0^y f(x)dx$（　）<div class="opt"><b>A.</b> $\int_0^1 xf(x)dx$</div><div class="opt"><b>B.</b> $\int_0^1(1+x)f(x)dx$</div><div class="opt"><b>C.</b> $\int_0^1(x-1)f(x)dx$</div><div class="opt"><b>D.</b> $\int_0^1(1-x)f(x)dx$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">交换次序 $\int_0^1dy\int_0^y f(x)dx=\iint_D f(x)dxdy=\int_0^1dx\int_x^1 f(x)dy$；内层对 $y$ 积分时 $f(x)$ 视为常数，$\int_x^1 dy=1-x$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">积分区域 $D=\{(x,y)\mid 0\le y\le1,\ 0\le x\le y\}$ 是三角形，交换次序后 $D=\{(x,y)\mid 0\le x\le1,\ x\le y\le1\}$。于是 $\int_0^1dy\int_0^y f(x)dx=\int_0^1dx\int_x^1 f(x)dy=\int_0^1(1-x)f(x)dx$。故选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p5">
+<div class="qmeta"><span class="qt qt-y">选5</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2026·选5</span></div>
+<div class="qstem">设矩阵 $A=\begin{pmatrix}1&0&1\\0&0&1\\1&1&3\\1&1&1\end{pmatrix}$，$C=\begin{pmatrix}2&0\\1&1\\1&1\\a&b\end{pmatrix}$，若存在矩阵 $B$ 满足 $AB=C$，则（　）<div class="opt"><b>A.</b> $a=-1,\ b=-1$</div><div class="opt"><b>B.</b> $a=2,\ b=2$</div><div class="opt"><b>C.</b> $a=-1,\ b=2$</div><div class="opt"><b>D.</b> $a=2,\ b=-1$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">矩阵方程 $AB=C$ 有解 $\iff r(A)=r(A,C)$（此处 $A$ 为 $4\times3$，$B$ 为 $3\times2$）；初等行变换不改变矩阵的秩</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$AB=C$ 有解等价于 $r(A)=r(A,C)$。对增广矩阵作初等行变换：$(A,C)=\begin{pmatrix}1&0&1&2&0\\0&0&1&1&1\\1&1&3&1&1\\1&1&1&a&b\end{pmatrix}\to\begin{pmatrix}1&0&1&2&0\\0&0&1&1&1\\0&1&2&-1&1\\0&0&-2&a-1&b-1\end{pmatrix}\to\begin{pmatrix}1&0&1&2&0\\0&0&1&1&1\\0&1&2&-1&1\\0&0&0&a+1&b+1\end{pmatrix}$。由 $r(A)=3$ 且方程组相容得 $a+1=0$，$b+1=0$，即 $a=b=-1$。选 A。</span></div>
+<div class="qans st-ans"><b>答案</b>　A</div>
+</div>
+<div class="qbox" id="p6">
+<div class="qmeta"><span class="qt qt-y">选6</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2021·选6</span></div>
+<div class="qstem">设 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$ 为 $4$ 阶正交矩阵，$B=\begin{pmatrix}\alpha_1^{T}\\\alpha_2^{T}\\\alpha_3^{T}\end{pmatrix}$，$\beta=\begin{pmatrix}1\\1\\1\end{pmatrix}$，$k$ 表示任意常数，则线性方程组 $BX=\beta$ 的通解 $X=$（　）<div class="opt"><b>A.</b> $\alpha_2+\alpha_3+\alpha_4+k\alpha_1$</div><div class="opt"><b>B.</b> $\alpha_1+\alpha_3+\alpha_4+k\alpha_2$</div><div class="opt"><b>C.</b> $\alpha_1+\alpha_2+\alpha_4+k\alpha_3$</div><div class="opt"><b>D.</b> $\alpha_1+\alpha_2+\alpha_3+k\alpha_4$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">正交矩阵的列向量标准正交：$\alpha_i^T\alpha_j=\delta_{ij}$；非齐次线性方程组通解 = 特解 + 齐次通解，$n-r(B)=4-3=1$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$A$ 为 4 阶正交矩阵，故 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 是标准正交向量组，$\alpha_i^T\alpha_j=\delta_{ij}$。$B$ 为 $3\times4$ 矩阵且 $r(B)=3$，又 $B\alpha_4=(\alpha_1^T\alpha_4,\alpha_2^T\alpha_4,\alpha_3^T\alpha_4)^T=0$，故 $BX=0$ 的基础解系为 $\alpha_4$，齐次通解 $k\alpha_4$。取 $X=\alpha_1+\alpha_2+\alpha_3$，则 $B(\alpha_1+\alpha_2+\alpha_3)=(1,1,1)^T=\beta$，是特解。故通解 $X=\alpha_1+\alpha_2+\alpha_3+k\alpha_4$，选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p7">
+<div class="qmeta"><span class="qt qt-y">选7</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2022·选7</span></div>
+<div class="qstem">设 $\alpha_1=(\lambda,1,1)^T,\alpha_2=(1,\lambda,1)^T,\alpha_3=(1,1,\lambda)^T,\alpha_4=(1,\lambda,\lambda^2)^T$，若 $\alpha_1,\alpha_2,\alpha_3$ 与 $\alpha_1,\alpha_2,\alpha_4$ 等价，则 $\lambda$ 的取值范围是（　）<div class="opt"><b>A.</b> $\{0,1\}$</div><div class="opt"><b>B.</b> $\{\lambda\mid\lambda\in\mathbf R,\lambda\neq-2\}$</div><div class="opt"><b>C.</b> $\{\lambda\mid\lambda\in\mathbf R,\lambda\neq-1,\lambda\neq-2\}$</div><div class="opt"><b>D.</b> $\{\lambda\mid\lambda\in\mathbf R,\lambda\neq-1\}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$|\alpha_1,\alpha_2,\alpha_3|=(1-\lambda)^2(\lambda+2)$，$|\alpha_1,\alpha_2,\alpha_4|=(1-\lambda)^2(1+\lambda)^2$；两向量组等价 ⇒ 秩相等；两个各含 3 个向量的 3 维向量组若行列式非零，则都是 $\mathbf R^3$ 的基，必等价</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">两向量组等价 $\iff$ 秩相等且可互相线性表示。$|\alpha_1,\alpha_2,\alpha_3|=\begin{vmatrix}\lambda&1&1\\1&\lambda&1\\1&1&\lambda\end{vmatrix}=(1-\lambda)^2(\lambda+2)$，$|\alpha_1,\alpha_2,\alpha_4|=\begin{vmatrix}\lambda&1&1\\1&\lambda&\lambda\\1&1&\lambda^2\end{vmatrix}=(1-\lambda)^2(1+\lambda)^2$。当 $\lambda\neq1,-1,-2$ 时两个行列式都不为 $0$，两组都是 $\mathbf R^3$ 的基，必等价。当 $\lambda=1$ 时四个向量都是 $(1,1,1)^T$，显然等价，也包含在 $\lambda\neq-1,-2$ 中。当 $\lambda=-1$ 或 $\lambda=-2$ 时，一个行列式为 $0$、另一个不为 $0$，两组秩不相等，不等价。故 $\lambda\neq-1$ 且 $\lambda\neq-2$，选 C。</span></div>
+<div class="qans st-ans"><b>答案</b>　C</div>
+</div>
+<div class="qbox" id="p8">
+<div class="qmeta"><span class="qt qt-y">选8</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2023·选8</span></div>
+<div class="qstem">设随机变量 $X$ 服从参数为 $1$ 的泊松分布，则 $E(|X-EX|)=$<div class="opt"><b>A.</b> $\frac{1}{e}$</div><div class="opt"><b>B.</b> $\frac{1}{2}$</div><div class="opt"><b>C.</b> $\frac{2}{e}$</div><div class="opt"><b>D.</b> $1$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">泊松分布 $P\{X=k\}=\frac{e^{-\lambda}\lambda^k}{k!}$，$EX=DX=\lambda$；$\sum\limits_{k=0}^{\infty}\frac{1}{k!}=e$，$\sum\limits_{k=1}^{\infty}\frac{1}{(k-1)!}=e$；$E|X-EX|=\sum\limits_k|k-\lambda|P\{X=k\}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$X\sim P(1)$，$P\{X=k\}=\frac{1}{k!}e^{-1}$，$EX=1$。故 $E|X-EX|=E|X-1|=\sum\limits_{k=0}^{\infty}|k-1|\frac{e^{-1}}{k!}=e^{-1}\left[1+\sum\limits_{k=2}^{\infty}\frac{k-1}{k!}\right]$，其中 $\sum\limits_{k=2}^{\infty}\frac{k-1}{k!}=\sum\limits_{k=2}^{\infty}\frac{1}{(k-1)!}-\sum\limits_{k=2}^{\infty}\frac{1}{k!}=(e-1)-(e-2)=1$。故 $E|X-1|=e^{-1}(1+1)=\frac{2}{e}$，选 C。也可用 $k\ge1$ 时 $|k-1|=k-1$ 得 $E|X-1|=2P\{X=0\}+E(X-1)=\frac{2}{e}+0$。</span></div>
+<div class="qans st-ans"><b>答案</b>　C</div>
+</div>
+<div class="qbox" id="p9">
+<div class="qmeta"><span class="qt qt-y">选9</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2024·选9</span></div>
+<div class="qstem">设随机变量 $X,Y$ 相互独立，且 $X\sim N(0,2)$，$Y\sim N(-1,1)$，记 $p_1=P\{2X-Y\gt0\}$，$p_2=P\{X-2Y\gt1\}$，则（　）<div class="opt"><b>A.</b> $p_1\gt p_2\gt\frac12$</div><div class="opt"><b>B.</b> $p_2\gt p_1\gt\frac12$</div><div class="opt"><b>C.</b> $p_1\lt p_2\lt\frac12$</div><div class="opt"><b>D.</b> $p_2\lt p_1\lt\frac12$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$E(aX+bY)=aEX+bEY$，$D(aX+bY)=a^{2}DX+b^{2}DY$（$X,Y$ 独立）；标准化：$Z\sim N(\mu,\sigma^2)\Rightarrow\frac{Z-\mu}{\sigma}\sim N(0,1)$；$P\{Z\gt z_0\}=1-\Phi(z_0)=\Phi(-z_0)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$E(2X-Y)=2EX-EY=0+1=1$，$D(2X-Y)=4DX+DY=4\times2+1=9$，故 $2X-Y\sim N(1,9)$，$p_1=P\left\{\frac{2X-Y-1}{3}\gt-\frac13\right\}=1-\Phi\left(-\frac13\right)=\Phi\left(\frac13\right)$。又 $E(X-2Y)=EX-2EY=0+2=2$，$D(X-2Y)=DX+4DY=2+4=6$，故 $X-2Y\sim N(2,6)$，$p_2=P\left\{\frac{X-2Y-2}{\sqrt6}\gt-\frac{1}{\sqrt6}\right\}=1-\Phi\left(-\frac{1}{\sqrt6}\right)=\Phi\left(\frac{1}{\sqrt6}\right)$。因 $\frac13=\frac{1}{3}\lt\frac{1}{\sqrt6}$（即 $9\gt6$），$\Phi$ 单调递增，故 $p_2\gt p_1\gt\frac12$。故选 B。</span></div>
+<div class="qans st-ans"><b>答案</b>　B</div>
+</div>
+<div class="qbox" id="p10">
+<div class="qmeta"><span class="qt qt-y">选10</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2025·选10</span></div>
+<div class="qstem">设总体 $X$ 的均匀分布为 $F(x)$，$X_1,X_2,\cdots,X_n$ 为来自总体 $X$ 的简单随机样本，样本的经验分布函数为 $F_n(x)$，对于给定的 $x(0\lt F(x)\lt1)$，$D(F_n(x))=$（　）<div class="opt"><b>A.</b> $F(x)(1-F(x))$</div><div class="opt"><b>B.</b> $(F(x))^{2}$</div><div class="opt"><b>C.</b> $\frac{1}{n}F(x)(1-F(x))$</div><div class="opt"><b>D.</b> $\frac{1}{n}(F(x))^{2}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$I\{X_i\le x\}\sim B(1,F(x))$，$E I\{X_i\le x\}=F(x)$；$D(a\xi)=a^{2}D\xi$；二项分布方差 $D\xi=np(1-p)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $Y_i=I\{X_i\le x\}$，则 $Y_i$ 相互独立且 $Y_i\sim B(1,F(x))$，而 $F_n(x)=\frac1n\sum_{i=1}^{n}Y_i$，即 $nF_n(x)=\sum_{i=1}^{n}Y_i\sim B(n,F(x))$。故 $D(nF_n(x))=nF(x)(1-F(x))$，再由 $D(a\xi)=a^{2}D\xi$ 得 $D(F_n(x))=\frac{1}{n^{2}}\cdot nF(x)(1-F(x))=\frac{1}{n}F(x)(1-F(x))$。故选 C。</span></div>
+<div class="qans st-ans"><b>答案</b>　C</div>
+</div>
+<div class="qbox" id="p11">
+<div class="qmeta"><span class="qt qt-y">填11</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2026·填11</span></div>
+<div class="qstem">$\int_0^1x(x-1)\left(x-\frac12\right)dx=$ ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\int_0^1x^{n}dx=\frac{1}{n+1}$；对称换元 $\int_0^1g(x)dx=\int_0^1g(1-x)dx$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">展开被积函数：$x(x-1)\left(x-\frac12\right)=x^{3}-\frac32x^{2}+\frac12x$，故原式 $=\left[\frac{x^{4}}{4}-\frac{x^{3}}{2}+\frac{x^{2}}{4}\right]_0^1=\frac14-\frac12+\frac14=0$。也可用对称性：令 $t=1-x$ 得 $I=-I$，故 $I=0$。</span></div>
+<div class="qans st-ans"><b>答案</b>　0</div>
+</div>
+<div class="qbox" id="p12">
+<div class="qmeta"><span class="qt qt-y">填12</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2021·填12</span></div>
+<div class="qstem">$\int_{\sqrt 5}^{5}\dfrac{x}{\sqrt{|x^2-9|}}\,dx=$ ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\int\frac{x}{\sqrt{a^2-x^2}}dx=-\sqrt{a^2-x^2}+C$，$\int\frac{x}{\sqrt{x^2-a^2}}dx=\sqrt{x^2-a^2}+C$；凑微分 $x\,dx=\frac{1}{2}d(x^2)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$x=3$ 是被积函数的无穷间断点，且 $|x^2-9|$ 在 $x=3$ 两侧表达式不同，故拆为两个瑕积分：$\int_{\sqrt5}^{3}\frac{x}{\sqrt{9-x^2}}dx+\int_3^{5}\frac{x}{\sqrt{x^2-9}}dx$。前者 $=\left[-\sqrt{9-x^2}\right]_{\sqrt5}^{3}=0-(-2)=2$；后者 $=\left[\sqrt{x^2-9}\right]_3^5=4-0=4$。故原式 $=6$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$6$</div>
+</div>
+<div class="qbox" id="p13">
+<div class="qmeta"><span class="qt qt-y">填13</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2022·填13</span></div>
+<div class="qstem">已知函数 $f(x)=e^{\sin x}+e^{-\sin x}$，则 $f'''(2\pi)=$ ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">偶函数的导数为奇函数，奇函数的导数为偶函数；周期函数的导数仍为同周期的周期函数；$(e^{\sin x})'=e^{\sin x}\cos x$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$f(-x)=e^{\sin(-x)}+e^{-\sin(-x)}=e^{-\sin x}+e^{\sin x}=f(x)$，故 $f$ 为偶函数，$f'$ 为奇函数，$f''$ 为偶函数，$f'''$ 为奇函数，所以 $f'''(0)=0$。又 $\sin x$ 以 $2\pi$ 为周期，故 $f$ 也以 $2\pi$ 为周期，其各阶导数仍以 $2\pi$ 为周期，于是 $f'''(2\pi)=f'''(0)=0$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$0$</div>
+</div>
+<div class="qbox" id="p14">
+<div class="qmeta"><span class="qt qt-y">填14</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2023·填14</span></div>
+<div class="qstem">设某公司在 $t$ 时刻的资产为 $f(t)$，从 $0$ 时刻到 $t$ 时刻的平均资产等于 $\frac{f(t)}{t}-t$。假设 $f(t)$ 连续且 $f(0)=0$，则 $f(t)=$______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">区间平均值 $\frac{1}{t}\int_0^tf(s)ds$；变上限积分求导 $\frac{d}{dt}\int_0^tf(s)ds=f(t)$；一阶线性方程 $y'-y=2t$ 的通解 $y=e^t\left(C+\int2te^{-t}dt\right)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由平均资产的定义，$\frac{1}{t}\int_0^tf(s)ds=\frac{f(t)}{t}-t$，两边乘 $t$ 得 $\int_0^tf(s)ds=f(t)-t^2$。两端对 $t$ 求导：$f(t)=f'(t)-2t$，即 $f'(t)-f(t)=2t$。解一阶线性方程：$f(t)=e^t\left(C+\int2te^{-t}dt\right)=e^t\left(C-2(t+1)e^{-t}\right)=Ce^t-2t-2$。由 $f(0)=0$ 得 $C-2=0$，即 $C=2$，故 $f(t)=2e^t-2t-2$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$2e^t-2t-2$</div>
+</div>
+<div class="qbox" id="p15">
+<div class="qmeta"><span class="qt qt-y">填15</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2024·填15</span></div>
+<div class="qstem">$A$ 为 $3$ 阶矩阵，$A^{*}$ 为其伴随矩阵，$E$ 为单位矩阵，且 $r(2E-A)=1$，$r(E+A)=2$，则 $|A^{*}|=$____。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">几何重数 $=n-r(\lambda_0E-A)$；$|A^{*}|=|A|^{n-1}$（$n$ 阶），本题 $|A^{*}|=|A|^{2}$；$AA^{*}=|A|E$，$|A||A^{*}|=|A|^{n}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$r(2E-A)=1$ 说明 $(2E-A)x=0$ 的解空间维数为 $3-1=2$，即 $\lambda=2$ 的几何重数为 $2$；$r(E+A)=2$ 说明 $(E+A)x=0$ 的解空间维数为 $3-2=1$，即 $\lambda=-1$ 的几何重数为 $1$。几何重数之和 $2+1=3$ 已等于阶数，故 $A$ 的特征值为 $2,2,-1$，$|A|=2\times2\times(-1)=-4$，于是 $|A^{*}|=|A|^{3-1}=|A|^{2}=16$。</span></div>
+<div class="qans st-ans"><b>答案</b>　16</div>
+</div>
+<div class="qbox" id="p16">
+<div class="qmeta"><span class="qt qt-y">填16</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2025·填16</span></div>
+<div class="qstem">设 $A$、$B$、$C$ 为三个随机事件，且 $A$ 与 $B$ 相互独立，$B$ 与 $C$ 相互独立，$A$ 与 $C$ 互不相容，已知 $P(A)=P(C)=\frac14$，$P(B)=\frac12$，则在事件 $A$、$B$、$C$ 至少有一个发生的事件下，$A$、$B$、$C$ 中恰有一个发生的概率为______.</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">三事件加法公式 $P(A\cup B\cup C)=P(A)+P(B)+P(C)-P(AB)-P(BC)-P(CA)+P(ABC)$；恰有一个发生 $=P(A)+P(B)+P(C)-2\sum P(AB)+3P(ABC)$；条件概率 $P(E\mid A\cup B\cup C)=\frac{P(E\cap(A\cup B\cup C))}{P(A\cup B\cup C)}$；$A$、$C$ 互不相容 $\Rightarrow P(ABC)=0$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由独立性得 $P(AB)=P(A)P(B)=\frac18$，$P(BC)=P(B)P(C)=\frac18$；由 $A$ 与 $C$ 互不相容得 $P(AC)=0$，又 $ABC\subset AC$，故 $P(ABC)=0$。于是 $P(A\cup B\cup C)=\frac14+\frac12+\frac14-\frac18-\frac18-0+0=\frac34$。恰有一个发生的概率为 $P(A)+P(B)+P(C)-2[P(AB)+P(BC)+P(AC)]+3P(ABC)=1-2\cdot\frac14=\frac12$。所求条件概率 $=\frac{1/2}{3/4}=\frac23$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\frac{2}{3}$</div>
+</div>
+<div class="qbox" id="p17">
+<div class="qmeta"><span class="qt qt-y">解17</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2026·解17</span></div>
+<div class="qstem">已知函数 $f(x)$ 满足 $f(x)=\frac{1}{(2-x)^{2}}-\int_0^1f(x)dx$，将 $f(x)$ 展开成 $x$ 的幂级数。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\frac{1}{1-u}=\sum_{n=0}^{+\infty}u^{n}\ (|u|\lt1)$，故 $\frac{1}{2-x}=\sum_{n=0}^{+\infty}\frac{x^{n}}{2^{n+1}}$；$\left(\frac{1}{2-x}\right)'=\frac{1}{(2-x)^{2}}$，逐项求导收敛半径不变；$\frac{1}{(1-u)^{2}}=\sum_{n=0}^{+\infty}(n+1)u^{n}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">第一步，求 $f(x)$ 的表达式。令 $A=\int_0^1f(x)dx$，则 $f(x)=\frac{1}{(2-x)^{2}}-A$。两边在 $[0,1]$ 上积分：$A=\int_0^1\frac{dx}{(2-x)^{2}}-A=\frac12-A$，故 $A=\frac14$，$f(x)=\frac{1}{(2-x)^{2}}-\frac14$。第二步，展开。由 $\frac{1}{2-x}=\frac12\sum_{n=0}^{+\infty}\left(\frac x2\right)^{n}$，两边求导得 $\frac{1}{(2-x)^{2}}=\frac12\sum_{n=1}^{+\infty}\frac{n}{2^{n}}x^{n-1}=\sum_{n=1}^{+\infty}\frac{n}{2^{n+1}}x^{n-1}$。故 $f(x)=\sum_{n=1}^{+\infty}\frac{n}{2^{n+1}}x^{n-1}-\frac14$，其中 $n=1$ 的项为 $\frac14$，与 $-\frac14$ 相消，于是 $f(x)=\sum_{n=1}^{+\infty}\frac{n+1}{2^{n+2}}x^{n}$。第三步，收敛域。由 $\lim_{n\to\infty}\sqrt[n]{\frac{n+1}{2^{n+2}}}=\frac{|x|}{2}\lt1$ 得 $|x|\lt2$；$x=\pm2$ 时通项不趋于 $0$，故收敛域为 $(-2,2)$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$f(x)=\sum_{n=1}^{+\infty}\frac{n+1}{2^{n+2}}x^{n},\ x\in(-2,2)$</div>
+</div>
+<div class="qbox" id="p18">
+<div class="qmeta"><span class="qt qt-y">解18</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2021·解18</span></div>
+<div class="qstem">求函数 $f(x,y)=2\ln|x|+\dfrac{(x-1)^2+y^2}{2x^2}$ 的极值。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">极值必要条件 $f'_x=f'_y=0$；判别式 $AC-B^2$（$A=f''_{xx},B=f''_{xy},C=f''_{yy}$），$AC-B^2\gt0,A\gt0$ 为极小；$f'_x=\frac{2x^2+x-1-y^2}{x^3}$，$f'_y=\frac{y}{x^2}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">定义域 $x\neq0$。$f'_x=\frac{2}{x}+\frac{2(x-1)\cdot2x^2-2x\cdot\left[(x-1)^2+y^2\right]}{4x^4}=\frac{2x^2+x-1-y^2}{x^3}$，$f'_y=\frac{y}{x^2}$。令 $f'_x=f'_y=0$：由 $f'_y=0$ 得 $y=0$，代入得 $2x^2+x-1=0$，即 $x=-1$ 或 $x=\frac12$，驻点为 $(-1,0)$、$\left(\frac12,0\right)$。二阶偏导 $A=f''_{xx}=\frac{(4x+1)x-3(2x^2+x-1-y^2)}{x^4}$，$B=f''_{xy}=-\frac{2y}{x^3}$，$C=f''_{yy}=\frac{1}{x^2}$。在 $(-1,0)$：$A=3,B=0,C=1$，$AC-B^2=3\gt0$ 且 $A\gt0$，取极小值 $f(-1,0)=0+\frac{4}{2}=2$。在 $\left(\frac12,0\right)$：$A=24,B=0,C=4$，$AC-B^2\gt0$ 且 $A\gt0$，取极小值 $f\left(\frac12,0\right)=2\ln\frac12+\frac{1/4}{1/2}=\frac12-2\ln2$。</span></div>
+<div class="qans st-ans"><b>答案</b>　在 $(-1,0)$ 处取极小值 $2$；在 $\left(\frac{1}{2},0\right)$ 处取极小值 $\frac{1}{2}-2\ln 2$</div>
+</div>
+<div class="qbox" id="p19">
+<div class="qmeta"><span class="qt qt-y">解19</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2022·解19</span></div>
+<div class="qstem">已知平面区域 $D=\{(x,y)\mid y-2\le x\le\sqrt{4-y^2},0\le y\le2\}$，计算 $I=\iint_D\frac{(x-y)^2}{x^2+y^2}dxdy$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">极坐标 $x=r\cos\theta,y=r\sin\theta$，$dxdy=rdrd\theta$；直线 $y=x+2$ 化为 $r(\sin\theta-\cos\theta)=2$；$(\cos\theta-\sin\theta)^2=1-\sin2\theta$；$\int_0^2rdr=2$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">被积函数是零次齐次式、区域由直线与圆弧围成，用极坐标。$D$ 由直线 $y=x+2$、圆 $x^2+y^2=4$ 与 $x$ 轴围成；直线化为 $r(\sin\theta-\cos\theta)=2$，即 $r=\frac{2}{\sin\theta-\cos\theta}$，圆为 $r=2$。分两块：$D_1:0\le r\le2,\ 0\le\theta\le\frac\pi2$；$D_2:0\le r\le\frac{2}{\sin\theta-\cos\theta},\ \frac\pi2\le\theta\le\pi$。被积函数化为 $(\cos\theta-\sin\theta)^2$，$dxdy=rdrd\theta$。于是 $I=\int_0^{\pi/2}(\cos\theta-\sin\theta)^2d\theta\int_0^2rdr+\int_{\pi/2}^{\pi}(\cos\theta-\sin\theta)^2\cdot\frac12\left(\frac{2}{\sin\theta-\cos\theta}\right)^2d\theta$。第一项 $=2\int_0^{\pi/2}(1-\sin2\theta)d\theta=2\left(\frac\pi2-1\right)=\pi-2$；第二项 $=\int_{\pi/2}^{\pi}2d\theta=\pi$。故 $I=2\pi-2$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$2\pi-2$</div>
+</div>
+<div class="qbox" id="p20">
+<div class="qmeta"><span class="qt qt-y">解20</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2023·解20</span></div>
+<div class="qstem">设函数 $f(x)$ 在 $[-a,a]$ 上具有 2 阶连续导数，证明：（Ⅰ）若 $f(0)=0$，则存在 $\xi\in(-a,a)$，使得 $f''(\xi)=\frac{1}{a^2}[f(a)+f(-a)]$；（Ⅱ）若 $f(x)$ 在 $(-a,a)$ 内取得极值，则存在 $\eta\in(-a,a)$，使得 $|f''(\eta)|\ge\frac{1}{2a^2}|f(a)-f(-a)|$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">带拉格朗日余项的泰勒公式 $f(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(m)}{2!}(x-x_0)^2$；闭区间上连续函数的介值定理与最值定理；放缩 $(a-x_0)^2+(a+x_0)^2=2(a^2+x_0^2)\le4a^2$（因 $|x_0|\lt a$）</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）由带拉格朗日余项的泰勒公式，$f(x)=f(0)+f'(0)x+\frac{f''(m)}{2!}x^2=f'(0)x+\frac{f''(m)}{2}x^2$，其中 $m$ 介于 $0$ 与 $x$ 之间。取 $x=a$、$x=-a$ 得 $f(a)=f'(0)a+\frac{f''(\eta_1)}{2}a^2$，$f(-a)=-f'(0)a+\frac{f''(\eta_2)}{2}a^2$，其中 $-a\lt\eta_2\lt0\lt\eta_1\lt a$。两式相加消去 $f'(0)$：$f(a)+f(-a)=\frac{a^2}{2}[f''(\eta_1)+f''(\eta_2)]$，即 $\frac{f''(\eta_1)+f''(\eta_2)}{2}=\frac{f(a)+f(-a)}{a^2}$。因 $f''$ 在 $[\eta_2,\eta_1]$ 上连续，其最小值 $m$ 与最大值 $M$ 满足 $m\le\frac{f''(\eta_1)+f''(\eta_2)}{2}\le M$，由介值定理存在 $\xi\in[\eta_2,\eta_1]\subset(-a,a)$ 使 $f''(\xi)=\frac{f(a)+f(-a)}{a^2}$。（Ⅱ）设 $f$ 在 $x_0\in(-a,a)$ 取极值，则 $f'(x_0)=0$，在 $x_0$ 处展开：$f(x)=f(x_0)+\frac{f''(m)}{2}(x-x_0)^2$。取 $x=-a$、$x=a$ 两式相减：$f(a)-f(-a)=\frac{f''(\xi_2)}{2}(a-x_0)^2-\frac{f''(\xi_1)}{2}(a+x_0)^2$，故 $|f(a)-f(-a)|\le\frac{M}{2}\left[(a-x_0)^2+(a+x_0)^2\right]=\frac{M}{2}\cdot2(a^2+x_0^2)\le2Ma^2$，其中 $M=\max\limits_{[-a,a]}|f''|$。取 $\eta$ 使 $|f''(\eta)|=M$，则 $|f''(\eta)|\ge\frac{1}{2a^2}|f(a)-f(-a)|$。</span></div>
+<div class="qans st-ans"><b>答案</b>　（Ⅰ）（Ⅱ）均为证明题，结论成立，证明过程见解析</div>
+</div>
+<div class="qbox" id="p21">
+<div class="qmeta"><span class="qt qt-y">解21</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2024·解21</span></div>
+<div class="qstem">（本题满分 $12$ 分）已知矩阵 $A=\begin{pmatrix}1&-1&0&-1\\1&1&0&3\\2&1&2&6\end{pmatrix}$，$B=\begin{pmatrix}1&0&1&2\\1&-1&a&a-1\\2&-3&2&-2\end{pmatrix}$，向量 $\alpha=\begin{pmatrix}0\\2\\3\end{pmatrix}$，$\beta=\begin{pmatrix}1\\0\\-1\end{pmatrix}$。（1）证明方程组 $Ax=\alpha$ 的解是 $Bx=\beta$ 的解；（2）若方程组 $Ax=\alpha$ 与 $Bx=\beta$ 有不同的解，求 $a$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">非齐次方程组 $Ax=\alpha$：有解时通解 $=$ 特解 $+$ 导出组基础解系的线性组合，解空间维数 $=n-r(A)$；初等行变换不改变方程组的解集，把 $(A\vdots\alpha)$ 化为行最简形即可读出通解；$n=4$，$r(A)=3$ 时齐次方程组只有一个线性无关的解向量</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）对增广矩阵施以初等行变换：$(A\vdots\alpha)=\left(\begin{array}{cccc|c}1&-1&0&-1&0\\1&1&0&3&2\\2&1&2&6&3\end{array}\right)\to\left(\begin{array}{cccc|c}1&0&0&1&1\\0&1&0&2&1\\0&0&1&1&0\end{array}\right)$，故 $Ax=\alpha$ 的通解为 $x=\begin{pmatrix}1\\1\\0\\0\end{pmatrix}+k\begin{pmatrix}-1\\-2\\-1\\1\end{pmatrix}$（$k$ 为任意常数）。把它代入 $Bx$ 得 $Bx=\begin{pmatrix}1&0&1&2\\1&-1&a&a-1\\2&-3&2&-2\end{pmatrix}\begin{pmatrix}1-k\\1-2k\\-k\\k\end{pmatrix}=\begin{pmatrix}1\\0\\-1\end{pmatrix}=\beta$（含 $k$ 的项自动抵消），即 $Ax=\alpha$ 的每个解都是 $Bx=\beta$ 的解。（2）对 $(B\vdots\beta)$ 施以初等行变换得 $\left(\begin{array}{cccc|c}1&0&1&2&1\\0&1&1-a&3-a&1\\0&0&a-1&a-1&0\end{array}\right)$。当 $a\ne1$ 时继续化为 $\left(\begin{array}{cccc|c}1&0&0&1&1\\0&1&0&2&1\\0&0&1&1&0\end{array}\right)$，与 $Ax=\alpha$ 的通解完全相同，两方程组同解；当 $a=1$ 时化为 $\left(\begin{array}{cccc|c}1&0&1&2&1\\0&1&0&2&1\\0&0&0&0&0\end{array}\right)$，此时 $r(B)=2$，解空间维数为 $4-2=2$，而 $r(A)=3$、解空间维数为 $4-3=1$，两方程组的解集不同。故 $a=1$。</span></div>
+<div class="qans st-ans"><b>答案</b>　（1）证明见解析；（2）$a=1$</div>
+</div>
+<div class="qbox" id="p22">
+<div class="qmeta"><span class="qt qt-y">解22</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2025·解22</span></div>
+<div class="qstem">（本题满分 12 分）投保人的损失事件发生时，保险公司的赔付额 $Y$ 与投保人的损失额 $X$ 的关系为 $Y=\begin{cases}0,&X\le100,\\ X-100,&X\gt100,\end{cases}$，设损失事件发生时，投保人的损失额 $X$ 的概率密度为 $f(x)=\begin{cases}\frac{2\times100^{2}}{(100+x)^{3}},&x\gt0,\\ 0,&x\le0.\end{cases}$ （I）求 $P\{Y\gt0\}$ 及 $EY$；（II）这种损失事件在一年内发生的次数记为 $N$，保险公司在一年内就这种损失事件产生的理赔次数记为 $M$。假设 $N$ 服从参数为 $\delta$ 的泊松分布，在 $N=n(n\ge1)$ 的条件下，$M$ 服从二项分布 $B(n,p)$，其中 $p=P\{Y\gt0\}$，求 $M$ 的概率分布。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$EY=\int_{-\infty}^{+\infty}g(x)f(x)dx$（随机变量函数的数学期望）；泊松分布 $P\{N=n\}=\frac{\delta^{n}}{n!}e^{-\delta}$；$\sum_{k=0}^{\infty}\frac{x^{k}}{k!}=e^{x}$；全概率公式 $\sum_{n}P\{N=n\}P\{M=m\mid N=n\}$；$\binom{n}{m}=\frac{n!}{m!(n-m)!}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（I）$P\{Y\gt0\}=P\{X\gt100\}=\int_{100}^{+\infty}\frac{2\times100^{2}}{(100+x)^{3}}dx=\left[-\frac{100^{2}}{(100+x)^{2}}\right]_{100}^{+\infty}=0+\frac{100^{2}}{200^{2}}=\frac14$。$EY=\int_{100}^{+\infty}(x-100)\frac{2\times100^{2}}{(100+x)^{3}}dx=\int_{100}^{+\infty}(x+100-200)\frac{2\times100^{2}}{(100+x)^{3}}dx=\int_{100}^{+\infty}\frac{2\times100^{2}}{(100+x)^{2}}dx-200\int_{100}^{+\infty}\frac{2\times100^{2}}{(100+x)^{3}}dx=100-200\times\frac14=50$。（II）由全概率公式 $P\{M=m\}=\sum_{n=m}^{+\infty}P\{N=n\}P\{M=m\mid N=n\}=\sum_{n=m}^{+\infty}\frac{\delta^{n}e^{-\delta}}{n!}\binom{n}{m}p^{m}(1-p)^{n-m}=\frac{e^{-\delta}p^{m}\delta^{m}}{m!}\sum_{n=m}^{+\infty}\frac{[\delta(1-p)]^{n-m}}{(n-m)!}=\frac{e^{-\delta}(\delta p)^{m}}{m!}e^{\delta(1-p)}=\frac{e^{-\delta p}(\delta p)^{m}}{m!}$，$m=0,1,2,\cdots$，即 $M$ 服从参数为 $\delta p=\frac{\delta}{4}$ 的泊松分布。（若取 $\delta=8$，则 $\delta p=2$，即得参考解析所给的 $P\{M=m\}=\frac{e^{-2}2^{m}}{m!}$。）</span></div>
+<div class="qans st-ans"><b>答案</b>　（I）$P\{Y\gt0\}=\frac14$，$EY=50$；（II）$M$ 服从参数为 $\delta p=\frac{\delta}{4}$ 的泊松分布，即 $P\{M=m\}=\frac{e^{-\delta/4}\left(\frac{\delta}{4}\right)^{m}}{m!}$，$m=0,1,2,\cdots$</div>
+</div>
+<h2 id="p3"><span class="no">三</span>卷三（2021—2026 真题重排 · 每题保持原槽位）</h2>
+<p class="lead">建议严格 3 小时限时完成：选填 5 分/题，解答题共 70 分（10—12 分/题），满分 150。页面默认<b>考试模式</b>——解答与答案已折叠，写完点"先自己写，再看解答"逐题对答；右上工具条可关掉考试模式、标记会/没会（保存到本机）。</p>
+<div class="qbox" id="p1">
+<div class="qmeta"><span class="qt qt-y">选1</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2023·选1</span></div>
+<div class="qstem">已知函数 $f(x,y)=\ln(y+|x\sin y|)$，则<div class="opt"><b>A.</b> $\left.\frac{\partial f}{\partial x}\right|_{(0,1)}$ 不存在，$\left.\frac{\partial f}{\partial y}\right|_{(0,1)}$ 存在。</div><div class="opt"><b>B.</b> $\left.\frac{\partial f}{\partial x}\right|_{(0,1)}$ 存在，$\left.\frac{\partial f}{\partial y}\right|_{(0,1)}$ 不存在。</div><div class="opt"><b>C.</b> $\left.\frac{\partial f}{\partial x}\right|_{(0,1)}$，$\left.\frac{\partial f}{\partial y}\right|_{(0,1)}$ 均存在。</div><div class="opt"><b>D.</b> $\left.\frac{\partial f}{\partial x}\right|_{(0,1)}$，$\left.\frac{\partial f}{\partial y}\right|_{(0,1)}$ 均不存在。</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">偏导数定义 $f_x(x_0,y_0)=\lim\limits_{\Delta x\to0}\frac{f(x_0+\Delta x,y_0)-f(x_0,y_0)}{\Delta x}$；$\lim\limits_{x\to0}\frac{|x|}{x}$ 不存在（左右极限为 $\pm1$）；$\ln(1+u)\sim u\ (u\to0)$，故 $\ln(1+|x\sin1|)\sim|x\sin1|$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由偏导数定义，$\left.\frac{\partial f}{\partial x}\right|_{(0,1)}=\lim\limits_{x\to0}\frac{f(x,1)-f(0,1)}{x}=\lim\limits_{x\to0}\frac{\ln(1+|x\sin 1|)}{x}=\lim\limits_{x\to0}\frac{|x|}{x}\sin 1$，左右极限分别为 $\sin 1$ 与 $-\sin 1$，故不存在。又 $f(0,y)=\ln y$，$\left.\frac{\partial f}{\partial y}\right|_{(0,1)}=\lim\limits_{y\to1}\frac{\ln y}{y-1}=1$，存在；也可直接对 $y$ 求偏导得 $\frac1y$，在 $y=1$ 处为 $1$。故选 A。</span></div>
+<div class="qans st-ans"><b>答案</b>　A</div>
+</div>
+<div class="qbox" id="p2">
+<div class="qmeta"><span class="qt qt-y">选2</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2024·选2</span></div>
+<div class="qstem">设 $I=\int_{\alpha}^{\alpha+k\pi}|\sin x|dx$，$k$ 为整数，则 $I$ 的值（　）<div class="opt"><b>A.</b> 只与 $\alpha$ 有关</div><div class="opt"><b>B.</b> 只与 $k$ 有关</div><div class="opt"><b>C.</b> 与 $\alpha$ 和 $k$ 均有关</div><div class="opt"><b>D.</b> 与 $\alpha$ 和 $k$ 均无关</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">周期函数在任意一个周期长区间上的积分相等：$\int_{\alpha}^{\alpha+T}f(x)dx=\int_0^{T}f(x)dx$（$T$ 为周期）；$\int_0^{\pi}\sin x\,dx=2$，故 $|\sin x|$ 每 $\pi$ 长的积分恒为 $2$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$|\sin x|$ 以 $\pi$ 为周期，且在一个周期上的积分为 $\int_0^{\pi}\sin x\,dx=2$，故对任意实数 $\alpha$ 有 $\int_{\alpha}^{\alpha+\pi}|\sin x|dx=2$。把 $[\alpha,\alpha+k\pi]$ 分成 $k$ 个长度为 $\pi$ 的区间，得 $I=k\int_0^{\pi}|\sin x|dx=2k$，只与 $k$ 有关。故选 B。</span></div>
+<div class="qans st-ans"><b>答案</b>　B</div>
+</div>
+<div class="qbox" id="p3">
+<div class="qmeta"><span class="qt qt-y">选3</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2025·选3</span></div>
+<div class="qstem">已知 $k$ 为常数，则级数 $\sum_{n=1}^{\infty}(-1)^{n}\left[\frac{1}{n}-\ln\left(1+\frac{k}{n^{2}}\right)\right]$（　）<div class="opt"><b>A.</b> 绝对收敛</div><div class="opt"><b>B.</b> 条件收敛</div><div class="opt"><b>C.</b> 发散</div><div class="opt"><b>D.</b> 敛散性与 $k$ 的取值相关</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">莱布尼茨判别法：交错级数，$u_n$ 单调递减趋于 $0$ 则收敛；$\ln(1+u)\sim u\ (u\to0)$，故 $\ln\left(1+\frac{k}{n^{2}}\right)=O\left(\frac{1}{n^{2}}\right)$；$\sum\frac{1}{n^{2}}$ 收敛，$\sum\frac{1}{n}$ 发散</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">把通项拆开：$\sum_{n=1}^{\infty}(-1)^{n}\left[\frac{1}{n}-\ln\left(1+\frac{k}{n^{2}}\right)\right]=\sum_{n=1}^{\infty}\frac{(-1)^{n}}{n}-\sum_{n=1}^{\infty}(-1)^{n}\ln\left(1+\frac{k}{n^{2}}\right)$。前者是交错调和级数，条件收敛；后者因 $\left|\ln\left(1+\frac{k}{n^{2}}\right)\right|\sim\frac{|k|}{n^{2}}$ 而绝对收敛。两个收敛级数之差收敛，故原级数收敛。又 $\left|\frac{1}{n}-\ln\left(1+\frac{k}{n^{2}}\right)\right|\sim\frac{1}{n}$，绝对值级数发散，故原级数条件收敛，与 $k$ 的取值无关。故选 B。</span></div>
+<div class="qans st-ans"><b>答案</b>　B</div>
+</div>
+<div class="qbox" id="p4">
+<div class="qmeta"><span class="qt qt-y">选4</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2026·选4</span></div>
+<div class="qstem">设 $t$ 时刻某证券的交易单价为 $p(t)$，某机构持有该证券的份额为 $q(t)$，若该机构在 $[0,T]$ 持续购入一定份额该证券，则这些证券的平均购入价格为（　）<div class="opt"><b>A.</b> $\frac1T\int_0^Tp(t)dt$</div><div class="opt"><b>B.</b> $\frac{1}{q(T)-q(0)}\int_0^Tp(t)dt$</div><div class="opt"><b>C.</b> $\frac1T\int_0^Tp(t)q'(t)dt$</div><div class="opt"><b>D.</b> $\frac{1}{q(T)-q(0)}\int_0^Tp(t)q'(t)dt$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$dq=q'(t)dt$，微元支出 $dC=p(t)dq=p(t)q'(t)dt$；加权平均 $\bar p=\frac{\int p\,dq}{\int dq}=\frac{\int_0^Tp(t)q'(t)dt}{q(T)-q(0)}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">在 $[t,t+dt]$ 内购入的份额为 $dq=q'(t)dt$，支出为 $p(t)dq=p(t)q'(t)dt$。故 $[0,T]$ 内总支出为 $\int_0^Tp(t)q'(t)dt$，总份额为 $q(T)-q(0)$，平均购入价格 $=\frac{1}{q(T)-q(0)}\int_0^Tp(t)q'(t)dt$。选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p5">
+<div class="qmeta"><span class="qt qt-y">选5</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2021·选5</span></div>
+<div class="qstem">二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_2+x_3)^2-(x_3-x_1)^2$ 的正惯性指数与负惯性指数依次为（　）<div class="opt"><b>A.</b> $2,0$</div><div class="opt"><b>B.</b> $1,1$</div><div class="opt"><b>C.</b> $2,1$</div><div class="opt"><b>D.</b> $1,2$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">二次型矩阵：$a_{ii}$ 为 $x_i^2$ 的系数，$a_{ij}=a_{ji}=\frac{1}{2}(x_ix_j$ 的系数$)$；惯性定理：正、负惯性指数分别等于正、负特征值的个数；$|\lambda E-A|=\lambda(\lambda-3)(\lambda+1)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">展开：$(x_1+x_2)^2=x_1^2+2x_1x_2+x_2^2$，$(x_2+x_3)^2=x_2^2+2x_2x_3+x_3^2$，$-(x_3-x_1)^2=-x_3^2+2x_1x_3-x_1^2$，相加得 $f=2x_2^2+2x_1x_2+2x_2x_3+2x_1x_3$。二次型矩阵 $A=\begin{pmatrix}0&1&1\\1&2&1\\1&1&0\end{pmatrix}$，$|\lambda E-A|=\begin{vmatrix}\lambda&-1&-1\\-1&\lambda-2&-1\\-1&-1&\lambda\end{vmatrix}=\lambda(\lambda-3)(\lambda+1)$，特征值为 $3,-1,0$，正、负特征值各一个，故正惯性指数 $1$、负惯性指数 $1$，选 B。</span></div>
+<div class="qans st-ans"><b>答案</b>　B</div>
+</div>
+<div class="qbox" id="p6">
+<div class="qmeta"><span class="qt qt-y">选6</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2022·选6</span></div>
+<div class="qstem">设矩阵 $A=\begin{pmatrix}1&1&1\\1&a&a^2\\1&b&b^2\end{pmatrix}$，$b=\begin{pmatrix}1\\2\\4\end{pmatrix}$，则线性方程组 $Ax=b$ 的解的情况为（　）<div class="opt"><b>A.</b> 无解</div><div class="opt"><b>B.</b> 有解</div><div class="opt"><b>C.</b> 有无穷多解或无解</div><div class="opt"><b>D.</b> 有唯一解或无解</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">范德蒙德行列式 $V_3=\prod_{1\le i\lt j\le3}(x_j-x_i)$，本题 $|A|=(b-a)(b-1)(a-1)$；克拉默法则：$|A|\neq0$ ⇒ 唯一解；非齐次方程组有解 $\iff r(A)=r(A,b)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$|A|=\begin{vmatrix}1&1&1\\1&a&a^2\\1&b&b^2\end{vmatrix}=(b-a)(b-1)(a-1)$。当 $a\neq1,b\neq1,a\neq b$ 时 $|A|\neq0$，由克拉默法则方程组有唯一解。当 $a=1$ 时，$(A,b)=\begin{pmatrix}1&1&1&1\\1&1&1&2\\1&b&b^2&4\end{pmatrix}\to\begin{pmatrix}1&1&1&1\\0&0&0&1\\0&b-1&b^2-1&3\end{pmatrix}$，出现矛盾行 $0=1$，故 $r(A,b)\neq r(A)$，无解；同理 $b=1$ 时无解。当 $a=b$ 时，$(A,b)=\begin{pmatrix}1&1&1&1\\1&a&a^2&2\\1&a&a^2&4\end{pmatrix}\to\begin{pmatrix}1&1&1&1\\0&a-1&a^2-1&1\\0&0&0&2\end{pmatrix}$，出现矛盾行 $0=2$，故无解。因此解的情况只有“唯一解”或“无解”两种，选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p7">
+<div class="qmeta"><span class="qt qt-y">选7</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2023·选7</span></div>
+<div class="qstem">已知向量 $\alpha_1=\begin{bmatrix}1\\2\\3\end{bmatrix},\alpha_2=\begin{bmatrix}2\\1\\1\end{bmatrix},\beta_1=\begin{bmatrix}2\\5\\9\end{bmatrix},\beta_2=\begin{bmatrix}1\\0\\1\end{bmatrix}$。若 $\gamma$ 既可由 $\alpha_1,\alpha_2$ 线性表示，也可由 $\beta_1,\beta_2$ 线性表示，则 $\gamma=$<div class="opt"><b>A.</b> $k\begin{bmatrix}3\\3\\4\end{bmatrix},\ k\in\mathbf{R}$</div><div class="opt"><b>B.</b> $k\begin{bmatrix}3\\5\\10\end{bmatrix},\ k\in\mathbf{R}$</div><div class="opt"><b>C.</b> $k\begin{bmatrix}-1\\1\\2\end{bmatrix},\ k\in\mathbf{R}$</div><div class="opt"><b>D.</b> $k\begin{bmatrix}1\\5\\8\end{bmatrix},\ k\in\mathbf{R}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\gamma$ 可由 $\alpha_1,\alpha_2$ 表示 $\iff\mathrm{rank}[\alpha_1,\alpha_2]=\mathrm{rank}[\alpha_1,\alpha_2,\gamma]$；两种表示相等化为齐次方程 $x_1\alpha_1+x_2\alpha_2-x_3\beta_1-x_4\beta_2=0$，其非零解给出公共向量；行最简形中自由未知量取 $x_4$，其余变量用它表出</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">设 $\gamma=x_1\alpha_1+x_2\alpha_2=x_3\beta_1+x_4\beta_2$，即 $x_1\alpha_1+x_2\alpha_2-x_3\beta_1-x_4\beta_2=0$。对 $[\alpha_1,\alpha_2,-\beta_1,-\beta_2]=\begin{bmatrix}1&2&-2&-1\\2&1&-5&0\\3&1&-9&-1\end{bmatrix}$ 作行初等变换得行最简形 $\begin{bmatrix}1&0&0&3\\0&1&0&-1\\0&0&1&1\end{bmatrix}$，故 $x_1=-3x_4,\ x_2=x_4,\ x_3=-x_4$。于是 $\gamma=-3x_4\alpha_1+x_4\alpha_2=x_4\begin{bmatrix}-1\\-5\\-8\end{bmatrix}=k\begin{bmatrix}1\\5\\8\end{bmatrix}$，其中 $k=-x_4\in\mathbf{R}$，选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p8">
+<div class="qmeta"><span class="qt qt-y">选8</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2024·选8</span></div>
+<div class="qstem">设随机变量 $X$ 的概率密度为 $f(x)=\begin{cases}6x(1-x),&0\lt x\lt1,\\ 0,&\text{其他},\end{cases}$ 则 $X$ 的三阶中心矩 $E(X-EX)^3=$（　）<div class="opt"><b>A.</b> $-\frac{1}{32}$</div><div class="opt"><b>B.</b> $0$</div><div class="opt"><b>C.</b> $\frac{1}{10}$</div><div class="opt"><b>D.</b> $\frac12$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$E(X-EX)^3=\int_{-\infty}^{+\infty}(x-\mu)^3f(x)dx$；$\int_0^1 x^{k}(1-x)dx=\frac{1}{k+1}-\frac{1}{k+2}$；对称区间上奇函数的积分为 $0$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$EX=\int_0^1 6x^{2}(1-x)dx=6\left(\frac13-\frac14\right)=\frac12$。于是 $E(X-EX)^3=\int_0^1 6x(1-x)\left(x-\frac12\right)^{3}dx$，令 $t=x-\frac12$，则 $x=t+\frac12$，$1-x=\frac12-t$，$x(1-x)=\frac14-t^{2}$，被积函数为 $\left(\frac14-t^{2}\right)t^{3}$，它是 $t$ 的奇函数，而积分区间 $\left[-\frac12,\frac12\right]$ 关于原点对称，故积分为 $0$。故选 B。</span></div>
+<div class="qans st-ans"><b>答案</b>　B</div>
+</div>
+<div class="qbox" id="p9">
+<div class="qmeta"><span class="qt qt-y">选9</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2025·选9</span></div>
+<div class="qstem">设 $x_1,x_2,\cdots,x_{20}$ 是来自总体 $B(1,0.1)$ 的简单随机样本，令 $T=\sum_{i=1}^{20}x_i$，利用泊松分布近似表示二项分布的方法可得 $P\{T\le1\}\approx$（　）<div class="opt"><b>A.</b> $\frac{1}{e^{2}}$</div><div class="opt"><b>B.</b> $\frac{2}{e^{2}}$</div><div class="opt"><b>C.</b> $\frac{3}{e^{2}}$</div><div class="opt"><b>D.</b> $\frac{4}{e^{2}}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">二项分布的泊松近似：$n$ 大 $p$ 小时 $B(n,p)\approx P(\lambda)$，$\lambda=np$；泊松分布 $P\{T=k\}=\frac{\lambda^{k}}{k!}e^{-\lambda}$；$n$ 个独立同分布 $B(1,p)$ 之和服从 $B(n,p)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$x_i$ 独立同分布且 $x_i\sim B(1,0.1)$，故 $T=\sum_{i=1}^{20}x_i\sim B(20,0.1)$，$\lambda=np=20\times0.1=2$。用泊松分布 $P(2)$ 近似：$P\{T\le1\}=P\{T=0\}+P\{T=1\}\approx\frac{2^{0}}{0!}e^{-2}+\frac{2^{1}}{1!}e^{-2}=e^{-2}+2e^{-2}=3e^{-2}=\frac{3}{e^{2}}$。故选 C。</span></div>
+<div class="qans st-ans"><b>答案</b>　C</div>
+</div>
+<div class="qbox" id="p10">
+<div class="qmeta"><span class="qt qt-y">选10</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2026·选10</span></div>
+<div class="qstem">设随机变量 $X$ 的概率分布为 $P\{X=k\}=\frac{1}{2^{k+1}}+\frac{1}{3^{k}}$（$k=1,2,\cdots$），则对于正整数 $m,n$，有（　）<div class="opt"><b>A.</b> $P\{X\gt m+n\mid X\gt m\}=P\{X\gt m\}$</div><div class="opt"><b>B.</b> $P\{X\gt m+n\mid X\gt m\}=P\{X\gt n\}$</div><div class="opt"><b>C.</b> $P\{X\gt m+n\mid X\gt m\}\gt P\{X\gt m\}$</div><div class="opt"><b>D.</b> $P\{X\gt m+n\mid X\gt m\}\gt P\{X\gt n\}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\sum_{k=m+1}^{+\infty}q^{k}=\frac{q^{m+1}}{1-q}$（$|q|\lt1$）；条件概率 $P\{A\mid B\}=\frac{P\{AB\}}{P\{B\}}$；$P\{X\gt m+n\}=P\{X\gt m\}P\{X\gt n\}+\frac14\left(3^{-m}-2^{-m}\right)\left(3^{-n}-2^{-n}\right)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由等比级数尾和得 $P\{X\gt m\}=\frac{1}{2^{m+1}}+\frac{1}{2\cdot3^{m}}$，$P\{X\gt n\}=\frac{1}{2^{n+1}}+\frac{1}{2\cdot3^{n}}$，$P\{X\gt m+n\}=\frac{1}{2^{m+n+1}}+\frac{1}{2\cdot3^{m+n}}$。计算 $P\{X\gt m+n\}-P\{X\gt m\}P\{X\gt n\}=\frac14\left(\frac{1}{3^{m}}-\frac{1}{2^{m}}\right)\left(\frac{1}{3^{n}}-\frac{1}{2^{n}}\right)\gt0$，即 $P\{X\gt m+n\}\gt P\{X\gt m\}P\{X\gt n\}$。两边除以 $P\{X\gt m\}\gt0$ 得 $P\{X\gt m+n\mid X\gt m\}\gt P\{X\gt n\}$，选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p11">
+<div class="qmeta"><span class="qt qt-y">填11</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2021·填11</span></div>
+<div class="qstem">若 $y=\cos e^{-\sqrt x}$，则 $\left.\frac{dy}{dx}\right|_{x=1}=$ ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">复合函数链式法则：$y=\cos u$，$u=e^{v}$，$v=-\sqrt x$，$y'=-\sin u\cdot u'\cdot v'$；$(-\sqrt x)'=-\frac{1}{2\sqrt x}$，$(e^{-\sqrt x})'=-\frac{e^{-\sqrt x}}{2\sqrt x}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$y'=-\sin e^{-\sqrt x}\cdot(e^{-\sqrt x})'=-\sin e^{-\sqrt x}\cdot e^{-\sqrt x}\cdot\left(-\frac{1}{2\sqrt x}\right)=\frac{e^{-\sqrt x}\sin e^{-\sqrt x}}{2\sqrt x}$。令 $x=1$ 得 $y'(1)=\frac{e^{-1}\sin e^{-1}}{2}=\frac{1}{2e}\sin\frac{1}{e}$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\dfrac{\sin\frac{1}{e}}{2e}$</div>
+</div>
+<div class="qbox" id="p12">
+<div class="qmeta"><span class="qt qt-y">填12</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2022·填12</span></div>
+<div class="qstem">$\int_0^2\frac{2x-4}{x^2+2x+4}dx=$ ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\int\frac{2x+2}{x^2+2x+4}dx=\ln(x^2+2x+4)+C$；$\int\frac{dx}{(x+a)^2+b^2}=\frac1{\sqrt b}\arctan\frac{x+a}{\sqrt b}+C$，本题 $b=3$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">拆项：$\frac{2x-4}{x^2+2x+4}=\frac{2x+2}{x^2+2x+4}-\frac{6}{x^2+2x+4}$。第一项 $\int_0^2\frac{d(x^2+2x+4)}{x^2+2x+4}=\ln\frac{12}{4}=\ln3$。第二项配方 $x^2+2x+4=(x+1)^2+3$，$\int_0^2\frac{6}{(x+1)^2+3}dx=\frac{6}{\sqrt3}\arctan\frac{x+1}{\sqrt3}\Big|_0^2=2\sqrt3\left(\frac\pi3-\frac\pi6\right)=\frac{\sqrt3}{3}\pi$。故原式 $=\ln3-\frac{\sqrt3}{3}\pi$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\ln3-\frac{\sqrt3}{3}\pi$</div>
+</div>
+<div class="qbox" id="p13">
+<div class="qmeta"><span class="qt qt-y">填13</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2023·填13</span></div>
+<div class="qstem">$\sum\limits_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}=$______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$e^x=\sum\limits_{n=0}^{\infty}\frac{x^n}{n!}$（收敛域为全体实数）；$\mathrm{ch}\,x=\frac{e^x+e^{-x}}{2}=\sum\limits_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}$；幂级数在收敛区间内可逐项相加</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $e^x=\sum\limits_{n=0}^{\infty}\frac{x^n}{n!}=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots$，$e^{-x}=1-x+\frac{x^2}{2!}-\frac{x^3}{3!}+\cdots$，两式相加奇次项抵消、偶次项加倍：$e^x+e^{-x}=2+2\cdot\frac{x^2}{2!}+2\cdot\frac{x^4}{4!}+\cdots=2\sum\limits_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}$。故原式 $=\frac{e^x+e^{-x}}{2}=\mathrm{ch}\,x$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\frac{e^x+e^{-x}}{2}$</div>
+</div>
+<div class="qbox" id="p14">
+<div class="qmeta"><span class="qt qt-y">填14</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2024·填14</span></div>
+<div class="qstem">设某商品价格 $P=\begin{cases}25-0.25Q,&Q\le20,\\ 35-0.75Q,&Q\gt20,\end{cases}$ 其中 $Q$ 为产量，总成本函数 $C=150+5Q+0.25Q^{2}$，求利润的最大值为____万元。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">利润 $L(Q)=P(Q)\cdot Q-C(Q)$；配方：$-0.5Q^{2}+20Q-150=-0.5(Q-20)^{2}+50$；$-Q^{2}+30Q-150=-(Q-15)^{2}+75$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">利润 $L=PQ-C$。当 $Q\le20$ 时 $L=(25-0.25Q)Q-(150+5Q+0.25Q^{2})=-0.5(Q-20)^{2}+50$，在 $Q\le20$ 上单调递增，$Q=20$ 时 $L=50$；当 $Q\gt20$ 时 $L=(35-0.75Q)Q-(150+5Q+0.25Q^{2})=-(Q-15)^{2}+75$，在 $Q\gt20$ 上单调递减，$L\lt50$。故利润最大值为 $50$ 万元（在 $Q=20$ 处取得）。</span></div>
+<div class="qans st-ans"><b>答案</b>　50</div>
+</div>
+<div class="qbox" id="p15">
+<div class="qmeta"><span class="qt qt-y">填15</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2025·填15</span></div>
+<div class="qstem">已知 $f(x)=\begin{vmatrix}2x+1&3&2x+1&1\\2x&-3&4x&-2\\2x+1&2&2x+1&1\\2x&-4&4x&-2\end{vmatrix}$，$g(x)=\begin{vmatrix}2x+1&1&2x+1&3\\5x+1&-2&4x&-3\\0&1&2x+1&2\\2x&-2&4x&-4\end{vmatrix}$，则方程 $f(x)=g(x)$ 的不同的根的个数为______.</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">行列式有两行（列）相同或成比例则为 $0$；行列式按行展开计算 4 阶行列式；解 $2x(4x+1)=0$ 得两根</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">看 $f(x)$ 的结构：第 1 行减第 3 行得 $(0,1,0,0)$，第 2 行减第 4 行也得 $(0,1,0,0)$，两行相同，故 $f(x)\equiv0$。直接展开 $g(x)$ 得 $g(x)=-8x^{2}-2x=-2x(4x+1)$。于是 $f(x)=g(x)$ 等价于 $g(x)-f(x)=-2x(4x+1)=0$，解得 $x=0$ 与 $x=-\frac14$，共 $2$ 个不同的根。</span></div>
+<div class="qans st-ans"><b>答案</b>　2</div>
+</div>
+<div class="qbox" id="p16">
+<div class="qmeta"><span class="qt qt-y">填16</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2026·填16</span></div>
+<div class="qstem">设随机变量 $X$ 服从参数为 1 的泊松分布，随机变量 $Y$ 服从参数为 3 的泊松分布，$X$ 与 $Y-X$ 相互独立，则 $E(XY)=$ ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">泊松分布 $X\sim P(\lambda)$：$E(X)=D(X)=\lambda$，$E(X^{2})=\lambda^{2}+\lambda$；独立时 $E(UV)=E(U)E(V)$；恒等拆分 $XY=X(Y-X)+X^{2}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $X\sim P(1)$ 得 $E(X)=D(X)=1$，$E(X^{2})=D(X)+E^{2}(X)=2$；由 $Y\sim P(3)$ 得 $E(Y)=3$。因 $X$ 与 $Y-X$ 独立，$E[X(Y-X)]=E(X)E(Y-X)$。又 $XY=X(Y-X)+X^{2}$，故 $E(XY)=E(X)[E(Y)-E(X)]+E(X^{2})=1\times(3-1)+2=4$。</span></div>
+<div class="qans st-ans"><b>答案</b>　4</div>
+</div>
+<div class="qbox" id="p17">
+<div class="qmeta"><span class="qt qt-y">解17</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2021·解17</span></div>
+<div class="qstem">已知 $\lim\limits_{x\to 0}\left[a\arctan\frac{1}{x}+(1+|x|)^{\frac{1}{x}}\right]$ 存在，求 $a$ 的值。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\lim\limits_{x\to0^+}\arctan\frac1x=\frac{\pi}{2}$，$\lim\limits_{x\to0^-}\arctan\frac1x=-\frac{\pi}{2}$；第二重要极限 $\lim\limits_{x\to0}(1+x)^{\frac1x}=e$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">分别求左右极限。$x\to0^+$ 时 $\arctan\frac1x\to\frac{\pi}{2}$，$(1+|x|)^{\frac1x}=(1+x)^{\frac1x}\to e$，极限为 $\frac{\pi}{2}a+e$。$x\to0^-$ 时 $\arctan\frac1x\to-\frac{\pi}{2}$，$(1+|x|)^{\frac1x}=(1-x)^{\frac1x}=\left[(1-x)^{-\frac1x}\right]^{-1}\to e^{-1}$，极限为 $-\frac{\pi}{2}a+\frac1e$。极限存在须左右极限相等：$\frac{\pi}{2}a+e=-\frac{\pi}{2}a+\frac1e$，解得 $a=\frac{1}{\pi}\left(\frac1e-e\right)$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$a=\dfrac{1}{\pi}\left(\dfrac{1}{e}-e\right)$</div>
+</div>
+<div class="qbox" id="p18">
+<div class="qmeta"><span class="qt qt-y">解18</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2022·解18</span></div>
+<div class="qstem">设某产品的产量 $Q$ 由资本投入量 $x$ 和劳动投入量 $y$ 决定，生产函数 $Q=12x^{\frac12}y^{\frac16}$，该产品的销售单价 $P$ 与产量 $Q$ 的关系为 $P=1160-1.5Q$。若单位资本投入和单位劳动投入的价格分别为 6 和 8，求利润最大时的产量。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">利润 $L=PQ-C(x,y)$，$P=1160-1.5Q$，$Q=12x^{1/2}y^{1/6}$；二元函数极值的必要条件 $L_x=L_y=0$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">利润 $L=PQ-6x-8y=(1160-1.5Q)Q-6x-8y=13920x^{1/2}y^{1/6}-216xy^{1/3}-6x-8y$。$L_x=6960x^{-1/2}y^{1/6}-216y^{1/3}-6=0$，$L_y=2320x^{1/2}y^{-5/6}-72xy^{-2/3}-8=0$。由 $L_x=0$ 得 $2320x^{-1/2}y^{1/6}-72y^{1/3}=2$；又 $L_y=0$ 左边可写成 $\frac{x}{y}\left(2320x^{-1/2}y^{1/6}-72y^{1/3}\right)=8$，故 $\frac{x}{y}=\frac82=4$，即 $x=4y$。代入得 $2320(4y)^{1/2}y^{-5/6}-72\cdot4y\cdot y^{-2/3}=8$，即 $4640y^{-1/3}-288y^{1/3}=8$，化简为 $580y^{-1/3}-36y^{1/3}=1$。令 $z=y^{1/3}$，得 $36z^2+z-580=0$，$z=\frac{-1+\sqrt{1+4\times36\times580}}{72}=4$（负根舍去），故 $y=64$，$x=4y=256$，唯一驻点为 $(256,64)$。由实际问题最大利润必存在，故在唯一驻点取得，此时 $Q=12\times\sqrt{256}\times64^{1/6}=12\times16\times2=384$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$Q=384$</div>
+</div>
+<div class="qbox" id="p19">
+<div class="qmeta"><span class="qt qt-y">解19</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2023·解19</span></div>
+<div class="qstem">已知平面区域 $D=\{(x,y)\mid (x-1)^2+y^2\le1\}$，计算二重积分 $\iint\limits_D\left|\sqrt{x^2+y^2}-1\right|dxdy$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">极坐标面积元 $dxdy=r\,dr\,d\theta$，圆 $(x-1)^2+y^2\le1$ 的边界为 $r=2\cos\theta$；$\left|\sqrt{x^2+y^2}-1\right|=|r-1|$，按 $r\le1$ 与 $r\gt1$ 分区域去绝对值；$\int\cos^2\theta\,d\theta=\frac\theta2+\frac{\sin2\theta}{4}$，$\int\cos^3\theta\,d\theta=\sin\theta-\frac{\sin^3\theta}{3}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$D$ 是圆心 $(1,0)$、半径 $1$ 的圆，极坐标下 $D=\{0\le r\le2\cos\theta,\ -\frac\pi2\le\theta\le\frac\pi2\}$。单位圆 $r=1$ 与 $D$ 的边界交于 $\theta=\pm\frac\pi3$。记 $D_1=D\cap\{r\le1\}$、$D_2=D\cap\{r\gt1\}$，在 $D_1$ 上被积函数为 $1-r$，在 $D_2$ 上为 $r-1$。由对称性：$\iint_{D_1}(1-r)dxdy=2\left[\int_0^{\pi/3}d\theta\int_0^1(1-r)rdr+\int_{\pi/3}^{\pi/2}d\theta\int_0^{2\cos\theta}(1-r)rdr\right]=\frac{4\pi}{9}+\frac{3\sqrt3}{2}-\frac{32}{9}$；$\iint_{D_2}(r-1)dxdy=2\int_0^{\pi/3}d\theta\int_1^{2\cos\theta}(r-1)rdr=-\frac{5\pi}{9}+\frac{3\sqrt3}{2}$。相加得 $\iint_D\left|\sqrt{x^2+y^2}-1\right|dxdy=3\sqrt3-\frac{\pi}{9}-\frac{32}{9}$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$3\sqrt3-\frac{\pi}{9}-\frac{32}{9}$</div>
+</div>
+<div class="qbox" id="p20">
+<div class="qmeta"><span class="qt qt-y">解20</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2024·解20</span></div>
+<div class="qstem">（本题满分 $12$ 分）设 $f(x)$ 具有二阶导数，且 $f'(0)=f'(1)$，$|f''(x)|\le1$，证明：（1）$x\in(0,1)$ 时，$\left|f(x)-f(0)(1-x)-f(1)x\right|\le\frac{x(1-x)}{2}$；（2）$\left|\int_0^{1}f(x)dx-\frac{f(0)+f(1)}{2}\right|\le\frac{1}{12}$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">带拉格朗日余项的泰勒公式：$f(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(\xi)}{2}(x-x_0)^{2}$；$\int_0^{1}x(1-x)dx=\frac12-\frac13=\frac16$；$\int_0^{1}f(0)(1-x)dx=\frac{f(0)}{2}$，$\int_0^{1}f(1)x\,dx=\frac{f(1)}{2}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）把 $f(x)$ 分别在 $x=0$ 与 $x=1$ 处泰勒展开到二阶：$f(x)=f(0)+f'(0)x+\frac12f''(\xi_1)x^{2}$，$f(x)=f(1)+f'(1)(x-1)+\frac12f''(\xi_2)(x-1)^{2}$，其中 $\xi_1,\xi_2\in(0,1)$。第一式乘 $(1-x)$、第二式乘 $x$ 后相加，利用 $f'(0)=f'(1)$ 消去一阶项（$(1-x)f'(0)x+xf'(0)(x-1)=0$），得 $f(x)=f(0)(1-x)+f(1)x+\frac{x(1-x)}{2}\left[xf''(\xi_1)+(1-x)f''(\xi_2)\right]$。于是 $\left|f(x)-f(0)(1-x)-f(1)x\right|\le\frac{x(1-x)}{2}\left[x|f''(\xi_1)|+(1-x)|f''(\xi_2)|\right]\le\frac{x(1-x)}{2}\left[x+(1-x)\right]=\frac{x(1-x)}{2}$。（2）由（1）两边在 $[0,1]$ 上积分，注意 $\int_0^{1}\left[f(0)(1-x)+f(1)x\right]dx=\frac{f(0)+f(1)}{2}$，得 $\left|\int_0^{1}f(x)dx-\frac{f(0)+f(1)}{2}\right|\le\int_0^{1}\frac{x(1-x)}{2}dx=\frac12\left(\frac12-\frac13\right)=\frac{1}{12}$。</span></div>
+<div class="qans st-ans"><b>答案</b>　（1）（2）均为证明题，结论成立，证明过程见解析</div>
+</div>
+<div class="qbox" id="p21">
+<div class="qmeta"><span class="qt qt-y">解21</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2025·解21</span></div>
+<div class="qstem">（本题满分 12 分）设矩阵 $A=\begin{pmatrix}1&-1&3&0&-1\\-1&0&-2&-a&-1\\1&1&a&2&3\end{pmatrix}$ 的秩为 $2$。（1）求 $a$ 的值；（2）求 $A$ 的列向量组的一个极大线性无关组 $\alpha,\beta$，并求矩阵 $H$，使得 $A=GH$，其中 $G=(\alpha,\beta)$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$r(A)=r$ $\iff$ 存在 $r$ 阶非零子式且所有 $r+1$ 阶子式为 $0$；初等行变换不改变列向量之间的线性关系；$A=GH$ 中 $H$ 的第 $j$ 列恰是 $A$ 的第 $j$ 列在基 $(\alpha,\beta)$ 下的坐标</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）由 $r(A)=2$ 知所有 3 阶子式为 $0$。取第 1、2、3 列与第 1、2、4 行构成的子式：$\begin{vmatrix}1&-1&0\\-1&0&-a\\1&1&2\end{vmatrix}=1\cdot(0+ a)+1\cdot(-2+a)+0=-2+2a=0$，得 $a=1$。（2）当 $a=1$ 时对 $A$ 作初等行变换：$\begin{pmatrix}1&-1&3&0&-1\\-1&0&-2&-1&-1\\1&1&1&2&3\end{pmatrix}\to\begin{pmatrix}1&-1&3&0&-1\\0&-1&1&-1&-2\\0&2&-2&2&4\end{pmatrix}\to\begin{pmatrix}1&-1&3&0&-1\\0&-1&1&-1&-2\\0&0&0&0&0\end{pmatrix}$，秩为 $2$，且第 1、2 列线性无关，故 $\alpha=(1,-1,1)^{T}$、$\beta=(-1,0,1)^{T}$ 为列向量组的一个极大线性无关组。把其余各列用 $\alpha,\beta$ 表示：$A_3=(3,-2,1)^{T}=2\alpha-\beta$，$A_4=(0,-1,2)^{T}=\alpha+\beta$，$A_5=(-1,-1,3)^{T}=\alpha+2\beta$，故 $H=\begin{pmatrix}1&0&2&1&1\\0&1&-1&1&2\end{pmatrix}$。</span></div>
+<div class="qans st-ans"><b>答案</b>　（1）$a=1$；（2）$\alpha=(1,-1,1)^{T}$，$\beta=(-1,0,1)^{T}$，$H=\begin{pmatrix}1&0&2&1&1\\0&1&-1&1&2\end{pmatrix}$</div>
+</div>
+<div class="qbox" id="p22">
+<div class="qmeta"><span class="qt qt-y">解22</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2026·解22</span></div>
+<div class="qstem">假设某种元件的寿命服从指数分布，其均值 $\theta$ 是未知参数。为估计 $\theta$，取 $n$ 个这种元件同时做寿命试验，试验到出现 $k$（$1\leq k\leq n$）个元件失效时停止。（1）若 $k=1$，失效元件的寿命记为 $T$，(i) 求 $T$ 的概率密度；(ii) 记 $\hat\theta=aT$，确定 $a$，使 $E(\hat\theta)=\theta$，并求 $D(\hat\theta)$。（2）已知 $k$ 个失效元件的寿命值分别为 $t_1,t_2,\cdots,t_k$，且 $t_1\leq t_2\leq\cdots\leq t_k$，似然函数为 $L(\theta)=\frac{1}{\theta^{k}}e^{-\frac{1}{\theta}\left[\sum_{i=1}^{k}t_i+(n-k)t_k\right]}$，求 $\theta$ 的最大似然估计值。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">指数分布 $E(\theta)$：$f(x)=\frac1\theta e^{-x/\theta}$，$F(x)=1-e^{-x/\theta}$（$x\gt0$）；最小值分布 $P\{T\gt t\}=[1-F(t)]^{n}$；$T\sim E\left(\frac n\theta\right)$ 时 $E(T)=\frac\theta n$，$D(T)=\frac{\theta^{2}}{n^{2}}$；最大似然：解对数似然方程 $\frac{d\ln L}{d\theta}=0$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）设各元件寿命 $X_1,\cdots,X_n$ 独立同分布，密度 $f(x)=\frac1\theta e^{-x/\theta}\ (x\gt0)$，分布函数 $F(x)=1-e^{-x/\theta}$。$T=\min\{X_1,\cdots,X_n\}$，由 $P\{T\gt t\}=[1-F(t)]^{n}$ 得 $F_T(t)=1-e^{-nt/\theta}\ (t\geq0)$，求导得 $f_T(t)=\frac n\theta e^{-nt/\theta}\ (t\gt0)$，即 $T\sim E\left(\frac n\theta\right)$，$E(T)=\frac\theta n$，$D(T)=\frac{\theta^{2}}{n^{2}}$。由 $E(\hat\theta)=E(aT)=\frac{a\theta}{n}=\theta$ 得 $a=n$；$D(\hat\theta)=a^{2}D(T)=n^{2}\cdot\frac{\theta^{2}}{n^{2}}=\theta^{2}$。（2）取对数 $\ln L(\theta)=-k\ln\theta-\frac1\theta\left[\sum_{i=1}^{k}t_i+(n-k)t_k\right]$，令 $\frac{d\ln L}{d\theta}=-\frac k\theta+\frac{1}{\theta^{2}}\left[\sum_{i=1}^{k}t_i+(n-k)t_k\right]=0$，解得 $\hat\theta=\frac1k\left[\sum_{i=1}^{k}t_i+(n-k)t_k\right]$。</span></div>
+<div class="qans st-ans"><b>答案</b>　（1）(i) $f_T(t)=\begin{cases}\frac{n}{\theta}e^{-\frac{nt}{\theta}},&t\gt0,\\0,&t\leq0;\end{cases}$ (ii) $a=n$，$D(\hat\theta)=\theta^{2}$；（2）$\hat\theta=\frac{1}{k}\left[\sum_{i=1}^{k}t_i+(n-k)t_k\right]$</div>
+</div>
+<h2 id="p4"><span class="no">四</span>卷四（2021—2026 真题重排 · 每题保持原槽位）</h2>
+<p class="lead">建议严格 3 小时限时完成：选填 5 分/题，解答题共 70 分（10—12 分/题），满分 150。页面默认<b>考试模式</b>——解答与答案已折叠，写完点"先自己写，再看解答"逐题对答；右上工具条可关掉考试模式、标记会/没会（保存到本机）。</p>
+<div class="qbox" id="p1">
+<div class="qmeta"><span class="qt qt-y">选1</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2024·选1</span></div>
+<div class="qstem">已知 $f(x)=\lim\limits_{n\to\infty}\frac{1+x}{1+nx^{2n}}$，则 $f(x)$（　）<div class="opt"><b>A.</b> 在 $x=1$，$x=-1$ 处均连续。</div><div class="opt"><b>B.</b> 在 $x=1$ 处连续，$x=-1$ 处不连续。</div><div class="opt"><b>C.</b> 在 $x=1$，$x=-1$ 处均不连续。</div><div class="opt"><b>D.</b> 在 $x=1$ 处不连续，$x=-1$ 处连续。</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\lim\limits_{n\to\infty}nq^n=0\ (|q|\lt1)$，$q^{2n}\to0\ (|q|\lt1)$；分段函数在分界点连续的条件：$\lim\limits_{x\to x_0^-}f(x)=\lim\limits_{x\to x_0^+}f(x)=f(x_0)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $|x|\lt1$ 时 $nx^{2n}\to0$，故 $f(x)=\lim\limits_{n\to\infty}\frac{1+x}{1+nx^{2n}}=1+x$；当 $|x|\gt1$ 时 $1+nx^{2n}\to+\infty$，$f(x)=0$；当 $x=1$ 时 $f(1)=\lim\limits_{n\to\infty}\frac{2}{1+n}=0$；当 $x=-1$ 时 $f(-1)=\lim\limits_{n\to\infty}\frac{0}{1+n}=0$。故 $f(x)=\begin{cases}1+x,&-1\lt x\lt1,\\ 0,&x\le-1\ \text{或}\ x\ge1.\end{cases}$ 在 $x=1$ 处 $\lim\limits_{x\to1^-}f(x)=2\ne f(1)=0$，不连续；在 $x=-1$ 处 $\lim\limits_{x\to-1^+}f(x)=\lim\limits_{x\to-1^+}(1+x)=0=f(-1)$，连续。故选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p2">
+<div class="qmeta"><span class="qt qt-y">选2</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2025·选2</span></div>
+<div class="qstem">已知函数 $f(x)=\int_0^x e^{t^{2}}\sin t\,dt$，$g(x)=\int_0^x e^{t^{2}}dt\cdot\sin^{2}x$，则（　）<div class="opt"><b>A.</b> $x=0$ 是 $f(x)$ 的极值点，也是 $g(x)$ 的极值点</div><div class="opt"><b>B.</b> $x=0$ 是 $f(x)$ 的极值点，$(0,0)$ 是曲线 $y=g(x)$ 的拐点</div><div class="opt"><b>C.</b> $x=0$ 是 $f(x)$ 的极值点，$(0,0)$ 是曲线 $y=f(x)$ 的拐点</div><div class="opt"><b>D.</b> $(0,0)$ 是曲线 $y=f(x)$ 的拐点，也是曲线 $y=g(x)$ 的拐点</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">变上限积分求导 $\frac{d}{dx}\int_0^x h(t)dt=h(x)$；拐点的判别：$f''(x_0)=f'''(x_0)=\cdots=f^{(n-1)}(x_0)=0$ 而 $f^{(n)}(x_0)\ne0$（$n\ge3$ 为奇数）时 $(x_0,f(x_0))$ 为拐点；极值第二充分条件：$f'(x_0)=0$，$f''(x_0)\ne0$ 时 $x_0$ 为极值点</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$f'(x)=e^{x^{2}}\sin x$，$f''(x)=e^{x^{2}}(2x\sin x+\cos x)$，故 $f'(0)=0$，$f''(0)=1\gt0$，$x=0$ 是 $f(x)$ 的极小值点，且 $f''(0)\ne0$，$(0,0)$ 不是 $y=f(x)$ 的拐点。$g'(x)=e^{x^{2}}\sin^{2}x+2\sin x\cos x\int_0^x e^{t^{2}}dt$，$g'(0)=0$；求导两次得 $g''(0)=0$，再求一次得 $g'''(0)=6\ne0$，故 $(0,0)$ 是曲线 $y=g(x)$ 的拐点。故选 B。</span></div>
+<div class="qans st-ans"><b>答案</b>　B</div>
+</div>
+<div class="qbox" id="p3">
+<div class="qmeta"><span class="qt qt-y">选3</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2026·选3</span></div>
+<div class="qstem">已知函数 $f(x)=\int_1^{x^{3}}\frac{e^{t}}{1+t^{2}}dt$，$f$ 的反函数为 $g$，则（　）<div class="opt"><b>A.</b> $g(0)=1,\ g'(0)=\frac{3}{2e}$</div><div class="opt"><b>B.</b> $g(0)=1,\ g'(0)=\frac{2}{3e}$</div><div class="opt"><b>C.</b> $g(1)=1,\ g'(1)=\frac{3}{2e}$</div><div class="opt"><b>D.</b> $g(1)=1,\ g'(1)=\frac{2}{3e}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\frac{d}{dx}\int_a^{\varphi(x)}h(t)dt=h(\varphi(x))\varphi'(x)$；反函数求导：$g'(y_0)=\frac{1}{f'(x_0)}$，其中 $y_0=f(x_0)$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $f(1)=\int_1^{1}\frac{e^{t}}{1+t^{2}}dt=0$ 得 $g(0)=1$。又 $f'(x)=\frac{e^{x^{3}}}{1+x^{6}}\cdot3x^{2}$，故 $f'(1)=\frac{3e}{2}$。由反函数求导公式 $g'(0)=\frac{1}{f'(1)}=\frac{2}{3e}$。选 B。</span></div>
+<div class="qans st-ans"><b>答案</b>　B</div>
+</div>
+<div class="qbox" id="p4">
+<div class="qmeta"><span class="qt qt-y">选4</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2021·选4</span></div>
+<div class="qstem">设函数 $f(x,y)$ 可微，且 $f(x+1,e^x)=x(x+1)^2$，$f(x,x^2)=2x^2\ln x$，则 $df(1,1)=$（　）<div class="opt"><b>A.</b> $dx+dy$</div><div class="opt"><b>B.</b> $dx-dy$</div><div class="opt"><b>C.</b> $dy$</div><div class="opt"><b>D.</b> $-dy$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">全微分 $df=f'_x\,dx+f'_y\,dy$；复合求导：$\frac{d}{dx}f(x+1,e^x)=f'_x+e^xf'_y$，$\frac{d}{dx}f(x,x^2)=f'_x+2xf'_y$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">对 $f(x+1,e^x)=x(x+1)^2$ 两边求导：$f'_x(x+1,e^x)+e^xf'_y(x+1,e^x)=(x+1)^2+2x(x+1)$，令 $x=0$ 得 $f'_x(1,1)+f'_y(1,1)=1$①。对 $f(x,x^2)=2x^2\ln x$ 求导：$f'_x(x,x^2)+2xf'_y(x,x^2)=4x\ln x+2x$，令 $x=1$ 得 $f'_x(1,1)+2f'_y(1,1)=2$②。由①②解得 $f'_x(1,1)=0$，$f'_y(1,1)=1$，故 $df(1,1)=f'_x(1,1)dx+f'_y(1,1)dy=dy$，选 C。</span></div>
+<div class="qans st-ans"><b>答案</b>　C</div>
+</div>
+<div class="qbox" id="p5">
+<div class="qmeta"><span class="qt qt-y">选5</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2022·选5</span></div>
+<div class="qstem">设 $A$ 为 3 阶矩阵，$\Lambda=\begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix}$，则 $A$ 的特征值为 $1,-1,0$ 的充分必要条件是（　）<div class="opt"><b>A.</b> 存在可逆矩阵 $P,Q$，使得 $A=P\Lambda Q$</div><div class="opt"><b>B.</b> 存在可逆矩阵 $P$，使得 $A=P\Lambda P^{-1}$</div><div class="opt"><b>C.</b> 存在正交矩阵 $Q$，使得 $A=Q\Lambda Q^{-1}$</div><div class="opt"><b>D.</b> 存在可逆矩阵 $P$，使得 $A=P\Lambda P^{T}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">相似的定义：存在可逆 $P$ 使 $P^{-1}AP=B$；$n$ 阶矩阵有 $n$ 个互异特征值 ⇒ 可对角化；正交相似 $A=Q\Lambda Q^{-1}=Q\Lambda Q^{T}$ ⇒ $A$ 为实对称矩阵；合同只保持惯性指数</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$A$ 的特征值为 $1,-1,0$ 即有三个互异特征值，故 $A$ 相似于以它们为对角元的对角矩阵 $\Lambda$，即存在可逆矩阵 $P$ 使 $P^{-1}AP=\Lambda$，等价地 $A=P\Lambda P^{-1}$，B 正确。A 只表示 $A$ 与 $\Lambda$ 等价（同秩），是必要条件而非充分条件；C 表示 $A$ 正交相似于 $\Lambda$，等价于 $A$ 为实对称矩阵，不是必要条件；D 表示 $A$ 与 $\Lambda$ 合同，只保证正、负惯性指数相同，不保证特征值相同。故选 B。</span></div>
+<div class="qans st-ans"><b>答案</b>　B</div>
+</div>
+<div class="qbox" id="p6">
+<div class="qmeta"><span class="qt qt-y">选6</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2023·选6</span></div>
+<div class="qstem">二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_1+x_3)^2-4(x_2-x_3)^2$ 的规范形为<div class="opt"><b>A.</b> $y_1^2+y_2^2$</div><div class="opt"><b>B.</b> $y_1^2-y_2^2$</div><div class="opt"><b>C.</b> $y_1^2+y_2^2-4y_3^2$</div><div class="opt"><b>D.</b> $y_1^2+y_2^2-y_3^2$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">惯性定理：规范形中正、负项个数等于正、负惯性指数，与所作可逆变换无关；$\sum\lambda_i=\mathrm{tr}A$，$\sum\limits_{i\lt j}\lambda_i\lambda_j$ 等于二阶主子式之和；配方 $f=2\left(x_1+\frac{x_2}{2}+\frac{x_3}{2}\right)^2-\frac72(x_2-x_3)^2$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">展开得 $f=2x_1^2+2x_1x_2+2x_1x_3-3x_2^2+8x_2x_3-3x_3^2$，二次型矩阵 $A=\begin{bmatrix}2&1&1\\1&-3&4\\1&4&-3\end{bmatrix}$。由 $|A|=0$ 知有一个零特征值；$\mathrm{tr}A=2-3-3=-4$；三个二阶主子式之和为 $(-7)+(-7)+(-7)=-21$，故另两个特征值满足 $\lambda_1+\lambda_2=-4$、$\lambda_1\lambda_2=-21$，解得 $3$ 与 $-7$。特征值为 $3,-7,0$，正、负惯性指数均为 $1$，规范形为 $y_1^2-y_2^2$，选 B。（配方：$f=2\left(x_1+\frac{x_2}{2}+\frac{x_3}{2}\right)^2-\frac72(x_2-x_3)^2$。）</span></div>
+<div class="qans st-ans"><b>答案</b>　B</div>
+</div>
+<div class="qbox" id="p7">
+<div class="qmeta"><span class="qt qt-y">选7</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2024·选7</span></div>
+<div class="qstem">设 $A=\begin{pmatrix}a+1&b&3\\a&\frac{b}{2}&1\\1&1&2\end{pmatrix}$，$M_{ij}$ 为 $a_{ij}$ 的余子式，若 $|A|=-\frac12$ 且 $-M_{21}+M_{22}-M_{23}=0$，则（　）<div class="opt"><b>A.</b> $a=1$ 或 $a=-\frac32$</div><div class="opt"><b>B.</b> $a=0$ 或 $a=\frac32$</div><div class="opt"><b>C.</b> $b=1$ 或 $b=-\frac12$</div><div class="opt"><b>D.</b> $b=-1$ 或 $a=\frac12$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$A_{ij}=(-1)^{i+j}M_{ij}$（余子式与代数余子式的关系）；$\sum_j a_{ij}A_{kj}=\delta_{ik}|A|$，故 $A_{21}+A_{22}+A_{23}$ 等于把第 $2$ 行换成 $(1,1,1)$ 后的行列式；$\begin{vmatrix}x&y&z\\a&b&c\\1&1&2\end{vmatrix}$ 型行列式可用“第 $1$ 行减第 $2$ 行”造零降阶</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $A_{ij}=(-1)^{i+j}M_{ij}$ 得 $-M_{21}+M_{22}-M_{23}=A_{21}+A_{22}+A_{23}$，它等于把 $A$ 的第 $2$ 行换成 $(1,1,1)$ 后的行列式：$\begin{vmatrix}a+1&b&3\\1&1&1\\1&1&2\end{vmatrix}=a+1-b=0$，故 $b=a+1$。又第 $1$ 行减第 $2$ 行得 $|A|=\begin{vmatrix}1&\frac b2&2\\a&\frac b2&1\\1&1&2\end{vmatrix}=\begin{vmatrix}0&\frac b2-1&0\\a&\frac b2&1\\1&1&2\end{vmatrix}=\left(\frac b2-1\right)(2a-1)=\frac12$，整理得 $ab-2a-\frac b2+1=\frac12$。代入 $b=a+1$ 得 $a(a+1)-2a-\frac{a+1}{2}+1=\frac12$，即 $a^{2}-\frac32a=0$，解得 $a=0$ 或 $a=\frac32$。故选 B。</span></div>
+<div class="qans st-ans"><b>答案</b>　B</div>
+</div>
+<div class="qbox" id="p8">
+<div class="qmeta"><span class="qt qt-y">选8</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2025·选8</span></div>
+<div class="qstem">设随机变量 $X$ 服从正态分布 $N(-1,1)$，$Y$ 服从正态分布 $N(1,2)$，若 $X$ 与 $X+2Y$ 不相关，则 $X$ 与 $X-Y$ 的相关系数为（　）<div class="opt"><b>A.</b> $\frac{1}{3}$</div><div class="opt"><b>B.</b> $\frac{1}{2}$</div><div class="opt"><b>C.</b> $\frac{2}{3}$</div><div class="opt"><b>D.</b> $\frac{3}{4}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\mathrm{Cov}(X,aX+bY)=aDX+b\,\mathrm{Cov}(X,Y)$（协方差的双线性性）；$D(X\pm Y)=DX+DY\pm2\mathrm{Cov}(X,Y)$；$\rho_{XY}=\frac{\mathrm{Cov}(X,Y)}{\sqrt{DX}\sqrt{DY}}$；不相关 $\iff \mathrm{Cov}(X,Y)=0$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $X$ 与 $X+2Y$ 不相关得 $0=\mathrm{Cov}(X,X+2Y)=DX+2\mathrm{Cov}(X,Y)=1+2\mathrm{Cov}(X,Y)$，故 $\mathrm{Cov}(X,Y)=-\frac12$。于是 $\mathrm{Cov}(X,X-Y)=DX-\mathrm{Cov}(X,Y)=1+\frac12=\frac32$，$D(X-Y)=DX+DY-2\mathrm{Cov}(X,Y)=1+2+1=4$，所以 $\rho_{X,X-Y}=\frac{\mathrm{Cov}(X,X-Y)}{\sqrt{DX}\sqrt{D(X-Y)}}=\frac{3/2}{\sqrt{1\cdot4}}=\frac34$。故选 D。</span></div>
+<div class="qans st-ans"><b>答案</b>　D</div>
+</div>
+<div class="qbox" id="p9">
+<div class="qmeta"><span class="qt qt-y">选9</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2026·选9</span></div>
+<div class="qstem">设随机变量 $X\sim N(0,1)$，随机变量 $Y\sim B\left(2,\frac12\right)$，且 $X$ 与 $Y$ 独立，则 $XY$ 与 $X+Y$ 的相关系数为（　）<div class="opt"><b>A.</b> $\frac{\sqrt6}{3}$</div><div class="opt"><b>B.</b> $\frac{\sqrt2}{2}$</div><div class="opt"><b>C.</b> $\frac23$</div><div class="opt"><b>D.</b> $\frac12$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$Cov(U,V)=E(UV)-E(U)E(V)$；$D(X\pm Y)=D(X)+D(Y)\pm2Cov(X,Y)$（独立时交叉项为 $0$）；$B\left(2,\frac12\right)$：$E(Y)=1$，$D(Y)=\frac12$，$E(Y^{2})=\frac32$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $X\sim N(0,1)$ 得 $E(X)=0$，$D(X)=1$，$E(X^{2})=1$；由 $Y\sim B\left(2,\frac12\right)$ 得 $E(Y)=1$，$D(Y)=\frac12$，$E(Y^{2})=\frac32$。因 $X,Y$ 独立，$Cov(XY,X+Y)=E(X^{2}Y)+E(XY^{2})-E(XY)E(X+Y)=E(X^{2})E(Y)+E(X)E(Y^{2})-0=1$。又 $D(XY)=E(X^{2})E(Y^{2})-[E(X)E(Y)]^{2}=\frac32-0=\frac32$，$D(X+Y)=D(X)+D(Y)=\frac32$。故 $\rho=\frac{1}{\sqrt{3/2}\sqrt{3/2}}=\frac23$。选 C。</span></div>
+<div class="qans st-ans"><b>答案</b>　C</div>
+</div>
+<div class="qbox" id="p10">
+<div class="qmeta"><span class="qt qt-y">选10</span><span class="qt">选择题 · 建议 5 分</span><span class="qt qt-src">原题 2021·选10</span></div>
+<div class="qstem">设总体 $X$ 的概率分布为 $P\{X=1\}=\frac{1-\theta}{2}$，$P\{X=2\}=P\{X=3\}=\frac{1+\theta}{4}$，利用来自总体的样本值 $1,3,2,2,1,3,1,2$ 可得 $\theta$ 的最大似然估计值为（　）<div class="opt"><b>A.</b> $\frac{1}{4}$</div><div class="opt"><b>B.</b> $\frac{3}{8}$</div><div class="opt"><b>C.</b> $\frac{1}{2}$</div><div class="opt"><b>D.</b> $\frac{5}{8}$</div></div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">似然函数 $L(\theta)=\prod_{i=1}^{n}p(x_i;\theta)$，最大似然估计由 $\frac{d\ln L}{d\theta}=0$ 求得；样本频数：$X=1$ 有 3 个，$X\in\{2,3\}$ 有 5 个</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">样本中 $X=1$ 出现 3 次，$X=2$、$X=3$ 共出现 5 次（$2$ 出现 3 次、$3$ 出现 2 次）。似然函数 $L(\theta)=\left(\frac{1-\theta}{2}\right)^3\left(\frac{1+\theta}{4}\right)^5$，取对数 $\ln L(\theta)=3\ln\frac{1-\theta}{2}+5\ln\frac{1+\theta}{4}$，求导 $\frac{d\ln L}{d\theta}=-\frac{3}{1-\theta}+\frac{5}{1+\theta}=0$，得 $5(1-\theta)=3(1+\theta)$，即 $\theta=\frac{1}{4}$。选 A。</span></div>
+<div class="qans st-ans"><b>答案</b>　A</div>
+</div>
+<div class="qbox" id="p11">
+<div class="qmeta"><span class="qt qt-y">填11</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2022·填11</span></div>
+<div class="qstem">$\lim\limits_{x\to0}\left(\frac{1+e^x}{2}\right)^{\cot x}=$ ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$1^\infty$ 型：$\lim u^v=e^{\lim v\ln u}$；等价无穷小 $\ln(1+u)\sim u$，$e^x-1\sim x$，$\tan x\sim x$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">这是 $1^\infty$ 型。取对数，记 $L$ 为原极限，则 $\ln L=\lim\limits_{x\to0}\cot x\ln\frac{1+e^x}{2}=\lim\limits_{x\to0}\frac{\ln\left(1+\frac{e^x-1}{2}\right)}{\tan x}$。用 $\ln(1+u)\sim u$（$u=\frac{e^x-1}{2}\to0$）与 $\tan x\sim x$、$e^x-1\sim x$，得 $\ln L=\lim\limits_{x\to0}\frac{\frac{e^x-1}{2}}{x}=\frac12$，故 $L=e^{1/2}=\sqrt e$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\sqrt e$</div>
+</div>
+<div class="qbox" id="p12">
+<div class="qmeta"><span class="qt qt-y">填12</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2023·填12</span></div>
+<div class="qstem">已知函数 $f(x,y)$ 满足 $df(x,y)=\frac{x\,dy-y\,dx}{x^2+y^2}$，$f(1,1)=\frac{\pi}{4}$，则 $f(\sqrt3,3)=$______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$d\arctan\frac yx=\frac{x\,dy-y\,dx}{x^2+y^2}$；全微分 $df=\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy$；$\arctan\sqrt3=\frac{\pi}{3}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由全微分 $df=f_xdx+f_ydy$ 得 $f_x=-\frac{y}{x^2+y^2}$，$f_y=\frac{x}{x^2+y^2}$，这正是 $d\arctan\frac yx=\frac{x\,dy-y\,dx}{x^2+y^2}$，故 $f(x,y)=\arctan\frac yx+C$。由 $f(1,1)=\arctan1+C=\frac\pi4$ 得 $C=0$。于是 $f(\sqrt3,3)=\arctan\frac{3}{\sqrt3}=\arctan\sqrt3=\frac\pi3$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\frac{\pi}{3}$</div>
+</div>
+<div class="qbox" id="p13">
+<div class="qmeta"><span class="qt qt-y">填13</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2024·填13</span></div>
+<div class="qstem">$z=2x^{3}-9x^{2}-6y^{4}+12x+24y$ 的极值点是____。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">极值必要条件 $z_x=z_y=0$；判别式 $\Delta=AC-B^{2}$，其中 $A=z_{xx},B=z_{xy},C=z_{yy}$；$\Delta\gt0$ 且 $A\lt0$ 为极大值点；$\Delta\gt0$ 且 $A\gt0$ 为极小值点；$\Delta\lt0$ 非极值点</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$z_x=6x^{2}-18x+12=6(x-1)(x-2)$，$z_y=-24y^{3}+24$，令 $z_x=z_y=0$ 得 $x=1$ 或 $x=2$，$y=1$，即驻点 $(1,1)$ 与 $(2,1)$。又 $A=z_{xx}=12x-18$，$B=z_{xy}=0$，$C=z_{yy}=-72y^{2}$。在 $(1,1)$：$AC-B^{2}=(-6)(-72)=432\gt0$ 且 $A=-6\lt0$，为极大值点；在 $(2,1)$：$AC-B^{2}=6\times(-72)=-432\lt0$，不是极值点。故极值点为 $(1,1)$（极大值 $z=23$）。</span></div>
+<div class="qans st-ans"><b>答案</b>　$(1,1)$</div>
+</div>
+<div class="qbox" id="p14">
+<div class="qmeta"><span class="qt qt-y">填14</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2025·填14</span></div>
+<div class="qstem">已知函数 $z=z(x,y)$ 由 $z+\ln z-\int_y^x xe^{-t^{2}}dt=1$ 确定，则 $\left.\frac{\partial^{2}z}{\partial x^{2}}\right|_{(1,1)}=$______.</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">隐函数求导 $F_x+F_z z_x=0$，$F_{xx}+2F_{xz}z_x+F_{zz}z_x^{2}+F_z z_{xx}=0$；含参数的变上限积分 $\frac{d}{dx}\int_y^x\varphi(x,t)dt=\varphi(x,x)+\int_y^x\varphi_x(x,t)dt$；$\left(\frac1z\right)'=-\frac{z'}{z^{2}}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $x=1,y=1$，原式为 $z+\ln z=1$，得 $z(1,1)=1$。注意被积函数含因子 $x$：$\int_y^x xe^{-t^{2}}dt=x\int_y^x e^{-t^{2}}dt$，故 $\frac{\partial}{\partial x}\int_y^x xe^{-t^{2}}dt=\int_y^x e^{-t^{2}}dt+xe^{-x^{2}}$。对 $x$ 求偏导得 $z_x+\frac{1}{z}z_x-\int_y^x e^{-t^{2}}dt-xe^{-x^{2}}=0$，代入 $(1,1)$ 得 $2z_x-e^{-1}=0$，即 $z_x=\frac{1}{2}e^{-1}$。再对 $x$ 求导：$\left(1+\frac1z\right)z_{xx}-\frac{z_x^{2}}{z^{2}}-e^{-x^{2}}-e^{-x^{2}}+2x^{2}e^{-x^{2}}=0$，代入 $z=1$、$x=1$ 得 $2z_{xx}-z_x^{2}-2e^{-1}+2e^{-1}=0$，故 $z_{xx}=\frac12z_x^{2}=\frac12\cdot\frac{1}{4}e^{-2}=\frac{1}{8}e^{-2}$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\frac{1}{8}e^{-2}$</div>
+</div>
+<div class="qbox" id="p15">
+<div class="qmeta"><span class="qt qt-y">填15</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2026·填15</span></div>
+<div class="qstem">设矩阵 $A=\begin{pmatrix}1&b&-1\\a+2&3&-3a\end{pmatrix}$，若二次型 $x^{T}(AA^{T})x$ 的规范型为 $y_1^{2}$，则 $a+b=$ ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$r(AA^{T})=r(A)$；二次型规范型中平方项的个数等于对应矩阵的秩；非零矩阵秩为 $1$ $\iff$ 各行成比例</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">规范型只含 $y_1^{2}$，说明 $AA^{T}$ 的秩为 $1$；而 $r(AA^{T})=r(A)$，故 $r(A)=1$，$A$ 的两行成比例：$\frac{a+2}{1}=\frac{3}{b}=\frac{-3a}{-1}$。由 $a+2=3a$ 得 $a=1$，再由 $\frac{3}{b}=3$ 得 $b=1$，故 $a+b=2$。</span></div>
+<div class="qans st-ans"><b>答案</b>　2</div>
+</div>
+<div class="qbox" id="p16">
+<div class="qmeta"><span class="qt qt-y">填16</span><span class="qt">填空题 · 建议 5 分</span><span class="qt qt-src">原题 2021·填16</span></div>
+<div class="qstem">甲、乙两个盒子中各装有 $2$ 个红球和 $2$ 个白球，先从甲盒中任取一球，观察颜色后放入乙盒中，再从乙盒中任取一个球。令 $X,Y$ 分别表示从甲盒和乙盒中取到的红球个数，则 $X$ 与 $Y$ 的相关系数为 ______</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">$\mathrm{Cov}(X,Y)=E(XY)-EX\cdot EY$，$\rho_{XY}=\frac{\mathrm{Cov}(X,Y)}{\sqrt{DX}\sqrt{DY}}$；条件概率 $P(Y=1\mid X=1)=\frac35$，$P(Y=1\mid X=0)=\frac25$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$X,Y$ 均取 $0,1$。$P(X=1)=P(X=0)=\frac12$；若 $X=1$（甲取出红球），乙盒变为 3 红 2 白，$P(Y=1\mid X=1)=\frac35$；若 $X=0$，乙盒为 2 红 3 白，$P(Y=1\mid X=0)=\frac25$。故 $EX=EY=\frac12$，$DX=DY=\frac14$，$E(XY)=P(X=1,Y=1)=\frac12\cdot\frac35=\frac{3}{10}$，$\mathrm{Cov}(X,Y)=\frac{3}{10}-\frac12\cdot\frac12=\frac{1}{20}$，$\rho_{XY}=\frac{1/20}{1/2\cdot1/2}=\frac15$。</span></div>
+<div class="qans st-ans"><b>答案</b>　$\dfrac{1}{5}$</div>
+</div>
+<div class="qbox" id="p17">
+<div class="qmeta"><span class="qt qt-y">解17</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2022·解17</span></div>
+<div class="qstem">设函数 $y(x)$ 是微分方程 $y'+\frac{1}{2\sqrt x}y=2+\sqrt x$ 的满足条件 $y(1)=3$ 的解，求曲线 $y=y(x)$ 的渐近线。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">一阶线性方程通解 $y=e^{-\int Pdx}\left(\int Qe^{\int Pdx}dx+C\right)$；斜渐近线 $y=kx+b$：$k=\lim\limits_{x\to+\infty}\frac{y}{x}$，$b=\lim\limits_{x\to+\infty}(y-kx)$；$(2xe^{\sqrt x})'=2e^{\sqrt x}+2x\cdot\frac{e^{\sqrt x}}{2\sqrt x}=(2+\sqrt x)e^{\sqrt x}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">一阶线性方程，$P(x)=\frac1{2\sqrt x}$，$\int Pdx=\sqrt x$，积分因子 $e^{\sqrt x}$。通解 $y=e^{-\sqrt x}\left[\int(2+\sqrt x)e^{\sqrt x}dx+C\right]$。令 $u=\sqrt x$，$dx=2udu$，则 $\int(2+u)e^u\cdot2udu=2\int(2u+u^2)e^udu=2u^2e^u+C_1=2xe^{\sqrt x}+C_1$，故 $y=2x+Ce^{-\sqrt x}$。由 $y(1)=3$ 得 $2+Ce^{-1}=3$，$C=e$，即 $y=2x+e^{1-\sqrt x}$。定义域 $x\gt0$，$x\to0^+$ 时 $y\to e$ 为有限值，无铅直渐近线；$x\to+\infty$ 时 $y\to+\infty$，无水平渐近线。又 $\lim\limits_{x\to+\infty}\frac{y}{x}=2$，$\lim\limits_{x\to+\infty}(y-2x)=\lim\limits_{x\to+\infty}e^{1-\sqrt x}=0$，故 $y=2x$ 是斜渐近线，也是唯一渐近线。</span></div>
+<div class="qans st-ans"><b>答案</b>　$y=2x$（曲线为 $y=2x+e^{1-\sqrt x}$，只有这一条斜渐近线）</div>
+</div>
+<div class="qbox" id="p18">
+<div class="qmeta"><span class="qt qt-y">解18</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2023·解18</span></div>
+<div class="qstem">已知平面区域 $D=\left\{(x,y)\mid 0\le y\le\frac{1}{x\sqrt{1+x^2}},\ x\ge1\right\}$。（Ⅰ）求 $D$ 的面积；（Ⅱ）求 $D$ 绕 $x$ 轴旋转所成旋转体的体积。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">曲边区域面积 $S=\int_1^{+\infty}f(x)dx$；绕 $x$ 轴旋转体体积 $V=\pi\int_1^{+\infty}f^2(x)dx$；$\int\frac{dx}{x\sqrt{1+x^2}}=-\ln\left|\frac1x+\sqrt{1+\frac{1}{x^2}}\right|$，$\int\frac{dt}{\sin t}=\ln\left|\tan\frac t2\right|$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）$S=\int_1^{+\infty}\frac{dx}{x\sqrt{1+x^2}}$，令 $x=\tan t$（$t$ 从 $\frac\pi4$ 到 $\frac\pi2$），则 $\frac{dx}{x\sqrt{1+x^2}}=\frac{dt}{\sin t}$，故 $S=\int_{\pi/4}^{\pi/2}\frac{dt}{\sin t}=\left[\ln\left|\tan\frac t2\right|\right]_{\pi/4}^{\pi/2}=0-\ln(\sqrt2-1)=\ln(1+\sqrt2)$。（Ⅱ）$V=\pi\int_1^{+\infty}\frac{dx}{x^2(1+x^2)}=\pi\int_1^{+\infty}\left(\frac{1}{x^2}-\frac{1}{1+x^2}\right)dx=\pi\left[-\frac1x-\arctan x\right]_1^{+\infty}=\pi\left(1-\frac\pi4\right)$。</span></div>
+<div class="qans st-ans"><b>答案</b>　（Ⅰ）$\ln(1+\sqrt2)$；（Ⅱ）$\pi\left(1-\frac{\pi}{4}\right)$</div>
+</div>
+<div class="qbox" id="p19">
+<div class="qmeta"><span class="qt qt-y">解19</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2024·解19</span></div>
+<div class="qstem">（本题满分 $12$ 分）设 $t\gt0$，平面区域 $D$ 由曲线 $y=xe^{-2x}$ 与直线 $x=t$，$x=2t$ 及 $x$ 轴围成，记区域 $D$ 的面积为 $S(t)$，求 $S(t)$ 的最大值。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">变限积分求导：$\frac{d}{dt}\int_{a(t)}^{b(t)}f(x)dx=f(b)b'-f(a)a'$，本题 $S'(t)=2f(2t)-f(t)$；$\int xe^{-2x}dx=-\frac x2e^{-2x}-\frac14e^{-2x}+C$（分部积分，取 $u=x,\ dv=e^{-2x}dx$）</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $x\gt0$ 时 $xe^{-2x}\gt0$，故 $S(t)=\int_t^{2t}xe^{-2x}dx\ (t\gt0)$。由变限积分求导得 $S'(t)=2\cdot2te^{-4t}-te^{-2t}=4te^{-4t}-te^{-2t}=-te^{-2t}\left(e^{2t}-4\right)$，令 $S'(t)=0$ 得 $t=\ln2$。当 $0\lt t\lt\ln2$ 时 $S'(t)\gt0$，$S$ 递增；当 $t\gt\ln2$ 时 $S'(t)\lt0$，$S$ 递减，故 $t=\ln2$ 时 $S(t)$ 取最大值。$S(\ln2)=\int_{\ln2}^{2\ln2}xe^{-2x}dx=\left[-\frac x2e^{-2x}-\frac14e^{-2x}\right]_{\ln2}^{2\ln2}=\left(-\frac{\ln2}{16}-\frac{1}{64}\right)-\left(-\frac{\ln2}{8}-\frac{1}{16}\right)=\frac{\ln2}{16}+\frac{3}{64}$。</span></div>
+<div class="qans st-ans"><b>答案</b>　最大值为 $S(\ln2)=\frac{\ln2}{16}+\frac{3}{64}$（在 $t=\ln2$ 处取得）</div>
+</div>
+<div class="qbox" id="p20">
+<div class="qmeta"><span class="qt qt-y">解20</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2025·解20</span></div>
+<div class="qstem">（本题满分 12 分）设函数 $f(x)$ 在区间 $(a,b)$ 内可导，证明导函数 $f'(x)$ 在 $(a,b)$ 内严格单调增加的充分必要条件是：对 $(a,b)$ 内任意的 $x_1,x_2,x_3$，当 $x_1\lt x_2\lt x_3$ 时，$\frac{f(x_2)-f(x_1)}{x_2-x_1}\lt\frac{f(x_3)-f(x_2)}{x_3-x_2}$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">拉格朗日中值定理 $\frac{f(x_2)-f(x_1)}{x_2-x_1}=f'(\xi)$，$\xi\in(x_1,x_2)$；$f'$ 严格单调增加 $\iff$ 对任意 $c_1\lt c_2$ 有 $f'(c_1)\lt f'(c_2)$；极限保序性：若 $g(x)\lt h(x)$ 且两侧极限存在，则 $\lim g\le\lim h$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">必要性：设 $f'$ 在 $(a,b)$ 内严格单调增加。对任意 $x_1\lt x_2\lt x_3$，由拉格朗日中值定理，存在 $\xi_1\in(x_1,x_2)$、$\xi_2\in(x_2,x_3)$ 使 $\frac{f(x_2)-f(x_1)}{x_2-x_1}=f'(\xi_1)$，$\frac{f(x_3)-f(x_2)}{x_3-x_2}=f'(\xi_2)$；因 $\xi_1\lt x_2\lt\xi_2$ 且 $f'$ 严格增，$f'(\xi_1)\lt f'(\xi_2)$，即得所证不等式。充分性：设对任意 $x_1\lt x_2\lt x_3$ 该不等式成立。任取 $a\lt c_1\lt c_2\lt b$，取定点 $a_0\in(a,c_1)$，对任意 $x\in(c_1,c_2)$，由条件（分别以 $a_0,c_1,x$ 与 $c_1,x,c_2$ 为三点）得 $\frac{f(c_1)-f(a_0)}{c_1-a_0}\lt\frac{f(x)-f(c_1)}{x-c_1}\lt\frac{f(c_2)-f(x)}{c_2-x}$。令 $x\to c_1^{+}$，由极限保序性得 $f'(c_1)\le\frac{f(c_2)-f(c_1)}{c_2-c_1}$；令 $x\to c_2^{-}$ 得 $\frac{f(c_2)-f(c_1)}{c_2-c_1}\le f'(c_2)$。再取 $c_1\lt d\lt c_2$，由条件又有 $\frac{f(d)-f(c_1)}{d-c_1}\lt\frac{f(c_2)-f(d)}{c_2-d}$，结合上面两个不等式得 $f'(c_1)\le\frac{f(d)-f(c_1)}{d-c_1}\lt\frac{f(c_2)-f(d)}{c_2-d}\le f'(c_2)$，即 $f'(c_1)\lt f'(c_2)$，故 $f'$ 在 $(a,b)$ 内严格单调增加。</span></div>
+<div class="qans st-ans"><b>答案</b>　略（证明题）</div>
+</div>
+<div class="qbox" id="p21">
+<div class="qmeta"><span class="qt qt-y">解21</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2026·解21</span></div>
+<div class="qstem">已知向量组 $\alpha_1=\begin{pmatrix}1\\0\\-1\\-1\end{pmatrix}$，$\alpha_2=\begin{pmatrix}1\\-1\\0\\-2\end{pmatrix}$，$\alpha_3=\begin{pmatrix}0\\-1\\1\\-1\end{pmatrix}$，$\alpha_4=\begin{pmatrix}0\\1\\-1\\1\end{pmatrix}$，记 $A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)$，$G=(\alpha_1,\alpha_2)$。（1）证明：$\alpha_1,\alpha_2$ 是 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 的极大线性无关组；（2）求矩阵 $H$ 使得 $A=GH$，并求 $A^{10}$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">秩 $=$ 行阶梯形的非零行数；$r(\alpha_1,\cdots,\alpha_4)=2$；$A=GH\Rightarrow A^{10}=G(HG)^{9}H$（利用结合律重排）；$\begin{pmatrix}1&k\\0&1\end{pmatrix}^{n}=\begin{pmatrix}1&nk\\0&1\end{pmatrix}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）对以 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 为列的矩阵作初等行变换：$\begin{pmatrix}1&1&0&0\\0&-1&-1&1\\-1&0&1&-1\\-1&-2&-1&1\end{pmatrix}\to\begin{pmatrix}1&0&-1&1\\0&1&1&-1\\0&0&0&0\\0&0&0&0\end{pmatrix}$，故秩为 $2$；又 $\alpha_1,\alpha_2$ 线性无关，且 $\alpha_3=-\alpha_1+\alpha_2$，$\alpha_4=\alpha_1-\alpha_2$ 均可由其表示，所以 $\alpha_1,\alpha_2$ 是极大线性无关组。（2）由上述表示得 $A=GH$，其中 $H=\begin{pmatrix}1&0&-1&1\\0&1&1&-1\end{pmatrix}$。计算 $HG=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$，故 $(HG)^{9}=\begin{pmatrix}1&-9\\0&1\end{pmatrix}$。于是 $A^{10}=(GH)^{10}=G(HG)^{9}H=\begin{pmatrix}1&1\\0&-1\\-1&0\\-1&-2\end{pmatrix}\begin{pmatrix}1&-9\\0&1\end{pmatrix}\begin{pmatrix}1&0&-1&1\\0&1&1&-1\end{pmatrix}=\begin{pmatrix}1&-8&-9&9\\0&-1&-1&1\\-1&9&10&-10\\-1&7&8&-8\end{pmatrix}$。</span></div>
+<div class="qans st-ans"><b>答案</b>　（1）$r(\alpha_1,\alpha_2,\alpha_3,\alpha_4)=2$ 且 $\alpha_1,\alpha_2$ 线性无关，故为极大线性无关组；（2）$H=\begin{pmatrix}1&0&-1&1\\0&1&1&-1\end{pmatrix}$，$A^{10}=\begin{pmatrix}1&-8&-9&9\\0&-1&-1&1\\-1&9&10&-10\\-1&7&8&-8\end{pmatrix}$</div>
+</div>
+<div class="qbox" id="p22">
+<div class="qmeta"><span class="qt qt-y">解22</span><span class="qt">解答题 · 建议 10—12 分</span><span class="qt qt-src">原题 2021·解22</span></div>
+<div class="qstem">在区间 $(0,2)$ 上随机取一点，将该区间分成两段，较短一段的长度记为 $X$，较长一段的长度记为 $Y$，令 $Z=\frac{Y}{X}$。（Ⅰ）求 $X$ 的概率密度；（Ⅱ）求 $Z$ 的概率密度；（Ⅲ）求 $E\left(\frac{X}{Y}\right)$。</div>
+<div class="qrow st-ans"><span class="qk">涉及公式</span><span class="qv">随机变量函数的分布：$F_Z(z)=P\{Z\le z\}$，$f_Z(z)=F_Z'(z)$；$X=\min(U,2-U)$ 的分布函数 $F_X(x)=1-P\{x\lt U\lt2-x\}$；$\frac{x}{2-x}=-1+\frac{2}{2-x}$</span></div>
+<div class="qrow st-ans q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）设取到的点距左端为 $U\sim U(0,2)$，则 $X=\min(U,2-U)\in(0,1)$。$F_X(x)=P\{\min(U,2-U)\le x\}=1-P\{x\lt U\lt2-x\}=1-\frac{2-2x}{2}=x$，故 $f_X(x)=1\ (0\lt x\lt1)$，即 $X\sim U(0,1)$。（Ⅱ）$Y=2-X$，$Z=\frac{2-X}{X}$，由 $X\in(0,1)$ 知 $z\ge1$。$F_Z(z)=P\left\{\frac{2-X}{X}\le z\right\}=P\left\{X\ge\frac{2}{z+1}\right\}=1-\frac{2}{z+1}$（$z\ge1$），求导得 $f_Z(z)=\frac{2}{(z+1)^2}\ (z\ge1)$；$z\lt1$ 时 $F_Z(z)=0$，$f_Z(z)=0$。（Ⅲ）$E\left(\frac{X}{Y}\right)=E\left(\frac{X}{2-X}\right)=\int_0^1\frac{x}{2-x}dx=\int_0^1\left(-1+\frac{2}{2-x}\right)dx=-1+2\ln2$。</span></div>
+<div class="qans st-ans"><b>答案</b>　（Ⅰ）$f_X(x)=1\ (0\lt x\lt1)$，其他为 $0$；（Ⅱ）$f_Z(z)=\dfrac{2}{(z+1)^2}\ (z\ge1)$，$z\lt1$ 时为 $0$；（Ⅲ）$-1+2\ln2$</div>
+</div>
+
+
+</div>
+<script>window.ST_CFG={"name":"新结构模拟卷","cards":[{"sel":".qbox","keySel":".qt-y"}],"headSel":".qbox > .qmeta","answers":[".st-ans"],"examDefault":true};</script>
+<script>/* 自测模式引擎 v1 —— 2026-11-22
+ * 依赖 window.ST_CFG = {name, cards:[{sel,keySel?,prefix?}], answers:[sel...],
+ *   solScan:[{root, matchSource, flags?}], headSel, examDefault?}
+ * 行为：①考试模式（解答/答案折叠，逐题点击展开）②会/没会标记（localStorage 持久）
+ *      ③只看未掌握过滤 ④进度统计 ⑤重置
+ */
+(function () {
+  "use strict";
+  var CFG = window.ST_CFG || {};
+  var NAME = CFG.name || document.title || "manual";
+  var LS = "stkv3:" + NAME + ":";
+  var LS_MODE = "stmode3:" + NAME;
+
+  function $(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setItem(k, v) { try { if (v === null) localStorage.removeItem(LS + k); else localStorage.setItem(LS + k, v); } catch (e) {} }
+  function getItem(k) { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }
+  function getMode() { try { return localStorage.getItem(LS_MODE) || "off"; } catch (e) { return "off"; } }
+  function setMode(v) { try { localStorage.setItem(LS_MODE, v); } catch (e) {} }
+
+  /* ---------- 收集卡片 ---------- */
+  var cards = [];
+  (CFG.cards || []).forEach(function (c) {
+    $(c.sel).forEach(function (el, i) {
+      var key = null;
+      if (c.keySel) {
+        var kn = el.querySelector(c.keySel);
+        if (kn) key = (kn.textContent || "").trim().replace(/\s+/g, " ");
+      }
+      if (!key && el.id) key = el.id;
+      if (!key) key = (c.prefix || "card") + "-" + i;
+      el.classList.add("st-card");
+      el.setAttribute("data-stk", key);
+      cards.push({ el: el, key: key });
+    });
+  });
+
+  /* ---------- 标记解答/答案元素 ---------- */
+  (CFG.answers || []).forEach(function (sel) {
+    $(sel).forEach(function (el) { el.classList.add("st-ans"); });
+  });
+  (CFG.solScan || []).forEach(function (sc) {
+    var re = new RegExp(sc.matchSource, sc.flags || "");
+    $(sc.root).forEach(function (root) {
+      Array.prototype.forEach.call(root.children, function (ch) {
+        var t = (ch.textContent || "").replace(/\s+/g, "");
+        if (t && re.test(t)) ch.classList.add("st-ans");
+      });
+    });
+  });
+
+  /* ---------- 解答展开按钮 ---------- */
+  var ansAll = $(".st-ans");
+  ansAll.forEach(function (el) {
+    if (el.previousElementSibling && el.previousElementSibling.classList &&
+        el.previousElementSibling.classList.contains("st-reveal")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "st-reveal";
+    btn.textContent = "👁 先自己写，再看解答";
+    btn.addEventListener("click", function () {
+      var open = el.classList.toggle("st-open");
+      btn.textContent = open ? "▲ 收起解答" : "👁 先自己写，再看解答";
+    });
+    el.parentNode.insertBefore(btn, el);
+  });
+
+  /* ---------- 掌握度标记 ---------- */
+  function applyMark(card) {
+    var v = getItem(card.key);
+    card.el.classList.remove("st-known", "st-unknown");
+    if (v === "1") card.el.classList.add("st-known");
+    else if (v === "0") card.el.classList.add("st-unknown");
+    var w = card.el.querySelector(":scope > .st-markwrap > .st-mark, .st-mark");
+    if (w) {
+      w.setAttribute("data-v", v === null ? "" : v);
+      var b1 = w.querySelector(".st-yes"), b0 = w.querySelector(".st-no");
+      if (b1 && b0) {
+        b1.classList.toggle("st-on", v === "1");
+        b0.classList.toggle("st-on", v === "0");
+      }
+    }
+  }
+  var heads = CFG.headSel ? $(CFG.headSel) : [];
+  var headByCard = {};
+  cards.forEach(function (card) {
+    var el = card.el, h = null, dist = 1e9;
+    heads.forEach(function (hd) {
+      if (el.contains(hd)) {
+        var d = 0, p = hd;
+        while (p && p !== el) { p = p.parentElement; d++; }
+        if (d < dist) { dist = d; h = hd; }
+      }
+    });
+    if (!h) h = el;
+    var wrap = h.querySelector(":scope > .st-markwrap");
+    if (!wrap) {
+      wrap = document.createElement("span");
+      wrap.className = "st-markwrap";
+      wrap.innerHTML = '<span class="st-mark">' +
+        '<button type="button" class="st-yes" title="标记为已掌握">✓ 会</button>' +
+        '<button type="button" class="st-no" title="标记为没掌握">✗ 没会</button></span>';
+      if (h === el) el.insertBefore(wrap, el.firstChild);
+      else h.appendChild(wrap);
+      wrap.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t.classList.contains("st-yes") && !t.classList.contains("st-no")) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var v = t.classList.contains("st-yes") ? "1" : "0";
+        var cur = getItem(card.key);
+        setItem(card.key, cur === v ? null : v);
+        applyMark(card); refreshCount();
+      });
+    }
+    headByCard[card.key] = wrap;
+    applyMark(card);
+  });
+
+  /* ---------- 工具条 ---------- */
+  var bar = document.createElement("div");
+  bar.id = "st-bar";
+  bar.innerHTML =
+    '<div class="st-row">' +
+    '<button type="button" id="st-exam">考试模式：关</button>' +
+    '<button type="button" id="st-filter">只看未掌握：关</button></div>' +
+    '<div class="st-row"><span id="st-count">统计中…</span></div>' +
+    '<div class="st-row"><button type="button" id="st-reset" class="st-warn">重置标记</button>' +
+    '<span class="st-credit">自测引擎</span></div>';
+  document.body.appendChild(bar);
+
+  function refreshCount() {
+    var y = 0, n = 0;
+    cards.forEach(function (c) {
+      var v = getItem(c.key);
+      if (v === "1") y++; else if (v === "0") n++;
+    });
+    document.getElementById("st-count").textContent =
+      "✓ 会 " + y + " · ✗ 没会 " + n + " / 共 " + cards.length + " 卡";
+  }
+
+  function setExam(on) {
+    document.body.classList.toggle("st-exam", on);
+    document.getElementById("st-exam").textContent = "考试模式：" + (on ? "开" : "关");
+    document.getElementById("st-exam").classList.toggle("st-active", on);
+    setMode((on ? "exam" : "noexam") + (getFilter() ? "+filter" : ""));
+  }
+  function getFilter() { return document.body.classList.contains("st-filter"); }
+  function setFilter(on) {
+    document.body.classList.toggle("st-filter", on);
+    document.getElementById("st-filter").textContent = "只看未掌握：" + (on ? "开" : "关");
+    document.getElementById("st-filter").classList.toggle("st-active", on);
+    var base = document.body.classList.contains("st-exam") ? "exam" : "noexam";
+    setMode(base + (on ? "+filter" : ""));
+  }
+
+  document.getElementById("st-exam").addEventListener("click", function () { setExam(!document.body.classList.contains("st-exam")); });
+  document.getElementById("st-filter").addEventListener("click", function () { setFilter(!getFilter()); });
+  document.getElementById("st-reset").addEventListener("click", function () {
+    if (!window.confirm("确定清除本手册全部" + cards.length + "条掌握度标记？")) return;
+    cards.forEach(function (c) { setItem(c.key, null); applyMark(c); });
+    refreshCount();
+  });
+
+  /* ---------- 恢复状态 ---------- */
+  var mode = getMode();
+  if (mode.indexOf("exam") === 0) setExam(true); else if (CFG.examDefault) setExam(true);
+  if (mode.indexOf("filter") >= 0) setFilter(true);
+  refreshCount();
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){{
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:"$$",right:"$$",display:true},
+      {left:"$",right:"$",display:false}
+    ],throwOnError:false});
+  }
+}});
+</script>
+
+
+
+<style id="qnav-style">
+a.qlink{cursor:pointer;color:#6b3fa0;font-weight:700;text-decoration:none;
+  border-bottom:1px dashed #b79ae0;padding:0 1px}
+a.qlink:hover{color:#c1121f;border-bottom-color:#c1121f;background:var(--f0e9f8,#f0e9f8)}
+.qlink-flash{animation:qnavflash 2.2s ease-out 1}
+@keyframes qnavflash{0%{box-shadow:0 0 0 3px #6b3fa0;background:#f0e9f8}
+  70%{box-shadow:0 0 0 3px rgba(107,63,160,.35)}100%{box-shadow:none}}
+#qnav-btn{display:none;position:fixed;right:20px;bottom:70px;z-index:9999;cursor:pointer;
+  border:none;border-radius:999px;background:#6b3fa0;color:#fff;font-weight:800;font-size:13px;
+  padding:10px 16px;box-shadow:0 6px 18px rgba(60,20,120,.35)}
+#qnav-btn:hover{background:#54327f}
+@media print{#qnav-btn{display:none!important}a.qlink{color:inherit;font-weight:inherit}}
+</style>
+<script id="qnav-cfg">window.QNAV={"mode": "cross", "crossLocal": "数学三真题按题号整理.html", "crossOld": "数学三真题按年份整理.html", "skip": ".katex,.katex-display,script,style,textarea,a,button,.qlink,.st-reveal,.st-markwrap,.tagline,.qhead,.nav,.banner"};</script>
+<script id="qnav-engine">/* 题号跳转引擎 v1 —— 2026-11-22
+ * window.QNAV = {mode:"local"|"cross", crossLocal, crossOld, skip}
+ * local：本文件内 "2017-21"/"2017 年第 21 题" → #y2017-21 卡片，支持"返回刚才的位置"（多级栈）
+ * cross：手册里的题号 → 跳到 按题号整理(2016—2026)/按年份整理(更早)
+ */
+(function () {
+  "use strict";
+  var CFG = window.QNAV || {};
+  var MODE = CFG.mode || "local";
+  var SKIP = CFG.skip || ".katex,.katex-display,script,style,textarea,a,button,.qlink,.st-reveal,.st-markwrap";
+  var P1 = /((?:19|20)\d{2})\s*[-–]\s*(\d{1,2})(?!\d)/g;  // (?!) 排除年段 2016—2020
+  var P2 = /((?:19|20)\d{2})\s*年第\s*(\d{1,2})\s*题/g;
+  var stack = [];
+
+  function findTarget(y, n) {
+    if (MODE === "local") {
+      return document.getElementById("y" + y + "-" + n);
+    }
+    return null; // cross 模式目标在外部文件
+  }
+  function crossHref(y, n) {
+    var pool = parseInt(y, 10) >= 2016 ? (CFG.crossLocal || "数学三真题按题号整理.html") : (CFG.crossOld || "数学三真题按年份整理.html");
+    return pool + "#y" + y + "-" + n;
+  }
+
+  /* ---------- 文本节点链接化 ---------- */
+  function skipNode(node) {
+    var p = node.parentElement;
+    while (p) {
+      if (p.id === "st-bar" || p.id === "qnav-btn") return true;
+      if (SKIP && p.closest && p.closest(SKIP)) return true;
+      p = p.parentElement;
+    }
+    return false;
+  }
+  function linkifyNode(node) {
+    var text = node.nodeValue;
+    if (!text || text.length < 6) return;
+    P1.lastIndex = 0; P2.lastIndex = 0;
+    var m, hits = [];
+    while ((m = P1.exec(text))) hits.push({ s: m.index, e: m.index + m[0].length, y: m[1], n: m[2] });
+    while ((m = P2.exec(text))) hits.push({ s: m.index, e: m.index + m[0].length, y: m[1], n: m[2] });
+    // P3：卡片内"年份：2016、2017、…"——同一题号跨年清单，逐年链接到同槽位其他年份卡
+    if (MODE === "local") {
+      var iy = text.indexOf("年份：");
+      if (iy >= 0 && node.parentElement) {
+        var card = node.parentElement.closest(".q,article");
+        if (card && card.id) {
+          var num0 = card.id.split("-")[1];
+          var runRe = /(?:19|20)\d{2}/g;
+          runRe.lastIndex = iy;
+          var mm;
+          while ((mm = runRe.exec(text))) {
+            var yr = mm[0];
+            if (findTarget(yr, num0) && card.id !== "y" + yr + "-" + num0) {
+              hits.push({ s: mm.index, e: mm.index + yr.length, y: yr, n: num0 });
+            }
+            if (runRe.lastIndex === mm.index) runRe.lastIndex++;
+          }
+        }
+      }
+    }
+    if (!hits.length) return;
+    hits.sort(function (a, b) { return a.s - b.s; });
+    // 去重叠
+    var clean = [], last = -1;
+    hits.forEach(function (h) { if (h.s >= last) { clean.push(h); last = h.e; } });
+    var frag = document.createDocumentFragment();
+    var pos = 0, made = 0;
+    clean.forEach(function (h) {
+      if (MODE === "local") {
+        if (!findTarget(h.y, h.n)) return;
+        var card = node.parentElement && node.parentElement.closest(".q,article");
+        if (card && card.id === "y" + h.y + "-" + h.n) return; // 卡片自身标题不链接
+      }
+      if (h.s > pos) frag.appendChild(document.createTextNode(text.slice(pos, h.s)));
+      var a = document.createElement("a");
+      a.className = "qlink";
+      a.textContent = text.slice(h.s, h.e);
+      a.setAttribute("data-y", h.y);
+      a.setAttribute("data-n", h.n);
+      a.title = MODE === "local" ? "跳到本题（↩ 可返回）" : "查看该题完整解析（浏览器后退可返回本页）";
+      frag.appendChild(a);
+      made++;
+      pos = h.e;
+    });
+    if (!made) return;
+    if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function linkifyAll() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || node.nodeValue.length < 6) return NodeFilter.FILTER_REJECT;
+        if (skipNode(node)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(linkifyNode);
+  }
+
+  /* ---------- 跳转与返回栈 ---------- */
+  function flash(el) {
+    if (!el) return;
+    el.classList.remove("qlink-flash");
+    void el.offsetWidth;
+    el.classList.add("qlink-flash");
+    setTimeout(function () { el.classList.remove("qlink-flash"); }, 2200);
+  }
+  function jumpLocal(y, n, a) {
+    var t = findTarget(y, n);
+    if (!t) return;
+    stack.push({ y: window.scrollY, label: a ? a.textContent : "" });
+    if (stack.length > 40) stack.shift();
+    location.hash = "y" + y + "-" + n;
+    t.scrollIntoView({ behavior: "smooth", block: "start" });
+    flash(t);
+    updateBtn();
+  }
+  function goBack() {
+    var rec = stack.pop();
+    updateBtn();
+    if (!rec) return;
+    window.scrollTo({ top: rec.y, behavior: "smooth" });
+  }
+  var btn = document.createElement("button");
+  btn.id = "qnav-btn";
+  btn.type = "button";
+  btn.textContent = "↩ 返回刚才的位置";
+  btn.title = "回到跳转前的位置（Esc 也可以）";
+  btn.addEventListener("click", goBack);
+  document.body.appendChild(btn);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && stack.length) goBack();
+  });
+  function updateBtn() {
+    btn.style.display = stack.length ? "block" : "none";
+    btn.textContent = "↩ 返回刚才的位置" + (stack.length > 1 ? "（" + stack.length + "）" : "");
+  }
+  updateBtn();
+
+  /* ---------- 点击委托 ---------- */
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest ? ev.target.closest("a.qlink") : null;
+    if (!a) return;
+    ev.preventDefault();
+    var y = a.getAttribute("data-y"), n = a.getAttribute("data-n");
+    if (MODE === "local") jumpLocal(y, n, a);
+    else window.location.href = crossHref(y, n);
+  });
+
+  /* ---------- 启动（等 KaTeX 渲染完再挂链接） ---------- */
+  function start() {
+    try { linkifyAll(); } catch (e) { /* 忽略单个失败 */ }
+    // 跨文件到达：URL 带 #y2023-21 时等渲染完成后重新定位并闪烁
+    var hm = location.hash.match(/y((?:19|20)\d{2})-(\d{1,2})/);
+    if (hm) {
+      var t = document.getElementById("y" + hm[1] + "-" + hm[2]);
+      if (t) setTimeout(function () {
+        t.scrollIntoView({ block: "start" });
+        flash(t);
+      }, 400);
+    }
+  }
+  if (document.readyState === "complete") setTimeout(start, 300);
+  else window.addEventListener("load", function () { setTimeout(start, 300); });
+})();
+</script>
+</body>
+</html>

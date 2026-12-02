@@ -1,0 +1,12 @@
+{
+ "scope": "1987-2026 数学三 881 题",
+ "evidence_records": 2153,
+ "topics": 137,
+ "combos": 433,
+ "questions": 881,
+ "config": {
+  "COLD_RECENT_MAX": 2,
+  "COLD_GAP_MIN": 5,
+  "RECENT_START": 2016
+ }
+}

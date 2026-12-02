@@ -1,0 +1,9 @@
+
+
+==== checkpoint update (TOC fix) ====
+- 全书例子改造已完成：四主题全部小节"例子三连"，KaTeX 2602 公式 0 失败。
+- skill 已改名 self-study：C:/Users/xyh/.codex/skills/self-study/SKILL.md（自学体写作规范，规则40-47）。
+- 宽公式修复：79处链式公式改 gathered/aligned 两行式，已同步全部版本。
+- TOC 修复：desktop/*.html 六页已注入左侧悬浮目录抽屉（tocFab/tocMask/bookToc + JS，替换失效旧脚本），样式在 assets/css/desktop.css，实测正常。mobile 端本就有，实测 toc-tab 在左边中间。
+- 未决：用户称 mobile 版目录在顶部——实测代码位置正确，疑似浏览器缓存或用户看的是顶部导航按钮，下次让用户截图。
+- 验证：node _work_katexcheck.js <files...>；禁止运行 build_book.js / build_site.js。

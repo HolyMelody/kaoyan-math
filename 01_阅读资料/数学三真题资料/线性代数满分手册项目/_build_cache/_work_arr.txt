@@ -1,0 +1,21 @@
+A).
+\]
+<p>其中 \(n\) 是未知数个数（列数），自由变量的个数恰为 \(n-r(A)\)。把 \(r(A)\) 与 \(r(A,b)\) 比较，得到数学三最常用的判定表：</p>
+\[
+\begin{array}{c|c}
+\text{条件}&\text{解的情况}\\
+\hline
+r\(A)\ne r(A,b\)&\text{无解}\\
+r\(A)=r(A,b\)=n&\text{唯一解}\\
+r\(A)=r(A,b\)<n&\text{无穷多解}
+\end{array}
+\]
+<p>表中第三行的 \\(r(A)=r(A,b\)<n\) 含小于号，正是此前版本公式显示异常的典型位置。现在公式内部的符号已按 HTML 实体安全写入，KaTeX 读取文本节点时还原为原式。</p>
+<p><b>方阵特例：</b>当 \(A\) 为 \(n\) 阶方阵时，\(\det A\ne0\)、\(A\) 可逆、\(r(A)=n\)、\(Ax=0\) 只有零解、\(Ax=b\) 对任意 \(b\) 有唯一解、\(A\) 的特征值全不为零，这六句话等价。它们会在主题二、主题三反复出现。</p>
+<div class="lab" data-lab="rank" data-title="实验 1-3　二维与三维：秩决定张成维数"></div>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>5　向量组相关性、极大无关组与基础解系</h2>
+<p>把 \(A\) 的列记为 \(\alpha_1,\ldots,\alpha_n\)，则"线性相关"等价于存在不全为零的系数 \(c\) 使 \(Ac=0\)，也就是齐次方程组有非零解。因此</p>
+<div class="display-math">\[\b

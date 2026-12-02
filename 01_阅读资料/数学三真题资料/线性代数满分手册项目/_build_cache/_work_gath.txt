@@ -1,0 +1,14 @@
+desktop\index.html :: isplay-math">\[ \boxed{\begin{gathered}\text{方程组与空间}\qquad\t
+desktop\matrix.html :: isplay-math">\[ \boxed{\begin{gathered}A\text{ 可逆}\Longleftr
+desktop\quadratic.html :: class="display-math">\[ egin{gathered}	ext{内积} ightarrow	ex
+desktop\space.html :: class="display-math">\[ egin{gathered}Ax=b ightarrow	ext{线性
+desktop\structure.html :: class="display-math">\[ egin{gathered}	ext{行列式} ightarrow	e
+mobile\index.html :: isplay-math">\[ \boxed{\begin{gathered}\text{方程组与空间}\qquad\t
+source/four-theme-draft\00_ȫ�ֵ���.md :: 本教程只保留四个主题：  \[ \boxed{\begin{gathered}\text{方程组与空间}\qquad\t
+source/four-theme-draft\01_����һ_��������ռ�.html :: class="display-math">\[ egin{gathered}Ax=b ightarrow	ext{线性
+source/four-theme-draft\01_����һ_��������ռ�.md :: 一个问题里登场。  本主题的总链条是：  \[ egin{gathered}Ax=b ightarrow	ext{线性
+source/four-theme-draft\02_����������_�����_�������_��.html :: isplay-math">\[ \boxed{\begin{gathered}A\text{ 可逆}\Longleftr
+source/four-theme-draft\02_����������_�����_�������_��.md :: 说法，说的是同一件事。  \[ \boxed{\begin{gathered}A\text{ 可逆}\Longleftr
+source/four-theme-draft\03_������_����������������ṹ�ֽ�.md :: 征值、相似、对角化、高次幂串成一条线。  \[ egin{gathered}	ext{行列式} ightarrow	e
+source/four-theme-draft\04_������_����������������.md :: 向上都为正？  这就是二次型和正定性。  \[ egin{gathered}	ext{内积} ightarrow	ex
+source/four-theme-draft\���Դ��������ֲ�_�������.html :: isplay-math">\[ \boxed{\begin{gathered}\text{方程组与空间}\qquad\t

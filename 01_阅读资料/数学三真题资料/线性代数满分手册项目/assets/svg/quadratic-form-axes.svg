@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <rect width="820" height="360" fill="#f7fafb" rx="12"/>
+  <text x="410" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#103452">二次型正交变换：消去交叉项，露出主轴</text>
+  <text x="410" y="49" text-anchor="middle" font-size="12.5" fill="#5b6d7e">x = Qy（正交旋转）→ f 变成纯平方和，等高线从斜椭圆变成正椭圆</text>
+
+  <!-- ══ 左图：原坐标（有交叉项） ══ -->
+  <text x="195" y="78" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0563f">原坐标：有交叉项</text>
+  <text x="195" y="96" text-anchor="middle" font-size="12" fill="#c0563f">f = 3x₁² + 2x₁x₂ + 3x₂²</text>
+
+  <!-- 坐标轴 左 -->
+  <line x1="100" y1="225" x2="295" y2="225" stroke="#999" stroke-width="1.2" marker-end="url(#ax)"/>
+  <line x1="195" y1="310" x2="195" y2="118" stroke="#999" stroke-width="1.2" marker-end="url(#ax)"/>
+  <text x="298" y="229" font-size="11" fill="#999">x₁</text>
+  <text x="198" y="115" font-size="11" fill="#999">x₂</text>
+
+  <!-- 斜椭圆（代表有交叉项时等高线） -->
+  <ellipse cx="195" cy="225" rx="72" ry="44" fill="none" stroke="#c0563f" stroke-width="2" transform="rotate(-30,195,225)"/>
+  <ellipse cx="195" cy="225" rx="48" ry="30" fill="none" stroke="#c0563f" stroke-width="1.5" stroke-dasharray="5,3" transform="rotate(-30,195,225)"/>
+  <ellipse cx="195" cy="225" rx="24" ry="15" fill="none" stroke="#c0563f" stroke-width="1" stroke-dasharray="3,2" transform="rotate(-30,195,225)"/>
+
+  <!-- 斜轴方向 -->
+  <line x1="195" y1="225" x2="250" y2="178" stroke="#c0563f" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="195" y1="225" x2="142" y2="175" stroke="#c0563f" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="258" y="174" font-size="10.5" fill="#c0563f">主轴方向（斜的）</text>
+
+  <!-- ══ 中间：旋转箭头 ══ -->
+  <text x="410" y="195" text-anchor="middle" font-size="28" fill="#4a6fa5">→</text>
+  <text x="410" y="218" text-anchor="middle" font-size="12.5" fill="#4a6fa5" font-weight="700">x = Qy</text>
+  <text x="410" y="234" text-anchor="middle" font-size="11" fill="#4a6fa5">正交旋转</text>
+  <text x="410" y="250" text-anchor="middle" font-size="11" fill="#4a6fa5">Q⁻¹=Qᵀ</text>
+  <text x="410" y="270" text-anchor="middle" font-size="11" fill="#5b6d7e">QᵀAQ=Λ</text>
+  <rect x="360" y="280" width="100" height="22" rx="5" fill="#4a6fa5"/>
+  <text x="410" y="296" text-anchor="middle" font-size="11" fill="white">保持长度和角度</text>
+
+  <!-- ══ 右图：主轴坐标（无交叉项） ══ -->
+  <text x="625" y="78" text-anchor="middle" font-size="13.5" font-weight="700" fill="#27ae60">主轴坐标：纯平方和</text>
+  <text x="625" y="96" text-anchor="middle" font-size="12" fill="#27ae60">f = λ₁y₁² + λ₂y₂²</text>
+
+  <!-- 坐标轴 右 -->
+  <line x1="528" y1="225" x2="723" y2="225" stroke="#999" stroke-width="1.2" marker-end="url(#ax)"/>
+  <line x1="625" y1="310" x2="625" y2="118" stroke="#999" stroke-width="1.2" marker-end="url(#ax)"/>
+  <text x="726" y="229" font-size="11" fill="#999">y₁</text>
+  <text x="628" y="115" font-size="11" fill="#999">y₂</text>
+
+  <!-- 正椭圆（无交叉项，主轴对齐坐标轴） -->
+  <ellipse cx="625" cy="225" rx="78" ry="44" fill="none" stroke="#27ae60" stroke-width="2.5"/>
+  <ellipse cx="625" cy="225" rx="52" ry="30" fill="none" stroke="#27ae60" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <ellipse cx="625" cy="225" rx="26" ry="15" fill="none" stroke="#27ae60" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- 主轴方向（与坐标轴一致） -->
+  <line x1="625" y1="225" x2="703" y2="225" stroke="#27ae60" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="625" y1="225" x2="625" y2="181" stroke="#27ae60" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="705" y="219" font-size="10.5" fill="#27ae60">λ₁</text>
+  <text x="629" y="178" font-size="10.5" fill="#27ae60">λ₂</text>
+
+  <!-- λ标注 -->
+  <text x="625" y="275" text-anchor="middle" font-size="11" fill="#27ae60">若λ₁,λ₂ &gt; 0 → 正定（封闭椭圆）</text>
+  <text x="625" y="291" text-anchor="middle" font-size="11" fill="#c0563f">若λ₁λ₂ &lt; 0 → 不定（双曲线）</text>
+
+  <!-- ══ 底部总结 ══ -->
+  <rect x="40" y="315" width="740" height="34" rx="7" fill="#103452"/>
+  <text x="410" y="333" text-anchor="middle" font-size="13" font-weight="700" fill="white">正交变换保持：长度、角度、面积比　　正交变换改变：坐标轴方向（旋转到特征方向）</text>
+  <text x="410" y="346" text-anchor="middle" font-size="11" fill="#a8c4d8">合同变换更一般，不保角度；正定↔所有等高线为封闭椭圆↔所有λ&gt;0↔所有顺序主子式&gt;0</text>
+
+  <defs>
+    <marker id="ax" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L6,3 z" fill="#999"/>
+    </marker>
+  </defs>
+</svg>

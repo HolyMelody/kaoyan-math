@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>题源求真 · 浙大版与茆诗松版概率教材价值分析</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --paper:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --red:#c1121f; --red-soft:#fdecec; --navy:#15324f; --navy-soft:#e8eff6;
+    --amber:#a8600a; --amber-soft:#fdf1e0; --green:#0f7355; --green-soft:#e5f4ee;
+    --purple:#6b3fa0; --purple-soft:#f0e9f8;
+    --line:#e2e6ea; --shadow:0 2px 12px rgba(20,40,70,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+  .katex{font-size:1.03em;position:relative}
+
+  .banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 45%,#8a1520 100%);
+    color:#fff;padding:38px 20px 34px;position:relative;overflow:hidden}
+  .banner:after{content:"";position:absolute;right:-50px;top:-70px;width:240px;height:240px;
+    border:1px solid rgba(255,255,255,.14);border-radius:50%}
+  .banner .in{max-width:1080px;margin:auto;position:relative;z-index:1}
+  .banner h1{margin:0 0 6px;font-size:29px;letter-spacing:1px;font-weight:800}
+  .banner .sub{font-size:15px;opacity:.92}
+  .banner .metaline{margin-top:14px;font-size:13px;opacity:.85}
+  .banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{max-width:1080px;margin:auto;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+  .nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;
+    border-radius:7px;white-space:nowrap;font-weight:600}
+  .nav a:hover{background:var(--navy-soft)}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+  h2{font-size:23px;margin:44px 0 4px;padding-bottom:9px;border-bottom:3px solid var(--red);
+    color:var(--navy);font-weight:800;scroll-margin-top:60px}
+  h2 .no{color:var(--red);margin-right:9px}
+  h3{font-size:17px;margin:26px 0 10px;color:var(--navy);scroll-margin-top:60px}
+  h4{font-size:15px;margin:18px 0 8px;color:var(--ink)}
+  p{margin:9px 0}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:18px 20px;margin:16px 0;box-shadow:var(--shadow)}
+  .verdict{background:linear-gradient(120deg,#fff 0%,#fdecec 100%);
+    border-left:5px solid var(--red)}
+  .verdict .big{font-size:20px;font-weight:800;color:var(--red);margin-bottom:8px}
+  .note{background:var(--navy-soft);border-left:4px solid var(--navy);
+    padding:12px 16px;border-radius:8px;margin:14px 0;font-size:14px}
+  .warn{background:var(--amber-soft);border-left:4px solid var(--amber);
+    padding:12px 16px;border-radius:8px;margin:14px 0;font-size:14px}
+  .good{background:var(--green-soft);border-left:4px solid var(--green);
+    padding:12px 16px;border-radius:8px;margin:14px 0;font-size:14px}
+
+  table{border-collapse:collapse;width:100%;margin:14px 0;background:var(--paper);
+    border-radius:10px;overflow:hidden;font-size:13.5px;box-shadow:var(--shadow)}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:700;white-space:nowrap}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.c,th.c{text-align:center}
+  .tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+  .t-a{background:var(--red-soft);color:var(--red)}
+  .t-b{background:var(--amber-soft);color:var(--amber)}
+  .t-c{background:#eceff2;color:var(--sub)}
+  .t-yes{background:var(--green-soft);color:var(--green)}
+  .t-book{background:var(--purple-soft);color:var(--purple)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .bk{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+  .bk h3{margin-top:0}
+  .bk .hd{font-size:13px;color:var(--sub);border-bottom:1px dashed var(--line);padding-bottom:8px;margin-bottom:10px}
+  .bk ul{margin:8px 0;padding-left:20px}
+  .bk li{margin:5px 0}
+
+  .q{background:#fbfcfd;border:1px solid var(--line);border-left:3px solid var(--navy);
+    border-radius:8px;padding:12px 15px;margin:12px 0;font-size:14px}
+  .q .lbl{font-weight:800;color:var(--navy);margin-right:6px}
+  .q .src{color:var(--sub);font-size:12.5px;margin-top:6px}
+  .hl{color:var(--red);font-weight:700}
+  ul.tight{margin:8px 0;padding-left:22px}
+  ul.tight li{margin:4px 0}
+  .foot{color:var(--sub);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+  code{background:#eef1f4;padding:1px 6px;border-radius:5px;font-size:12.5px;color:var(--purple)}
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="in">
+    <h1>题源求真 · 两本概率教材价值分析</h1>
+    <div class="sub">浙大《概率论与数理统计》第四版 × 茆诗松《概率论与数理统计教程》第三版 —— 逐题比对真题后的结论</div>
+    <div class="metaline">
+      <span>比对基础：1987—2026 真题 881 题</span>
+      <span>教材原文：习题全解 OCR 版 298 页 + 茆诗松正文 490 页</span>
+      <span>面向：数学三</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav"><div class="in">
+  <a href="#verdict">一句话结论</a>
+  <a href="#proof">逐字铁证</a>
+  <a href="#why">为何早年多、近年少</a>
+  <a href="#compare">两本书对比</a>
+  <a href="#value">价值分级</a>
+  <a href="#where">具体位置</a>
+  <a href="#usage">怎么用</a>
+  <a href="#limit">边界说明</a>
+</div></div>
+
+<div class="wrap">
+
+<h2 id="verdict"><span class="no">壹</span>一句话结论</h2>
+<div class="card verdict">
+  <div class="big">说法属实，但只对"早年真题"成立；用来指导今天的复习会误导。</div>
+  <p>逐题比对后，可以确定地说：<b>确有真题原封不动搬自这两本教材的课后习题</b>，而且不是一两道，是成批的。但一个关键事实被"题源说"忽略——<span class="hl">这些重合几乎全部集中在 1987—1996 年的早期真题</span>。近十年（2016—2026）的命题早已综合化、情境化，直接照搬教材原题的情况基本消失。</p>
+  <p>更准确的说法是：<b>这两本书是考纲知识体系的源头，而不是近年试卷的题库</b>。它们的价值在于"把知识点和经典模型讲透"，而不在于"押中原题"。</p>
+</div>
+<div class="note">
+  <b>为什么会"撞题"？</b> 国内概率论教学长期以这两套教材为标准，考纲的术语、模型、典型例题都从这里生长出来。命题老师熟悉这套体系，早年命题规范化程度不高时自然会直接取用。所以本质是<b>体系同源</b>，不是抄题；近年命题走向自主命题、综合设计，同源就只剩下"知识点相同"这一层了。
+</div>
+
+<h2 id="proof"><span class="no">贰</span>逐字铁证：真题与教材习题对照</h2>
+<p>下面每一道都不是"考点相似"，而是<b>题干情境、数字、设问逐字一致</b>。页码为核对用 PDF 页序。</p>
+
+<div class="q">
+  <div><span class="lbl">1987 年 第 24 题</span>（数三真题 · 全概率公式）</div>
+  <div>真题："有两箱同种零件，第一箱内装 <b>50</b> 件，其中 <b>10</b> 件一等品；第二箱内装 <b>30</b> 件，其中 <b>18</b> 件一等品……求（1）先取出的零件是一等品的概率；（2）在先取出的零件是一等品的条件下，第二次取出的仍然是一等品的概率。"</div>
+  <div class="src"><span class="tag t-book">浙大版</span> 习题全解 第一章习题第 24 题（PDF p21）："有两箱同种类的零件，第一箱装 50 只，其中 10 只一等品；第二箱装 30 只，其中 18 只一等品……" —— <b>仅"只/件"用词之差，数字与设问完全相同</b>。茆诗松版第一章同题把一等品数改为 20（变式）。</div>
+</div>
+
+<div class="q">
+  <div><span class="lbl">1988 年</span>（数三真题 · 二项分布 + 棣莫弗—拉普拉斯定理）</div>
+  <div>真题："某保险公司多年统计资料表明，在索赔户中被盗索赔户占 <b>20%</b>。以 X 表示在随意抽查的 <b>100</b> 个索赔户中因被盗向保险公司索赔的户数……求不少于 <b>14</b> 户且不多于 <b>30</b> 户的概率近似值。"</div>
+  <div class="src"><span class="tag t-book">茆诗松版</span> 习题："某保险公司多年的统计资料表明，在索赔户中被盗索赔户占 20%，以 X 表示在随机抽查的 100 个索赔户中因被盗向保险公司索赔的户数……求不少于 14 户且不多于 30 户的概率的近似值"（参考答案见 PDF p242）—— <b>逐字一致</b>。</div>
+</div>
+
+<div class="q">
+  <div><span class="lbl">1990 年</span>（数三真题 · 古典概型）</div>
+  <div>真题："从 0,1,2,…,9 等十个数字中任意选出三个不同的数字，求：三个数字中不含 0 和 5／不含 0 或 5／含 0 但不含 5 的概率。"</div>
+  <div class="src"><span class="tag t-book">茆诗松版</span> 第一章习题（PDF p57）："从 0,1,2,…,9 等十个数字中任意选出三个不同的数字，试求下列事件的概率：A₁={三个数字中不含 0 和 5}；A₂={三个数字中不含 0 或 5}；A₃={三个数字中含 0 但不含 5}" —— <b>逐字一致</b>。</div>
+</div>
+
+<div class="q">
+  <div><span class="lbl">1990 年</span>（数三真题 · 二项分布反求参数）</div>
+  <div>真题："一射手对同一目标独立地进行 <b>4</b> 次射击，若至少命中一次的概率为 <b>80/81</b>，则该射手的命中率为____。"</div>
+  <div class="src"><span class="tag t-book">茆诗松版</span> 第一章习题（PDF p75）："一射手对同一目标独立地进行 4 次射击，若至少命中一次的概率为 80/81，试求该射手进行一次射击的命中率" —— <b>逐字一致，仅题型由解答改为填空</b>。</div>
+</div>
+
+<div class="q">
+  <div><span class="lbl">1996 年</span>（数三真题 · 古典概型 + 判别式）</div>
+  <div>真题："考虑一元二次方程 x²+Bx+C=0，其中 B、C 分别是将一枚骰子接连掷两次先后出现的点数，求该方程有实根的概率 p 和有重根的概率 q。"</div>
+  <div class="src"><span class="tag t-book">茆诗松版</span> 第一章习题："考虑一元二次方程 x²+Bx+C=0，其中 B,C 分别是将一颗骰子接连掷两次先后出现的点数，求该方程有实根的概率 p 和有重根的概率 q" —— <b>逐字一致</b>。</div>
+</div>
+
+<div class="warn">
+  <b>请注意这五道题的年份分布：1987、1988、1990、1990、1996 —— 全部在 1996 年及以前。</b>这不是巧合，下一节用数据说明为什么。
+</div>
+
+<h2 id="why"><span class="no">叁</span>为何早年多、近年少：用数据说话</h2>
+<p>把工作区已有的 40 年真题考点证据与教材文本比对，可以看到一条清晰的时间分界：</p>
+
+<table>
+<thead><tr><th>时期</th><th class="c">命题特征</th><th>与教材原题的关系</th><th class="c">直接照搬</th></tr></thead>
+<tbody>
+<tr><td><b>1987—1996</b><br><span style="color:var(--sub);font-size:12px">早期探索期</span></td><td class="c">题量大且不定（19—24 题），有判断题，概念题多</td><td>题库建设期，直接从教材课后习题取材，连数字都照抄</td><td class="c"><span class="tag t-a">成批出现</span></td></tr>
+<tr><td><b>1997—2015</b><br><span style="color:var(--sub);font-size:12px">结构稳定期</span></td><td class="c">题型固定，综合题增多，参数讨论类上升</td><td>保留经典模型，但开始改造情境、增加多考点拼接</td><td class="c"><span class="tag t-b">偶有原型</span></td></tr>
+<tr><td><b>2016—2026</b><br><span style="color:var(--sub);font-size:12px">综合命题期</span></td><td class="c">22 题新结构，压轴为混合分布、抽样分布综合</td><td>只见知识点与解题主链同源，几乎不见整题照搬</td><td class="c"><span class="tag t-c">基本没有</span></td></tr>
+</tbody>
+</table>
+
+<div class="note">
+  <b>压轴题的风格演变最能说明问题。</b>早年压轴多为单一经典模型；后期的概率压轴是"混合型分布（离散＋连续、max/min）＋ 抽样分布"这类跨考点设计，例如 2008 年 $T=\bar X^2-S^2/n$ 的方差、2015 年负二项分布期望用幂级数求和——这些在教材习题里没有现成原题，是把多个知识点重新组织出来的。
+</div>
+
+<h2 id="compare"><span class="no">肆</span>两本书的定位差异</h2>
+<div class="grid2">
+  <div class="bk">
+    <h3>浙大版 · 第四版 <span class="tag t-book">主线</span></h3>
+    <div class="hd">盛骤、谢式千、潘承毅 · 高等教育出版社 · 教材 424 页 / 习题全解 298 页</div>
+    <ul>
+      <li><b>特点：</b>薄、脉络清楚、例题经典、语言平实，是多数院校的本科教材。</li>
+      <li><b>优势：</b>课后习题与真题同源度最高（1987 年那道两箱题就在第一章习题 24），用作主线最省力；定义、定理表述与考纲几乎一致。</li>
+      <li><b>短板：</b>理论深度一般，题量相对少；后 6 章（假设检验、方差分析、回归、随机过程、马尔可夫链、平稳过程）对数三无用。</li>
+      <li><b>最适合：</b>建立框架、查定义、刷课后题核对掌握程度。</li>
+    </ul>
+  </div>
+  <div class="bk">
+    <h3>茆诗松版 · 第三版 <span class="tag t-book">题源宝库</span></h3>
+    <div class="hd">茆诗松、程依明、濮晓龙 · 正文 490 页 / 习题解答 462 页</div>
+    <ul>
+      <li><b>特点：</b>厚、体系严谨、讲解细致，例题约 367 处、习题组 91 处，题量远大于浙大版。</li>
+      <li><b>优势：</b>早年真题的直接来源（本报告五道铁证有四道出自此书）；例题多为精挑细选的经典模型，适合吃透难点、拓展题型。</li>
+      <li><b>短板：</b>篇幅大、超纲内容多（假设检验、方差分析、回归、非参数、重抽样等），通读性价比低。</li>
+      <li><b>最适合：</b>作为题源拓展和难点深化，按需章节查阅，不宜从头读到尾。</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="value"><span class="no">伍</span>按数学三考纲的价值分级</h2>
+<p>分级依据两条：一是现行数三考纲边界，二是 40 年 881 道真题的考点频率。概率部分约占试卷 22%（5—6 题/年）。</p>
+
+<table>
+<thead><tr><th>章节</th><th class="c">40年热度</th><th class="c">数三要求</th><th>价值判断与读法</th></tr></thead>
+<tbody>
+<tr>
+  <td><b>随机事件和概率</b><br><span style="color:var(--sub);font-size:12px">条件概率 / 全概率 / 贝叶斯 / 独立性</span></td>
+  <td class="c"><span class="tag t-a">高</span></td>
+  <td class="c">核心</td>
+  <td>全书的地基。两本教材对应章节的例题与习题都要过一遍。重点区别于"互不相容"的辨析、完备事件组分解、贝叶斯逆概——早年真题原型的密集区。</td>
+</tr>
+<tr>
+  <td><b>随机变量及其分布</b><br><span style="color:var(--sub);font-size:12px">分布函数 / 密度 / 常见分布</span></td>
+  <td class="c"><span class="tag t-a">高</span></td>
+  <td class="c">核心</td>
+  <td>正态分布（40 年 23 题）务必吃透标准化与 $\Phi$ 函数；指数分布无记忆性、均匀分布的几何化计算是常客。两书此处质量都高，选一本精读即可。</td>
+</tr>
+<tr>
+  <td><b>多维随机变量及其分布</b><br><span style="color:var(--sub);font-size:12px">联合分布 / 边缘 / 条件 / 区域概率 / Z=g(X,Y)</span></td>
+  <td class="c"><span class="tag t-a">最高</span></td>
+  <td class="c">核心·解答题主战场</td>
+  <td>概率大题的固定骨架，二维联合密度＋区域概率＋边缘/函数分布几乎每年一道。这是<b>两本书最值得精读的部分</b>，茆诗松版第三章讲得比浙大版更透，可作深化。</td>
+</tr>
+<tr>
+  <td><b>随机变量的数字特征</b><br><span style="color:var(--sub);font-size:12px">期望 / 方差 / 协方差 / 相关系数</span></td>
+  <td class="c"><span class="tag t-a">最高</span></td>
+  <td class="c">核心</td>
+  <td>数学期望 29 题、方差 27 题、协方差 25 题，是概率里考点最密集的一块。两书都要做专题训练，尤其 $E[g(X)]$ 不必先求分布、协方差与相关系数的判定。</td>
+</tr>
+<tr>
+  <td><b>参数估计</b><br><span style="color:var(--sub);font-size:12px">矩估计 / 最大似然 / 无偏性</span></td>
+  <td class="c"><span class="tag t-a">高</span></td>
+  <td class="c">核心</td>
+  <td>近年 MLE 反而变多（近年 7 题）。两书对应章节都够用，重点练似然函数构造与端点型 MLE。无偏性虽未列入考纲，但真题以"确定系数使 $E(\hat\theta)=\theta$"实考多次，不可忽视。</td>
+</tr>
+<tr>
+  <td><b>大数定律与中心极限定理</b></td>
+  <td class="c"><span class="tag t-b">低</span></td>
+  <td class="c">了解</td>
+  <td>主考很少（40 年约 7 题），但历史上多为大题、单题分值高。切比雪夫不等式和棣莫弗—拉普拉斯定理（1988 年那道真题就在其中）要会，其余可略。</td>
+</tr>
+<tr>
+  <td><b>样本与抽样分布</b><br><span style="color:var(--sub);font-size:12px">χ² / t / F 构造</span></td>
+  <td class="c"><span class="tag t-b">中</span></td>
+  <td class="c">理解为主</td>
+  <td>数三考得比数一浅，重点是三大分布的构造条件和 $\bar X$ 与 $S^2$ 独立的结论，用来凑统计量分布。两书内容都偏多，按考纲收窄范围。</td>
+</tr>
+<tr>
+  <td><b>假设检验 / 方差分析 / 回归 / 区间估计 / 一致性</b></td>
+  <td class="c"><span class="tag t-c">近十年 0</span></td>
+  <td class="c"><b>不考</b></td>
+  <td><b>直接跳过。</b>数三考纲的参数估计只含点估计（矩估计、最大似然）；区间估计与假设检验属数一，方差分析与回归不考。浙大版第八、九、十二至十四章，茆诗松版第七、八章全部不用读。</td>
+</tr>
+</tbody>
+</table>
+
+<div class="good">
+  <b>一句话取舍：</b>两本书都只需读到"参数估计"为止。前面是按 40 年频率排的优先级，若时间有限，先把二维随机变量和数字特征吃透——这两块决定概率大题的分数。
+</div>
+
+<h2 id="where"><span class="no">陆</span>书上具体该翻哪里</h2>
+
+<h3>浙大版习题全解（PDF 页码）</h3>
+<table>
+<thead><tr><th class="c">章</th><th>内容</th><th class="c">PDF 起始页</th><th class="c">数三优先级</th></tr></thead>
+<tbody>
+<tr><td class="c">一</td><td>概率论的基本概念</td><td class="c">p7</td><td class="c"><span class="tag t-a">必做</span></td></tr>
+<tr><td class="c">二</td><td>随机变量及其分布</td><td class="c">p33</td><td class="c"><span class="tag t-a">必做</span></td></tr>
+<tr><td class="c">三</td><td>多维随机变量及其分布</td><td class="c">p58</td><td class="c"><span class="tag t-a">必做</span></td></tr>
+<tr><td class="c">四</td><td>随机变量的数字特征</td><td class="c">p93</td><td class="c"><span class="tag t-a">必做</span></td></tr>
+<tr><td class="c">五</td><td>大数定律及中心极限定理</td><td class="c">p123</td><td class="c"><span class="tag t-b">选做</span></td></tr>
+<tr><td class="c">六</td><td>样本及抽样分布</td><td class="c">p133</td><td class="c"><span class="tag t-b">选做</span></td></tr>
+<tr><td class="c">七</td><td>参数估计</td><td class="c">p140</td><td class="c"><span class="tag t-a">必做</span></td></tr>
+<tr><td class="c">八—九、十二—十四</td><td>假设检验 / 方差回归 / 随机过程</td><td class="c">p163 起</td><td class="c"><span class="tag t-c">跳过</span></td></tr>
+</tbody>
+</table>
+
+<h3>茆诗松版教程（PDF 页码）</h3>
+<table>
+<thead><tr><th class="c">章</th><th>内容</th><th class="c">PDF 起始页</th><th class="c">数三优先级</th></tr></thead>
+<tbody>
+<tr><td class="c">一</td><td>随机事件与概率（早年真题富矿，五道铁证其四在此）</td><td class="c">p23</td><td class="c"><span class="tag t-a">必做</span></td></tr>
+<tr><td class="c">二</td><td>随机变量及其分布</td><td class="c">p77</td><td class="c"><span class="tag t-a">必做</span></td></tr>
+<tr><td class="c">三</td><td>多维随机变量及其分布（比浙大版讲得更透）</td><td class="c">p147</td><td class="c"><span class="tag t-a">必做</span></td></tr>
+<tr><td class="c">四</td><td>大数定律与中心极限定理</td><td class="c">p208</td><td class="c"><span class="tag t-b">选做</span></td></tr>
+<tr><td class="c">五</td><td>统计量及其分布</td><td class="c">p245</td><td class="c"><span class="tag t-b">选做</span></td></tr>
+<tr><td class="c">六</td><td>参数估计</td><td class="c">p289</td><td class="c"><span class="tag t-a">必做</span></td></tr>
+<tr><td class="c">七—八</td><td>假设检验 / 方差分析与回归</td><td class="c">p336 起</td><td class="c"><span class="tag t-c">跳过</span></td></tr>
+</tbody>
+</table>
+<p style="color:var(--sub);font-size:13px">注：茆诗松版数字特征内容穿插于第二章与第三章的后半部分，未独立成章，查阅时按"期望、方差、协方差、相关系数"小节定位。</p>
+
+<h2 id="usage"><span class="no">柒</span>建议怎么用这两本书</h2>
+<div class="card">
+  <ol>
+    <li><b>不要按"押原题"的心态读。</b>近十年没有整题照搬，指望从书里翻到考题会落空。真正带走的是模型、套路和计算的熟练度。</li>
+    <li><b>以真题手册为主线，教材做补充。</b>你已有的真题体系（考点频率、题号手册）比教材更贴近考试。遇到某个考点卡壳时，回教材对应章节把原理和例题吃透，效率最高。</li>
+    <li><b>浙大版用来打底和刷题。</b>它的课后习题是最接近真题风格的练习集，第一章习题 24、第三章二维分布、第四章数字特征、第七章参数估计优先做。</li>
+    <li><b>茆诗松版用来拔高。</b>难题、经典模型、讲不透的地方查它。第一章的古典概型习题是早年真题原型集中地，值得专门翻；第三章多维分布可作深化阅读。</li>
+    <li><b>严格砍掉超纲章节。</b>两本书各有一半以上内容与数三无关，读完不等于得分，反而挤占真题训练时间。</li>
+    <li><b>精力分配参考。</b>二维随机变量＋数字特征优先，其次参数估计、随机事件、一维分布，最后才是大数定律与抽样分布。</li>
+  </ol>
+</div>
+
+<h2 id="limit"><span class="no">捌</span>核对边界</h2>
+<div class="foot">
+  <ul class="tight">
+    <li><b>可核验：</b>五道铁证的题干与教材原文逐字对照，已定位到具体 PDF 页，可随时复核。</li>
+    <li><b>提取限制：</b>浙大教材本体（424 页）与茆诗松习题解答（462 页）为纯扫描件、无文字层，本次比对用的是浙大习题全解 OCR 版（带目录、298 页）和茆诗松教材正文（490 页）。OCR 存在少量字符误识，但不影响题干与数字的对照结论。</li>
+    <li><b>说法来源：</b>网络流传的"浙大版是唯一命题本源""约 65% 真题可在教材找到原型"多来自教辅宣传文案，无权威出处。本报告的结论建立在真题与教材原文的直接比对之上，不采纳此类比例数字。</li>
+    <li><b>频率口径：</b>考点热度取工作区《考点 40 年统一频率表》（1987—2026，881 题，按题去重）；考纲边界取《数学三考纲知识地图》。同一题可能命中多个考点，章节间的粗略相加重叠，仅作热度参考。</li>
+  </ul>
+</div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{
+      delimiters:[{left:"$",right:"$",display:false}],
+      ignoredTags:["script","noscript","style","textarea","pre","code"],
+      throwOnError:false
+    });
+  }
+});
+</script>
+</body>
+</html>

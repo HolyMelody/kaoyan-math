@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三 · 概率突击手册（20天冲刺 120+）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --paper:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --red:#c1121f; --red-soft:#fdecec; --navy:#15324f; --navy-soft:#e8eff6;
+    --amber:#a8600a; --amber-soft:#fdf1e0; --green:#0f7355; --green-soft:#e5f4ee;
+    --purple:#6b3fa0; --purple-soft:#f0e9f8;
+    --line:#e2e6ea; --shadow:0 2px 12px rgba(20,40,70,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .katex{font-size:1.03em}
+  .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+
+  /* banner */
+  .banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 42%,#8a1520 100%);
+    color:#fff;padding:38px 20px 34px;position:relative;overflow:hidden}
+  .banner:after{content:"";position:absolute;right:-50px;top:-70px;width:240px;height:240px;
+    border:1px solid rgba(255,255,255,.14);border-radius:50%}
+  .banner .in{max-width:1080px;margin:auto;position:relative;z-index:1}
+  .banner h1{margin:0 0 6px;font-size:30px;letter-spacing:1px;font-weight:800}
+  .banner .sub{font-size:15px;opacity:.9}
+  .banner .metaline{margin-top:14px;font-size:13px;opacity:.85}
+  .banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+
+  /* sticky nav */
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{max-width:1080px;margin:auto;padding:9px 20px;display:flex;gap:4px;
+    flex-wrap:wrap;align-items:center}
+  .nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;
+    border-radius:7px;white-space:nowrap;font-weight:600}
+  .nav a:hover{background:var(--navy-soft)}
+  .nav a.xdoc{color:#7a3aa8;background:var(--purple-soft)}
+  .nav a.xdoc:hover{background:#e3d6f2}
+  .nav .spacer{flex:1}
+  .nav .search{position:relative}
+  .nav .search input{border:1px solid var(--line);border-radius:8px;padding:6px 12px 6px 32px;
+    font-size:13px;width:150px;outline:none;background:var(--bg)}
+  .nav .search input:focus{border-color:var(--navy);background:#fff;width:200px}
+  .nav .search:before{content:"⌕";position:absolute;left:10px;top:3px;color:var(--sub);font-size:17px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 70px}
+
+  /* section headings */
+  h2{font-size:23px;margin:44px 0 4px;padding-bottom:9px;border-bottom:3px solid var(--red);
+    color:var(--navy);font-weight:800;scroll-margin-top:60px}
+  h2 .no{color:var(--red);margin-right:9px}
+  h3{font-size:17px;margin:26px 0 10px;color:var(--navy);
+    padding-left:11px;border-left:4px solid var(--amber);scroll-margin-top:60px}
+  h4{font-size:15px;margin:18px 0 8px;color:var(--red)}
+  .lead{color:var(--sub);font-size:13.5px;margin:4px 0 16px}
+  p{margin:8px 0}
+
+  /* formula card */
+  .fcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:15px 18px;margin:12px 0;box-shadow:var(--shadow)}
+  .fcard .ftitle{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fcard .ftitle .idx{background:var(--navy);color:#fff;font-size:11.5px;
+    padding:2px 8px;border-radius:6px;font-weight:700}
+  .fcard .tag{font-size:11px;font-weight:700;padding:1px 8px;border-radius:5px}
+  .tag-core{background:var(--red-soft);color:var(--red)}
+  .tag-mid{background:var(--amber-soft);color:var(--amber)}
+  .tag-low{background:#eef1f4;color:#64748b}
+  .fml{background:#fbfaf7;border:1px dashed #d3ccbc;border-radius:9px;
+    padding:9px 14px;margin:8px 0;overflow-x:auto;text-align:center}
+  .fml .katex{font-size:1.08em}
+  .row{display:grid;grid-template-columns:76px 1fr;gap:6px 12px;margin-top:9px;font-size:13.5px}
+  .row .k{font-weight:700;color:var(--red);white-space:nowrap}
+  .row .k.use{color:var(--green)}
+  .row .v{color:#33404f}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid2>*{min-width:0}
+
+  .note{border-left:4px solid var(--navy);background:var(--navy-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .tip{border-left:4px solid var(--green);background:var(--green-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .warn{border-left:4px solid var(--amber);background:var(--amber-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+
+  /* tables */
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px;background:#fff}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;
+    overflow-wrap:break-word;word-break:break-word}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tr:nth-child(even) td{background:#fbfaf7}
+  td .katex{font-size:.96em}
+
+  /* 灵魂卡 */
+  .soul{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--purple);
+    border-radius:12px;padding:15px 18px;margin:14px 0;box-shadow:var(--shadow)}
+  .soul .stitle{font-size:15.5px;font-weight:800;color:var(--navy);display:flex;
+    align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+  .soul .stitle .sno{background:var(--purple);color:#fff;font-size:12px;padding:2px 9px;border-radius:6px}
+  .soul .essence{font-size:14px;font-weight:700;color:var(--red);margin:6px 0}
+  .soul .essence:before{content:"一句话本质";background:var(--red-soft);color:var(--red);
+    font-size:11px;font-weight:700;padding:1px 8px;border-radius:5px;margin-right:8px}
+  .soul .intu{margin:6px 0;font-size:13.8px}
+  .soul .intu:before{content:"直观理解";background:var(--navy-soft);color:var(--navy);
+    font-size:11px;font-weight:700;padding:1px 8px;border-radius:5px;margin-right:8px}
+  .soul .mini{margin:6px 0 0;font-size:13.8px;color:#33404f}
+  .soul .mini:before{content:"最小例子";background:var(--green-soft);color:var(--green);
+    font-size:11px;font-weight:700;padding:1px 8px;border-radius:5px;margin-right:8px}
+
+  /* 题型卡 */
+  .qcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:16px 20px;margin:18px 0;box-shadow:var(--shadow)}
+  .qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .qhead .qno{background:var(--red);color:#fff;font-size:13px;font-weight:800;
+    padding:3px 11px;border-radius:7px}
+  .qhead .qname{font-size:16.5px;font-weight:800;color:var(--navy)}
+  .qhead .star{color:var(--amber);font-size:13px;letter-spacing:2px}
+  .qhead .freq{background:var(--amber-soft);color:var(--amber);font-size:11.5px;
+    font-weight:700;padding:2px 9px;border-radius:6px}
+  .qstyle{background:#f6f8fb;border:1px dashed var(--line);border-radius:9px;
+    padding:8px 13px;font-size:13.5px;margin:8px 0}
+  .qstyle b{color:var(--navy)}
+  .pat{background:var(--navy-soft);border-radius:10px;padding:11px 15px;margin:10px 0;font-size:13.8px}
+  .pat>b{display:inline-block;background:var(--navy);color:#fff;font-size:12px;
+    padding:2px 9px;border-radius:6px;margin-bottom:6px}
+  .pat ol{margin:4px 0 2px;padding-left:22px}
+  .pat ol li{margin:5px 0}
+  .real{border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+  .real .rhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fcfbf8;
+    padding:8px 14px;border-bottom:1px dashed var(--line);font-size:12.5px}
+  .real .rhead .year{background:var(--navy);color:#fff;font-weight:700;padding:2px 9px;border-radius:6px}
+  .real .rhead .rno{background:#eef1f4;color:#475569;font-weight:700;padding:2px 9px;border-radius:6px}
+  .real .stem{padding:10px 14px;font-size:14px;line-height:1.9}
+  .sol{background:var(--green-soft);border-radius:10px;padding:11px 15px;margin:10px 14px 12px;font-size:13.8px}
+  .sol>b{color:var(--green)}
+  .sol ol{margin:4px 0;padding-left:22px}
+  .sol ol li{margin:5px 0}
+  .ansline{background:var(--green);color:#fff;border-radius:8px;padding:6px 13px;
+    margin:0 14px 12px;font-size:13.5px;font-weight:700}
+  .errz{background:var(--amber-soft);border-radius:0 9px 9px 0;border-left:4px solid var(--amber);
+    padding:9px 14px;margin:10px 0;font-size:13.3px}
+  .jump{font-size:12.8px;color:var(--sub);margin-top:8px}
+  .jump a{color:var(--purple);text-decoration:none;font-weight:600}
+  .jump a:hover{color:var(--red)}
+
+  /* 折叠变式 */
+  details.more{border:1px dashed var(--line);border-radius:9px;background:#fcfcf9;
+    margin:10px 0;padding:0}
+  details.more summary{cursor:pointer;padding:9px 14px;font-size:13.2px;font-weight:700;color:var(--navy)}
+  details.more .inner{padding:0 14px 12px;font-size:13.3px}
+  details.more .fml{font-size:13px}
+
+  .toc-grid{columns:2;column-gap:28px;font-size:13.5px}
+  .toc-grid a{color:var(--navy);text-decoration:none;display:block;padding:4px 0;break-inside:avoid}
+  .toc-grid a:hover{color:var(--red)}
+  .divider{height:1px;background:var(--line);margin:30px 0}
+  .backtop{position:fixed;right:20px;bottom:22px;z-index:60;width:44px;height:44px;border-radius:50%;
+    background:var(--navy);color:#fff;border:none;box-shadow:0 4px 14px rgba(20,40,70,.25);
+    font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+  .backtop.show{opacity:1;pointer-events:auto}
+  #bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--amber));width:0;z-index:100}
+
+  /* 左侧悬浮目录（冲刺手册风格） */
+  .toc-fab{position:fixed;left:22px;bottom:26px;z-index:90;width:52px;height:52px;border-radius:50%;
+    background:var(--navy);color:#fff;border:none;box-shadow:0 4px 18px rgba(30,40,60,.28);
+    font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+  .toc-fab:hover{transform:scale(1.08)}
+  .toc-panel{position:fixed;left:0;top:0;bottom:0;width:320px;max-width:86vw;background:var(--paper);
+    z-index:100;box-shadow:6px 0 30px rgba(30,40,60,.18);transform:translateX(-105%);
+    transition:transform .28s ease;overflow-y:auto;padding:26px 22px 60px}
+  .toc-panel.open{transform:translateX(0)}
+  .toc-panel h3{margin:0 0 4px;font-size:19px;border:none;padding:0;color:var(--navy)}
+  .toc-panel .tp-sub{font-size:12.5px;color:var(--sub);margin-bottom:20px}
+  .toc-panel .tp-group{margin-bottom:18px}
+  .toc-panel .tp-group .tp-title{font-size:12px;font-weight:800;color:var(--red);
+    letter-spacing:1px;margin-bottom:7px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+  .toc-panel a{display:block;color:var(--ink);text-decoration:none;font-size:14px;
+    padding:7px 10px;border-radius:7px;line-height:1.5}
+  .toc-panel a:hover{background:var(--navy-soft);color:var(--navy)}
+  .toc-panel a.lv3{padding-left:24px;font-size:13px;color:var(--sub)}
+  .toc-panel a.lv3:hover{color:var(--red)}
+  .toc-mask{position:fixed;inset:0;background:rgba(20,28,40,.35);z-index:95;
+    opacity:0;pointer-events:none;transition:opacity .28s}
+  .toc-mask.show{opacity:1;pointer-events:auto}
+  .toc-close{position:absolute;right:16px;top:18px;width:32px;height:32px;border-radius:50%;
+    border:none;background:var(--bg);color:var(--sub);font-size:20px;cursor:pointer;line-height:1}
+  footer{text-align:center;color:var(--sub);font-size:12.5px;padding:30px 10px;border-top:1px solid var(--line);margin-top:50px}
+
+  @media(max-width:720px){
+    body{font-size:14.5px}
+    .banner h1{font-size:24px}
+    .grid2,.toc-grid{grid-template-columns:1fr;columns:1}
+    .nav .in{padding:8px 12px}
+    .nav a{font-size:12px;padding:4px 7px}
+    .nav .search input{width:120px}
+    .nav .search input:focus{width:150px}
+    .fcard,.soul,.qcard{padding:13px 14px}
+    .row{grid-template-columns:1fr;gap:2px}
+    .row .k{margin-top:4px}
+    .wrap{padding:0 12px 60px}
+    .toc-fab{left:14px;bottom:16px;width:46px;height:46px;font-size:20px}
+    th,td{padding:6px 6px;font-size:12.5px}
+    .katex-display{margin:6px 0}
+  }
+  /* 零基础解答版式 */
+  .sol.baby{border-left:4px solid var(--green)}
+  .sol.baby .grab{background:rgba(15,115,85,.08);border-radius:7px;padding:6px 10px;margin:6px 0 8px;font-size:13.2px}
+  .sol.baby .grab b{color:var(--green)}
+  .sol.baby .tip{margin-top:8px;padding-top:6px;border-top:1px dashed rgba(15,115,85,.35);font-size:13px;color:var(--sub)}
+  .sol.baby .tip b{color:var(--green)}
+  .sol.baby ol{margin:5px 0;padding-left:22px}
+  .sol.baby ol li{margin:6px 0}
+</style>
+<style>
+/* ===== 2026-11-22 数据升级注入：考情徽章 + 槽位表 ===== */
+.kstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px;
+  padding:6px 10px;background:#f2f6fb;border:1px solid #dde6ef;border-radius:8px;font-size:12px}
+.kstat .klabel{font-weight:800;color:#15324f;letter-spacing:1px}
+.kb{background:#fff;border:1px solid #d5dde5;border-radius:5px;padding:1px 7px;color:#3c4956;font-weight:600}
+.kb-hot{background:#fdecec;border-color:#eec6c9;color:#c1121f}
+.kb-warm{background:#fdf1e0;border-color:#ecd3ae;color:#a8600a}
+.kb-cool{background:#e8eff6;border-color:#c7d6e5;color:#15324f}
+.kb-gray{background:#f0f2f4;border-color:#dde1e5;color:#6c7681}
+.kb-press{background:#f0e9f8;border-color:#dcc8ef;color:#6b3fa0}
+.kx{color:#5b6675}
+table.slotmap{border-collapse:collapse;width:100%;font-size:12.8px;min-width:560px}
+table.slotmap th{background:#15324f;color:#fff;padding:8px 10px;text-align:left;font-weight:700;white-space:nowrap}
+table.slotmap td{padding:7px 10px;border-top:1px solid #e2e6ea;vertical-align:top}
+table.slotmap tr:nth-child(even) td{background:#f7f9fb}
+table.slotmap .sno{font-weight:800;color:#15324f;white-space:nowrap;font-size:13px}
+table.slotmap .shit{color:#5b6675}
+tr.la2026 td{background:#f4f9f1 !important}
+tr.la2026 td:first-child{color:#0f7355;font-weight:800}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<div class="banner"><div class="in">
+  <h1>数学三 · 概率突击手册</h1>
+  <div class="sub">约 30 分 · 模式最固定 · 套路最少 —— 三本突击手册里的"抢分先手"</div>
+  <div class="metaline">
+    <span>7 个灵魂 · 10 组公式 · 9 大题型</span><span>12 道近年真题逐题精解</span>
+    <span>每条公式配记忆法 + 用在哪</span><span>手机 / 电脑自适应 · 支持搜索</span>
+  </div>
+</div></div>
+
+  <div style="max-width:1080px;margin:14px auto 0;padding:10px 16px;background:var(--green-soft);border-left:4px solid var(--green);border-radius:8px;font-size:13.5px;color:var(--sub)"><b style="color:var(--green)">本册解答已重写为「零基础版」：</b>每题先给抓手，再拆成能照着写的步骤；原来跳过的“为什么”都补上了。先自己做，再看解答。</div>
+  <div class="nav"><div class="in">
+   <button class="toc-fab" style="position:static;width:34px;height:34px;font-size:16px;box-shadow:none;margin-right:2px" onclick="toggleToc()" title="打开目录">☰</button>
+  <a href="#p0">怎么用</a>
+  <a href="#map">概率地图</a>
+  <a href="#soul">七个灵魂</a>
+  <a href="#fml">公式全家桶</a>
+  <a href="#qt">九大题型</a>
+  <a href="#sec2">二级结论</a>
+  <a href="#d7">考前7天</a>
+  <span class="spacer"></span>
+  <a class="xdoc" href="公式速记手册.html">📐 公式速记</a>
+  <a class="xdoc" href="母题精练手册.html">🧬 母题精练</a>
+  <a class="xdoc" href="数学三冲刺手册.html">🏁 冲刺手册</a>
+  <a class="xdoc" href="高数突击手册.html">∛ 高数突击</a>
+  <a class="xdoc" href="线代突击手册.html">🧮 线代突击</a>
+  <span class="search"><input id="searchBox" type="text" placeholder="搜卡片…" oninput="doSearch()"></span>
+</div></div>
+
+<div class="toc-mask" id="tocMask" onclick="toggleToc()"></div>
+<aside class="toc-panel" id="tocPanel">
+  <button class="toc-close" onclick="toggleToc()">×</button>
+  <h3>目录</h3>
+  <div class="tp-sub">概率突击手册 · 点击跳转</div>
+
+  <div class="tp-group">
+    <div class="tp-title">开篇</div>
+    <a href="#p0">这本手册怎么用</a>
+    <a href="#map">概率在数三的地图（约30分）</a>
+    <a href="#map2" class="lv3">2020—2026 概率真题总览</a>
+  </div>
+
+  <div class="tp-group">
+    <div class="tp-title">一 · 概率的七个灵魂</div>
+    <a href="#soul">总览</a>
+    <a href="#soul1" class="lv3">① 概率是面积 / 质量</a>
+    <a href="#soul2" class="lv3">② 分布函数 F(x) 是一切的根</a>
+    <a href="#soul3" class="lv3">③ 联合决定边缘，边缘反推不了联合</a>
+    <a href="#soul4" class="lv3">④ 期望是重心，方差是惯性矩</a>
+    <a href="#soul5" class="lv3">⑤ 五大常见分布是五张人物卡</a>
+    <a href="#soul6" class="lv3">⑥ 大数定律与中心极限定理</a>
+    <a href="#soul7" class="lv3">⑦ 统计是概率的逆向工程</a>
+  </div>
+
+  <div class="tp-group">
+    <div class="tp-title">二 · 必考公式全家桶</div>
+    <a href="#fml">总览</a>
+    <a href="#f1" class="lv3">F1 事件与概率（含全概率/贝叶斯）</a>
+    <a href="#f2" class="lv3">F2 一维随机变量与函数分布</a>
+    <a href="#f3" class="lv3">F3 常见分布表（六大人物卡）</a>
+    <a href="#f4" class="lv3">F4 数字特征（期望 / 方差）</a>
+    <a href="#f5" class="lv3">F5 协方差与相关系数</a>
+    <a href="#f6" class="lv3">F6 二维联合 / 边缘 / 条件 / 独立</a>
+    <a href="#f7" class="lv3">F7 卷积与 max / min</a>
+    <a href="#f8" class="lv3">F8 大数定律与中心极限定理</a>
+    <a href="#f9" class="lv3">F9 三大分布与抽样分布</a>
+    <a href="#f10" class="lv3">F10 矩估计与最大似然估计</a>
+  </div>
+
+  <div class="tp-group">
+    <div class="tp-title">三 · 必考题型清单</div>
+    <a href="#qt">总览（9 张卡）</a>
+    <a href="#t1" class="lv3">T1 古典概型与条件概率</a>
+    <a href="#t2" class="lv3">T2 全概率公式与贝叶斯</a>
+    <a href="#t3" class="lv3">T3 分布函数 / 密度确定</a>
+    <a href="#t4" class="lv3">T4 一维函数 Y=g(X) 分布</a>
+    <a href="#t5" class="lv3">T5 二维联合 / 边缘 / 条件 / 独立</a>
+    <a href="#t6" class="lv3">T6 卷积与 max / min 分布</a>
+    <a href="#t7" class="lv3">T7 期望方差协方差计算</a>
+    <a href="#t8" class="lv3">T8 切比雪夫 / 大数定律 / CLT</a>
+    <a href="#t9" class="lv3">T9 三大分布 + 参数估计（王牌）</a>
+    <a href="#qt2" class="lv3">大题答题模板 + 失分点清单</a>
+  </div>
+
+  <div class="tp-group">
+    <div class="tp-title">全时段规律 · 40 年</div>
+    <a href="#rules40">概率 40 年命题规律（1987—2026）</a>
+    <a href="#rules40-freq" class="lv3">40 年考点频次总表</a>
+    <a href="#rules40-stage" class="lv3">三代结构下的席位演化</a>
+    <a href="#rules40-year" class="lv3">逐年主考点画像</a>
+    <a href="#rules40-trend" class="lv3">长青与上升考点</a>
+    <a href="#rules40-boundary" class="lv3">读这节的边界</a>
+  </div>
+
+<div class="tp-group">
+    <div class="tp-title">收尾</div>
+    <a href="#sec2">二级结论速查表</a>
+    <a href="#sec2b" class="lv3">高频概念辨析对照表</a>
+    <a href="#d7">考前 7 天清单</a>
+    <a href="#d7b" class="lv3">逐日 30 分钟默写计划</a>
+  </div>
+
+  <div class="tp-group">
+    <div class="tp-title">配套文档（同一文件夹）</div>
+    <a href="公式速记手册.html">📐 公式速记手册 →</a>
+    <a href="母题精练手册.html">🧬 母题精练手册 →</a>
+    <a href="数学三冲刺手册.html">🏁 数学三冲刺手册 →</a>
+    <a href="高数突击手册.html">∛ 高数突击手册 →</a>
+    <a href="线代突击手册.html">🧮 线代突击手册 →</a>
+  </div>
+</aside>
+<button class="toc-fab" onclick="toggleToc()" title="打开目录">☰</button>
+
+<div class="wrap">
+
+<h2 id="p0"><span class="no">〇</span>这本手册怎么用</h2>
+<p class="lead">距离考试约 20 天。概率是数三三科中<b>模式最固定、套路最少、提分最快</b>的一科——本手册把 30 分压缩成"7 个灵魂 + 10 组公式 + 9 张题型卡"，按下面的节奏走。</p>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">三步法</span>20 天使用节奏 <span class="tag tag-core">照做即可</span></div>
+  <div class="row"><span class="k">第 1–3 天</span><span class="v">通读<b>七个灵魂</b>（建立全局观）+ 过一遍<b>公式全家桶</b>。不求记住，只求知道"有什么、在哪查"。</span></div>
+  <div class="row"><span class="k">第 4–12 天</span><span class="v">逐张过<b>九大题型卡</b>：每张卡先挡住解答自己动手做，再对照"固定套路"复盘。T5、T7、T9 是大题主力，至少各亲手完整做两遍。</span></div>
+  <div class="row"><span class="k">第 13–19 天</span><span class="v">限时做《数学三冲刺手册》概率真题区（2020—2025 每年 2 选择 + 1 填空 + 1 解答），错题回到对应题型卡与公式卡。</span></div>
+  <div class="row"><span class="k">最后 7 天</span><span class="v">只翻<b>二级结论速查</b> + <b>考前 7 天清单</b>，把分布表、三大分布构造、MLE 三步默写到"闭卷级别"。</span></div>
+</div>
+
+<div class="tip"><b>配合三件套使用：</b>本手册负责"想得起来、套路在手"；<a href="母题精练手册.html#g10">《母题精练手册》第十、十一章</a>负责"变式练熟"（每题带固定套路与折叠变式）；<a href="数学三冲刺手册.html#s33">《数学三冲刺手册》概率精讲与题库</a>负责"真题实战"。遇到本手册没展开的变式，去母题手册对应母题卡。</div>
+
+<div class="note" id="kb-legend" style="border-left:3px solid #185fa5;background:#f2f7fc"><b>关于"考情"徽章里的两个年份（先读这条）：</b> 每张卡的 <b>近11年 X 题</b> 指 <b>2016—2026</b>；<b>早年29年(1987—2015) X 次</b> 指 <b>1987—2015</b>。两段合起来覆盖 <b>1987—2026 共 40 年 · 881 题</b>，<b>不是数据只到 2015 年</b>。注意两者单位不同：「题」按整题计，「次」是早年分问级证据条数，<b>两个数字不能直接相加</b>。需要统一的 40 年频率，查 <code>资料库/AI易读资料包/考点40年统一频率表.md</code>（单位一律为「题」，早年 634 题已补做整题级定位）。</div>
+<h2 id="map"><span class="no">〇</span>概率在数三的地图：约 30 分怎么构成</h2>
+<p class="lead">概率论与数理统计在数学三试卷中约占 <b>30 分（满分 150 的 20%）</b>，题量与位置高度固定。</p>
+
+<table>
+  <tr><th>题型</th><th>位置</th><th>分值</th><th>考什么</th></tr>
+  <tr><td>选择题 × 2</td><td>第 7–10 题中占 2 席</td><td>5 × 2 = 10 分</td><td>分布性质 / 数字特征 / 概念辨析（独立、不相关、三大分布）</td></tr>
+  <tr><td>填空题 × 1–2</td><td>第 14–16 题中占 1–2 席</td><td>5 × (1–2) = 5–10 分</td><td>条件概率 / 全概率 / 期望方差计算 / 相关系数</td></tr>
+  <tr><td>解答题 × 1</td><td>第 22 题（个别年份第 23 题）</td><td>约 12 分</td><td><b>二维连续型 / 随机变量函数分布 / 参数估计</b> 三选一</td></tr>
+  <tr><td><b>合计</b></td><td>约 4–5 题</td><td><b>约 27–32 分</b></td><td>目标：稳拿 25+，为总分 120+ 兜底</td></tr>
+</table>
+
+<div class="note"><b>命题风格（近年 2020—2026 解答题实录）：</b>概率大题模式固定——<b>"二维连续型大题"与"参数估计大题"几乎每年必考其一</b>：2020 考二维均匀分布与相关系数（解答22）、2021 考随机变量函数分布与期望（解答22）、2022 考指数分布最大似然估计（解答22）、2023 考随机变量函数分布（解答22）、2024 考次序统计量与点估计（解答22）、2025 考复合分布与期望（解答22）、2026 考 min 结构密度与无偏估计＋截尾 MLE（解答22）。选择填空则在"分布识别 + 数字特征 + 概念辨析"里轮换。所以本手册的复习优先级是：<b>T5 / T7 / T9 三张大卡 > 其余六张 > 冷门细节</b>。</div>
+
+<div class="warn"><b>数三考纲边界（务必记住，别做无用功）：</b>概率统计约占 30 分；<b>包含</b>数理统计基本概念（三大分布 χ²/t/F、抽样分布）与参数估计（矩估计 / 最大似然估计）；<b>不包含</b>区间估计与假设检验——这两块直接跳过，一分钟都不要花。</div>
+
+<h3 id="map2">2020—2026 概率真题总览（逐题定位到题型卡）</h3>
+<table>
+  <tr><th>年份</th><th>题号</th><th>考点</th><th>对应卡</th></tr>
+<tr class="la2026"><td>2026</td><td>选择(8)</td><td>独立同分布 $f=\frac{1}{(1+x)^2}$：$P\{XY\le1\}$（区域概率二重积分，选 B）</td><td><a href="#t5">T5</a></td></tr><tr class="la2026"><td>2026</td><td>选择(9)</td><td>$X\sim N(0,1)$ 与 $Y\sim B(2,\frac12)$ 独立：$XY$ 与 $X+Y$ 的相关系数（选 C）</td><td><a href="#t7">T7</a></td></tr><tr class="la2026"><td>2026</td><td>选择(10)</td><td>$P\{X=k\}=\frac{1}{2^{k+1}}+\frac{1}{3^{k}}$ 分布律性质（错位相减归一，选 D）</td><td><a href="#t3">T3</a></td></tr><tr class="la2026"><td>2026</td><td>填空(16)</td><td>$X\sim P(1)$、$Y-X\sim P(3)$ 独立：$E(XY)=4$（独立性拆期望）</td><td><a href="#t7">T7</a></td></tr><tr class="la2026"><td>2026</td><td>解答(22)</td><td>寿命试验：$T=\min$ 前 $k$ 个失效，min 密度 $\frac{n}{\theta}e^{-nt/\theta}$、无偏 $a=n$、截尾 MLE</td><td><a href="#t9">T9</a> / <a href="#t6">T6</a></td></tr>
+  <tr><td>2025</td><td>选择(8)</td><td>相关系数与协方差（由不相关反求 Cov，$\rho=\frac34$）</td><td><a href="#t7">T7</a></td></tr>
+  <tr><td>2025</td><td>选择(9)</td><td>泊松分布近似二项分布（$\frac3{e^2}$）</td><td><a href="#t8">T8</a></td></tr>
+  <tr><td>2025</td><td>选择(10)</td><td>经验分布函数的方差（$\frac{F(1-F)}n$，选 C）</td><td><a href="#t9">T9</a></td></tr>
+  <tr><td>2025</td><td>填空(16)</td><td>条件概率与事件独立性（容斥，$\frac23$）</td><td><a href="#t1">T1</a></td></tr>
+  <tr><td>2025</td><td>解答(22)</td><td>复合分布与期望（损失额密度 + 泊松稀释）</td><td><a href="#t5">T5 / T7</a></td></tr>
+  <tr><td>2024</td><td>选择(8)</td><td>三阶中心矩（对称密度奇阶矩为 0，选 B）</td><td><a href="#t7">T7</a></td></tr>
+  <tr><td>2024</td><td>选择(9)</td><td>独立正态线性组合比概率（$p_2\gt p_1\gt\frac12$，选 B）</td><td><a href="#t7">T7 / F7</a></td></tr>
+  <tr><td>2024</td><td>选择(10)</td><td>指数分布无记忆性（$|X-Y|\sim E(\lambda)$，选 D）</td><td><a href="#t6">T6</a></td></tr>
+  <tr><td>2024</td><td>填空(16)</td><td>二项分布与条件概率（$p=\frac23$）</td><td><a href="#t1">T1</a></td></tr>
+  <tr><td>2024</td><td>解答(22)</td><td>次序统计量与点估计（$c=\frac{n+1}n$ 与 $\frac{n+2}{n+1}$）</td><td><a href="#t9">T9</a></td></tr>
+  <tr><td>2023</td><td>选择(8)</td><td>泊松分布的绝对偏差期望（$E|X-EX|=\frac2e$）</td><td><a href="#t7">T7</a></td></tr>
+  <tr><td>2023</td><td>选择(9)</td><td>抽样分布与 F 分布（$\frac{2S_1^2}{S_2^2}\sim F(n-1,m-1)$，选 D）</td><td><a href="#t9">T9</a></td></tr>
+  <tr><td>2023</td><td>选择(10)</td><td>正态样本极差估计（$E|X_1-X_2|$，$a=\frac{\sqrt\pi}2$，选 A）</td><td><a href="#t9">T9 / F3</a></td></tr>
+  <tr><td>2023</td><td>填空(16)</td><td>协方差与相关系数（$\rho_{X+Y,X-Y}=-\frac13$）</td><td><a href="#t7">T7</a></td></tr>
+  <tr><td>2023</td><td>解答(22)</td><td>分布函数、$Y=e^X$ 的密度与期望存在性</td><td><a href="#t4">T4</a></td></tr>
+  <tr><td>2022</td><td>选择(8)</td><td>方差的性质（$D(X-3Y+1)=10$）</td><td><a href="#t7">T7</a></td></tr>
+  <tr><td>2022</td><td>选择(10)</td><td>二维离散 · 事件独立 · 协方差</td><td><a href="#t5">T5</a></td></tr>
+  <tr><td>2022</td><td>解答(22)</td><td>指数分布两样本 MLE 与方差</td><td><a href="#t9">T9</a></td></tr>
+  <tr><td>2021</td><td>选择(10)</td><td>离散分布 MLE（$\hat\theta=\frac14$，选 A）</td><td><a href="#t9">T9</a></td></tr>
+  <tr><td>2021</td><td>填空(16)</td><td>全概率 + 相关系数（$\rho=\frac15$）</td><td><a href="#t2">T2</a></td></tr>
+  <tr><td>2021</td><td>解答(22)</td><td>随机变量函数的分布与期望</td><td><a href="#t4">T4</a></td></tr>
+  <tr><td>2020</td><td>选择(8)</td><td>二维正态分布与独立性</td><td><a href="#t5">T5 / T7</a></td></tr>
+  <tr><td>2020</td><td>解答(22)</td><td>二维均匀分布 + 离散化 + 相关系数</td><td><a href="#t5">T5 / T7</a></td></tr>
+</table>
+<div class="tip"><b>读表结论：</b>近六年每年恰好 3–5 道概率题；<b>T7（数字特征）每年 1–3 道、T9（统计+估计）每年 1–2 道、T1/T2（事件概率）每年 1 道、大题在 T4/T5/T9 之间轮换</b>。把 T5、T7、T9 三张卡练熟，就锁定了约 22 分。</div>
+
+<h3 id="slotmap">概率题号地图（新结构 2021—2026）</h3>
+<p class="lead">新结构（2021 版考纲）下本科目的固定席位。每格列出 2021—2026 六张卷的实考考点与年份（21=2021…26=2026）——这就是"按题号复习"的依据。</p>
+<div style="overflow-x:auto;border-radius:12px;box-shadow:0 2px 12px rgba(20,40,70,.06);border:1px solid #e2e6ea;background:#fff;margin:10px 0 6px">
+<table class="slotmap">
+<thead><tr><th>题号</th><th>2021—2026 六年实考</th><th>备考要点</th></tr></thead>
+<tbody><tr><td class="sno">选8</td><td>区域概率的计算（26）、方差与标准差（22）、条件概率与乘法公式（21）、相关系数（25）、矩（24）、随机变量函数的期望（23）</td><td class="shit">数字特征主场</td></tr><tr><td class="sno">选9</td><td>F 分布（23）、大数定律（22）、常见离散分布（25）、无偏性（21）、正态分布（24）、相关系数（26）</td><td class="shit">统计概念轮换席：三大分布 / 大数定律 / 无偏</td></tr><tr><td class="sno">选10</td><td>二维随机变量函数的分布（24）、无偏性（23）、最大似然估计（21）、条件概率与乘法公式（26）、样本均值、样本方差与样本矩（25）、随机变量的独立性（22）</td><td class="shit">估计与统计席：MLE 常客</td></tr><tr><td class="sno">填16</td><td>条件概率与乘法公式×3（22·24·25）、相关系数×2（21·23）、数学期望（26）</td><td class="shit">条件概率专用席（3/6 年）</td></tr><tr><td class="sno">解22</td><td>随机变量函数的分布×5（21·23·24·25·26）、方差与标准差×2（22·24）、最大似然估计×2（22·26）、随机变量函数的期望×2（21·25）、全概率公式与贝叶斯公式（25）、分布函数（23）、数学期望（23）、无偏性（26）</td><td class="shit">套路最固定的压轴：先写分布函数再求导</td></tr></tbody></table></div>
+
+<h2 id="rules40" class="newsec" style="margin-top:34px;border-top:2px solid #d8e2ec;padding-top:22px"><span class="no">N</span>概率 40 年命题规律（1987—2026 · 全 202 题）</h2>
+<div class="note" style="border-left:3px solid #b5651d;background:#fff8f0"><b>为什么这一节值得单独看：</b>前面"真题总览"只列了 2020—2026（7 年），"题号地图"只列 2021—2026（6 年）——那是因为<b>题号只在同结构内可比</b>。本节换成"考点频次"口径，把早年 29 年（147 题）与近年 11 年（55 题）合并成<b>统一按「题」计</b>的 40 年规律，全年段都在内。题号地图不能前推，但规律可以。</div>
+<h3 id="rules40-freq">N.1 40 年考点频次总表（按「题」计，可回指题号）</h3>
+<p class="lead">下表按 40 年总题数降序。"早年"= 1987—2015（29 年），"近年"= 2016—2026（11 年）；"总题数"是两段按题号去重的并集。早年"证据条数"仅供溯源，<b>不是频率口径</b>。</p>
+<div style="overflow-x:auto;border-radius:12px;border:1px solid #e2e6ea;background:#fff;margin:10px 0 16px">
+<table class="slotmap"><thead><tr><th>考点</th><th>早年题数</th><th>近年题数</th><th>40年总题数</th><th>主考题数</th></tr></thead><tbody>
+<tr><td>数学期望 <code style="font-size:11px;color:#888">moment.expectation</code></td><td>16</td><td>13</td><td><b>29</b></td><td>12</td></tr>
+<tr><td>方差与标准差 <code style="font-size:11px;color:#888">moment.variance</code></td><td>15</td><td>12</td><td><b>27</b></td><td>9</td></tr>
+<tr><td>二维随机变量的联合分布 <code style="font-size:11px;color:#888">joint.distribution</code></td><td>23</td><td>3</td><td><b>26</b></td><td>13</td></tr>
+<tr><td>概率的概念与基本性质 <code style="font-size:11px;color:#888">prob.axiom</code></td><td>18</td><td>8</td><td><b>26</b></td><td>12</td></tr>
+<tr><td>协方差 <code style="font-size:11px;color:#888">moment.covariance</code></td><td>15</td><td>10</td><td><b>25</b></td><td>7</td></tr>
+<tr><td>正态分布 <code style="font-size:11px;color:#888">rv.normal</code></td><td>18</td><td>5</td><td><b>23</b></td><td>9</td></tr>
+<tr><td>条件概率与乘法公式 <code style="font-size:11px;color:#888">prob.conditional</code></td><td>12</td><td>9</td><td><b>21</b></td><td>16</td></tr>
+<tr><td>样本均值、样本方差与样本矩 <code style="font-size:11px;color:#888">stat.statistic</code></td><td>16</td><td>3</td><td><b>19</b></td><td>7</td></tr>
+<tr><td>事件的独立性 <code style="font-size:11px;color:#888">prob.independence</code></td><td>14</td><td>4</td><td><b>18</b></td><td>9</td></tr>
+<tr><td>常见离散分布 <code style="font-size:11px;color:#888">rv.common_discrete</code></td><td>10</td><td>7</td><td><b>17</b></td><td>7</td></tr>
+<tr><td>二维随机变量函数的分布 <code style="font-size:11px;color:#888">joint.function_distribution</code></td><td>11</td><td>5</td><td><b>16</b></td><td>16</td></tr>
+<tr><td>常见连续分布 <code style="font-size:11px;color:#888">rv.common_continuous</code></td><td>12</td><td>4</td><td><b>16</b></td><td>2</td></tr>
+<tr><td>随机变量函数的期望 <code style="font-size:11px;color:#888">moment.function_expectation</code></td><td>8</td><td>7</td><td><b>15</b></td><td>12</td></tr>
+<tr><td>随机变量的独立性 <code style="font-size:11px;color:#888">joint.independence</code></td><td>8</td><td>7</td><td><b>15</b></td><td>10</td></tr>
+<tr><td>相关系数 <code style="font-size:11px;color:#888">moment.correlation</code></td><td>9</td><td>5</td><td><b>14</b></td><td>14</td></tr>
+<tr><td>分布函数 <code style="font-size:11px;color:#888">rv.distribution_function</code></td><td>10</td><td>4</td><td><b>14</b></td><td>9</td></tr>
+<tr><td>边缘分布 <code style="font-size:11px;color:#888">joint.marginal</code></td><td>12</td><td>2</td><td><b>14</b></td><td>5</td></tr>
+<tr><td>随机变量函数的分布 <code style="font-size:11px;color:#888">rv.function_distribution</code></td><td>6</td><td>7</td><td><b>13</b></td><td>12</td></tr>
+<tr><td>区域概率的计算 <code style="font-size:11px;color:#888">joint.region_prob</code></td><td>9</td><td>4</td><td><b>13</b></td><td>9</td></tr>
+<tr><td>无偏性 <code style="font-size:11px;color:#888">est.unbiased</code></td><td>8</td><td>5</td><td><b>13</b></td><td>7</td></tr>
+<tr><td>最大似然估计 <code style="font-size:11px;color:#888">est.mle</code></td><td>5</td><td>7</td><td><b>12</b></td><td>12</td></tr>
+<tr><td>连续型随机变量的概率密度 <code style="font-size:11px;color:#888">rv.density</code></td><td>10</td><td>2</td><td><b>12</b></td><td>7</td></tr>
+<tr><td>全概率公式与贝叶斯公式 <code style="font-size:11px;color:#888">prob.total_bayes</code></td><td>8</td><td>4</td><td><b>12</b></td><td>6</td></tr>
+<tr><td>χ² 分布 <code style="font-size:11px;color:#888">stat.chi2</code></td><td>9</td><td>3</td><td><b>12</b></td><td>3</td></tr>
+<tr><td>独立重复试验 <code style="font-size:11px;color:#888">prob.repeated</code></td><td>9</td><td>2</td><td><b>11</b></td><td>5</td></tr>
+<tr><td>t 分布 <code style="font-size:11px;color:#888">stat.t</code></td><td>7</td><td>1</td><td><b>8</b></td><td>7</td></tr>
+<tr><td>矩估计法 <code style="font-size:11px;color:#888">est.moment</code></td><td>6</td><td>1</td><td><b>7</b></td><td>7</td></tr>
+<tr><td>独立与不相关 <code style="font-size:11px;color:#888">moment.independent_uncorrelated</code></td><td>5</td><td>2</td><td><b>7</b></td><td>3</td></tr>
+<tr><td>离散型随机变量的分布律 <code style="font-size:11px;color:#888">rv.discrete</code></td><td>4</td><td>3</td><td><b>7</b></td><td>1</td></tr>
+<tr><td>排列组合 <code style="font-size:11px;color:#888">prob.combinatorial</code></td><td>6</td><td>1</td><td><b>7</b></td><td>0</td></tr>
+<tr><td>古典概型与几何概型 <code style="font-size:11px;color:#888">prob.classical</code></td><td>5</td><td>1</td><td><b>6</b></td><td>5</td></tr>
+<tr><td>条件分布 <code style="font-size:11px;color:#888">joint.conditional</code></td><td>5</td><td>0</td><td><b>5</b></td><td>5</td></tr>
+<tr><td>正态总体的抽样分布 <code style="font-size:11px;color:#888">stat.sampling_dist</code></td><td>2</td><td>3</td><td><b>5</b></td><td>1</td></tr>
+<tr><td>区间估计 <code style="font-size:11px;color:#888">est.interval</code></td><td>4</td><td>0</td><td><b>4</b></td><td>4</td></tr>
+<tr><td>F 分布 <code style="font-size:11px;color:#888">stat.f</code></td><td>1</td><td>1</td><td><b>2</b></td><td>2</td></tr>
+<tr><td>一致性（相合性） <code style="font-size:11px;color:#888">est.consistency</code></td><td>1</td><td>0</td><td><b>1</b></td><td>1</td></tr>
+<tr><td>矩 <code style="font-size:11px;color:#888">moment.moment</code></td><td>0</td><td>1</td><td><b>1</b></td><td>1</td></tr>
+<tr><td>分位数 <code style="font-size:11px;color:#888">stat.quantile</code></td><td>1</td><td>0</td><td><b>1</b></td><td>1</td></tr>
+<tr><td>有效性 <code style="font-size:11px;color:#888">est.efficiency</code></td><td>0</td><td>1</td><td><b>1</b></td><td>0</td></tr>
+<tr><td>总体、样本与统计量 <code style="font-size:11px;color:#888">stat.population</code></td><td>0</td><td>1</td><td><b>1</b></td><td>0</td></tr>
+</tbody></table></div>
+<h3 id="rules40-stage">N.2 三代试卷结构下的概率席位演化</h3>
+<p class="lead">题号不可比，但"每年概率几题、大题考什么"可比。下表把 40 年按制度断点分三段。</p>
+<div style="overflow-x:auto;border-radius:12px;border:1px solid #e2e6ea;background:#fff;margin:10px 0 16px">
+<table class="slotmap"><thead><tr><th>阶段</th><th>概率题数</th><th>年均</th><th>结构特征</th></tr></thead><tbody>
+<tr><td><b>1987—1996</b></td><td>53</td><td>5.3</td><td>双卷制，只录试卷 IV；含判断题，概率题量少且位置不稳</td></tr>
+<tr><td><b>1997—2020</b></td><td>119</td><td>5.0</td><td>旧结构稳定期；概率稳定 4—5 题，大题在 22/23 题轮换</td></tr>
+<tr><td><b>2021—2026</b></td><td>30</td><td>5.0</td><td>新结构（10 选择 + 6 填空 + 6 解答）；概率固定 2 选 + 1—2 填 + 1 解答</td></tr>
+</tbody></table></div>
+<h3 id="rules40-year">N.3 逐年主考点画像（40 年每年一行）</h3>
+<p class="lead">每年列概率题数与当年高频主考点。可直接看出"哪些考点常驻、哪些只在某几年出现"。</p>
+<div style="overflow-x:auto;max-height:520px;overflow-y:auto;border-radius:12px;border:1px solid #e2e6ea;background:#fff;margin:10px 0 16px">
+<table class="slotmap"><thead><tr><th>年份</th><th>概率题数</th><th>当年主考点（次数）</th></tr></thead><tbody>
+<tr><td><b>1987</b></td><td>5</td><td>连续型随机变量的概率密度×1、概率的概念与基本性质×1、分布函数×1、随机变量函数的期望×1、全概率公式与贝叶斯公式×1</td></tr>
+<tr><td><b>1988</b></td><td>5</td><td>概率的概念与基本性质×2、事件的独立性×1、全概率公式与贝叶斯公式×1、常见离散分布×1、随机变量函数的分布×1</td></tr>
+<tr><td><b>1989</b></td><td>5</td><td>分布函数×1、概率的概念与基本性质×1、区域概率的计算×1、随机变量函数的期望×1、独立重复试验×1</td></tr>
+<tr><td><b>1990</b></td><td>6</td><td>随机变量的独立性×2、独立重复试验×1、概率的概念与基本性质×1、古典概型与几何概型×1、边缘分布×1</td></tr>
+<tr><td><b>1991</b></td><td>6</td><td>离散型随机变量的分布律×1、概率的概念与基本性质×1、独立与不相关×1、事件的独立性×1、相关系数×1</td></tr>
+<tr><td><b>1992</b></td><td>6</td><td>常见离散分布×2、古典概型与几何概型×1、概率的概念与基本性质×1、一致性（相合性）×1、正态分布×1</td></tr>
+<tr><td><b>1993</b></td><td>5</td><td>条件概率与乘法公式×2、区间估计×1、连续型随机变量的概率密度×1、事件的独立性×1、随机变量函数的期望×1</td></tr>
+<tr><td><b>1994</b></td><td>5</td><td>常见离散分布×1、事件的独立性×1、t 分布×1、随机变量函数的分布×1、数学期望×1</td></tr>
+<tr><td><b>1995</b></td><td>5</td><td>t 分布×1、相关系数×1、正态分布×1、条件概率与乘法公式×1、独立重复试验×1</td></tr>
+<tr><td><b>1996</b></td><td>5</td><td>区间估计×1、条件概率与乘法公式×1、常见离散分布×1、随机变量函数的期望×1、古典概型与几何概型×1</td></tr>
+<tr><td><b>1997</b></td><td>5</td><td>t 分布×1、随机变量的独立性×1、分布函数×1、随机变量函数的期望×1、二维随机变量函数的分布×1</td></tr>
+<tr><td><b>1998</b></td><td>4</td><td>χ² 分布×1、分布函数×1、随机变量函数的期望×1、全概率公式与贝叶斯公式×1、条件概率与乘法公式×1</td></tr>
+<tr><td><b>1999</b></td><td>5</td><td>正态分布×1、数学期望×1、二维随机变量的联合分布×1、区域概率的计算×1、相关系数×1</td></tr>
+<tr><td><b>2000</b></td><td>5</td><td>连续型随机变量的概率密度×1、方差与标准差×1、概率的概念与基本性质×1、随机变量函数的期望×1、区间估计×1</td></tr>
+<tr><td><b>2001</b></td><td>5</td><td>F 分布×1、相关系数×1、二维随机变量函数的分布×1</td></tr>
+<tr><td><b>2002</b></td><td>5</td><td>协方差×1、矩估计法×1、χ² 分布×1、二维随机变量的联合分布×1、方差与标准差×1</td></tr>
+<tr><td><b>2003</b></td><td>5</td><td>相关系数×1、事件的独立性×1、随机变量函数的分布×1、二维随机变量函数的分布×1</td></tr>
+<tr><td><b>2004</b></td><td>5</td><td>常见连续分布×1、样本均值、样本方差与样本矩×1、分位数×1、二维随机变量的联合分布×1、相关系数×1</td></tr>
+<tr><td><b>2005</b></td><td>5</td><td>全概率公式与贝叶斯公式×1、二维随机变量的联合分布×1、区间估计×1、边缘分布×1、二维随机变量函数的分布×1</td></tr>
+<tr><td><b>2006</b></td><td>5</td><td>随机变量的独立性×1、样本均值、样本方差与样本矩×1、正态分布×1、随机变量函数的分布×1、协方差×1</td></tr>
+<tr><td><b>2007</b></td><td>5</td><td>独立重复试验×1、条件分布×1、随机变量的独立性×1、古典概型与几何概型×1、区域概率的计算×1</td></tr>
+<tr><td><b>2008</b></td><td>5</td><td>二维随机变量函数的分布×2、相关系数×1、常见离散分布×1、条件概率与乘法公式×1、无偏性×1</td></tr>
+<tr><td><b>2009</b></td><td>5</td><td>概率的概念与基本性质×1、二维随机变量函数的分布×1、样本均值、样本方差与样本矩×1、条件分布×1、区域概率的计算×1</td></tr>
+<tr><td><b>2010</b></td><td>5</td><td>二维随机变量的联合分布×2、分布函数×1、连续型随机变量的概率密度×1、数学期望×1、条件分布×1</td></tr>
+<tr><td><b>2011</b></td><td>5</td><td>连续型随机变量的概率密度×1、样本均值、样本方差与样本矩×1、独立与不相关×1、二维随机变量的联合分布×1、二维随机变量函数的分布×1</td></tr>
+<tr><td><b>2012</b></td><td>5</td><td>区域概率的计算×1、t 分布×1、条件概率与乘法公式×1、协方差×1、二维随机变量函数的分布×1</td></tr>
+<tr><td><b>2013</b></td><td>5</td><td>正态分布×1、事件的独立性×1、随机变量函数的期望×1、二维随机变量的联合分布×1、边缘分布×1</td></tr>
+<tr><td><b>2014</b></td><td>5</td><td>数学期望×2、事件的独立性×1、t 分布×1、全概率公式与贝叶斯公式×1、相关系数×1</td></tr>
+<tr><td><b>2015</b></td><td>5</td><td>概率的概念与基本性质×1、样本均值、样本方差与样本矩×1、随机变量的独立性×1、独立重复试验×1、数学期望×1</td></tr>
+<tr><td><b>2016</b></td><td>5</td><td>条件概率与乘法公式×1、方差与标准差×1、古典概型与几何概型×1、二维随机变量的联合分布×1、二维随机变量函数的分布×1</td></tr>
+<tr><td><b>2017</b></td><td>5</td><td>事件的独立性×1、χ² 分布×1、方差与标准差×1、二维随机变量函数的分布×1、数学期望×1</td></tr>
+<tr><td><b>2018</b></td><td>5</td><td>连续型随机变量的概率密度×1、t 分布×1、条件概率与乘法公式×1、二维随机变量函数的分布×1、协方差×1</td></tr>
+<tr><td><b>2019</b></td><td>5</td><td>概率的概念与基本性质×1、正态分布×1、分布函数×1、二维随机变量函数的分布×1、随机变量的独立性×1</td></tr>
+<tr><td><b>2020</b></td><td>5</td><td>概率的概念与基本性质×1、正态分布×1、随机变量函数的期望×1、二维随机变量的联合分布×1、相关系数×1</td></tr>
+<tr><td><b>2021</b></td><td>5</td><td>条件概率与乘法公式×1、无偏性×1、最大似然估计×1、相关系数×1、随机变量函数的期望×1</td></tr>
+<tr><td><b>2022</b></td><td>5</td><td>方差与标准差×2、随机变量的独立性×1、条件概率与乘法公式×1、最大似然估计×1</td></tr>
+<tr><td><b>2023</b></td><td>5</td><td>随机变量函数的期望×1、F 分布×1、无偏性×1、相关系数×1、数学期望×1</td></tr>
+<tr><td><b>2024</b></td><td>5</td><td>矩×1、正态分布×1、二维随机变量函数的分布×1、条件概率与乘法公式×1、方差与标准差×1</td></tr>
+<tr><td><b>2025</b></td><td>5</td><td>相关系数×1、常见离散分布×1、样本均值、样本方差与样本矩×1、条件概率与乘法公式×1、随机变量函数的期望×1</td></tr>
+<tr><td><b>2026</b></td><td>5</td><td>区域概率的计算×1、相关系数×1、条件概率与乘法公式×1、数学期望×1、最大似然估计×1</td></tr>
+</tbody></table></div>
+<h3 id="rules40-trend">N.4 长青考点与近年上升考点</h3>
+<div class="note" style="border-left:3px solid #185fa5;background:#f2f7fc"><b>长青（早年≥10 题且近年≥5 题）：</b>数学期望、方差与标准差、概率的概念与基本性质、协方差、正态分布、条件概率与乘法公式、常见离散分布、二维随机变量函数的分布。<br><b>近年相对上升（按年均题数比较）：</b>数学期望、方差与标准差、概率的概念与基本性质、协方差、条件概率与乘法公式、常见离散分布、二维随机变量函数的分布、随机变量函数的期望、随机变量的独立性、相关系数、随机变量函数的分布、无偏性。<br><b>早年高频但近年明显退潮（早年≥10、近年≤2）：</b>边缘分布、连续型随机变量的概率密度。</div>
+<h3 id="rules40-boundary">N.5 读这节的边界（避免误用）</h3>
+<div class="note" style="border-left:3px solid #888;background:#f7f7f7">① <b>题号地图只到 2021—2026</b> 是数据边界，不是偷懒：1987—1996 为双卷制且含判断题，1997—2020 为 23 题旧结构，2021 起为 22 题新结构，题号含义完全不同，强行对齐会得出错误结论。<br>② 本节所有频次口径统一为<b>「题」</b>，与考情徽章上的早年"次"（分问级证据条数）不同，两者不可直接相加。需要完整统计请查 <code>资料库/AI易读资料包/考点40年统一频率表.md</code>。<br>③ 早年数据来自《1987-2015 考点证据矩阵》1520 条证据聚合，近年来自《2016-2026 命题定位增强》247 题，合计 881 题；概率科目 202 题（早年 147 + 近年 55）。</div>
+
+<h2 id="soul"><span class="no">一</span>概率的七个灵魂</h2>
+<p class="lead">概率 30 分背后只有七个"最核心最深刻的道理"。每个灵魂配"一句话本质 + 直观理解 + 最小例子"。想通它们，所有套路都是自然推论。</p>
+
+<div class="soul" id="soul1">
+  <div class="stitle"><span class="sno">灵魂 ①</span>概率是"面积 / 质量"</div>
+  <div class="essence">P(A) = 有利区域占总区域的比例。</div>
+  <div class="intu">把概率想象成一块地皮上的"质量分布"：总质量恒为 1，事件 A 的概率就是它圈住的那块地的质量占比。古典概型数"样本点个数之比"、几何概型算"长度/面积/体积之比"、均匀分布"概率 = 面积比"，全是这一本质的直接体现。</div>
+  <div class="mini">在 $[0,1]$ 上随机取一点（均匀分布），$P\left(X\le\frac12\right)=\frac12$——一半地皮。$(X,Y)$ 在单位正方形上均匀分布时 $P\left(X^2+Y^2\le1\right)=\frac{\pi}{4}$——四分之一圆盘占的地皮比例。连续型中边界点面积为 0，"$\lt$"与"$\le$"随便换。</div>
+</div>
+
+<div class="soul" id="soul2">
+  <div class="stitle"><span class="sno">灵魂 ②</span>分布函数 F(x) = P{X≤x} 是一切的根</div>
+  <div class="essence">所有"求分布"的问题，都是在求或用 F(x)：右连续、单调不减、$F(-\infty)=0$、$F(+\infty)=1$。</div>
+  <div class="intu">F(x) 是"累积质量曲线"：<b>离散型</b>是"点质量阶梯"——在每个取值点向上跳一格，跳跃高度恰是该点的概率，其余处水平（所以右连续）；<b>连续型</b>是"密度的累积"——$F'(x)=f(x)$，密度是分布函数的瞬时速率。求 $P\{a\lt X\le b\}=F(b)-F(a)$ 一招通吃。</div>
+  <div class="mini">$X$ 只取 0 和 1（各 $\frac12$）：$F(x)$ 在 $x=0$ 从 0 跳到 $\frac12$、在 $x=1$ 跳到 1，是右连续阶梯。$X\sim U(0,1)$：$F(x)=x$（$0\lt x\lt1$），处处连续无跳跃。2011 年真题考"必为概率密度的是"（T3），判据正是密度两大条件 $f\ge0$ 与 $\int f\,\mathrm dx=1$。</div>
+</div>
+
+<div class="soul" id="soul3">
+  <div class="stitle"><span class="sno">灵魂 ③</span>联合决定边缘，边缘反推不了联合</div>
+  <div class="essence">联合密度是"完整地图"，边缘是"投影"；投影丢掉了两变量之间的关联信息，所以边缘反推不了联合——除非再加"独立"条件。</div>
+  <div class="intu">求谁的边缘就对另一个变量积分（把那一维"压扁"求和/积分）。压扁后所有"内部关联"信息消失，因此不同的联合可以有相同的边缘。独立性 $f(x,y)=f_X(x)f_Y(y)$ 有<b>两道门槛</b>：表达式能拆乘 + 支撑区域是矩形。"能拆乘"只是必要条件，<b>区域必须也拆得开</b>——支撑是三角形、圆域时必不独立（一票否决，最快判据）。</div>
+  <div class="mini">$f(x,y)=8xy$（$0\lt x\lt y\lt1$）：支撑是三角形非矩形，直接判不独立——尽管算出的边缘 $f_X=4x(1-x^2)$、$f_Y=4y^3$ 都是合法密度，它们的乘积也确实不等于 $f$。反过来 $f=2e^{-(x+2y)}$（$x\gt0,y\gt0$）支撑是矩形且能拆成 $(e^{-x})(2e^{-2y})$，独立（2023 年精讲例18）。</div>
+</div>
+
+<div class="soul" id="soul4">
+  <div class="stitle"><span class="sno">灵魂 ④</span>期望是重心，方差是惯性矩</div>
+  <div class="essence">E 是概率质量的"重心位置"，D 是"绕重心的惯性矩"；E 线性无条件，D 对平移免疫、对缩放平方。</div>
+  <div class="intu">$E(aX+bY+c)=aE(X)+bE(Y)+c$ <b>无条件成立</b>（重心可加，不需要任何独立性）；$D(aX+b)=a^2D(X)$（平移不改变离散程度、系数要平方）。$D(X\pm Y)=D(X)+D(Y)\pm2\operatorname{Cov}(X,Y)$——交叉项就是协方差；<b>独立 ⇒ Cov=0 ⇒ 不相关</b>，反推不成立（$\rho$ 只度量线性关系，$Y=X^2$ 是经典反例），<b>二维正态是唯一例外</b>（不相关 ⟺ 独立）。</div>
+  <div class="mini">$X\sim N(0,1)$，$Y=2X+1$：$E(Y)=2\times0+1=1$，$D(Y)=2^2\times1=4$（冲刺手册例20）。2025 年真题（选择8）反着考：由"$X$ 与 $X+2Y$ 不相关"解出 $\operatorname{Cov}(X,Y)=-\frac12$，再算 $X$ 与 $X-Y$ 的 $\rho=\frac34$。</div>
+</div>
+
+<div class="soul" id="soul5">
+  <div class="stitle"><span class="sno">灵魂 ⑤</span>五大常见分布是五张"人物卡"</div>
+  <div class="essence">别背五组孤立的公式，背五个"出厂场景"：场景一认出来，E 和 D 自动浮现。</div>
+  <div class="intu"><b>二项 B(n,p)</b>：n 重伯努利"成功次数"（$E=np$，$D=np(1-p)$）；<b>泊松 P(λ)</b>：单位时间/空间内稀有事件呼叫数（$E=D=\lambda$）；<b>均匀 U(a,b)</b>：等可能落点（$E=\frac{a+b}2$，$D=\frac{(b-a)^2}{12}$）；<b>指数 E(λ)</b>：寿命/等待时间，<b>无记忆性</b> $P(X\gt s+t\mid X\gt s)=P(X\gt t)$（$E=\frac1\lambda$，$D=\frac1{\lambda^2}$）；<b>正态 N(μ,σ²)</b>：误差叠加（$E=\mu$，$D=\sigma^2$，第二个参数是<b>方差</b>不是标准差——最高频陷阱）。泊松是二项在 $n$ 大、$p$ 小、$np=\lambda$ 时的极限；指数是"几何分布的连续版"。</div>
+  <div class="mini">"100 台机器、每台独立工作概率 0.8、求工作台数分布"——n 重伯努利 → 二项 $B(100,0.8)$；"元件寿命已知工作 3 小时再撑 2 小时的概率"——无记忆 → $P(X\gt2)=e^{-2\lambda}$。</div>
+</div>
+
+<div class="soul" id="soul6">
+  <div class="stitle"><span class="sno">灵魂 ⑥</span>大数定律 = 频率稳定于概率；中心极限定理 = 正态无处不在的原因</div>
+  <div class="essence">大数定律说"大量独立重复的平均值稳定在期望"；中心极限定理说"独立同分布求和<b>标准化后</b>趋于 $N(0,1)$"。</div>
+  <div class="intu">大数定律是"定性"的：$\bar X=\frac1n\sum X_i\xrightarrow{P}\mu$（依概率收敛），这是"矩估计用 $\bar X$ 换 $E(X)$"的合法性来源。中心极限定理是"定量"的：$\dfrac{\sum_{i=1}^nX_i-n\mu}{\sqrt n\,\sigma}\xrightarrow{\ \text{近似}\ }N(0,1)$，即 $\sum X_i\approx N(n\mu,n\sigma^2)$、$\bar X\approx N\left(\mu,\frac{\sigma^2}n\right)$。二项版的棣莫弗-拉普拉斯定理（$\mu=np$，$\sigma^2=np(1-p)$）就是"为什么频率曲线看着像正态"的原因。<b>数三只考结论应用与条件判断，不考证明。</b></div>
+  <div class="mini">$X\sim B(100,0.8)$：$P\{76\lt X\le84\}\approx\Phi\left(\frac{84-80}4\right)-\Phi\left(\frac{76-80}4\right)=0.8413-0.1587=0.6826$（冲刺手册例21）。$n$ 大 $p$ 小（如 $B(20,0.1)$）改用泊松近似 $\lambda=np=2$（2025 年真题选择9）。</div>
+</div>
+
+<div class="soul" id="soul7">
+  <div class="stitle"><span class="sno">灵魂 ⑦</span>统计是概率的逆向工程</div>
+  <div class="essence">概率：已知分布算事件；统计：已知样本反推分布。链条：总体 → 样本 → 统计量 → 估计。</div>
+  <div class="intu"><b>三大分布都是标准正态的派生品</b>，记住三种构造模式：$\chi^2$ = "n 个独立 $N(0,1)$ 的<b>平方和</b>"（$\sum Z_i^2\sim\chi^2(n)$）；t = "<b>标准正态 ÷ 根号卡方比自由度</b>"（$\frac{U}{\sqrt{V/n}}\sim t(n)$）；F = "<b>两个独立卡方各除以自由度再作比</b>"（$\frac{U/m}{V/n}\sim F(m,n)$）。正态总体三大件：$\bar X\sim N\left(\mu,\frac{\sigma^2}n\right)$、$\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$、$\frac{\bar X-\mu}{S/\sqrt n}\sim t(n-1)$。<b>参数估计两思路</b>：矩估计 = "用样本矩换总体矩"（令 $E(X)=\bar X$ 反解）；MLE = "让手头样本最可能出现"（$L(\theta)=\prod f(x_i;\theta)$ 连乘取对数求导令零）。</div>
+  <div class="mini">见到 $\frac{X_1-X_2}{|X_3+X_4-2|}$（正态样本）→ 分子标准化成 $N(0,1)$、分母平方是 $\chi^2(1)$ 开根号 → $t(1)$（2012 年真题选择8）。见到指数样本求 $\lambda$ → $\hat\lambda=\frac1{\bar X}$（MLE 三步走，冲刺手册例19）。</div>
+</div>
+
+<h2 id="fml"><span class="no">二</span>必考公式全家桶</h2>
+<p class="lead">按"考场用法"分 10 组，每条配「记忆法」与「用在哪」。星标 = 数三真题出现频率。</p>
+
+<h3 id="f1">F1 · 事件与概率（含全概率 / 贝叶斯）</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>概率基本公式（加法 / 减法 / 对立） <span class="tag tag-core">必背</span></div>
+  <div class="fml">
+    $$P(A\cup B)=P(A)+P(B)-P(AB)$$
+    $$P(A\cup B\cup C)=P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC)$$
+    $$P(A-B)=P(A\bar B)=P(A)-P(AB),\qquad P(\bar A)=1-P(A)$$
+    $$\text{互斥（}AB=\varnothing\text{）：}P(A\cup B)=P(A)+P(B)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">容斥 = "单加、双减、三加"；$k$ 重交在单事件之和中被计 $k$ 次，需保留 1 次，故减 $(k-1)$ 次——"恰有一个发生"$=P(A)+P(B)+P(C)-2[P(AB)+P(AC)+P(BC)]+3P(ABC)$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">"至少 / 恰有"类填空（2025 填空16）、并事件概率、对立事件转化。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>条件概率 / 乘法公式 / 独立 <span class="tag tag-core">必背</span></div>
+  <div class="fml">
+    $$P(B\mid A)=\frac{P(AB)}{P(A)},\qquad P(AB)=P(A)P(B\mid A)$$
+    $$P(ABC)=P(A)P(B\mid A)P(C\mid AB)\quad(\text{链式})$$
+    $$A,B\text{ 独立}\iff P(AB)=P(A)P(B)\iff A\text{ 与 }\bar B\text{ 独立}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">条件概率两种算法：①"缩减样本空间"重新数；②定义式。独立性判定只做一件事——验证 $P(AB)\overset{?}=P(A)P(B)$；三个事件"相互独立"要求<b>所有</b>子集都满足乘积关系（两两独立推不出相互独立，骰子反例见母题175）。</span></div>
+  <div class="row"><span class="k">辨析</span><span class="v"><b>互斥 ≠ 独立</b>：互斥是 $P(AB)=0$，独立是 $P(AB)=P(A)P(B)$；$P(A)\gt0,P(B)\gt0$ 时互斥必不独立。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2024 填空16（$p^3/[1-(1-p)^3]=\frac4{13}\Rightarrow p=\frac23$）、2025 填空16；一切"在…条件下"的题。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">工具</span>全概率公式与贝叶斯公式 <span class="tag tag-core">填空常客</span></div>
+  <div class="fml">
+    $$P(B)=\sum_i P(A_i)P(B\mid A_i)\quad(\text{完备事件组：两两互斥、并}=\Omega)$$
+    $$P(A_k\mid B)=\frac{P(A_k)P(B\mid A_k)}{\sum_i P(A_i)P(B\mid A_i)}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"全概率正向（由因求果：先乘后加）、贝叶斯逆向（由果溯因）"。贝叶斯的<b>分母就是刚算过的全概率</b>，别重算。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">分阶段/分原因模型：产线次品（三产线例：$P(B)=0.029$，$P(A_3\mid B)=\frac{10}{29}$）、取球放球（2021 填空16）。见 T2。</span></div>
+</div>
+
+<h3 id="f2">F2 · 一维随机变量与函数分布</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>分布函数与密度的性质 <span class="tag tag-core">必背</span></div>
+  <div class="fml">
+    $$F(x)=P\{X\le x\}:\ \text{单调不减、右连续、}F(-\infty)=0,\ F(+\infty)=1$$
+    $$\text{连续型：}F'(x)=f(x)\ (\text{可导点}),\qquad P\{a\lt X\le b\}=F(b)-F(a)=\int_a^b f(x)\,\mathrm dx$$
+    $$\text{密度两条件：}f(x)\ge0,\ \int_{-\infty}^{+\infty}f(x)\,\mathrm dx=1;\qquad \text{离散：}\sum_k P\{X=x_k\}=1$$
+    $$\text{连续型单点概率}=0:\ P\{X=a\}=0,\ \lt\text{ 与 }\le\text{ 通用}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"F 是累积、f 是速率"；归一性（积分为 1 / 和为 1）永远是"求参数第一颗扣子"。离散型 $P\{X=a\}=F(a)-F(a^-)$（跳跃高度）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">含参密度求参数、给 F 反求 f（分段点内求导）、判"必为密度/分布函数"（2011 选择7）。见 T3。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>随机变量函数 Y=g(X) 的分布 <span class="tag tag-core">解答小问</span></div>
+  <div class="fml">
+    $$\text{分布函数法（万能）：}F_Y(y)=P\{g(X)\le y\}\ \to\ \text{解出 X 的范围}\ \to\ f_Y(y)=F_Y'(y)$$
+    $$\text{公式法（}g\text{ 单调）：}f_Y(y)=f_X\!\left(g^{-1}(y)\right)\cdot\left|\frac{\mathrm d g^{-1}(y)}{\mathrm dy}\right|$$
+    $$\text{期望存在性：}E(Y)\text{ 存在}\iff\int_{-\infty}^{+\infty}|y|f_Y(y)\,\mathrm dy\ \text{收敛}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">先定 Y 的<b>值域</b>（值域外密度恒为 0），再逐段解不等式；分布函数法不易漏定义域，单调函数才用公式法（别忘绝对值）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2023 解答22：$f(x)=\frac{e^x}{(1+e^x)^2}$，$Y=e^X$ → $f_Y(y)=\frac1{(1+y)^2}$（$y\gt0$），且 $EY$ 不存在（函数变换可能破坏可积性）。见 T4。</span></div>
+</div>
+
+<h3 id="f3">F3 · 常见分布表（六大人物卡）</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">必背</span>期望方差总表（闭卷默写级别） <span class="tag tag-core">每年直接考</span></div>
+  <table>
+    <tr><th>分布</th><th>记号</th><th>E(X)</th><th>D(X)</th><th>出厂场景</th></tr>
+    <tr><td>0-1 分布</td><td>$B(1,p)$</td><td>$p$</td><td>$p(1-p)$</td><td>一次试验的成功与否</td></tr>
+    <tr><td>二项分布</td><td>$B(n,p)$</td><td>$np$</td><td>$np(1-p)$</td><td>n 重伯努利：成功次数</td></tr>
+    <tr><td>泊松分布</td><td>$P(\lambda)$</td><td>$\lambda$</td><td>$\lambda$</td><td>单位时间呼叫数（稀有计数）</td></tr>
+    <tr><td>几何分布</td><td>$P\{X=k\}=(1-p)^{k-1}p$</td><td>$\dfrac1p$</td><td>$\dfrac{1-p}{p^2}$</td><td>首次成功所需次数</td></tr>
+    <tr><td>均匀分布</td><td>$U(a,b)$</td><td>$\dfrac{a+b}{2}$</td><td>$\dfrac{(b-a)^2}{12}$</td><td>区间上等可能落点</td></tr>
+    <tr><td>指数分布</td><td>$E(\lambda)$：$f(x)=\lambda e^{-\lambda x}$</td><td>$\dfrac1\lambda$</td><td>$\dfrac1{\lambda^2}$</td><td>寿命 / 等待时间（无记忆）</td></tr>
+    <tr><td>正态分布</td><td>$N(\mu,\sigma^2)$</td><td>$\mu$</td><td>$\sigma^2$</td><td>误差叠加</td></tr>
+  </table>
+  <div class="row"><span class="k">记忆法</span><span class="v">"泊松 E=D=λ；指数 E=1/λ、D=1/λ²（倒数、倒数的平方）；均匀取中点、除 12"；二项 = n 个独立 0-1 之和；正态第二参数是<b>方差</b>。标准正态 $Z=\frac{X-\mu}{\sigma}\sim N(0,1)$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">直接套 E、D；已知 E/D 反求参数；CLT 近似（μ=np, σ²=np(1−p)）；参数估计的"总体矩"。高频尾概率：指数 $P\{X\gt t\}=e^{-\lambda t}$；均匀 $P\{a\lt X\lt b\}=\frac{b-a}{B-A}$（长度比）；泊松 $P\{X=k\}=\frac{\lambda^k}{k!}e^{-\lambda}$；二项 $\mathrm C_n^k p^k(1-p)^{n-k}$。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">性质</span>五大分布的专属技能 <span class="tag tag-mid">高频</span></div>
+  <div class="fml">
+    $$\text{正态标准化：}X\sim N(\mu,\sigma^2)\Rightarrow aX+b\sim N(a\mu+b,\ a^2\sigma^2)$$
+    $$\text{正态对称：}\Phi(-x)=1-\Phi(x),\qquad E|Z|=\sqrt{\frac2\pi}\ (Z\sim N(0,1))$$
+    $$\text{指数无记忆：}P\{X\gt s+t\mid X\gt s\}=P\{X\gt t\};\qquad \text{泊松：}E[X(X-1)]=\lambda^2\Rightarrow D=\lambda$$
+    $$\text{二项分解：}B(n,p)=\sum_{i=1}^n B(1,p)\ (\text{独立});\qquad \int_0^{+\infty}x^n e^{-\lambda x}\mathrm dx=\frac{n!}{\lambda^{n+1}}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">泊松算二阶矩先算"阶乘矩"$E[X(X-1)]$ 绕开 $k^2$；指数积分用 $\Gamma$ 模板 $n!/\lambda^{n+1}$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2024 选择9（正态线性组合比大小）、2024 选择10（无记忆性推 $|X-Y|\sim E(\lambda)$）、2023 选择10（$E|Z|=\sqrt{2/\pi}$ 求 $a=\frac{\sqrt\pi}2$）。</span></div>
+</div>
+
+<h3 id="f4">F4 · 数字特征（期望 / 方差）</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>期望与方差的运算性质 <span class="tag tag-core">必背</span></div>
+  <div class="fml">
+    $$E(aX+bY+c)=aE(X)+bE(Y)+c\quad(\textbf{无条件线性})$$
+    $$D(X)=E(X^2)-[E(X)]^2,\qquad D(aX+b)=a^2D(X)$$
+    $$E(XY)=E(X)E(Y)\quad(\text{仅独立时成立})$$
+    $$E[g(X)]=\sum_k g(x_k)p_k\ \text{或}\ \int_{-\infty}^{+\infty}g(x)f(x)\,\mathrm dx$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"方差 = 平方的期望 − 期望的平方"（次序不能反）；系数平方、常数消失；$E(XY)$ 拆开必须给独立证明。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2022 选择8：$D(X-3Y+1)=DX+9DY=4+9\times\frac23=10$；一切大题的前置化简。二维连续型求期望：$E(X)=\iint xf\,\mathrm dx\mathrm dy$（区域轮换对称时 $E(X)=E(Y)$ 可搬）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">提速</span>求期望 / 二阶矩的三个模板 <span class="tag tag-mid">大题常用</span></div>
+  <div class="fml">
+    $$\text{(1) 幂级数求导：}\sum_{k\ge1}kx^k=\frac{x}{(1-x)^2},\qquad \sum_{k\ge1}k^2x^k=\frac{x(1+x)}{(1-x)^3}\quad(x=\tfrac12:\ 2,\ 6)$$
+    $$\text{(2) Gamma 积分：}\int_0^{+\infty}x^ne^{-\lambda x}\mathrm dx=\frac{n!}{\lambda^{n+1}}\quad(\text{指数族密度一律用它})$$
+    $$\text{(3) 对称性：密度关于 }a\text{ 对称}\Rightarrow E(X)=a,\ \text{奇阶中心矩}=0;\ \ f\text{ 偶}+x\text{ 奇}\Rightarrow E=0\ \text{免积分}$$
+    $$\text{(4) 泊松阶乘矩：}E[X(X-1)]=\lambda^2\Rightarrow E(X^2)=\lambda^2+\lambda\ (\text{避开 }k^2\text{ 直接求和})$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"离散先归一再求和，$\sum kx^k$ 靠求导；连续分段先看对称后动笔"；期望存在性要求 $\int|x|f\,\mathrm dx$ 收敛（柯西型密度无期望）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">母题185（$P(X=k)=\frac c2\cdot\frac k{2^k}$ 型：$c=\frac12$，$E=3$）；母题186（$f=\frac12e^{-|x|}$：$D=2$）；2023 选择8（$P(1)$ 的 $E|X-EX|=\frac2e$）。</span></div>
+</div>
+
+<h3 id="f5">F5 · 协方差与相关系数</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>协方差全家 <span class="tag tag-core">必背</span></div>
+  <div class="fml">
+    $$\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y),\qquad \operatorname{Cov}(X,X)=D(X)$$
+    $$\operatorname{Cov}(aX+b,\ cY+d)=ac\,\operatorname{Cov}(X,Y)\quad(\text{双线性})$$
+    $$D(X\pm Y)=D(X)+D(Y)\pm2\operatorname{Cov}(X,Y)$$
+    $$\rho_{XY}=\frac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)D(Y)}},\qquad |\rho|\le1,\ |\rho|=1\iff Y=aX+b\ (\text{概率1})$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">双线性 = "常数提出来、和拆开、$\operatorname{Cov}(X,X)=DX$ 当砖用"；$\rho$ 是"去掉量纲的协方差"。</span></div>
+  <div class="row"><span class="k">辨析</span><span class="v"><b>独立 ⇒ Cov=0 ⇒ 不相关，反推不成立</b>（$Y=X^2$ 反例）；<b>二维正态是唯一例外</b>（不相关 ⟺ 独立）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2025 选择8、2023 填空16（独立时 $\rho_{X+Y,\,X-Y}=\frac{DX-DY}{DX+DY}=-\frac13$）、2021 填空16（$\rho=\frac15$）。见 T7。</span></div>
+</div>
+
+<h3 id="f6">F6 · 二维联合 / 边缘 / 条件 / 独立</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>二维连续型三件套 <span class="tag tag-core">大题王牌之一</span></div>
+  <div class="fml">
+    $$\text{归一：}\iint_{\text{全平面}}f(x,y)\,\mathrm dx\mathrm dy=1;\qquad P\{(X,Y)\in D\}=\iint_D f(x,y)\,\mathrm dx\mathrm dy$$
+    $$f_X(x)=\int_{-\infty}^{+\infty}f(x,y)\,\mathrm dy,\qquad f_Y(y)=\int_{-\infty}^{+\infty}f(x,y)\,\mathrm dx$$
+    $$f_{X\mid Y}(x\mid y)=\frac{f(x,y)}{f_Y(y)}\ (\ f_Y(y)\gt0\ ),\qquad \text{乘法还原：}f(x,y)=f_X(x)\,f_{Y\mid X}(y\mid x)$$
+    $$X,Y\text{ 独立}\iff f(x,y)=f_X(x)f_Y(y)\ \text{几乎处处成立}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"求谁的边缘就对<b>另一个</b>积分"；支撑区域先画图——非矩形时积分限必须写成"另一变量的范围叠加区域不等式"；条件密度定义域<b>跟着缩小</b>。</span></div>
+  <div class="row"><span class="k">独立两门槛</span><span class="v">①密度表达式能拆成 $g(x)h(y)$；②支撑区域是矩形。"能拆乘"必要不充分，<b>区域必须也拆得开</b>（三角形/圆域一票否决）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2013 解答22（乘法公式还原联合 → 边缘 → $P\{X\gt2Y\}=\frac18$）；2020 解答22。见 T5。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">对照</span>二维离散型三件套 <span class="tag tag-mid">高频</span></div>
+  <div class="fml">
+    $$\text{归一：}\sum_i\sum_j p_{ij}=1;\qquad p_{i\cdot}=\sum_j p_{ij}\ (\text{行加}),\qquad p_{\cdot j}=\sum_i p_{ij}\ (\text{列加})$$
+    $$P\{X=i\mid Y=j\}=\frac{p_{ij}}{p_{\cdot j}},\qquad \text{独立}\iff p_{ij}=p_{i\cdot}\,p_{\cdot j}\ \text{（每一格都要成立）}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">联合表"全表和为 1"定参数；边缘按行/列求和；事件概率 = 数格子；并事件减交集。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2022 选择10（二维离散 + 事件独立 + 协方差：给的是"事件独立"不是"X,Y 独立"，别混）；母题180。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">几何</span>二维均匀分布与几何概型 <span class="tag tag-mid">大题常客</span></div>
+  <div class="fml">
+    $$\text{均匀于区域 }G:\ f(x,y)=\begin{cases}\dfrac1{S_G},&(x,y)\in G\\0,&\text{其他}\end{cases}\qquad P\{(X,Y)\in D\}=\frac{S_{D\cap G}}{S_G}$$
+    $$\text{常用面积：三角形 }\frac12\times\text{底}\times\text{高};\quad \text{四分之一单位圆 }\frac\pi4;\quad \text{正方形内 }|x-y|\le\frac12:\ \frac34$$
+    $$\text{支撑是矩形}\Rightarrow X,Y\text{ 独立且各为均匀};\quad \text{三角形/圆域}\Rightarrow\text{必不独立}$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">均匀分布的概率就是"面积占比"，灵魂①的直接应用；先画区域再算面积，边界等号不影响概率。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2011 解答23（三角形区域边缘与条件密度）、2020 解答22（四分之一圆均匀 + 离散化 + 相关系数）、母题171（$P(X+Y\le1)=\frac12$、$P(X^2+Y^2\le1)=\frac\pi4$）、母题181 变式（小三角形面积比 $=\frac14$）。</span></div>
+</div>
+
+<h3 id="f7">F7 · 卷积与 max / min 统计量</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>Z=X+Y 的卷积与 max/min 分布 <span class="tag tag-core">大题常客</span></div>
+  <div class="fml">
+    $$\text{卷积（}X,Y\text{ 独立）：}f_Z(z)=\int_{-\infty}^{+\infty}f(x,\,z-x)\,\mathrm dx=\int_{-\infty}^{+\infty}f_X(x)f_Y(z-x)\,\mathrm dx$$
+    $$M=\max(X,Y):\ F_M(z)=F_X(z)F_Y(z);\qquad N=\min(X,Y):\ F_N(z)=1-[1-F_X(z)][1-F_Y(z)]$$
+    $$\text{（均需独立）}\quad n\text{ 个 iid：}F_{\max}(z)=[F(z)]^n,\qquad F_{\min}(z)=1-[1-F(z)]^n$$
+    $$\text{恒等式：}M+N=X+Y;\qquad \text{指数：}n\text{ 个 iid }E(\lambda)\text{ 的 }\min\sim E(n\lambda)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">max 是"<b>全小</b>"（都 ≤ z 才算），min 是"<b>全大</b>"（都 > z 的对立）；只有对<b>分布函数 F</b> 才能乘，别拿密度 f 乘。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2012 解答23：iid $E(1)$ 的 $f_V(v)=2e^{-2v}$（即 $V\sim E(2)$），$E(U+V)=E(X+Y)=2$（恒等式秒杀）；2017 解答22（离散+连续之和的密度）。卷积定限口诀：由 $0\lt x\lt1$ 与 $0\lt z-x\lt1$ 取交，$\max\{0,z-1\}\lt x\lt\min\{1,z\}$，分段积分。见 T6。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">补充</span>独立正态的线性组合 <span class="tag tag-core">选择高频</span></div>
+  <div class="fml">
+    $$X\sim N(\mu_1,\sigma_1^2),\ Y\sim N(\mu_2,\sigma_2^2)\ \text{独立}\Rightarrow aX+bY\sim N(a\mu_1+b\mu_2,\ a^2\sigma_1^2+b^2\sigma_2^2)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"均值线性、方差平方加"；标准化后比概率大小用 $\Phi$ 单调增。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2024 选择9：$2X-Y\sim N(1,9)$、$X-2Y\sim N(2,6)$，比较 $\Phi(\frac13)$ 与 $\Phi(\frac1{\sqrt6})$ 得 $p_2\gt p_1\gt\frac12$。</span></div>
+</div>
+
+<h3 id="f8">F8 · 大数定律与中心极限定理</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>切比雪夫 + 两大定律 <span class="tag tag-core">必背</span></div>
+  <div class="fml">
+    $$\text{切比雪夫不等式：}P\{|X-E(X)|\ge\varepsilon\}\le\frac{D(X)}{\varepsilon^2},\quad P\{|X-E(X)|\lt\varepsilon\}\ge1-\frac{D(X)}{\varepsilon^2}$$
+    $$\text{依概率收敛：}\lim_{n\to\infty}P\{|X_n-a|\lt\varepsilon\}=1\iff X_n\xrightarrow{P}a$$
+    $$\text{大数定律：}\bar X=\frac1n\sum_{i=1}^nX_i\xrightarrow{P}E(X);\qquad \text{伯努利：频率}\xrightarrow{P}\text{概率}p$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"知期望方差不知分布，切比雪夫兜底"；令 $\varepsilon=k\sigma$ 得 $P\{|X-\mu|\lt k\sigma\}\ge1-\frac1{k^2}$（$k=2$ 得 $\ge\frac34$，$k=3$ 得 $\ge\frac89$）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">估计概率上/下界、反求 $\varepsilon$ 或 $n$（令 $\frac{\sigma^2}{n\varepsilon^2}\le\delta$）；母题192：$E=2,D=4$ 时 $P\{|X-2|\ge4\}\le\frac14$。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">核心</span>中心极限定理（只考应用） <span class="tag tag-core">必背</span></div>
+  <div class="fml">
+    $$\text{独立同分布（列维-林德伯格）：}\frac{\sum_{i=1}^nX_i-n\mu}{\sqrt n\,\sigma}\xrightarrow{\text{近似}}N(0,1),\qquad \sum X_i\approx N(n\mu,\ n\sigma^2),\ \ \bar X\approx N\Big(\mu,\frac{\sigma^2}n\Big)$$
+    $$\text{棣莫弗-拉普拉斯：}X\sim B(n,p),\quad P\{a\lt X\le b\}\approx\Phi\!\left(\frac{b-np}{\sqrt{np(1-p)}}\right)-\Phi\!\left(\frac{a-np}{\sqrt{np(1-p)}}\right)$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"求和标准差 $\sqrt n\sigma$、均值 $n\mu$；二项 $\mu=np$、$\sigma^2=np(1-p)$，标准化后查 $\Phi$；$\Phi(-x)=1-\Phi(x)$ 翻正"。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">例21：$B(100,0.8)$ 求 $P\{76\lt X\le84\}\approx0.6826$；母题193：$B(100,0.2)$ 求 $P\{15\lt X\lt25\}\approx2\Phi(1.25)-1=0.7888$、分位数 $a=27$。$n$ 大 $p$ 小改泊松近似（2025 选择9）。见 T8。</span></div>
+</div>
+
+<h3 id="f9">F9 · 数理统计：三大分布与抽样分布</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">必背</span>三大分布的构造模式 <span class="tag tag-core">概念题年年考</span></div>
+  <div class="fml">
+    $$\chi^2(n):\ Z_1,\dots,Z_n\ \text{ iid }N(0,1)\ \Rightarrow\ \sum_{i=1}^nZ_i^2\sim\chi^2(n)\quad(\textbf{平方和})$$
+    $$t(n):\ U\sim N(0,1),\ V\sim\chi^2(n),\ U,V\ \text{独立}\ \Rightarrow\ \frac{U}{\sqrt{V/n}}\sim t(n)\quad(\textbf{正态}\div\textbf{根号卡方比自由度})$$
+    $$F(m,n):\ U\sim\chi^2(m),\ V\sim\chi^2(n),\ U,V\ \text{独立}\ \Rightarrow\ \frac{U/m}{V/n}\sim F(m,n)\quad(\textbf{两个卡方比自由度})$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">三大件都是 $N(0,1)$ 的派生品：χ² 管"平方和"、t 管"正态÷根号卡方"、F 管"卡方÷卡方"。见到 $\frac{\text{正态}}{\sqrt{\text{卡方}/n}}$ 立即反应 $t(n)$；见 $\frac{\text{卡方}/m}{\text{卡方}/n}$ 才是 $F(m,n)$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2012 选择8：$\frac{X_1-X_2}{|X_3+X_4-2|}\sim t(1)$；2023 选择9：$2S_1^2/S_2^2\sim F(n-1,m-1)$；2025 选择10：$D(F_n(x))=\frac{F(x)[1-F(x)]}{n}$。见 T9。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">必背</span>正态总体抽样分布 + 样本数字特征 <span class="tag tag-core">必背</span></div>
+  <div class="fml">
+    $$\bar X\sim N\Big(\mu,\frac{\sigma^2}n\Big),\qquad E\bar X=\mu,\ D\bar X=\frac{\sigma^2}n$$
+    $$\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1),\qquad ES^2=\sigma^2,\qquad \frac{\bar X-\mu}{S/\sqrt n}\sim t(n-1)$$
+    $$\text{经验分布函数：}F_n(x)=\frac1n\sum_{i=1}^n I_{\{X_i\le x\}},\qquad D\big(F_n(x)\big)=\frac{F(x)[1-F(x)]}{n}$$
+    $$\text{两总体（方差 }\sigma^2\text{ 与 }2\sigma^2\text{）：}\frac{2S_1^2}{S_2^2}\sim F(n-1,\,m-1)\quad(\text{先归一方差再构造})$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">自由度都是 n−1；$S^2$ 分母是 $n-1$ 所以恰好无偏。两总体 F 题："先把每个 $(n-1)S^2/\sigma^2_{\text{总体}}$ 归一成卡方，再相消"，第二总体方差是 $2\sigma^2$ 就除 $2\sigma^2$（漏系数 2 是 2023 选择9 的头号陷阱）。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">统计概念选择（$E\bar X, D\bar X, ES^2$）；构造 t/F 统计量；经验分布函数方差（2025 选择10 答案 C）。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">速查</span>标准正态常用值 <span class="tag tag-mid">背 4 个数</span></div>
+  <div class="fml">
+    $$\varphi(x)=\frac1{\sqrt{2\pi}}e^{-x^2/2};\qquad \Phi(-x)=1-\Phi(x);\qquad \text{标准化 }Z=\frac{X-\mu}{\sigma}$$
+    $$\Phi(1)=0.8413,\quad \Phi(1.25)=0.8944,\quad \Phi(1.645)=0.95,\quad \Phi(2)=0.9772$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">"1→84、2→98、1.645→95%（分位数钉子）"；$P(|Z|\lt1)=2\Phi(1)-1=0.6826$、$P(|Z|\lt2)=0.9544$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">正态概率（母题179：$X\sim N(2,9)$ 的 $P(2\lt X\lt5)=0.3413$）；CLT 查表（例21、母题193）；反求分位数 $a=\mu+\sigma z$。</span></div>
+</div>
+
+<h3 id="f10">F10 · 参数估计：矩估计与最大似然估计</h3>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">必背</span>两大估计的固定流程 <span class="tag tag-core">大题王牌</span></div>
+  <div class="fml">
+    $$\text{矩估计：算 }E(X)\ \to\ \text{令 }E(X)=\bar X\ \to\ \text{反解参数（两参数再加 }E(X^2)=\frac1n\sum X_i^2\text{）}$$
+    $$\text{最大似然：}L(\theta)=\prod_{i=1}^nf(x_i;\theta)\ \xrightarrow{\ \ln\ }\ \ln L=\sum\ln f\ \xrightarrow{\ \text{求导}=0\ }\ \hat\theta\ (\text{验极大})$$
+    $$\text{支撑含参数（如 }U(0,\theta)\text{）：}L(\theta)=\theta^{-n}I_{\{\theta\ge x_{(n)}\}}\ \text{不能求导，用单调性}\Rightarrow\hat\theta=x_{(n)}=\max_i x_i$$
+  </div>
+  <div class="row"><span class="k">记忆法</span><span class="v">矩估计 = "用样本矩换总体矩"；MLE = "让手头样本最可能出现"，三步走"连乘写 L → 取 ln → 求导令零"；均匀分布是"边界型"MLE——$\theta$ 小于最大观测值时似然直接为 0，$\theta^{-n}$ 又递减，最大值顶在 $\max x_i$。</span></div>
+  <div class="row"><span class="k use">用在哪</span><span class="v">2022 解答22（两样本指数 MLE）；2021 选择10（离散 MLE，数频数）；2024 解答22（无偏/最小 MSE 系数）；母题194（$(\theta+1)x^\theta$ 型：$E(X)=\frac{\theta+1}{\theta+2}=\bar X\Rightarrow\hat\theta=\frac{2\bar X-1}{1-\bar X}$）。见 T9。</span></div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">速查</span>常见总体的估计结果表 <span class="tag tag-mid">直接背</span></div>
+  <table>
+    <tr><th>总体</th><th>矩估计</th><th>最大似然估计</th><th>备注</th></tr>
+    <tr><td>指数 $E(\lambda)$（密度 $\lambda e^{-\lambda x}$）</td><td>$\hat\lambda=\dfrac1{\bar X}$</td><td>$\hat\lambda=\dfrac1{\bar X}$</td><td>殊途同归</td></tr>
+    <tr><td>指数（均值参数化 $f=\frac1\theta e^{-x/\theta}$）</td><td>$\hat\theta=\bar X$</td><td>$\hat\theta=\bar X$</td><td>看清参数化方式</td></tr>
+    <tr><td>均匀 $U(0,\theta)$</td><td>$\hat\theta=2\bar X$</td><td>$\hat\theta=X_{(n)}=\max X_i$</td><td>支撑含参数，二者不同</td></tr>
+    <tr><td>正态 $N(\mu,\sigma^2)$</td><td>$\hat\mu=\bar X$</td><td>$\hat\sigma^2=\dfrac1n\sum(X_i-\bar X)^2$</td><td>MLE 方差分母是 n 不是 n−1</td></tr>
+    <tr><td>泊松 $P(\lambda)$</td><td>$\hat\lambda=\bar X$</td><td>$\hat\lambda=\bar X$</td><td>由 $E(X)=\lambda$ 直接得</td></tr>
+    <tr><td>离散分布律型</td><td colspan="2" rowspan="1">按频数写 $L(\theta)$，取对数求导（2021 选择10：$\hat\theta=\frac14$）</td><td>频数别数错</td></tr>
+  </table>
+  <div class="row"><span class="k">评价标准</span><span class="v">无偏性 $E(\hat\theta)=\theta$（2024 解答22：$U[0,\theta]$ 的 $\hat\theta=\frac{n+1}{n}X_{(n)}$ 才无偏）；最小均方误差另算（$c=\frac{n+2}{n+1}$）——"无偏"与"最小 MSE"是两个不同目标。</span></div>
+</div>
+
+<h2 id="qt"><span class="no">三</span>必考题型清单（9 张卡 · 重头戏）</h2>
+<p class="lead">每张卡：考频星级 → 命题样式 → 固定套路（编号步骤）→ 1 道代表真题（标年份题号）→ 易错点 → 跳转。真题全部来自《数学三冲刺手册》真题库（2020—2025 逐题录入）。</p>
+
+<div class="qcard" id="t1">
+  <div class="qhead">
+    <span class="qno">T1</span><span class="qname">古典概型与条件概率（含独立 / 互斥辨析）</span>
+    <span class="star">★★★☆☆</span><span class="freq">选择填空</span>
+  </div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 13 题</span><span class="kb">早年29年(1987—2015) 35 次</span><span class="kb">现结构常驻 选8/10、填16</span><span class="kb kb-press">压轴 ×1</span><span class="kx">近例 2024-16、2025-16、2026-10</span></div>
+  <div class="qstyle"><b>命题样式：</b>"有限等可能求概率""在事件 A 发生的条件下求 B 的概率""判断 A、B、C 的独立性 / 两两独立 / 互斥"。几何概型是"面积版"的古典概型。</div>
+  <div class="pat"><b>固定套路</b>
+    <ol>
+      <li><b>选概型：</b>样本点有限等可能 → 古典概型 $P=\frac{\text{有利样本点}}{\text{总样本点}}$（先定总数：有次序用排列、无次序用组合）；区域等可能 → 几何概型 $P=\frac{\text{事件区域测度}}{\text{总区域测度}}$（长度/面积比）。</li>
+      <li><b>条件概率：</b>要么"缩减样本空间重新数"，要么定义式 $P(B\mid A)=\frac{P(AB)}{P(A)}$；乘法公式沿时间链逐段相乘。</li>
+      <li><b>独立判定：</b>只验证 $P(AB)\overset{?}=P(A)P(B)$；"相互独立"要求全部子集乘积关系（两两独立推不出相互独立）。</li>
+      <li><b>互斥辨析：</b>$AB=\varnothing\iff P(AB)=0$；正概率事件互斥必不独立。</li>
+      <li><b>至少 / 恰有：</b>容斥公式（"单加双减三加"）；"恰有一个发生"$=\sum P(A_i)-2\sum P(A_iA_j)+3P(ABC)$。</li>
+    </ol>
+  </div>
+  <div class="real">
+    <div class="rhead"><span class="year">2025</span><span class="rno">填空(16)</span><span>条件概率与事件的独立性 · ★★★★☆</span></div>
+    <div class="stem">设 $A$、$B$、$C$ 为三个随机事件，且 $A$ 与 $B$ 相互独立，$B$ 与 $C$ 相互独立，$A$ 与 $C$ 互不相容。已知 $P(A)=P(C)=\frac14$，$P(B)=\frac12$，则在事件 $A$、$B$、$C$ 至少有一个发生的条件下，$A$、$B$、$C$ 中恰有一个发生的概率为________。</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>条件概率就是“目标块 ÷ 条件块”。先把“独立、互斥”翻译成交集概率，再分别数分子和分母。</div>
+      <ol>
+        <li><b>第 1 步｜翻译条件：</b>独立 ⇒ $P(AB)=P(A)P(B)=\frac14\cdot\frac12=\frac18$，$P(BC)=\frac18$；互斥 ⇒ $P(AC)=0$，而 $ABC\subset AC$，所以 $P(ABC)=0$。</li>
+        <li><b>第 2 步｜算分母（至少有一个发生）：</b>用容斥“单加、双减、三加”：
+          $P(A\cup B\cup C)=\frac14+\frac12+\frac14-\frac18-\frac18-0+0=\frac34$。</li>
+        <li><b>第 3 步｜算分子（恰有一个发生）：</b>把 $A\cup B\cup C$ 切成互不重叠的三块：
+          只有 $A$：$\frac14-\frac18=\frac18$；只有 $C$：$\frac14-\frac18=\frac18$；只有 $B$：$\frac12-\frac18-\frac18=\frac14$。相加得 $\frac12$。</li>
+        <li><b>第 4 步｜相除：</b>所求 $=\dfrac{1/2}{3/4}=\dfrac23$。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>看到“在……条件下”，先圈出条件事件当分母；分子只数题目要的那一块。</div>
+    </div>
+    <div class="ansline">答案：$\dfrac{2}{3}$</div>
+  </div>
+  <div class="errz"><b>易错点：</b>$A,C$ 互不相容与"B 跟谁都独立"并存不矛盾，但 $ABC=\varnothing$ 必须用上；条件概率的分母是<b>条件事件</b>的概率 $P(S)$，不是 1；化简 $p^3/[1-(1-p)^3]$ 时（2024 填空16）$p=0$ 的根要舍。</div>
+  <details class="more"><summary>配套变式练习（点开查看，先自己做）</summary><div class="inner">
+      <p><b>变式1（几何概型）：</b>在 $[0,1]$ 上随机独立地取两个数 $x,y$，求满足 $y\ge x^2$ 的概率；再求 $|x-y|\le\frac12$ 的概率。</p>
+      <div class="fml">$$P(y\ge x^2)=\int_0^1(1-x^2)\,\mathrm dx=\frac23;\qquad P\Big(|x-y|\le\frac12\Big)=1-2\times\frac12\times\Big(\frac12\Big)^2=\frac34$$</div>
+      <p><b>变式2（古典概型·组合计数）：</b>从 $1,2,\cdots,9$ 中随机取 3 个不同的数，求能构成三角形三边的概率；求三数之和为偶数的概率。</p>
+      <div class="fml">$$\text{总数 }\mathrm C_9^3=84;\quad a\lt b\lt c\text{ 只需 }a+b\gt c,\ \text{枚举 }c=4,\dots,9\text{ 得 }34\text{ 组}:P=\frac{34}{84}=\frac{17}{42}$$
+      $$\text{和为偶}=\text{三偶或一偶两奇}:\ \mathrm C_4^3+\mathrm C_4^1\mathrm C_5^2=44,\quad P=\frac{44}{84}=\frac{11}{21}$$</div>
+      <p><b>变式3（条件概率·抽签公平）：</b>10 件零件含 2 件次品，不放回逐一抽两件，$A$=$\{$第一次次品$\}$，$B$=$\{$第二次次品$\}$。求 $P(B\mid A)$、$P(AB)$、$P(A\mid B)$。</p>
+      <div class="fml">$$P(B\mid A)=\frac19\ (\text{剩}9\text{件含}1\text{次});\quad P(AB)=\frac15\times\frac19=\frac1{45};\quad P(B)=\frac15\ (\text{抽签公平}),\ P(A\mid B)=\frac{1/45}{1/5}=\frac19$$</div>
+      <p><b>变式4（两两独立 ≠ 相互独立）：</b>掷两枚均匀骰子，$A=\{$第一枚奇$\}$，$B=\{$第二枚奇$\}$，$C=\{$和为偶$\}$。判断独立性。</p>
+      <div class="fml">$$P(A)=P(B)=P(C)=\frac12,\ P(AB)=P(AC)=P(BC)=\frac14\ \text{两两独立};\quad P(ABC)=\frac14\ne\frac18=P(A)P(B)P(C)\ \text{不相互独立}$$</div>
+    </div></details>
+  <div class="jump">跳转：<a href="#f1">F1 事件与概率</a> · <a href="#soul1">灵魂①</a> · 配套变式：<a href="母题精练手册.html#g10">母题精练手册·十（母题172/173/175）</a> · 真题对照：<a href="数学三冲刺手册.html#s52">冲刺手册题库（2024 填空16）</a></div>
+</div>
+
+<div class="qcard" id="t2">
+  <div class="qhead">
+    <span class="qno">T2</span><span class="qname">全概率公式与贝叶斯</span>
+    <span class="star">★★★☆☆</span><span class="freq">数三填空常客</span>
+  </div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 13 题</span><span class="kb">早年29年(1987—2015) 16 次</span><span class="kb">现结构常驻 选8/10、填16、解22</span><span class="kb kb-press">压轴 ×2</span><span class="kx">近例 2025-16、2025-22、2026-10</span></div>
+  <div class="qstyle"><b>命题样式：</b>"分阶段 / 分原因"模型：先抽后放、先分类再抽、先选厂再质检。问"结果概率"用全概率，问"溯源概率"用贝叶斯。</div>
+  <div class="pat"><b>固定套路</b>
+    <ol>
+      <li><b>找完备事件组：</b>原因 $A_1,\dots,A_n$ 两两互斥且并集为 $\Omega$（如各产线产量占比）。</li>
+      <li><b>由因求果（全概率）：</b>$P(B)=\sum_iP(A_i)P(B\mid A_i)$，"先乘后加"。</li>
+      <li><b>由果溯因（贝叶斯）：</b>$P(A_k\mid B)=\frac{P(A_k)P(B\mid A_k)}{\sum_iP(A_i)P(B\mid A_i)}$——分子是所求原因那一条，分母就是第 2 步的全概率。</li>
+      <li><b>取球放球型：</b>第二阶段条件概率随第一阶段结果变化，$E(XY)=P(X=1,Y=1)=P(X=1)P(Y=1\mid X=1)$ 直接用乘法公式。</li>
+    </ol>
+  </div>
+  <div class="real">
+    <div class="rhead"><span class="year">2021</span><span class="rno">填空(16)</span><span>全概率 + 相关系数 · ★★★★☆</span></div>
+    <div class="stem">甲、乙两个盒子中各装有 2 个红球和 2 个白球，先从甲盒中任取一球，观察颜色后放入乙盒中，再从乙盒中任取一个球，令 $X,Y$ 分别表示从甲盒和乙盒中取到的红球个数，则 $X$ 与 $Y$ 的相关系数为________。</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>$X,Y$ 都只取 0 或 1。相关系数只要五个数：$EX,EY,DX,DY,E(XY)$，逐个算就行。</div>
+      <ol>
+        <li><b>第 1 步｜先算 $X$：</b>甲盒 2 红 2 白，取到红球的概率 $P(X=1)=\frac12$。0-1 变量有 $E=p,\ D=p(1-p)$，故 $EX=\frac12,\ DX=\frac14$。</li>
+        <li><b>第 2 步｜算“已知 $X$ 时 $Y$”：</b>若 $X=1$，放入乙盒的是红球，乙盒变 3 红 2 白，$P(Y=1\mid X=1)=\frac35$；若 $X=0$，乙盒变 2 红 3 白，$P(Y=1\mid X=0)=\frac25$。</li>
+        <li><b>第 3 步｜全概率求 $Y$：</b>$P(Y=1)=\frac12\cdot\frac35+\frac12\cdot\frac25=\frac12$，所以 $EY=\frac12,\ DY=\frac14$。</li>
+        <li><b>第 4 步｜算联合：</b>$E(XY)=P(X=1,Y=1)=\frac12\cdot\frac35=\frac3{10}$。</li>
+        <li><b>第 5 步｜套公式：</b>$\operatorname{Cov}(X,Y)=\frac3{10}-\frac14=\frac1{20}$，$\rho=\dfrac{1/20}{\sqrt{(1/4)(1/4)}}=\dfrac{1/20}{1/4}=\dfrac15$。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>0-1 变量：$E$ 就是取 1 的概率，$D=p(1-p)$，$E(XY)$ 就是“两个同时取 1”的概率。</div>
+    </div>
+    <div class="ansline">答案：$\dfrac{1}{5}$</div>
+  </div>
+  <div class="errz"><b>易错点：</b>贝叶斯分母就是全概率，重复计算是最常见失分；"放回"与"不放回"的条件概率不同（放回时 $P(Y=1\mid X=1)=\frac12$ 且独立）；0-1 变量方差 $D=p(1-p)$ 直接写，省一步。</div>
+  <details class="more"><summary>配套变式练习（点开查看，先自己做）</summary><div class="inner">
+      <p><b>变式1（标准贝叶斯）：</b>三条产线占比 $0.5,0.3,0.2$，次品率 $0.02,0.03,0.05$。求取到次品的概率；已知是次品，来自第三条线的概率。</p>
+      <div class="fml">$$P(B)=0.5\times0.02+0.3\times0.03+0.2\times0.05=0.029;\qquad P(A_3\mid B)=\frac{0.2\times0.05}{0.029}=\frac{10}{29}$$</div>
+      <p><b>变式2（两条线）：</b>占比 $0.6,0.4$，次品率 $0.01,0.02$，求 $P(B)$ 与 $P(A_1\mid B)$。</p>
+      <div class="fml">$$P(B)=0.6\times0.01+0.4\times0.02=0.014,\qquad P(A_1\mid B)=\frac{0.006}{0.014}=\frac37$$</div>
+      <p><b>变式3（链式乘法）：</b>上题 10 件零件（2 件次品）不放回抽 3 件，求全为正品的概率。</p>
+      <div class="fml">$$P=\frac{8}{10}\times\frac79\times\frac68=\frac{7}{15}$$</div>
+      <p><b>变式4（后验反求先验）：</b>已知后验概率反求某产线占比——把先验设为未知数，代入贝叶斯公式列方程解参数。</p>
+    </div></details>
+  <div class="jump">跳转：<a href="#f1">F1 全概率 / 贝叶斯</a> · <a href="#t7">T7（相关系数收尾）</a> · 纯贝叶斯模板：<a href="母题精练手册.html#g10">母题174（三产线：$P(B)=0.029$，$P(A_3\mid B)=\frac{10}{29}$）</a></div>
+</div>
+
+<div class="qcard" id="t3">
+  <div class="qhead">
+    <span class="qno">T3</span><span class="qname">分布函数 / 密度确定（含参数归一化）</span>
+    <span class="star">★★★☆☆</span><span class="freq">选择高频</span>
+  </div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 8 题</span><span class="kb">早年29年(1987—2015) 18 次</span><span class="kb">现结构常驻 解22</span><span class="kb kb-press">压轴 ×3</span><span class="kx">近例 2020-14、2020-23、2023-22</span></div>
+  <div class="qstyle"><b>命题样式：</b>给含参 $f(x)$ 或分段 $F(x)$ 求参数 / 求概率；或问"下列必为概率密度 / 分布函数的是"。</div>
+  <div class="pat"><b>固定套路</b>
+    <ol>
+      <li><b>归一定参：</b>离散 $\sum p_k=1$；连续 $\int f=1$；二维 $\sum\sum p_{ij}=1$ 或 $\iint f=1$——永远是"第一颗扣子"。</li>
+      <li><b>F 的四性质：</b>单调不减、右连续、$F(-\infty)=0$、$F(+\infty)=1$；连续型 $F$ 处处连续，$f=F'$（分段点内求导）。</li>
+      <li><b>判"必为密度"：</b>验 $g(x)\ge0$ 且 $\int g=1$；凑原函数是利器——$(F_1F_2)'=f_1F_2+f_2F_1$，而 $F_1F_2$ 端点值 $1\cdot1-0\cdot0=1$。</li>
+      <li><b>判"必为分布函数"：</b>单调不减 + 端点极限 + 右连续；$F_1F_2$、$F_1+F_2-\frac12$ 等构造逐一验。</li>
+      <li><b>求概率：</b>连续型 $P\{a\lt X\lt b\}=F(b)-F(a)$，端点随意；离散型端点差一个点的概率，$P\{X\lt a\}=F(a^-)$。</li>
+    </ol>
+  </div>
+  <div class="real">
+    <div class="rhead"><span class="year">2011</span><span class="rno">选择(7)</span><span>概率密度判定 · ★★★☆☆</span></div>
+    <div class="stem">设 $F_1(x)$ 与 $F_2(x)$ 为两个分布函数，其相应的概率密度 $f_1(x)$ 与 $f_2(x)$ 是连续函数，则必为概率密度的是（　）<br>(A) $f_1(x)f_2(x)$　(B) $2f_2(x)F_1(x)$　(C) $f_1(x)F_2(x)$　(D) $f_1(x)F_2(x)+f_2(x)F_1(x)$</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>判断是不是密度只查两件事：非负、全积分为 1。看到 $fF+fF$ 就想起乘积求导。</div>
+      <ol>
+        <li><b>第 1 步｜非负：</b>分布函数 $F_1,F_2\ge0$，密度 $f_1,f_2\ge0$，四个选项都非负，所以关键看积分。</li>
+        <li><b>第 2 步｜盯住 (D)：</b>$f_1F_2+f_2F_1=(F_1F_2)'$。于是
+          $\int_{-\infty}^{+\infty}(F_1F_2)'\mathrm dx=F_1F_2\big|_{-\infty}^{+\infty}=1\cdot1-0\cdot0=1$，两个条件都满足。</li>
+        <li><b>第 3 步｜排除其余：</b>(A) $\int f_1f_2$ 没有等于 1 的保证；(B)(C) 只有 $\int f_1F_2+\int f_2F_1=1$，单独一项不保证是 1，乘 2 也不保证。故选 (D)。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>密度判定题先找“谁的导数”，能凑成 $(F_1F_2)'$ 的选项基本就是答案。</div>
+    </div>
+    <div class="ansline">答案：D</div>
+  </div>
+  <div class="errz"><b>易错点：</b>"乘积没有归一性"——$f_1f_2$、$f_1F_2$ 都不是密度的"理所当然"候选；连续型端点取不取等号不影响概率，离散型完全不同（母题176：$P(X\le2)=\frac67$ 与 $P(X\lt2)=\frac47$ 差一个点）。</div>
+  <details class="more"><summary>配套变式练习（点开查看，先自己做）</summary><div class="inner">
+      <p><b>变式1（离散归一 + 阶梯 F）：</b>$P(X=k)=\frac{c}{2^k}$（$k=1,2,3$）。求 $c$、写出 $F(x)$、求 $P(X\le2)$ 与 $P(X\lt2)$。</p>
+      <div class="fml">$$c\Big(\frac12+\frac14+\frac18\Big)=1\Rightarrow c=\frac87;\quad F(x)=\begin{cases}0,&x\lt1\\ \frac47,&1\le x\lt2\\ \frac67,&2\le x\lt3\\ 1,&x\ge3\end{cases};\quad P(X\le2)=\frac67,\ P(X\lt2)=\frac47$$</div>
+      <p><b>变式2（连续归一 + 分段 F）：</b>$f(x)=\begin{cases}cx,&0\lt x\lt1\\ c,&1\le x\lt2\\ 0,&\text{其他}\end{cases}$。求 $c$、$F(x)$、$P\left(\frac12\lt X\lt\frac32\right)$。</p>
+      <div class="fml">$$\frac c2+c=1\Rightarrow c=\frac23;\quad F(x)=\begin{cases}\dfrac{x^2}3,&0\lt x\lt1\\ \dfrac{2x-1}3,&1\le x\lt2\end{cases};\quad P=F\Big(\frac32\Big)-F\Big(\frac12\Big)=\frac23-\frac1{12}=\frac7{12}$$</div>
+      <p><b>变式3（F 反求密度）：</b>$F(x)=x^3$（$0\lt x\lt1$）→ $f(x)=3x^2$（分段点处单侧导即可，其他为 0）。</p>
+      <p><b>变式4（跳跃读概率）：</b>$F(x)$ 在 $0,1,2$ 处为 $0.3,0.8,1$ 的阶梯 → $P(X=1)=F(1)-F(1^-)=0.5$。</p>
+    </div></details>
+  <div class="jump">跳转：<a href="#f2">F2 分布函数与密度</a> · <a href="#soul2">灵魂②</a> · 配套变式：<a href="母题精练手册.html#g10">母题176/177（归一求参 + 分段 F）</a></div>
+</div>
+
+<div class="qcard" id="t4">
+  <div class="qhead">
+    <span class="qno">T4</span><span class="qname">一维函数 Y=g(X) 的分布（公式法 / 分布函数法）</span>
+    <span class="star">★★★☆☆</span><span class="freq">解答常客小问</span>
+  </div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 7 题</span><span class="kb">早年29年(1987—2015) 6 次</span><span class="kb">现结构常驻 解22</span><span class="kb kb-press">压轴 ×7</span><span class="kx">近例 2024-22、2025-22、2026-22</span></div>
+  <div class="qstyle"><b>命题样式：</b>解答题一问"求 $Y=g(X)$ 的概率密度（或分布函数）"，常与"求期望 / 判断期望存在性"连问。</div>
+  <div class="pat"><b>固定套路</b>
+    <ol>
+      <li><b>先定值域：</b>由 $g$ 的表达式写出 $Y$ 的取值范围，值域之外密度恒为 0。</li>
+      <li><b>分布函数法（万能）：</b>$F_Y(y)=P\{g(X)\le y\}$ → 按不等式解出 $X$ 的范围（分段）→ $F_Y(y)=\int_{\text{范围}}f_X\,\mathrm dx$ → 求导得 $f_Y$。</li>
+      <li><b>公式法（g 严格单调时）：</b>$f_Y(y)=f_X(g^{-1}(y))\left|\frac{\mathrm d g^{-1}}{\mathrm dy}\right|$，别忘绝对值与定义域。</li>
+      <li><b>期望存在性：</b>看 $\int|y|f_Y(y)\mathrm dy$ 是否收敛（比较判别法看无穷远处阶数）。</li>
+    </ol>
+  </div>
+  <div class="real">
+    <div class="rhead"><span class="year">2023</span><span class="rno">解答(22)</span><span>分布函数、函数的密度与期望存在性 · ★★★★☆</span></div>
+    <div class="stem">设随机变量 $X$ 的概率密度为 $f(x)=\dfrac{e^x}{(1+e^x)^2},\ -\infty\lt x\lt+\infty$，令 $Y=e^X$。（Ⅰ）求 $X$ 的分布函数；（Ⅱ）求 $Y$ 的概率密度；（Ⅲ）$Y$ 的期望是否存在？</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>$Y=e^X$ 是单调变换：先写 $F_Y(y)=P(Y\le y)$，把不等式还原成关于 $X$ 的，再求导；期望只看无穷远处的“尾巴”。</div>
+      <ol>
+        <li><b>（Ⅰ）算 $X$ 的分布函数：</b>$F_X(x)=\int_{-\infty}^{x}\frac{e^t}{(1+e^t)^2}\mathrm dt$。分子正好是 $e^t\mathrm dt$，令 $u=e^t$，下限 $t\to-\infty$ 时 $u\to0$：
+          $F_X(x)=\int_0^{e^x}\frac{\mathrm du}{(1+u)^2}=\left[-\frac1{1+u}\right]_0^{e^x}=1-\frac1{1+e^x}=\frac{e^x}{1+e^x}$。</li>
+        <li><b>（Ⅱ）算 $Y$ 的密度：</b>$Y=e^X>0$。当 $y\le0$ 时 $F_Y(y)=0$；当 $y>0$ 时
+          $F_Y(y)=P(e^X\le y)=P(X\le\ln y)=F_X(\ln y)=\frac{y}{1+y}$。
+          求导得 $f_Y(y)=\frac1{(1+y)^2}\ (y>0)$，其余为 0。</li>
+        <li><b>（Ⅲ）期望是否存在：</b>$EY=\int_0^{+\infty}\frac{y}{(1+y)^2}\mathrm dy$。别急着硬算：$y$ 很大时 $\frac{y}{(1+y)^2}\approx\frac1y$，而 $\int_1^{+\infty}\frac1y\mathrm dy$ 发散，所以 $EY$ 不存在（是无穷大，不是“算不出来”）。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>单调函数变换走“分布函数法”：$F_Y(y)=F_X(g^{-1}(y))$ 再求导；判断期望先看尾部衰减够不够快。</div>
+    </div>
+    <div class="ansline">答案：（Ⅰ）$F_X(x)=\dfrac{e^x}{1+e^x}$；（Ⅱ）$f_Y(y)=\dfrac1{(1+y)^2}$（$y\gt0$）；（Ⅲ）期望不存在</div>
+  </div>
+  <div class="errz"><b>易错点：</b>$X$ 自身期望存在（对称分布 $EX=0$）但 $Y=e^X$ 期望不存在——函数变换可能破坏可积性；求 $f_Y$ 忘写"$y\le0$ 时为 0"扣步骤分；分布函数法比公式法更不易错。</div>
+  <details class="more"><summary>配套变式练习（点开查看，先自己做）</summary><div class="inner">
+      <p><b>变式1（单调公式法对照）：</b>$X\sim E(1)$（$x\gt0$），$Y=e^X$。用公式法求 $f_Y(y)$。</p>
+      <div class="fml">$$g^{-1}(y)=\ln y\ (y\gt1),\ \left|\frac{d}{dy}\ln y\right|=\frac1y;\qquad f_Y(y)=e^{-\ln y}\cdot\frac1y=\frac1{y^2}\ (y\gt1),\ \text{其他为}0$$</div>
+      <p><b>变式2（F 反求密度再变函数）：</b>$F(x)=x^3$（$0\lt x\lt1$），$Y=2X$：$F_Y(y)=P\{X\le\frac y2\}=\frac{y^3}8$（$0\lt y\lt2$），$f_Y(y)=\frac{3y^2}8$。</p>
+      <p><b>变式3（混合型）：</b>2017 解答22：$X$ 取 0 或 2（各 $\frac12$），$Y$ 密度 $2y$（$0\lt y\lt1$），$Z=X+Y$——离散部分对每个 $X$ 取值分情况写 $F_Z$，两段加权（先分布函数法，再求导）。</p>
+      <p><b>变式4（可积性判断）：</b>$f_Y(y)=\frac1{(1+y)^2}$ 型 "$\sim\frac1{y^2}$ 收敛 / $\frac y{(1+y)^2}\sim\frac1y$ 发散"——比较判别法一秒定 $E$ 是否存在。</p>
+    </div></details>
+  <div class="jump">跳转：<a href="#f2">F2 函数分布</a> · <a href="#soul2">灵魂②</a> · 同类真题：2019 解答22（离散+连续混合 $Z=XY$）、2021 解答22 · 变式：<a href="母题精练手册.html#g10">母题176/177</a></div>
+</div>
+
+<div class="qcard" id="t5">
+  <div class="qhead">
+    <span class="qno">T5</span><span class="qname">二维联合 / 边缘 / 条件 / 独立性判定</span>
+    <span class="star">★★★★★</span><span class="freq">大题王牌之一</span>
+  </div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 7 题</span><span class="kb">早年29年(1987—2015) 32 次</span><span class="kb">现结构常驻 选8/10</span><span class="kx">近例 2022-10、2024-10、2026-8</span></div>
+  <div class="qstyle"><b>命题样式：</b>解答题全流程："给含参 $f(x,y)$ → 归一求参 → 求边缘 → 求条件 → 判独立 → 求区域概率"。支撑区域常是三角形 / 圆域，积分限是九成错误的来源。</div>
+  <div class="pat"><b>固定套路</b>
+    <ol>
+      <li><b>先画支撑区域</b>（$f\ne0$ 的区域），所有积分限从图上读——这是二维题的"地图"。</li>
+      <li><b>归一求参：</b>$\iint f=1$；离散版 $\sum\sum p_{ij}=1$。</li>
+      <li><b>边缘密度：</b>求谁的边缘就对另一个积分；固定 $x$ 时 $y$ 的范围 = "自身范围 ∩ 区域不等式"（上限常含变量）。</li>
+      <li><b>条件密度：</b>$f_{X\mid Y}=\frac{f}{f_Y}$（或用乘法公式 $f=f_X\cdot f_{Y\mid X}$ 反求联合），定义域跟着缩小。</li>
+      <li><b>独立性：</b>先看支撑是否矩形（非矩形一票否决）→ 再验 $f=f_Xf_Y$ 是否几乎处处成立；离散型逐格验 $p_{ij}=p_{i\cdot}p_{\cdot j}$。</li>
+      <li><b>区域概率：</b>$P\{(X,Y)\in D\}=\iint_D f$；先画 $D$ 与支撑的交再定限；$X,Y$ 同分布时对称区域概率直接 $\frac12$。</li>
+    </ol>
+  </div>
+  <div class="real">
+    <div class="rhead"><span class="year">2013</span><span class="rno">解答(22)</span><span>条件密度、边缘密度与概率 · ★★★★☆</span></div>
+    <div class="stem">设 $(X,Y)$ 是二维随机变量，$X$ 的边缘概率密度为 $f_X(x)=\begin{cases}3x^{2},&0\lt x\lt1,\\0,&\text{其他}.\end{cases}$ 在给定 $X=x\ (0\lt x\lt1)$ 的条件下 $Y$ 的条件概率密度为 $f_{Y|X}(y|x)=\begin{cases}\dfrac{3y^{2}}{x^{3}},&0\lt y\lt x,\\0,&\text{其他}.\end{cases}$（Ⅰ）求 $(X,Y)$ 的概率密度 $f(x,y)$；（Ⅱ）求 $Y$ 的边缘概率密度 $f_Y(y)$；（Ⅲ）求 $P\{X\gt2Y\}$。</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>给了“$X$ 的边缘 + 已知 $X$ 时 $Y$ 的条件”，相乘就是联合密度；求某个变量的边缘，就把另一个变量积掉。</div>
+      <ol>
+        <li><b>（Ⅰ）联合密度：</b>公式 $f(x,y)=f_X(x)f_{Y|X}(y|x)$。代入得
+          $f(x,y)=3x^2\cdot\frac{3y^2}{x^3}=\frac{9y^2}{x}$，有效范围是 $0<y<x<1$，其余为 0。</li>
+        <li><b>（Ⅱ）$Y$ 的边缘：</b>固定 $y$，由 $0<y<x<1$ 知 $x$ 从 $y$ 积到 1：
+          $f_Y(y)=\int_y^1\frac{9y^2}{x}\mathrm dx=9y^2[\ln x]_y^1=-9y^2\ln y\quad(0<y<1)$。因为 $\ln y<0$，结果是正数。</li>
+        <li><b>（Ⅲ）事件 $X>2Y$：</b>在原来 $0<y<x<1$ 的基础上再加 $x>2y$，得到 $0<y<\frac12,\ 2y<x<1$：
+          $P=\int_0^{1/2}\!\!\int_{2y}^{1}\frac{9y^2}{x}\mathrm dx\mathrm dy=\int_0^{1/2}9y^2[-\ln(2y)]\mathrm dy$。
+          令 $u=2y$，化为 $\frac98\int_0^1(-u^2\ln u)\mathrm du$；而 $\int_0^1u^2(-\ln u)\mathrm du=\frac19$，故 $P=\frac18$。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>联合变边缘＝积掉不要的变量；算区域概率＝在支撑域上再套题目给的事件条件。</div>
+    </div>
+    <div class="ansline">答案：（Ⅰ）$f(x,y)=\dfrac{9y^{2}}{x}$（$0\lt y\lt x\lt1$）；（Ⅱ）$f_Y(y)=-9y^{2}\ln y$（$0\lt y\lt1$）；（Ⅲ）$\dfrac18$</div>
+  </div>
+  <div class="real">
+    <div class="rhead"><span class="year">2020</span><span class="rno">解答(22)</span><span>二维均匀分布 + 离散化 + 相关系数 · ★★★★☆</span></div>
+    <div class="stem">设二维随机变量 $(X,Y)$ 在区域 $D=\{(x,y)\mid 0\lt y\lt\sqrt{1-x^2}\}$ 上服从均匀分布，令 $Z_1=\begin{cases}1,&X-Y\gt0\\0,&X-Y\le0\end{cases}$，$Z_2=\begin{cases}1,&X+Y\gt0\\0,&X+Y\le0\end{cases}$。（I）求 $(Z_1,Z_2)$ 的概率分布；（II）求 $Z_1$ 与 $Z_2$ 的相关系数。</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>在区域上均匀分布 ⇒ 概率＝面积比。两条直线把上半圆切成扇形，先画图再数角度。</div>
+      <ol>
+        <li><b>第 1 步｜认清区域：</b>$0<y<\sqrt{1-x^2}$ 是上半单位圆，面积 $S_D=\frac\pi2$。</li>
+        <li><b>第 2 步｜翻译成直线：</b>$Z_1=1\iff x>y$，$Z_2=1\iff x>-y$。因为 $y>0$，$x>y$ 自动推出 $x>-y$，所以 $(Z_1,Z_2)=(1,0)$ 的概率是 0。</li>
+        <li><b>第 3 步｜按扇形算四格：</b>
+          $(1,1)$：$x>y$，角度 $0\sim\frac\pi4$，面积 $\frac\pi8$，概率 $\frac14$；
+          $(0,1)$：$x\le y$ 且 $x>-y$，角度 $\frac\pi4\sim\frac{3\pi}4$，面积 $\frac\pi4$，概率 $\frac12$；
+          $(0,0)$：$x\le-y$，角度 $\frac{3\pi}4\sim\pi$，面积 $\frac\pi8$，概率 $\frac14$。合计 1。</li>
+        <li><b>第 4 步｜相关系数：</b>$P(Z_1=1)=\frac14,\ P(Z_2=1)=\frac34$，0-1 变量方差 $D=p(1-p)$，故 $DZ_1=DZ_2=\frac3{16}$。          又 $E(Z_1Z_2)=P(Z_1=1,Z_2=1)=\frac14$，所以
+          $\operatorname{Cov}=\frac14-\frac14\cdot\frac34=\frac1{16}$，$\rho=\frac{1/16}{3/16}=\frac13$。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>0-1 变量的乘积还是 0-1 变量：$E(Z_1Z_2)$ 就是“两个都取 1”的概率。</div>
+    </div>
+    <div class="ansline">答案：（I）$P(0,0)=\frac14,\ P(0,1)=\frac12,\ P(1,0)=0,\ P(1,1)=\frac14$；（II）$\rho=\dfrac13$</div>
+  </div>
+  <div class="errz"><b>易错点：</b>（Ⅲ）忘把 $y$ 截断在 $\frac12$；求 $f_Y$ 积分限写成 0 到 1；条件密度定义域没缩小；判独立时只验乘积不看支撑（三角形支撑直接不独立，见灵魂③与母题182"一票否决"）。</div>
+  <details class="more"><summary>配套变式练习（点开查看，先自己做）</summary><div class="inner">
+      <p><b>变式1（三角形支撑全流程）：</b>$f(x,y)=\begin{cases}8xy,&0\lt x\lt y\lt1\\0,&\text{其他}\end{cases}$。求边缘、条件密度，判独立，并求 $P\left(Y\gt\frac12\right)$ 与 $P\left(X\lt\frac12,Y\gt\frac12\right)$。</p>
+      <div class="fml">$$f_X(x)=\int_x^1 8xy\,\mathrm dy=4x(1-x^2),\quad f_Y(y)=\int_0^y 8xy\,\mathrm dx=4y^3\ (0\lt x,y\lt1)$$
+      $$f_{X|Y}(x|y)=\frac{2x}{y^2}\ (0\lt x\lt y);\quad f_{Y|X}(y|x)=\frac{2y}{1-x^2}\ (x\lt y\lt1);\quad \text{支撑非矩形}\Rightarrow\text{不独立}$$
+      $$P\Big(Y\gt\frac12\Big)=\int_{1/2}^1 4y^3\mathrm dy=\frac{15}{16};\qquad P\Big(X\lt\frac12,Y\gt\frac12\Big)=\int_{1/2}^1\!\!\int_0^{1/2}8xy\,\mathrm dx\mathrm dy=\frac38$$</div>
+      <p><b>变式2（矩形支撑 → 独立）：</b>$f=2e^{-(x+2y)}$（$x\gt0,y\gt0$）：$f_X=e^{-x}$、$f_Y=2e^{-2y}$，$f=f_Xf_Y$ 且支撑为矩形 ⇒ 独立（$X\sim E(1),Y\sim E(2)$）；顺带 $P(X\lt Y)=\frac13$。</p>
+      <p><b>变式3（归一求参）：</b>$f=cxy$（$x\gt0,y\gt0,x+y\le1$）：$\iint=\frac c{24}=1\Rightarrow c=24$；$f_X=12x(1-x)^2$；由对称性 $P(X\lt Y)=\frac12$。</p>
+      <p><b>变式4（离散型独立逐格验）：</b>$p(0,0)=0.3,p(0,1)=0.2,p(1,0)=0.2,p(1,1)=0.3$：$p_X(0)p_Y(0)=0.25\ne0.3$ ⇒ 一格不等即不独立。</p>
+    </div></details>
+  <div class="jump">跳转：<a href="#f6">F6 二维三件套</a> · <a href="#soul3">灵魂③</a> · 配套变式：<a href="母题精练手册.html#g10">母题170/181/182</a> · 同类真题：2020 解答22（均匀四分之一圆 + 相关系数）、2011 解答23（三角形均匀）</div>
+</div>
+
+<div class="qcard" id="t6">
+  <div class="qhead">
+    <span class="qno">T6</span><span class="qname">卷积与 max / min 统计量分布</span>
+    <span class="star">★★★★☆</span><span class="freq">大题常客</span>
+  </div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 12 题</span><span class="kb">早年29年(1987—2015) 17 次</span><span class="kb">现结构常驻 选10、解22</span><span class="kb kb-press">压轴 ×7</span><span class="kx">近例 2024-22、2025-22、2026-22</span></div>
+  <div class="qstyle"><b>命题样式：</b>"$X,Y$ 独立同分布，求 $Z=X+Y$ 的密度"（卷积）；"求 $M=\max$、$N=\min$ 的分布函数 / 密度"（次序统计量）。</div>
+  <div class="pat"><b>固定套路</b>
+    <ol>
+      <li><b>卷积：</b>$f_Z(z)=\int f_X(x)f_Y(z-x)\mathrm dx$；被积函数非零须同时满足两个支撑不等式，取交得 $\max\{0,z-1\}\lt x\lt\min\{1,z\}$（以 $U(0,1)$ 为例），在切换点 $z=1$ 分段积分。</li>
+      <li><b>max（全小）：</b>$F_M(z)=P\{X\le z,Y\le z\}=F_X(z)F_Y(z)$；$n$ 个 iid：$F_{\max}=[F]^n$，密度 $nf(z)F^{n-1}$。</li>
+      <li><b>min（全大）：</b>$F_N(z)=1-P\{X\gt z,Y\gt z\}=1-[1-F_X(z)][1-F_Y(z)]$；iid 指数：$\min\sim E(n\lambda)$。</li>
+      <li><b>先写 F 再求导得 f</b>；最后用恒等式 $M+N=X+Y$ 验算期望。</li>
+    </ol>
+  </div>
+  <div class="real">
+    <div class="rhead"><span class="year">2012</span><span class="rno">解答(23)</span><span>指数分布与次序统计量 · ★★★★☆</span></div>
+    <div class="stem">设随机变量 $X$ 与 $Y$ 相互独立，且都服从参数为 $1$ 的指数分布。记 $U=\max\{X,Y\}$，$V=\min\{X,Y\}$。（Ⅰ）求 $V$ 的概率密度 $f_V(v)$；（Ⅱ）求 $E(U+V)$。</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>min 要从“全都大于”入手；而 $U+V=X+Y$ 是白送的恒等式，第二问根本不用求 $U$ 的密度。</div>
+      <ol>
+        <li><b>（Ⅰ）先算 $V=\min\{X,Y\}$：</b>$V>v$ 等价于“$X>v$ 且 $Y>v$”。参数为 1 的指数分布有 $P(X>v)=e^{-v}$，又 $X,Y$ 独立：
+          $P(V>v)=e^{-v}\cdot e^{-v}=e^{-2v}$，故 $F_V(v)=1-e^{-2v}\ (v\ge0)$，求导 $f_V(v)=2e^{-2v}\ (v>0)$，其余为 0，即 $V\sim E(2)$。</li>
+        <li><b>（Ⅱ）用恒等式：</b>两个数的“较大者＋较小者”就是原来两个数，所以 $U+V=X+Y$。指数分布 $E(1)$ 的均值是 1，故
+          $E(U+V)=EX+EY=1+1=2$（期望的加法不需要独立性）。</li>
+        <li><b>想验证：</b>$EU=\frac32,\ EV=\frac12$，和仍是 2。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>见到 max/min 先写：$V=\min\{X,Y\}\gt v\iff X\gt v,\ Y\gt v$；$U=\max\{X,Y\}\le u\iff X\le u,\ Y\le u$。</div>
+    </div>
+    <div class="ansline">答案：（Ⅰ）$f_V(v)=2e^{-2v}$（$v\gt0$）；（Ⅱ）$E(U+V)=2$</div>
+  </div>
+  <div class="errz"><b>易错点：</b>min 是"都大于"、max 是"都小于"，方向写反全盘错；只有对分布函数才能乘，对密度直接乘除是经典错误；第（Ⅱ）问若傻求 $U$ 的密度再积分，又慢又险——恒等式秒杀；离散型 min 的累积要用 $F(k-1)$（母题191）。</div>
+  <details class="more"><summary>配套变式练习（点开查看，先自己做）</summary><div class="inner">
+      <p><b>变式1（卷积三角密度）：</b>$X,Y$ iid $U(0,1)$，求 $Z=X+Y$ 的密度与 $E(Z),D(Z)$。</p>
+      <div class="fml">$$\max\{0,z-1\}\lt x\lt\min\{1,z\}\ \text{在 }z=1\text{ 处切换}:\quad f_Z(z)=\begin{cases}z,&0\lt z\lt1\\ 2-z,&1\le z\lt2\\ 0,&\text{其他}\end{cases}$$
+      $$\text{验归一 } \int_0^1 z\,\mathrm dz+\int_1^2(2-z)\,\mathrm dz=\frac12+\frac12=1;\qquad E(Z)=1,\ D(Z)=\frac1{12}+\frac1{12}=\frac16\ (\text{可加性秒算})$$</div>
+      <p><b>变式2（均匀方块的 max/min）：</b>$(X,Y)$ 均匀于单位正方形，$M=\max,N=\min$：$F_M(m)=m^2,\ f_M(m)=2m$；$F_N(n)=1-(1-n)^2,\ f_N(n)=2(1-n)$；$E(M)=\frac23,\ E(N)=\frac13$，且 $E(M)+E(N)=1=E(X)+E(Y)$ 验算通过。</p>
+      <p><b>变式3（iid 指数的 max）：</b>$F_{\max}(z)=(1-e^{-\lambda z})^2$，$f_{\max}=2\lambda e^{-\lambda z}(1-e^{-\lambda z})$（$z\gt0$）。</p>
+      <p><b>变式4（离散 max/min）：</b>$P(X=0)=\frac14,P(X=1)=\frac12,P(X=2)=\frac14$ iid：$M$ 分布 $\frac1{16},\frac12,\frac7{16}$；$N$ 分布 $\frac7{16},\frac12,\frac1{16}$；$E(M)=\frac{11}8,\ E(N)=\frac58$，和为 $2=E(X)+E(Y)$。</p>
+    </div></details>
+  <div class="jump">跳转：<a href="#f7">F7 卷积与 max/min</a> · 配套变式：<a href="母题精练手册.html#g11">母题171/190/191（均匀卷积三角密度 / 离散 max·min）</a></div>
+</div>
+
+<div class="qcard" id="t7">
+  <div class="qhead">
+    <span class="qno">T7</span><span class="qname">期望方差协方差计算（含二维区域积分）</span>
+    <span class="star">★★★★★</span><span class="freq">选择填空每年必有</span>
+  </div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 32 题</span><span class="kb">11年全覆盖</span><span class="kb">早年29年(1987—2015) 43 次</span><span class="kb">现结构常驻 选8-10、填16、解22</span><span class="kb kb-press">压轴 ×9</span><span class="kx">近例 2026-16、2026-22、2026-9</span></div>
+  <div class="qstyle"><b>命题样式：</b>"求 $\rho$ / 求 $D(\cdot)$""由不相关反求 Cov""二维均匀分布求 Cov 与 $\rho$"。大题里也常嵌一问数字特征。</div>
+  <div class="pat"><b>固定套路</b>
+    <ol>
+      <li><b>能套表先套表：</b>六大分布 E/D 直接写（F3）。</li>
+      <li><b>方差公式：</b>$D=E(X^2)-[E(X)]^2$；$D(aX+b)=a^2D(X)$；$D(X\pm Y)=DX+DY\pm2\operatorname{Cov}$（独立/不相关时交叉项消失，减法也是<b>加</b>方差）。</li>
+      <li><b>协方差双线性：</b>$\operatorname{Cov}(X,X)=DX$ 当砖用；$\operatorname{Cov}(aX+b,cY+d)=ac\operatorname{Cov}(X,Y)$。</li>
+      <li><b>相关系数：</b>$\rho=\frac{\operatorname{Cov}}{\sqrt{D(X)D(Y)}}$；独立时 $\rho_{X+Y,\,X-Y}=\frac{DX-DY}{DX+DY}$ 秒算。</li>
+      <li><b>二维连续型：</b>$E(X)=\iint xf\,\mathrm dx\mathrm dy$、$E(XY)=\iint xyf\,\mathrm dx\mathrm dy$（先画区域定限；轮换对称时 $E(X)=E(Y)$、$D(X)=D(Y)$ 直接搬）。</li>
+    </ol>
+  </div>
+  <div class="real">
+    <div class="rhead"><span class="year">2025</span><span class="rno">选择(8)</span><span>相关系数与协方差 · ★★★☆☆</span></div>
+    <div class="stem">设随机变量 $X$ 服从正态分布 $N(-1,1)$，$Y$ 服从正态分布 $N(1,2)$，若 $X$ 与 $X+2Y$ 不相关，则 $X$ 与 $X-Y$ 的相关系数为（　）<br>(A) $\dfrac13$　(B) $\dfrac12$　(C) $\dfrac23$　(D) $\dfrac34$</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>“不相关”就是协方差等于 0。把协方差当乘法展开，遇到 $\operatorname{Cov}(X,X)$ 就换成 $D(X)$。</div>
+      <ol>
+        <li><b>第 1 步｜写出已知：</b>$N(\mu,\sigma^2)$ 的第二个参数是方差，所以 $DX=1,\ DY=2$。由不相关得
+          $\operatorname{Cov}(X,X+2Y)=0$。</li>
+        <li><b>第 2 步｜展开求未知协方差：</b>$\operatorname{Cov}(X,X+2Y)=DX+2\operatorname{Cov}(X,Y)=1+2\operatorname{Cov}(X,Y)=0$，得 $\operatorname{Cov}(X,Y)=-\frac12$。</li>
+        <li><b>第 3 步｜算分子：</b>$\operatorname{Cov}(X,X-Y)=DX-\operatorname{Cov}(X,Y)=1+\frac12=\frac32$。</li>
+        <li><b>第 4 步｜算分母：</b>$D(X-Y)=DX+DY-2\operatorname{Cov}(X,Y)=1+2+1=4$，标准差为 2；$X$ 的标准差为 1。
+          故 $\rho=\dfrac{3/2}{1\times2}=\dfrac34$，选 (D)。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>$\operatorname{Cov}$ 能像多项式一样拆；$\operatorname{Cov}(X,X)=D(X)$，$\rho=\operatorname{Cov}/(\sigma_X\sigma_Y)$。</div>
+    </div>
+    <div class="ansline">答案：D</div>
+  </div>
+  <div class="errz"><b>易错点：</b>$N(\mu,\sigma^2)$ 第二参数是<b>方差</b>（$D(Y)=2$）；$D(X-Y)$ 是 $DX+DY$ 不是相减；"不相关"即协方差为零，别去想独立性。变式真题：2023 填空16（$\rho=-\frac13$，用秒算公式）、2022 选择8（$D(X-3Y+1)=4+9\times\frac23=10$）、2018 解答22（$Z=XY$ 的协方差）。</div>
+  <details class="more"><summary>配套变式练习（点开查看，先自己做）</summary><div class="inner">
+      <p><b>变式1（二维离散三件套）：</b>$P(0,0)=P(0,1)=\frac14,\ P(1,0)=0,\ P(1,1)=\frac12$。求 $E,D,\operatorname{Cov},\rho$ 并判独立 / 相关。</p>
+      <div class="fml">$$P(X=1)=\frac12\Rightarrow E(X)=\frac12,\ D(X)=\frac14;\quad P(Y=1)=\frac34\Rightarrow E(Y)=\frac34,\ D(Y)=\frac3{16}$$
+      $$E(XY)=\frac12\Rightarrow \operatorname{Cov}=\frac12-\frac38=\frac18,\qquad \rho=\frac{1/8}{\sqrt{(1/4)(3/16)}}=\frac{\sqrt3}3$$
+      $$P(X=0,Y=0)=\frac14\ne\frac12\cdot\frac14=\frac18\Rightarrow\text{不独立};\quad \operatorname{Cov}\ne0\Rightarrow\text{正相关}$$</div>
+      <p><b>变式2（对称密度积分）：</b>$f(x)=\frac12e^{-|x|}$：$E(X)=0$（奇函数），$E(X^2)=2\int_0^\infty\frac{x^2}2e^{-x}\mathrm dx=2$，故 $D(X)=2$；$Y=3X-2$ 时 $E(Y)=-2,D(Y)=18$；独立同分布 $X_1,X_2$ 时 $D(X_1-X_2)=2+2=4$（独立减法也<b>加</b>方差）。</p>
+      <p><b>变式3（二维均匀区域积分）：</b>$(X,Y)$ 均匀于 $D=\{x\gt0,y\gt0,x+y\lt1\}$（$f=2$）：$E(X)=E(Y)=\frac13$，$E(XY)=\frac1{12}$，$\operatorname{Cov}=-\frac1{36}$，$D(X)=D(Y)=\frac1{18}$，$\rho=-\frac12$——三角形约束天然负相关。</p>
+      <p><b>变式4（不相关不独立反例）：</b>$X\sim U(-1,1)$，$Y=X^2$：$E(XY)=E(X^3)=0\Rightarrow\operatorname{Cov}=0$ 不相关；但 $\{|X|\le\frac12\}$ 与 $\{Y\le\frac14\}$ 是同一事件，$P=\frac12\ne\frac14$ ⇒ 不独立。二维正态时 $\rho=0\iff$ 独立（唯一例外）。</p>
+    </div></details>
+  <div class="jump">跳转：<a href="#f4">F4 数字特征</a> · <a href="#f5">F5 协方差</a> · <a href="#soul4">灵魂④</a> · 二维积分型：<a href="母题精练手册.html#g11">母题187（三角形均匀：$\operatorname{Cov}=-\frac1{36}$，$\rho=-\frac12$）</a>与<a href="母题精练手册.html#g11">母题188（$Y=X^2$ 不相关不独立）</a></div>
+</div>
+
+<div class="qcard" id="t8">
+  <div class="qhead">
+    <span class="qno">T8</span><span class="qname">切比雪夫 / 大数定律 / CLT 近似计算</span>
+    <span class="star">★★★☆☆</span><span class="freq">填空 / 选择 + 小解答</span>
+  </div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-warm">近11年 6 题</span><span class="kb">早年29年(1987—2015) 17 次</span><span class="kb">现结构常驻 选8-9、填16、解22</span><span class="kb kb-press">压轴 ×1</span><span class="kx">近例 2024-16、2025-22、2025-9</span></div>
+  <div class="qstyle"><b>命题样式：</b>"用 CLT 近似求概率 / 反求分位数"；"用切比雪夫估界或反求 $\varepsilon,n$"；"判断依概率收敛 / 定律条件"。</div>
+  <div class="pat"><b>固定套路</b>
+    <ol>
+      <li><b>切比雪夫：</b>只知 $E,D$ 时唯一工具 $P\{|X-E(X)|\ge\varepsilon\}\le\frac{D(X)}{\varepsilon^2}$；下界取对立 $1-\frac{D}{\varepsilon^2}$；$\bar X$ 用 $D(\bar X)=\frac{\sigma^2}n$；反求参数解不等式。</li>
+      <li><b>CLT（独立同分布）：</b>$\sum X_i\approx N(n\mu,n\sigma^2)$，$\bar X\approx N(\mu,\frac{\sigma^2}n)$，标准化后查 $\Phi$。</li>
+      <li><b>二项版（棣莫弗-拉普拉斯）：</b>$\mu=np$，$\sigma^2=np(1-p)$；$P\{a\lt X\le b\}\approx\Phi\left(\frac{b-np}{\sqrt{np(1-p)}}\right)-\Phi\left(\frac{a-np}{\sqrt{np(1-p)}}\right)$；"至少/至多"化成 $1-\Phi$ 型。</li>
+      <li><b>泊松近似：</b>$n$ 大、$p$ 小（$np$ 适中）→ $B(n,p)\approx P(np)$。</li>
+      <li><b>对称性：</b>$\Phi(-x)=1-\Phi(x)$。</li>
+    </ol>
+  </div>
+  <div class="real">
+    <div class="rhead"><span class="year">2025</span><span class="rno">选择(9)</span><span>泊松分布近似二项分布 · ★★☆☆☆</span></div>
+    <div class="stem">设 $x_1,x_2,\cdots,x_{20}$ 是来自总体 $B(1,0.1)$ 的简单随机样本，令 $T=\displaystyle\sum_{i=1}^{20}x_i$，利用泊松分布近似表示二项分布的方法可求得 $P\{T\le1\}\approx$（　）<br>(A) $\dfrac1{e^2}$　(B) $\dfrac2{e^2}$　(C) $\dfrac3{e^2}$　(D) $\dfrac4{e^2}$</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>$n$ 大、$p$ 小时，二项分布改用泊松近似，只换一个参数 $\lambda=np$；“$\le1$”就是 0 个或 1 个。</div>
+      <ol>
+        <li><b>第 1 步｜认分布：</b>每个 $x_i$ 是 0-1 变量，$T=\sum_{i=1}^{20}x_i$ 就是 20 次里成功的个数：$T\sim B(20,0.1)$。</li>
+        <li><b>第 2 步｜定参数：</b>$\lambda=np=20\times0.1=2$，故 $P(T=k)\approx e^{-2}\frac{2^k}{k!}$。</li>
+        <li><b>第 3 步｜代入：</b>$P(T\le1)=P(T=0)+P(T=1)\approx e^{-2}\left(\frac{2^0}{0!}+\frac{2^1}{1!}\right)=\frac3{e^2}$，选 (C)。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>泊松近似只做一件事：把 $B(n,p)$ 换成 $P(np)$，省掉大组合数。</div>
+    </div>
+    <div class="ansline">答案：C</div>
+  </div>
+  <div class="errz"><b>易错点：</b>别漏 $T=0$ 的项；$\lambda=np$ 与样本量挂钩；CLT 里方差是 $np(1-p)$ 不是 $np$；切比雪夫给的是<b>界</b>不是近似值（保守但普适），CLT 给近似精确值但需要 $n$ 大。</div>
+  <div class="real">
+    <div class="rhead"><span class="year">冲刺手册</span><span class="rno">精讲例21</span><span>CLT 近似计算标准样板 · ★★★☆☆</span></div>
+    <div class="stem">某车间有 100 台机器，每台独立工作的概率为 0.8。用中心极限定理近似求工作时机器数在 76 到 84 之间的概率。（$\Phi(1)=0.8413$）</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>二项分布的正态近似三步走：算均值方差 → 标准化 → 查 $\Phi$，不用真的去数 100 台机器。</div>
+      <ol>
+        <li><b>第 1 步｜二项的参数：</b>$X\sim B(100,0.8)$，均值 $np=80$，方差 $np(1-p)=100\times0.8\times0.2=16$，标准差 $=4$。</li>
+        <li><b>第 2 步｜标准化：</b>$Z=\dfrac{X-80}{4}$，$76$ 对应 $-1$，$84$ 对应 $1$：
+          $P(76<X\le84)\approx\Phi(1)-\Phi(-1)$。</li>
+        <li><b>第 3 步｜查表：</b>$\Phi(-1)=1-\Phi(1)=1-0.8413=0.1587$，所以概率 $\approx0.8413-0.1587=0.6826$。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>记住对称公式 $\Phi(-x)=1-\Phi(x)$；$P(|Z|<x)=2\Phi(x)-1$。</div>
+    </div>
+    <div class="ansline">答案：$0.6826$</div>
+  </div>
+  <details class="more"><summary>配套变式练习（点开查看，先自己做）</summary><div class="inner">
+      <p><b>变式1（切比雪夫三问）：</b>$E(X)=2$，$D(X)=4$，分布未知。估 $P\{|X-2|\ge4\}$ 的上界；估 $P\{|X-2|\lt4\}$ 的下界；要 $P\{|X-2|\lt\varepsilon\}\ge0.75$，求最小 $\varepsilon$。</p>
+      <div class="fml">$$P\{|X-2|\ge4\}\le\frac4{16}=\frac14;\qquad P\{|X-2|\lt4\}\ge1-\frac14=\frac34;\qquad \frac4{\varepsilon^2}\le0.25\Rightarrow\varepsilon\ge4$$</div>
+      <p><b>变式2（CLT 区间 + 分位数）：</b>100 件产品次品率 0.2，$X$ = 次品数。求 $P\{15\lt X\lt25\}$ 与最小整数 $a$ 使 $P\{X\le a\}\approx0.95$。（$\Phi(1.25)=0.8944,\ \Phi(1.645)=0.95$）</p>
+      <div class="fml">$$X\approx N(20,16):\quad P\{15\lt X\lt25\}\approx2\Phi(1.25)-1=0.7888;\quad \frac{a-20}4\ge1.645\Rightarrow a\ge26.58\Rightarrow a=27$$</div>
+      <p><b>变式3（样本均值 CLT + 切比雪夫对照）：</b>$X_i$ iid 指数（均值参数 $\theta=2$），$n=100$：$\bar X\approx N(2,\,0.04)$，$P(\bar X\gt2.2)\approx1-\Phi(1)=0.1587$；切比雪夫给 $P(|\bar X-2|\lt0.4)\ge0.75$——CLT 精确、切比雪夫保底。</p>
+      <p><b>变式4（一般 iid 和）：</b>$E(X_i)=2,D(X_i)=1$，$n=100$：$\sum X_i\approx N(200,100)$，$P\{\sum X_i\gt210\}\approx1-\Phi(1)=0.1587$。</p>
+    </div></details>
+  <div class="jump">跳转：<a href="#f8">F8 大数定律与 CLT</a> · <a href="#soul6">灵魂⑥</a> · 配套变式：<a href="母题精练手册.html#g11">母题192（切比雪夫）</a>与<a href="母题精练手册.html#g11">母题193（CLT 近似 + 分位数）</a></div>
+</div>
+
+<div class="qcard" id="t9">
+  <div class="qhead">
+    <span class="qno">T9</span><span class="qname">三大分布与抽样分布 + 矩估计 / 最大似然估计</span>
+    <span class="star">★★★★★</span><span class="freq">概率大题王牌</span>
+  </div>
+  <div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">近11年 15 题</span><span class="kb">11年全覆盖</span><span class="kb">早年29年(1987—2015) 30 次</span><span class="kb">现结构常驻 选9-10、解22</span><span class="kb kb-press">压轴 ×8</span><span class="kx">近例 2024-22、2025-10、2026-22</span></div>
+  <div class="qstyle"><b>命题样式：</b>解答题："求参数的矩估计与 MLE（再求数字特征 / 无偏性）"；选择："某统计量的分布是____"（构造 t / F / χ²）。</div>
+  <div class="pat"><b>固定套路</b>
+    <ol>
+      <li><b>统计量识别：</b>先标准化每个正态组合（均值要中心化！），分子凑 $N(0,1)$、分母凑 $\sqrt{\chi^2/n}$ → $t$；两个卡方各除自由度 → $F$。正态总体三大件：$\bar X\sim N(\mu,\frac{\sigma^2}n)$、$\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$、$\frac{\bar X-\mu}{S/\sqrt n}\sim t(n-1)$。</li>
+      <li><b>两总体 F：</b>先把 $(n-1)S_1^2/\sigma^2_{\text{总}1}$、$(m-1)S_2^2/\sigma^2_{\text{总}2}$ 各自归一成卡方，再相消构造。</li>
+      <li><b>矩估计：</b>算 $E(X)$（两参数补 $E(X^2)$）→ 令等于 $\bar X$（$\frac1n\sum X_i^2$）→ 反解；检查参数空间。</li>
+      <li><b>MLE 三步：</b>$L=\prod f$ → $\ln L$ → 求导令零；<b>支撑含参数（均匀型）不能求导</b>：$L=\theta^{-n}I_{\{\theta\ge x_{(n)}\}}$ 递减 ⇒ $\hat\theta=\max x_i$。</li>
+      <li><b>离散型 MLE：</b>先数频数，$L(\theta)=\prod p_k^{n_k}$，取对数求导。</li>
+      <li><b>收尾常连问：</b>$D(\hat\theta)$（独立性拆方差）、无偏性 $E(\hat\theta)=\theta$、最小 MSE 系数。</li>
+    </ol>
+  </div>
+  <div class="real">
+    <div class="rhead"><span class="year">2022</span><span class="rno">解答(22)</span><span>指数分布·最大似然估计·方差 · ★★★★☆</span></div>
+    <div class="stem">设 $X_1,\cdots,X_n$ 为来自均值为 $\theta$ 的指数分布总体的简单随机样本，$Y_1,\cdots,Y_m$ 为来自均值为 $2\theta$ 的指数分布总体的简单随机样本，且两样本相互独立，其中 $\theta\gt0$ 是未知参数。利用样本求 $\theta$ 的最大似然估计量 $\hat\theta$，并求 $D(\hat\theta)$。</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>最大似然就三板斧：密度连乘 → 取对数 → 求导令 0。两组样本只是多乘一截。</div>
+      <ol>
+        <li><b>第 1 步｜写密度：</b>均值为 $\theta$ 的指数分布 $f_X(x)=\frac1\theta e^{-x/\theta}$；均值为 $2\theta$ 的 $f_Y(y)=\frac1{2\theta}e^{-y/(2\theta)}$。</li>
+        <li><b>第 2 步｜连乘再取对数：</b>把两组样本密度全乘起来：
+          $L(\theta)=\theta^{-n}(2\theta)^{-m}\exp\left\{-\frac1\theta\sum X_i-\frac1{2\theta}\sum Y_j\right\}$。
+          取对数把乘积变加法：$\ln L=-(n+m)\ln\theta-m\ln2-\frac1\theta\left(\sum X_i+\frac12\sum Y_j\right)$。</li>
+        <li><b>第 3 步｜求导令 0：</b>$\dfrac{\mathrm d\ln L}{\mathrm d\theta}=-\dfrac{n+m}{\theta}+\dfrac1{\theta^2}\left(\sum X_i+\frac12\sum Y_j\right)=0$，解得
+          $\hat\theta=\dfrac1{n+m}\left(\sum X_i+\frac12\sum Y_j\right)$；二阶导为负，确为最大值。</li>
+        <li><b>第 4 步｜算方差：</b>指数分布均值为 $a$ 时方差为 $a^2$，故 $DX_i=\theta^2$，$DY_j=4\theta^2$。
+          两组独立，方差可加：$D(\hat\theta)=\frac1{(n+m)^2}\left(n\theta^2+\frac14\cdot m\cdot4\theta^2\right)=\frac{\theta^2}{n+m}$。</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>指数分布“均值 $\theta$、方差 $\theta^2$”；$\frac12\sum Y_j$ 的方差要乘 $(\frac12)^2$。</div>
+    </div>
+    <div class="ansline">答案：$\hat\theta=\dfrac1{n+m}\Big(\displaystyle\sum_{i=1}^nX_i+\dfrac12\sum_{j=1}^mY_j\Big)$，$D(\hat\theta)=\dfrac{\theta^2}{n+m}$</div>
+  </div>
+  <div class="errz"><b>易错点：</b>指数"均值参数化"$\frac1\theta e^{-x/\theta}$ 与"率参数化"$\lambda e^{-\lambda x}$ 别混（$Y$ 均值 $2\theta$ ⇒ 方差 $4\theta^2$）；$\frac12\sum Y_j$ 的方差是 $\frac14\cdot m\cdot4\theta^2=m\theta^2$，正好与 $X$ 部分合并。统计量三陷阱：均值忘了中心化（$X_3+X_4-2$ 的 −2）、自由度取 n 忘了 n−1、两总体忘归一第二个方差（2023 选择9 的系数 2）。均匀分布 MLE 不能求导（2024 解答22：无偏系数 $\frac{n+1}n$ 与最小 MSE 系数 $\frac{n+2}{n+1}$ 是两个答案）。</div>
+  <div class="real">
+    <div class="rhead"><span class="year">2024</span><span class="rno">解答(22)</span><span>次序统计量与点估计 · ★★★★☆</span></div>
+    <div class="stem">设总体 $X$ 服从 $[0,\theta]$ 上的均匀分布，其中 $\theta\in(0,+\infty)$ 为未知参数，$X_1,X_2,\cdots,X_n$ 是来自总体 $X$ 的简单随机样本，记 $X_{(n)}=\max\{X_1,\cdots,X_n\}$，$T_c=cX_{(n)}$。(1) 求 $c$，使得 $E(T_c)=\theta$；(2) 记 $h(c)=E(T_c-\theta)^2$，求使 $h(c)$ 最小的 $c$。</div>
+    <div class="sol baby"><b>精简解答（零基础版）：</b>
+      <div class="grab"><b>抓手：</b>最大值的分布函数最好求：$X_{(n)}\le x$ 就是“每个样本都 $\le x$”，独立让它变成幂。</div>
+      <ol>
+        <li><b>第 1 步｜最大值的分布：</b>对 $0\le x\le\theta$，$F_{X_{(n)}}(x)=P(X_1\le x,\dots,X_n\le x)=\left(\frac x\theta\right)^n$；求导得 $f_{X_{(n)}}(x)=\frac{nx^{n-1}}{\theta^n}$。</li>
+        <li><b>第 2 步｜两个矩：</b>$E(X_{(n)})=\int_0^\theta x\cdot\frac{nx^{n-1}}{\theta^n}\mathrm dx=\frac n{n+1}\theta$，
+          $E(X_{(n)}^2)=\int_0^\theta x^2\cdot\frac{nx^{n-1}}{\theta^n}\mathrm dx=\frac n{n+2}\theta^2$。</li>
+        <li><b>第 3 步｜(1) 无偏：</b>$E(cX_{(n)})=\frac{cn}{n+1}\theta=\theta$，得 $c=\frac{n+1}{n}$。</li>
+        <li><b>第 4 步｜(2) 均方误差最小：</b>$h(c)=E(cX_{(n)}-\theta)^2=c^2E(X_{(n)}^2)-2c\theta E(X_{(n)})+\theta^2
+          =\frac{n\theta^2}{n+2}c^2-\frac{2n\theta^2}{n+1}c+\theta^2$。这是开口向上的二次函数，顶点在
+          $c=\dfrac{2n/(n+1)}{2n/(n+2)}=\dfrac{n+2}{n+1}$。它和第 (1) 问的无偏系数不一样！</li>
+      </ol>
+      <div class="tip"><b>一句话：</b>最大值 $F_{(n)}(x)=[F(x)]^n$，最小值 $F_{(1)}(x)=1-[1-F(x)]^n$；无偏 ≠ 均方误差最小。</div>
+    </div>
+    <div class="ansline">答案：(1) $c=\dfrac{n+1}{n}$；(2) $c=\dfrac{n+2}{n+1}$</div>
+  </div>
+  <details class="more"><summary>配套变式练习（点开查看，先自己做）</summary><div class="inner">
+      <p><b>变式1（离散型 MLE）：</b>$P(X=1)=\frac{1-\theta}2$，$P(X=2)=P(X=3)=\frac{1+\theta}4$，样本值 $1,3,2,2,1,3,1,2$。求 $\hat\theta$。</p>
+      <div class="fml">$$\text{频数：1 出现 }3\text{ 次、2 与 3 合计 }5\text{ 次}:\quad L(\theta)=\Big(\frac{1-\theta}2\Big)^3\Big(\frac{1+\theta}4\Big)^5$$
+      $$\ln L=3\ln(1-\theta)+5\ln(1+\theta)+C,\quad -\frac3{1-\theta}+\frac5{1+\theta}=0\Rightarrow 8\theta=2,\ \hat\theta=\frac14$$</div>
+      <p><b>变式2（幂型密度矩估计）：</b>$f(x;\theta)=(\theta+1)x^\theta$（$0\lt x\lt1$，$\theta\gt-1$）：$E(X)=\frac{\theta+1}{\theta+2}=\bar X\Rightarrow\hat\theta=\frac{2\bar X-1}{1-\bar X}$；$\bar x=0.75$ 时 $\hat\theta=2$。</p>
+      <p><b>变式3（均匀 MLE 边界解）：</b>$U(0,\theta)$：$L=\theta^{-n}I_{\{\theta\ge x_{(n)}\}}$ 递减 ⇒ $\hat\theta=X_{(n)}$；$E(X_{(n)})=\frac{n}{n+1}\theta\ne\theta$（有偏），修正为 $\frac{n+1}{n}X_{(n)}$ 无偏；$U(-\theta,\theta)$ 则 $\hat\theta=\max|x_i|$。</p>
+      <p><b>变式4（单样本指数 MLE）：</b>iid $E(\lambda)$：$L=\lambda^ne^{-\lambda\sum x_i}$，$\ln L=n\ln\lambda-\lambda\sum x_i$，$\hat\lambda=\frac1{\bar X}$（与矩估计同）。</p>
+      <p><b>变式5（构造 t 统计量）：</b>总体 $N(1,\sigma^2)$，统计量 $\frac{X_1-X_2}{|X_3+X_4-2|}$：分子 $\to N(0,2\sigma^2)$ 标准化，分母平方 $\sim\chi^2(1)$ 开根号 ⇒ $t(1)$（2012 选择8，选 B）。</p>
+      <p><b>变式6（两总体 F 构造）：</b>总体 $N(\mu_1,\sigma^2)$ 与 $N(\mu_2,2\sigma^2)$：$\frac{(n-1)S_1^2}{\sigma^2}\sim\chi^2(n-1)$、$\frac{(m-1)S_2^2}{2\sigma^2}\sim\chi^2(m-1)$，构造得 $\frac{2S_1^2}{S_2^2}\sim F(n-1,m-1)$（2023 选择9，选 D）。</p>
+    </div></details>
+  <div class="jump">跳转：<a href="#f9">F9 三大分布</a> · <a href="#f10">F10 矩估计与 MLE</a> · <a href="#soul7">灵魂⑦</a> · 真题对照：2023 选择9（$2S_1^2/S_2^2\sim F(n-1,m-1)$）、2012 选择8（$t(1)$）、2021 选择10（离散 MLE $\hat\theta=\frac14$）、2025 选择10（$D(F_n(x))=\frac{F(1-F)}n$） · 变式：<a href="母题精练手册.html#g11">母题184/194/195</a></div>
+</div>
+
+<h3 id="qt2">大题答题模板（直接照此书写，步骤分先拿）</h3>
+
+<div class="grid2">
+<div class="fcard">
+  <div class="ftitle"><span class="idx">模板 A</span>二维连续型大题（T5 型）</div>
+  <div class="row"><span class="k">第 1 步</span><span class="v">画支撑区域图，标出 $f\ne0$ 的范围（三角形 / 圆域 / 矩形）。</span></div>
+  <div class="row"><span class="k">第 2 步</span><span class="v">含参数先归一：$\iint f\,\mathrm dx\mathrm dy=1$ 解出参数。</span></div>
+  <div class="row"><span class="k">第 3 步</span><span class="v">边缘密度：$f_X(x)=\int_{\text{下限}}^{\text{上限}}f\,\mathrm dy$，明确写"其中 $0\lt x\lt1$，其他为 0"。</span></div>
+  <div class="row"><span class="k">第 4 步</span><span class="v">独立性：先看支撑是否矩形，再写 $f_Xf_Y\overset{?}=f$ 的结论句。</span></div>
+  <div class="row"><span class="k">第 5 步</span><span class="v">条件密度：$f_{X|Y}=\dfrac{f}{f_Y}$，<b>定义域跟着缩小</b>并写明。</span></div>
+  <div class="row"><span class="k">第 6 步</span><span class="v">区域概率：把目标不等式与支撑取交画图定限，$\iint_D f$；结尾可写对称性验算。</span></div>
+</div>
+<div class="fcard">
+  <div class="ftitle"><span class="idx">模板 B</span>参数估计大题（T9 型）</div>
+  <div class="row"><span class="k">第 1 步</span><span class="v">写出总体密度 / 分布律（含参数与支撑，指数看清是 $\lambda$ 还是 $\theta$ 参数化）。</span></div>
+  <div class="row"><span class="k">第 2 步</span><span class="v">矩估计：算 $E(X)=\cdots$，令其等于 $\bar X$，反解得 $\hat\theta_M$，注明参数范围。</span></div>
+  <div class="row"><span class="k">第 3 步</span><span class="v">MLE 第一步：$L(\theta)=\prod f(x_i;\theta)=\cdots$（支撑含参数补指示函数）。</span></div>
+  <div class="row"><span class="k">第 4 步</span><span class="v">取对数 $\ln L=\cdots$，求导 $\frac{\mathrm d\ln L}{\mathrm d\theta}=\cdots=0$。</span></div>
+  <div class="row"><span class="k">第 5 步</span><span class="v">解出 $\hat\theta_L$，写一句"二阶导小于零，为极大值"（或单调性论证边界解）。</span></div>
+  <div class="row"><span class="k">第 6 步</span><span class="v">若连问数字特征：$D(\hat\theta)$ 用独立性拆方差；无偏性验 $E(\hat\theta)=\theta$。</span></div>
+  <div class="row"><span class="k">第 7 步</span><span class="v">统计量分布问：先标准化每个正态组合，凑 "$\frac{\text{正态}}{\sqrt{\text{卡方}/n}}$" 或 "$\frac{\text{卡方}/m}{\text{卡方}/n}$"。</span></div>
+</div>
+</div>
+
+<div class="fcard">
+  <div class="ftitle"><span class="idx">警示</span>常见失分点清单（每条都有真题 / 母题背书） <span class="tag tag-core">考前必读</span></div>
+  <div class="row"><span class="k">失分 1</span><span class="v">$N(\mu,\sigma^2)$ 第二参数是<b>方差</b>——求标准差要开方，$D(Y)=2$ 不是 $2^2$（2025 选择8 / 母题179）。</span></div>
+  <div class="row"><span class="k">失分 2</span><span class="v">$D(X-Y)=DX+DY-2\operatorname{Cov}$，独立时也是<b>相加</b>；写成 $DX-DY$ 直接丢分（2023 填空16）。</span></div>
+  <div class="row"><span class="k">失分 3</span><span class="v">由"不相关"只能得 $\operatorname{Cov}=0$，推不出独立（二维正态除外）——概念题最爱（母题188）。</span></div>
+  <div class="row"><span class="k">失分 4</span><span class="v">均匀分布 MLE 对 $L$ 求导得 $0=0$ 无解——支撑含参数必须走单调性边界解（母题195）。</span></div>
+  <div class="row"><span class="k">失分 5</span><span class="v">正态方差的 MLE 分母是 $n$ 不是 $n-1$（MLE 与无偏估计的区别，母题195 变式）。</span></div>
+  <div class="row"><span class="k">失分 6</span><span class="v">max/min 只能对<b>分布函数</b>相乘，对密度直接乘除是经典错误（母题171 思维点睛）。</span></div>
+  <div class="row"><span class="k">失分 7</span><span class="v">条件密度的定义域必须缩小（$0\lt x\lt y$ 型），忘写扣分（母题170）。</span></div>
+  <div class="row"><span class="k">失分 8</span><span class="v">三角形支撑求边缘时积分上限含变量（如 $\int_x^1$），写成常数限全错（母题181）。</span></div>
+  <div class="row"><span class="k">失分 9</span><span class="v">$Y=g(X)$ 后期望不一定存在——先看 $\int|y|f_Y$ 收敛性再动笔（2023 解答22）。</span></div>
+  <div class="row"><span class="k">失分 10</span><span class="v">泊松近似求 $P\{T\le1\}$ 别漏 $T=0$ 项（2025 选择9）；CLT 方差是 $np(1-p)$ 不是 $np$（母题193）。</span></div>
+  <div class="row"><span class="k">失分 11</span><span class="v">两总体 F 构造先归一各自方差（第二总体 $2\sigma^2$ 要除 $2\sigma^2$），漏系数 2 误选 B（2023 选择9）。</span></div>
+  <div class="row"><span class="k">失分 12</span><span class="v">切比雪夫给的是<b>界</b>不是精确值；"$\ge\varepsilon$"用 $\frac{D}{\varepsilon^2}$、"$\lt\varepsilon$"用 $1-\frac{D}{\varepsilon^2}$，方向别写反（母题192）。</span></div>
+</div>
+
+<h2 id="sec2"><span class="no">四</span>二级结论速查</h2>
+<p class="lead">从基本公式推出来的"捷径"。选择填空直接套，大题用来快速化简与验算。每条都已用来源手册核对或经 sympy 独立验证。</p>
+
+<table>
+  <tr><th>场景</th><th>二级结论</th><th>用法</th></tr>
+  <tr><td>方差速算</td><td>$D(X)=E(X^2)-[E(X)]^2$；$D(aX+b)=a^2D(X)$</td><td>选择填空高频第一步</td></tr>
+  <tr><td>独立与相关</td><td>独立 $\Rightarrow$ 不相关（$\rho=0$），反之不成立；二维正态下二者等价</td><td>概念判断题</td></tr>
+  <tr><td>协方差双线性</td><td>$\operatorname{Cov}(aX+b,cY+d)=ac\operatorname{Cov}(X,Y)$；$\rho_{X,aX+b}=\operatorname{sgn}(a)$</td><td>相关系数秒算</td></tr>
+  <tr><td>和差的相关系数</td><td>$X,Y$ 独立时 $\rho_{X+Y,\ X-Y}=\dfrac{DX-DY}{DX+DY}$（2023 填空16：$=-\frac13$）</td><td>填空秒杀</td></tr>
+  <tr><td>正态线性变换</td><td>$X\sim N(\mu,\sigma^2)\Rightarrow aX+b\sim N(a\mu+b,\ a^2\sigma^2)$；独立正态线性组合仍正态</td><td>正态分布题（2024 选择9）</td></tr>
+  <tr><td>对称密度</td><td>密度关于期望对称 $\Rightarrow$ 奇数阶中心矩 $=0$（2024 选择8：三阶中心矩 $=0$）</td><td>中心矩题秒杀</td></tr>
+  <tr><td>标准正态绝对矩</td><td>$E|Z|=\sqrt{2/\pi}$（$Z\sim N(0,1)$）；$E|X_1-X_2|=\frac{2\sigma}{\sqrt\pi}$（差为 $N(0,2\sigma^2)$）</td><td>2023 选择10：$a=\frac{\sqrt\pi}2$</td></tr>
+  <tr><td>max / min</td><td>$F_{\max}=F_XF_Y$；$F_{\min}=1-(1-F_X)(1-F_Y)$（独立）；iid 推广 $[F]^n$ 与 $1-[1-F]^n$；$M+N=X+Y$</td><td>二维函数分布 + 验算</td></tr>
+  <tr><td>指数家族</td><td>n 个 iid $E(\lambda)$ 的 $\min\sim E(n\lambda)$；iid 同参数指数 $|X-Y|\sim E(\lambda)$</td><td>2024 选择10；2012 解答23</td></tr>
+  <tr><td>泊松与二项</td><td>$B(n,p)$ 当 n 大 p 小 $\approx P(np)$；$E[X(X-1)]=\lambda^2\Rightarrow D(X)=\lambda$</td><td>近似计算（2025 选择9）</td></tr>
+  <tr><td>切比雪夫</td><td>$P\{|X-EX|\ge\varepsilon\}\le\dfrac{DX}{\varepsilon^2}$；$\varepsilon=k\sigma$ 时 $\ge1-\frac1{k^2}$（$k=2$ 得 $\frac34$）</td><td>估界与反求参数</td></tr>
+  <tr><td>样本统计量</td><td>$E\bar X=\mu,\ D\bar X=\dfrac{\sigma^2}n,\ ES^2=\sigma^2$；经验分布函数 $D(F_n(x))=\dfrac{F(x)[1-F(x)]}n$</td><td>数理统计概念题（2025 选择10）</td></tr>
+  <tr><td>积分模板</td><td>$\displaystyle\int_0^{+\infty}x^ne^{-\lambda x}\mathrm dx=\frac{n!}{\lambda^{n+1}}$；$\displaystyle\int_0^1u^2\ln u\,\mathrm du=-\frac19$</td><td>期望 / 密度积分提速</td></tr>
+  <tr><td>幂级数模板</td><td>$\sum_{k\ge1}kx^k=\dfrac{x}{(1-x)^2}$，$\sum_{k\ge1}k^2x^k=\dfrac{x(1+x)}{(1-x)^3}$；$x=\frac12$ 时分别 $=2,\,6$</td><td>离散分布律求 E（母题185）</td></tr>
+  <tr><td>均匀分布</td><td>支撑区域上概率 = 面积比；三角形/圆域直接算面积（$\frac\pi4$ 型）</td><td>几何概型 + 均匀二维</td></tr>
+</table>
+
+<h3 id="sec2b">高频概念辨析对照表（选择辨析题的坑全在这里）</h3>
+<table>
+  <tr><th>易混对</th><th>区别一句话</th><th>关键例证</th></tr>
+  <tr><td>互斥 vs 独立</td><td>互斥看 $P(AB)=0$；独立看 $P(AB)=P(A)P(B)$。正概率事件互斥必不独立</td><td>母题175；2025 填空16 中 $A,C$ 互斥且都与 $B$ 独立</td></tr>
+  <tr><td>不相关 vs 独立</td><td>不相关只是 $\rho=0$（无线性关系）；独立更强。独立⇒不相关，反之不然；<b>二维正态是唯一例外</b></td><td>$Y=X^2$（$X\sim U(-1,1)$）不相关但不独立（母题188）</td></tr>
+  <tr><td>"事件独立" vs "$X,Y$ 独立"</td><td>前者是若干<b>事件</b>乘积关系；后者要求联合=边缘乘积逐格/几乎处处成立</td><td>2022 选择10：事件独立但 $X,Y$ 不独立（$\operatorname{Cov}\ne0$）</td></tr>
+  <tr><td>连续型 vs 离散型的端点</td><td>连续型 $P(X=a)=0$，"$\lt$"="$\le$"；离散型差一个点的概率 $F(a)-F(a^-)$</td><td>母题176：$P(X\le2)=\frac67\ne P(X\lt2)=\frac47$</td></tr>
+  <tr><td>密度存在 vs 期望存在</td><td>$f$ 合法只需归一；$E$ 存在需 $\int|x|f\lt\infty$——变换可能破坏可积性</td><td>2023 解答22：$X$ 有期望，$Y=e^X$ 无期望</td></tr>
+  <tr><td>$D(X-Y)$ vs $D(X)-D(Y)$</td><td>方差是"惯性矩"恒非负：$D(X\pm Y)=DX+DY\pm2\operatorname{Cov}$，独立时也<b>相加</b></td><td>2023 填空16：$D(X-Y)=3p(1-p)$；2022 选择8</td></tr>
+  <tr><td>$E(XY)$ vs $E(X)E(Y)$</td><td>相等需要独立；不独立时必须老实算 $E(XY)$（联合分布或积分）</td><td>2021 填空16：$E(XY)=\frac3{10}\ne\frac14$</td></tr>
+  <tr><td>联合 vs 边缘</td><td>联合决定边缘；边缘+独立才能还原联合，边缘单独还原不了</td><td>灵魂③；母题180/181</td></tr>
+  <tr><td>自由度 $n$ vs $n-1$</td><td>样本方差卡方自由度是 $n-1$；MLE 方差分母是 $n$（与无偏 $n-1$ 区分）</td><td>2023 选择9（D 项 $F(n-1,m-1)$）；F10 表备注</td></tr>
+  <tr><td>矩估计 vs MLE</td><td>支撑与参数无关时常相同；支撑含参数（均匀）时 MLE 走边界 $\max X_i$，矩估计仍 $2\bar X$</td><td>母题184 变式 / 母题195；2024 解答22</td></tr>
+  <tr><td>$\max$ vs $\min$</td><td>max"全小"$F_XF_Y$；min"全大"$1-(1-F_X)(1-F_Y)$；对分布函数乘，不对密度乘</td><td>2012 解答23；母题171</td></tr>
+  <tr><td>切比雪夫 vs CLT</td><td>切比雪夫给<b>界</b>（任何分布、任何 n）；CLT 给<b>近似值</b>（需 n 大、标准化查 $\Phi$）</td><td>母题184(3)：0.75 保底 vs CLT 0.1587 精确</td></tr>
+</table>
+
+<div class="note"><b>五道自测判断题（对答案前先自己想 10 秒）：</b>
+① 正概率且互斥的两事件一定不独立（对——$P(AB)=0\ne P(A)P(B)\gt0$，母题175 变式）；
+② 不相关就独立（错——$Y=X^2$ 反例，二维正态除外，母题188）；
+③ 连续型中 $P\{a\lt X\lt b\}=P\{a\le X\le b\}$（对——单点概率为 0）；
+④ 两个分布函数之积仍是分布函数，且 $(F_1F_2)'=f_1F_2+f_2F_1$ 是密度（对——2011 选择7 的 D 项）；
+⑤ 经验分布函数 $F_n(x)$ 是随机变量且 $D(F_n(x))=\frac{F(1-F)}n$（对——2025 选择10）。</div>
+
+<div class="tip"><b>使用建议：</b>把这页单独当"小抄"考前默写一遍——大题用它化简能省 3–5 步，选择填空直接秒出。更多跨考点的二级结论见<a href="公式速记手册.html#c8">《公式速记手册》第八章</a>与<a href="数学三冲刺手册.html#s29">《冲刺手册》二级结论区</a>。</div>
+
+<h2 id="d7"><span class="no">五</span>考前 7 天清单</h2>
+<p class="lead">最后一周不再铺新内容，按清单每天过一遍，把概率 30 分从"眼熟"变成"手到擒来"。</p>
+
+<div class="fcard">
+  <div class="row"><span class="k">每天必翻</span><span class="v">六大分布 E/D 表（F3）+ 三大分布构造模式（F9）+ MLE 三步走（F10）——这三样每年直接考，默写到闭卷级别。</span></div>
+  <div class="row"><span class="k">隔天轮换</span><span class="v">第 1/3/5 天：二维连续型全套（边缘/条件/独立/区域积分，T5）+ 数字特征（T7）；第 2/4/6 天：参数估计 + 抽样分布（T9）+ CLT/切比雪夫（T8）；第 7 天只翻折角处与二级结论表。</span></div>
+  <div class="row"><span class="k">动笔验证</span><span class="v">每个"记不住"的亲手推一遍：$D(\bar X)=\frac{\sigma^2}n$、$D(F_n(x))=\frac{F(1-F)}n$、均匀 $U(0,\theta)$ 的 $E(X_{(n)})=\frac{n}{n+1}\theta$、$E|Z|=\sqrt{2/\pi}$——推过一遍，记忆留存翻倍。</span></div>
+  <div class="row"><span class="k">成对记忆</span><span class="v">泊松 E=D=λ / 指数 E=1/λ、D=1/λ²；max 全小 / min 全大；正态第二参数是方差 / 标准差要开方；矩估计换样本矩 / MLE 连乘取对数；独立 ⇒ 不相关 / 不相关 ⇏ 独立（二维正态例外）。</span></div>
+  <div class="row"><span class="k">大题模板</span><span class="v">二维题第一步"画支撑区域"、估计题第一步"写 L(θ) 含指示函数"——步骤分先拿；$D(\hat\theta)$ 必用"独立性拆方差"。</span></div>
+  <div class="row"><span class="k">考场策略</span><span class="v">概率大题（约 12 分）放在解答题前段做，模式固定优先保对；选填遇到"必为密度/分布""统计量分布""相关系数"直接回忆二级结论表；算完用恒等式验算（$M+N=X+Y$、$E(X^2)\ge[E(X)]^2$、边缘积分 =1）。</span></div>
+</div>
+
+<h3 id="d7b">逐日 30 分钟默写计划（D-7 → D-1）</h3>
+<table>
+  <tr><th>天</th><th>默写任务（动笔，非动眼）</th><th>自查问题（答不上就回卡）</th></tr>
+  <tr><td>D-7</td><td>六大分布 E/D 表 + 五个"出厂场景"</td><td>泊松的 E 和 D？指数的 E、D？正态第二参数是方差还是标准差？</td></tr>
+  <tr><td>D-6</td><td>二维连续型五步流程（画区域→归一→边缘→条件→独立）</td><td>判独立的"两道门槛"是什么？支撑非矩形说明什么？</td></tr>
+  <tr><td>D-5</td><td>矩估计两步 + MLE 三步 + 均匀分布边界解</td><td>$U(0,\theta)$ 的矩估计与 MLE 各是什么？为何 MLE 不能求导？</td></tr>
+  <tr><td>D-4</td><td>三大分布构造 + 正态总体三大件</td><td>$\frac{(n-1)S^2}{\sigma^2}$ 服从什么？t 与 F 的构造模式？</td></tr>
+  <tr><td>D-3</td><td>协方差全套 + 秒算公式 $\rho=\frac{DX-DY}{DX+DY}$</td><td>独立⇒不相关，反过来呢？唯一例外是什么分布？</td></tr>
+  <tr><td>D-2</td><td>切比雪夫 + CLT 两条 + $\Phi$ 常用值 4 个</td><td>CLT 里二项的均值方差？$\Phi(-x)=$? $\Phi(1.645)=$?</td></tr>
+  <tr><td>D-1</td><td>max/min 两条 + 卷积定限 + 恒等式验算 + 二级结论表通读</td><td>$F_{\max},F_{\min}$ 公式与条件？$M+N=$? 独立时 $D(X-Y)=$?</td></tr>
+</table>
+
+<div class="tip"><b>最后叮嘱：</b>概率是三科里"性价比之王"——30 分里约 22 分来自 T5/T7/T9 三种固定模式。三份文档配合：本手册查套路 → <a href="母题精练手册.html#g10">母题手册练变式</a> → <a href="数学三冲刺手册.html#s52">冲刺手册刷真题</a>。20 天足够把概率变成你的稳定得分板块。稳住，120+ 在等你。</div>
+
+<div class="divider"></div>
+<footer>概率突击手册 · 与《高数突击手册》《线代突击手册》《公式速记手册》《母题精练手册》《数学三冲刺手册》配合使用效果最佳</footer>
+
+</div>
+
+<button class="backtop" id="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:"$$",right:"$$",display:true},
+      {left:"$",right:"$",display:false}
+    ],throwOnError:false});
+  }
+});
+window.addEventListener('scroll',function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  document.getElementById('bar').style.width=(max>0?h.scrollTop/max*100:0)+'%';
+  document.getElementById('backtop').classList.toggle('show',h.scrollTop>400);
+});
+function toggleToc(){
+  document.getElementById('tocPanel').classList.toggle('open');
+  document.getElementById('tocMask').classList.toggle('show');
+}
+function doSearch(){
+  var q=document.getElementById('searchBox').value.trim().toLowerCase();
+  document.querySelectorAll('.fcard,.soul,.qcard').forEach(function(c){
+    c.style.display=(!q||c.textContent.toLowerCase().indexOf(q)>=0)?'':'none';
+  });
+}
+</script>
+
+<style id="st-style">
+/* ===== 自测模式引擎样式 ===== */
+#st-bar{position:fixed;left:16px;bottom:16px;z-index:9998;background:#15324f;color:#fff;
+  border-radius:12px;padding:10px 12px;box-shadow:0 6px 20px rgba(10,30,60,.35);
+  font-size:12px;font-family:inherit;max-width:280px}
+#st-bar .st-row{display:flex;gap:6px;align-items:center;margin:3px 0;flex-wrap:wrap}
+#st-bar button{cursor:pointer;border:none;border-radius:7px;padding:4px 10px;font-size:12px;
+  font-weight:700;background:rgba(255,255,255,.14);color:#fff}
+#st-bar button:hover{background:rgba(255,255,255,.26)}
+#st-bar button.st-active{background:#c1121f}
+#st-bar button.st-warn{background:rgba(255,255,255,.08)}
+#st-count{font-weight:700;white-space:nowrap}
+.st-credit{color:rgba(255,255,255,.55);font-size:10.5px;margin-left:auto}
+.st-markwrap{display:inline-block;margin-left:8px}
+.st-mark{display:inline-flex;gap:4px;vertical-align:middle}
+.st-mark button{cursor:pointer;border:1px solid #cfd8e0;background:#fff;border-radius:6px;
+  padding:1px 7px;font-size:11px;font-weight:700;color:#5b6675}
+.st-mark .st-yes.st-on{background:#0f7355;color:#fff;border-color:#0f7355}
+.st-mark .st-no.st-on{background:#c1121f;color:#fff;border-color:#c1121f}
+.st-card.st-known{box-shadow:0 0 0 2px #0f7355 inset;border-radius:12px}
+.st-card.st-unknown{box-shadow:0 0 0 2px #c1121f inset;border-radius:12px}
+.st-reveal{display:none;cursor:pointer;border:1px dashed #8fa3b8;background:#eef3f8;color:#15324f;
+  border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:700;margin:8px 0}
+.st-reveal:hover{background:#e2ebf4}
+body.st-exam .st-reveal{display:inline-block}
+body.st-exam .st-ans:not(.st-open){display:none}
+body.st-filter .st-card.st-known{display:none}
+@media print{ #st-bar,.st-reveal,.st-markwrap{display:none!important} body.st-exam .st-ans{display:block!important} }
+</style>
+<script id="st-cfg">window.ST_CFG={"name": "概率突击手册", "cards": [{"sel": ".qcard", "keySel": ".qhead b"}], "headSel": ".qcard > .qhead", "answers": [".sol", ".ansline"]};</script>
+<script id="st-engine">/* 自测模式引擎 v1 —— 2026-11-22
+ * 依赖 window.ST_CFG = {name, cards:[{sel,keySel?,prefix?}], answers:[sel...],
+ *   solScan:[{root, matchSource, flags?}], headSel, examDefault?}
+ * 行为：①考试模式（解答/答案折叠，逐题点击展开）②会/没会标记（localStorage 持久）
+ *      ③只看未掌握过滤 ④进度统计 ⑤重置
+ */
+(function () {
+  "use strict";
+  var CFG = window.ST_CFG || {};
+  var NAME = CFG.name || document.title || "manual";
+  var LS = "stkv3:" + NAME + ":";
+  var LS_MODE = "stmode3:" + NAME;
+
+  function $(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setItem(k, v) { try { if (v === null) localStorage.removeItem(LS + k); else localStorage.setItem(LS + k, v); } catch (e) {} }
+  function getItem(k) { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }
+  function getMode() { try { return localStorage.getItem(LS_MODE) || "off"; } catch (e) { return "off"; } }
+  function setMode(v) { try { localStorage.setItem(LS_MODE, v); } catch (e) {} }
+
+  /* ---------- 收集卡片 ---------- */
+  var cards = [];
+  (CFG.cards || []).forEach(function (c) {
+    $(c.sel).forEach(function (el, i) {
+      var key = null;
+      if (c.keySel) {
+        var kn = el.querySelector(c.keySel);
+        if (kn) key = (kn.textContent || "").trim().replace(/\s+/g, " ");
+      }
+      if (!key && el.id) key = el.id;
+      if (!key) key = (c.prefix || "card") + "-" + i;
+      el.classList.add("st-card");
+      el.setAttribute("data-stk", key);
+      cards.push({ el: el, key: key });
+    });
+  });
+
+  /* ---------- 标记解答/答案元素 ---------- */
+  (CFG.answers || []).forEach(function (sel) {
+    $(sel).forEach(function (el) { el.classList.add("st-ans"); });
+  });
+  (CFG.solScan || []).forEach(function (sc) {
+    var re = new RegExp(sc.matchSource, sc.flags || "");
+    $(sc.root).forEach(function (root) {
+      Array.prototype.forEach.call(root.children, function (ch) {
+        var t = (ch.textContent || "").replace(/\s+/g, "");
+        if (t && re.test(t)) ch.classList.add("st-ans");
+      });
+    });
+  });
+
+  /* ---------- 解答展开按钮 ---------- */
+  var ansAll = $(".st-ans");
+  ansAll.forEach(function (el) {
+    if (el.previousElementSibling && el.previousElementSibling.classList &&
+        el.previousElementSibling.classList.contains("st-reveal")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "st-reveal";
+    btn.textContent = "👁 先自己写，再看解答";
+    btn.addEventListener("click", function () {
+      var open = el.classList.toggle("st-open");
+      btn.textContent = open ? "▲ 收起解答" : "👁 先自己写，再看解答";
+    });
+    el.parentNode.insertBefore(btn, el);
+  });
+
+  /* ---------- 掌握度标记 ---------- */
+  function applyMark(card) {
+    var v = getItem(card.key);
+    card.el.classList.remove("st-known", "st-unknown");
+    if (v === "1") card.el.classList.add("st-known");
+    else if (v === "0") card.el.classList.add("st-unknown");
+    var w = card.el.querySelector(":scope > .st-markwrap > .st-mark, .st-mark");
+    if (w) {
+      w.setAttribute("data-v", v === null ? "" : v);
+      var b1 = w.querySelector(".st-yes"), b0 = w.querySelector(".st-no");
+      if (b1 && b0) {
+        b1.classList.toggle("st-on", v === "1");
+        b0.classList.toggle("st-on", v === "0");
+      }
+    }
+  }
+  var heads = CFG.headSel ? $(CFG.headSel) : [];
+  var headByCard = {};
+  cards.forEach(function (card) {
+    var el = card.el, h = null, dist = 1e9;
+    heads.forEach(function (hd) {
+      if (el.contains(hd)) {
+        var d = 0, p = hd;
+        while (p && p !== el) { p = p.parentElement; d++; }
+        if (d < dist) { dist = d; h = hd; }
+      }
+    });
+    if (!h) h = el;
+    var wrap = h.querySelector(":scope > .st-markwrap");
+    if (!wrap) {
+      wrap = document.createElement("span");
+      wrap.className = "st-markwrap";
+      wrap.innerHTML = '<span class="st-mark">' +
+        '<button type="button" class="st-yes" title="标记为已掌握">✓ 会</button>' +
+        '<button type="button" class="st-no" title="标记为没掌握">✗ 没会</button></span>';
+      if (h === el) el.insertBefore(wrap, el.firstChild);
+      else h.appendChild(wrap);
+      wrap.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t.classList.contains("st-yes") && !t.classList.contains("st-no")) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var v = t.classList.contains("st-yes") ? "1" : "0";
+        var cur = getItem(card.key);
+        setItem(card.key, cur === v ? null : v);
+        applyMark(card); refreshCount();
+      });
+    }
+    headByCard[card.key] = wrap;
+    applyMark(card);
+  });
+
+  /* ---------- 工具条 ---------- */
+  var bar = document.createElement("div");
+  bar.id = "st-bar";
+  bar.innerHTML =
+    '<div class="st-row">' +
+    '<button type="button" id="st-exam">考试模式：关</button>' +
+    '<button type="button" id="st-filter">只看未掌握：关</button></div>' +
+    '<div class="st-row"><span id="st-count">统计中…</span></div>' +
+    '<div class="st-row"><button type="button" id="st-reset" class="st-warn">重置标记</button>' +
+    '<span class="st-credit">自测引擎</span></div>';
+  document.body.appendChild(bar);
+
+  function refreshCount() {
+    var y = 0, n = 0;
+    cards.forEach(function (c) {
+      var v = getItem(c.key);
+      if (v === "1") y++; else if (v === "0") n++;
+    });
+    document.getElementById("st-count").textContent =
+      "✓ 会 " + y + " · ✗ 没会 " + n + " / 共 " + cards.length + " 卡";
+  }
+
+  function setExam(on) {
+    document.body.classList.toggle("st-exam", on);
+    document.getElementById("st-exam").textContent = "考试模式：" + (on ? "开" : "关");
+    document.getElementById("st-exam").classList.toggle("st-active", on);
+    setMode((on ? "exam" : "noexam") + (getFilter() ? "+filter" : ""));
+  }
+  function getFilter() { return document.body.classList.contains("st-filter"); }
+  function setFilter(on) {
+    document.body.classList.toggle("st-filter", on);
+    document.getElementById("st-filter").textContent = "只看未掌握：" + (on ? "开" : "关");
+    document.getElementById("st-filter").classList.toggle("st-active", on);
+    var base = document.body.classList.contains("st-exam") ? "exam" : "noexam";
+    setMode(base + (on ? "+filter" : ""));
+  }
+
+  document.getElementById("st-exam").addEventListener("click", function () { setExam(!document.body.classList.contains("st-exam")); });
+  document.getElementById("st-filter").addEventListener("click", function () { setFilter(!getFilter()); });
+  document.getElementById("st-reset").addEventListener("click", function () {
+    if (!window.confirm("确定清除本手册全部" + cards.length + "条掌握度标记？")) return;
+    cards.forEach(function (c) { setItem(c.key, null); applyMark(c); });
+    refreshCount();
+  });
+
+  /* ---------- 恢复状态 ---------- */
+  var mode = getMode();
+  if (mode.indexOf("exam") === 0) setExam(true); else if (CFG.examDefault) setExam(true);
+  if (mode.indexOf("filter") >= 0) setFilter(true);
+  refreshCount();
+})();
+</script>
+
+
+
+<style id="qnav-style">
+a.qlink{cursor:pointer;color:#6b3fa0;font-weight:700;text-decoration:none;
+  border-bottom:1px dashed #b79ae0;padding:0 1px}
+a.qlink:hover{color:#c1121f;border-bottom-color:#c1121f;background:var(--f0e9f8,#f0e9f8)}
+.qlink-flash{animation:qnavflash 2.2s ease-out 1}
+@keyframes qnavflash{0%{box-shadow:0 0 0 3px #6b3fa0;background:#f0e9f8}
+  70%{box-shadow:0 0 0 3px rgba(107,63,160,.35)}100%{box-shadow:none}}
+#qnav-btn{display:none;position:fixed;right:20px;bottom:70px;z-index:9999;cursor:pointer;
+  border:none;border-radius:999px;background:#6b3fa0;color:#fff;font-weight:800;font-size:13px;
+  padding:10px 16px;box-shadow:0 6px 18px rgba(60,20,120,.35)}
+#qnav-btn:hover{background:#54327f}
+@media print{#qnav-btn{display:none!important}a.qlink{color:inherit;font-weight:inherit}}
+</style>
+<script id="qnav-cfg">window.QNAV={"mode": "cross", "crossLocal": "数学三真题按题号整理.html", "crossOld": "数学三真题按年份整理.html", "skip": ".katex,.katex-display,script,style,textarea,a,button,.qlink,.st-reveal,.st-markwrap,.tagline,.qhead,.nav,.banner"};</script>
+<script id="qnav-engine">/* 题号跳转引擎 v1 —— 2026-11-22
+ * window.QNAV = {mode:"local"|"cross", crossLocal, crossOld, skip}
+ * local：本文件内 "2017-21"/"2017 年第 21 题" → #y2017-21 卡片，支持"返回刚才的位置"（多级栈）
+ * cross：手册里的题号 → 跳到 按题号整理(2016—2026)/按年份整理(更早)
+ */
+(function () {
+  "use strict";
+  var CFG = window.QNAV || {};
+  var MODE = CFG.mode || "local";
+  var SKIP = CFG.skip || ".katex,.katex-display,script,style,textarea,a,button,.qlink,.st-reveal,.st-markwrap";
+  var P1 = /((?:19|20)\d{2})\s*[-–]\s*(\d{1,2})(?!\d)/g;  // (?!) 排除年段 2016—2020
+  var P2 = /((?:19|20)\d{2})\s*年第\s*(\d{1,2})\s*题/g;
+  var stack = [];
+
+  function findTarget(y, n) {
+    if (MODE === "local") {
+      return document.getElementById("y" + y + "-" + n);
+    }
+    return null; // cross 模式目标在外部文件
+  }
+  function crossHref(y, n) {
+    var pool = parseInt(y, 10) >= 2016 ? (CFG.crossLocal || "数学三真题按题号整理.html") : (CFG.crossOld || "数学三真题按年份整理.html");
+    return pool + "#y" + y + "-" + n;
+  }
+
+  /* ---------- 文本节点链接化 ---------- */
+  function skipNode(node) {
+    var p = node.parentElement;
+    while (p) {
+      if (p.id === "st-bar" || p.id === "qnav-btn") return true;
+      if (SKIP && p.closest && p.closest(SKIP)) return true;
+      p = p.parentElement;
+    }
+    return false;
+  }
+  function linkifyNode(node) {
+    var text = node.nodeValue;
+    if (!text || text.length < 6) return;
+    P1.lastIndex = 0; P2.lastIndex = 0;
+    var m, hits = [];
+    while ((m = P1.exec(text))) hits.push({ s: m.index, e: m.index + m[0].length, y: m[1], n: m[2] });
+    while ((m = P2.exec(text))) hits.push({ s: m.index, e: m.index + m[0].length, y: m[1], n: m[2] });
+    // P3：卡片内"年份：2016、2017、…"——同一题号跨年清单，逐年链接到同槽位其他年份卡
+    if (MODE === "local") {
+      var iy = text.indexOf("年份：");
+      if (iy >= 0 && node.parentElement) {
+        var card = node.parentElement.closest(".q,article");
+        if (card && card.id) {
+          var num0 = card.id.split("-")[1];
+          var runRe = /(?:19|20)\d{2}/g;
+          runRe.lastIndex = iy;
+          var mm;
+          while ((mm = runRe.exec(text))) {
+            var yr = mm[0];
+            if (findTarget(yr, num0) && card.id !== "y" + yr + "-" + num0) {
+              hits.push({ s: mm.index, e: mm.index + yr.length, y: yr, n: num0 });
+            }
+            if (runRe.lastIndex === mm.index) runRe.lastIndex++;
+          }
+        }
+      }
+    }
+    if (!hits.length) return;
+    hits.sort(function (a, b) { return a.s - b.s; });
+    // 去重叠
+    var clean = [], last = -1;
+    hits.forEach(function (h) { if (h.s >= last) { clean.push(h); last = h.e; } });
+    var frag = document.createDocumentFragment();
+    var pos = 0, made = 0;
+    clean.forEach(function (h) {
+      if (MODE === "local") {
+        if (!findTarget(h.y, h.n)) return;
+        var card = node.parentElement && node.parentElement.closest(".q,article");
+        if (card && card.id === "y" + h.y + "-" + h.n) return; // 卡片自身标题不链接
+      }
+      if (h.s > pos) frag.appendChild(document.createTextNode(text.slice(pos, h.s)));
+      var a = document.createElement("a");
+      a.className = "qlink";
+      a.textContent = text.slice(h.s, h.e);
+      a.setAttribute("data-y", h.y);
+      a.setAttribute("data-n", h.n);
+      a.title = MODE === "local" ? "跳到本题（↩ 可返回）" : "查看该题完整解析（浏览器后退可返回本页）";
+      frag.appendChild(a);
+      made++;
+      pos = h.e;
+    });
+    if (!made) return;
+    if (pos < text.length) frag.appendChild(document.createTextNode(text.slice(pos)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function linkifyAll() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.nodeValue || node.nodeValue.length < 6) return NodeFilter.FILTER_REJECT;
+        if (skipNode(node)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(linkifyNode);
+  }
+
+  /* ---------- 跳转与返回栈 ---------- */
+  function flash(el) {
+    if (!el) return;
+    el.classList.remove("qlink-flash");
+    void el.offsetWidth;
+    el.classList.add("qlink-flash");
+    setTimeout(function () { el.classList.remove("qlink-flash"); }, 2200);
+  }
+  function jumpLocal(y, n, a) {
+    var t = findTarget(y, n);
+    if (!t) return;
+    stack.push({ y: window.scrollY, label: a ? a.textContent : "" });
+    if (stack.length > 40) stack.shift();
+    location.hash = "y" + y + "-" + n;
+    t.scrollIntoView({ behavior: "smooth", block: "start" });
+    flash(t);
+    updateBtn();
+  }
+  function goBack() {
+    var rec = stack.pop();
+    updateBtn();
+    if (!rec) return;
+    window.scrollTo({ top: rec.y, behavior: "smooth" });
+  }
+  var btn = document.createElement("button");
+  btn.id = "qnav-btn";
+  btn.type = "button";
+  btn.textContent = "↩ 返回刚才的位置";
+  btn.title = "回到跳转前的位置（Esc 也可以）";
+  btn.addEventListener("click", goBack);
+  document.body.appendChild(btn);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && stack.length) goBack();
+  });
+  function updateBtn() {
+    btn.style.display = stack.length ? "block" : "none";
+    btn.textContent = "↩ 返回刚才的位置" + (stack.length > 1 ? "（" + stack.length + "）" : "");
+  }
+  updateBtn();
+
+  /* ---------- 点击委托 ---------- */
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest ? ev.target.closest("a.qlink") : null;
+    if (!a) return;
+    ev.preventDefault();
+    var y = a.getAttribute("data-y"), n = a.getAttribute("data-n");
+    if (MODE === "local") jumpLocal(y, n, a);
+    else window.location.href = crossHref(y, n);
+  });
+
+  /* ---------- 启动（等 KaTeX 渲染完再挂链接） ---------- */
+  function start() {
+    try { linkifyAll(); } catch (e) { /* 忽略单个失败 */ }
+    // 跨文件到达：URL 带 #y2023-21 时等渲染完成后重新定位并闪烁
+    var hm = location.hash.match(/y((?:19|20)\d{2})-(\d{1,2})/);
+    if (hm) {
+      var t = document.getElementById("y" + hm[1] + "-" + hm[2]);
+      if (t) setTimeout(function () {
+        t.scrollIntoView({ block: "start" });
+        flash(t);
+      }, 400);
+    }
+  }
+  if (document.readyState === "complete") setTimeout(start, 300);
+  else window.addEventListener("load", function () { setTimeout(start, 300); });
+})();
+</script>
+</body>
+</html>

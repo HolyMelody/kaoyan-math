@@ -1,0 +1,300 @@
+{
+  "date": "2026-11-28T10:47:44.132Z",
+  "pages": [
+    {
+      "title": "全局导读｜电脑互动版",
+      "katex": 11,
+      "katexErrors": [],
+      "replacement": false,
+      "raw": 0,
+      "h1": "考研数学三线性代数：四个主题看完整体系",
+      "overflow": false,
+      "links": [
+        "../index.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "labs.html",
+        "../mobile/index.html",
+        "space.html",
+        "labs.html#solve",
+        "matrix.html",
+        "labs.html#map",
+        "structure.html",
+        "labs.html#eigen",
+        "quadratic.html",
+        "labs.html#quad"
+      ],
+      "file": "index.html",
+      "exceptions": []
+    },
+    {
+      "title": "主题一：方程组与空间｜电脑互动版",
+      "katex": 80,
+      "katexErrors": [],
+      "replacement": false,
+      "raw": 0,
+      "h1": "主题一：方程组与空间",
+      "overflow": false,
+      "links": [
+        "../index.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "labs.html",
+        "../mobile/index.html",
+        "labs.html#solve",
+        "labs.html#span",
+        "labs.html#cramer"
+      ],
+      "file": "space.html",
+      "exceptions": []
+    },
+    {
+      "title": "主题二：矩阵及其运算、逆矩阵、伴随矩阵与秩｜电脑互动版",
+      "katex": 232,
+      "katexErrors": [],
+      "replacement": false,
+      "raw": 0,
+      "h1": "主题二：矩阵与线性变换",
+      "overflow": false,
+      "links": [
+        "../index.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "labs.html",
+        "../mobile/index.html",
+        "labs.html#map",
+        "labs.html#row",
+        "labs.html#inverse",
+        "labs.html#block"
+      ],
+      "file": "matrix.html",
+      "exceptions": []
+    },
+    {
+      "title": "主题三：不变量、特征方向与结构分解｜电脑互动版",
+      "katex": 79,
+      "katexErrors": [],
+      "replacement": false,
+      "raw": 0,
+      "h1": "主题三：不变量、特征方向与结构分解",
+      "overflow": false,
+      "links": [
+        "../index.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "labs.html",
+        "../mobile/index.html",
+        "labs.html#det",
+        "labs.html#eigen",
+        "labs.html#diagonal"
+      ],
+      "file": "structure.html",
+      "exceptions": []
+    },
+    {
+      "title": "主题四：二次型、正交与正定｜电脑互动版",
+      "katex": 46,
+      "katexErrors": [],
+      "replacement": false,
+      "raw": 0,
+      "h1": "主题四：二次型、正交与正定",
+      "overflow": false,
+      "links": [
+        "../index.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "labs.html",
+        "../mobile/index.html",
+        "labs.html#quad",
+        "labs.html#gram"
+      ],
+      "file": "quadratic.html",
+      "exceptions": []
+    },
+    {
+      "title": "交互实验室｜电脑互动版",
+      "katex": 16,
+      "katexErrors": [],
+      "replacement": false,
+      "raw": 0,
+      "h1": "交互实验室：把公式变成可以操作的对象",
+      "overflow": false,
+      "links": [
+        "../index.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "index.html",
+        "space.html",
+        "matrix.html",
+        "structure.html",
+        "quadratic.html",
+        "labs.html",
+        "../mobile/index.html",
+        "index.html"
+      ],
+      "file": "labs.html",
+      "exceptions": []
+    }
+  ],
+  "interactions": [
+    {
+      "lab": "map",
+      "visible": true,
+      "canvasPixels": true,
+      "text": "A = [1.4  0.5]\n[0.2  1.1]\nAx = (1.8, 1.08)\ndet A = 1.44；可逆：可以撤回变换"
+    },
+    {
+      "lab": "solve",
+      "visible": true,
+      "canvasPixels": null,
+      "text": "rank(A)=2，rank(A|b)=2；唯一解：n−r=0"
+    },
+    {
+      "lab": "span",
+      "visible": true,
+      "canvasPixels": true,
+      "text": "v₁=(1,0.5)，v₂=(-0.4,1.2)\nc₁v₁+c₂v₂=(0.6,1.7)\nrank=2；张成整个平面"
+    },
+    {
+      "lab": "row",
+      "visible": true,
+      "canvasPixels": null,
+      "text": "当前 A = [1  2]\n[3  4]"
+    },
+    {
+      "lab": "inverse",
+      "visible": true,
+      "canvasPixels": null,
+      "text": "A=[2  1]\n[1  1]\nx=(1.2, 0.7)，Ax=(3.1, 1.9)\ndet A=1；A⁻¹(Ax)=(1.2, 0.7)，成功回到原向量。"
+    },
+    {
+      "lab": "det",
+      "visible": true,
+      "canvasPixels": true,
+      "text": "列向量 (1.5,0.4) 与 (0.3,1.2)\ndet A=1.68，面积=1.68；方向保持"
+    },
+    {
+      "lab": "eigen",
+      "visible": true,
+      "canvasPixels": true,
+      "text": "x=(0.94, 0.342)，Ax=(2.221, 1.624)\n叉积 x₁(Ax)₂−x₂(Ax)₁=0.766\n不共线：方向发生变化"
+    },
+    {
+      "lab": "diagonal",
+      "visible": true,
+      "canvasPixels": null,
+      "text": "A^3=[14  13]\n[13  14]\n直接沿原坐标反复作用 3 次。"
+    },
+    {
+      "lab": "quad",
+      "visible": true,
+      "canvasPixels": true,
+      "text": "A=[2  0.6]\n[0.6  1.5]\n特征值约为 2.4，1.1；det A=2.64\n正定：等高线为椭圆"
+    },
+    {
+      "lab": "gram",
+      "visible": true,
+      "canvasPixels": true,
+      "text": "第 0/3 步：显示原始基 v₁、v₂\nu₁=(1, 0.4)，u₂=(-0.3, 1)\n内积=0.1；张成空间保持不变。"
+    },
+    {
+      "lab": "block",
+      "visible": true,
+      "canvasPixels": null,
+      "text": "将 [[A,B],[C,D]] 与 [[E,F],[G,H]] 按匹配块相乘。"
+    },
+    {
+      "lab": "cramer",
+      "visible": true,
+      "canvasPixels": null,
+      "text": "A=[2  1]\n[1  3]，b=(5, 9)\ndet A=5；行列式非零，可用，但高维通常消元更高效。"
+    },
+    {
+      "action": "document.querySelector('[data-preset=\"singular\"]').click();document.getElementBy"
+    },
+    {
+      "action": "document.querySelector('[data-tab=\"solve\"]').click();$('solveA').value='1 1\\n2 2"
+    },
+    {
+      "action": "document.querySelector('[data-tab=\"row\"]').click();$('leftApply').click();$('row"
+    },
+    {
+      "action": "document.querySelector('[data-tab=\"inverse\"]').click();document.querySelector('["
+    },
+    {
+      "action": "document.querySelector('[data-tab=\"eigen\"]').click();document.querySelector('[da"
+    },
+    {
+      "action": "document.querySelector('[data-tab=\"quad\"]').click();document.querySelector('[dat"
+    },
+    {
+      "action": "document.querySelector('[data-tab=\"gram\"]').click();$('gramStep').click();$('gra"
+    },
+    {
+      "action": "document.querySelector('[data-tab=\"cramer\"]').click();$('cramerSingular').click("
+    }
+  ],
+  "errors": [],
+  "labMath": {
+    "errors": [],
+    "canvases": 6
+  },
+  "search": {
+    "open": true,
+    "href": "index.html#guide-s2",
+    "results": 10,
+    "anchors": true
+  },
+  "brokenLocalLinks": [],
+  "brokenSearchTargets": [],
+  "mobile": {
+    "katex": 431,
+    "errors": 0,
+    "pageOverflow": false,
+    "formulaScroll": 0,
+    "overflowElements": []
+  }
+}

@@ -1,0 +1,40 @@
+-math">\[
+(A-\lambda I)x=0.
+\]
+
+所以二次型的主方向仍然要通过方程组求出。
+
+### 与矩阵和变换
+正交矩阵是长度不变的特殊变换。合同变换是二次型中的变量替换。
+
+### 与不变量和结构分解
+特征值决定正交标准形中的系数，惯性指数决定规范形中的正负号数量。
+
+### 本主题回收
+\[
+\boxed{
+\text{二次型描述方向上的平方量}
+\rightarrow
+\text{正交变换找到主方向}
+\rightarrow
+\text{合同变换化为标准形}
+\rightarrow
+\text{惯性指数记录符号结构}
+\rightarrow
+\text{正定性判断是否全程为正}
+}
+\]
+
+### 证明与分层例题补充
+
+### 矩阵乘积的逆连续操作先做右边，撤销时从最后一步开始：
+\[(AB)^{-1}=B^{-1}A^{-1}.\]
+这直接解释了矩阵方程和初等矩阵撤回时的逆序。
+
+### 线性无关的等价链\[\alpha_1,\ldots,\alpha_m\text{ 线性无关}\Longleftrightarrow Ac=0\text{ 只有零解}\Longleftrightarrow r(A)=m.\]
+先用定义判断相关性，再翻译成齐次方程组，最后用自由变量个数和秩完成计算。
+
+### 正定性的特征值证明\[A=Q\Lambda Q^T,\quad x^TAx=\sum_i\lambda_i y_i^2.\]
+所有特征值为正时所有非零方向都为正。存在非正特征值时，取对应特征向量即可构造反例。
+
+window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','button'],strict:false});});document.querySelectorAll('.display-math').forEach(el=>el.setAttribute('tabindex','0'));const t=document.getElementById('tocToggle'),m=document.getElementById('bookToc');if(t){document.querySelectorAll('main.book h1,main.book h2,main.book h3').forEach((h,i)=>{if(!h.id)h.id='section-'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName.toLowerCase();m.appendChild(a);});t.onclick=()=>m.hidden=!m.hidden;}

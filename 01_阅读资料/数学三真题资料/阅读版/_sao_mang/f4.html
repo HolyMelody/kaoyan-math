@@ -1,0 +1,111 @@
+<!-- ============ 无穷级数 ============ -->
+<section class="chapter" id="c-series" data-sub="gaoshu" data-ch="无穷级数">
+<h2><span class="no">六</span>无穷级数<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">级数是"无穷项相加"——收敛就是部分和的极限存在。本章 10 条，判别法是工具箱，幂级数是重点。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gs-series-basic" data-sub="gaoshu" data-ch="无穷级数" data-star="3">
+<div class="ftitle"><span class="idx">44</span>常数项级数的概念与性质<span class="en">Series Basics</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 1 题 · 整合 5 题</span></div>
+<div class="intu"><b>一句话直觉：</b>级数 $\sum a_n$ 就是部分和数列 $S_n=a_1+...+a_n$ 的极限——收敛就是"加到无穷多项后和住进了某个数"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$\lim S_n=S$ 存在则级数收敛。<b>必要条件</b>：收敛则 $a_n\to0$（反过来不成立，$\sum1/n$ 发散）。性质：收敛级数可逐项加减、去掉有限项不改变敛散性。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $a_n\to0$ 只是必要条件不是充分条件——调和级数 $\sum1/n$ 通项趋零但发散；② 收敛级数的和差仍收敛，但乘法（柯西乘积）数三不考。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断敛散、利用必要条件定参数——2016-19、2017-19、2020-14、2023-13、2024-4、2025-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：级数是"离散的积分"——傅里叶级数、泰勒级数都是它。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-seq-limit">数列极限</a><a href="#gs-power-radius">幂级数收敛半径</a></div></div>
+</article>
+
+<article class="fcard" id="gs-geo-p" data-sub="gaoshu" data-ch="无穷级数" data-star="3">
+<div class="ftitle"><span class="idx">45</span>几何级数与 p 级数<span class="en">Geometric &amp; p-Series</span><span class="stars st3">★★★</span><span class="chip-pos">判别标准 · 工具级</span></div>
+<div class="intu"><b>一句话直觉：</b>几何级数是"每项乘同一个比值"的级数，$|q|&lt;1$ 时收敛；p 级数是"$1/n^p$"，$p&gt;1$ 时收敛。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">几何级数 $\sum q^n$：$|q|&lt;1$ 收敛，和 $=\frac{1}{1-q}$。p 级数 $\sum\frac{1}{n^p}$：$p&gt;1$ 收敛，$p\le1$ 发散。这两个是<b>判别法的标准答案</b>——比值法、比较法都靠它们。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $|q|=1$ 时看具体形式（$\sum(-1)^n$ 振荡发散）；② p 级数 $p=1$ 是调和级数，发散；③ 几何级数求和公式只在 $|q|&lt;1$ 时成立。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">作为比较判别的标准，嵌在各判别法题里——2016-4、2017-4、2019-4、2020-4、2023-4、2024-4、2025-3 均涉及。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：复利 $\sum(1+r)^{-n}$ 是几何级数；无限期现金流折现也是。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-series-basic">常数项级数</a><a href="#gs-pos-test">正项级数判别法</a></div></div>
+</article>
+
+<article class="fcard" id="gs-pos-test" data-sub="gaoshu" data-ch="无穷级数" data-star="3">
+<div class="ftitle"><span class="idx">46</span>正项级数判别法<span class="en">Tests for Positive Series</span><span class="stars st3">★★★</span><span class="chip-pos">整合 4 题 · 公式族第 11 名（12 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>正项级数判别法是"五把钥匙"——比较、极限比较、比值、根值、积分，各开一把锁。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">五大判别法：<b>比较判别法</b>（$0\le a_n\le b_n$，$\sum b_n$ 收敛则 $\sum a_n$ 收敛）；<b>极限比较</b>（$\lim a_n/b_n=c\in(0,\infty)$ 同敛散）；<b>比值判别法</b>（$\lim a_{n+1}/a_n=\rho&lt;1$ 收敛）；<b>根值判别法</b>（$\lim\sqrt[n]{a_n}=\rho&lt;1$ 收敛）；<b>积分判别法</b>（$f$ 递减时 $\sum f(n)$ 与 $\int f$ 同敛散）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 比值法适合含阶乘、幂的级数；② 比较法要找"标准答案"（p 级数、几何级数）；③ 积分判别法要求 $f$ 递减且非负。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">正项级数判敛（含含参讨论）——2016-19、2017-19、2019-18、2020-14、2023-13、2024-4、2025-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部工具——判别级数敛散的标准方法。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-geo-p">几何级数与 p 级数</a><a href="#gs-alternating">交错级数</a></div></div>
+</article>
+
+<article class="fcard" id="gs-alternating" data-sub="gaoshu" data-ch="无穷级数" data-star="2">
+<div class="ftitle"><span class="idx">47</span>交错级数与莱布尼茨判别法<span class="en">Alternating Series</span><span class="stars st2">★★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>交错级数是"正负交替"的级数，莱布尼茨判别法说"绝对值递减趋零就收敛"——像钟摆逐渐停下。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">莱布尼茨定理：$a_n$ 单调递减趋于零，则 $\sum(-1)^{n-1}a_n$ 收敛。余项估计：$|R_n|\le a_{n+1}$（误差不超过首项）。注意：莱布尼茨条件只是<b>充分条件</b>不是必要条件。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">戈特弗里德·莱布尼茨，微积分的共同发明人之一，也是二进制的发明人。这条判别法是他在研究调和级数时发现的——$1-1/2+1/3-1/4+...=\ln 2$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 莱布尼茨条件只是充分条件，$a_n$ 不单调也可能收敛；② 交错级数可能条件收敛（$\sum(-1)^n/n$ 收敛但 $\sum1/n$ 发散）。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">交错级数判敛——2017-19、2020-14、2023-13 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：交错级数是"条件收敛"的典型代表，理解绝对收敛与条件收敛的区别。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-cond-abs">绝对收敛与条件收敛</a><a href="#gs-pos-test">正项级数判别法</a></div></div>
+</article>
+
+<article class="fcard" id="gs-cond-abs" data-sub="gaoshu" data-ch="无穷级数" data-star="3">
+<div class="ftitle"><span class="idx">48</span>绝对收敛与条件收敛<span class="en">Absolute &amp; Conditional Convergence</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题</span></div>
+<div class="intu"><b>一句话直觉：</b>绝对收敛是"把负号都去掉后仍收敛"——更强的收敛；条件收敛是"去掉负号就发散"——靠正负抵消才收敛。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">$\sum|a_n|$ 收敛则 $\sum a_n$ 绝对收敛（必收敛）；$\sum a_n$ 收敛但 $\sum|a_n|$ 发散则条件收敛。绝对收敛级数的和差仍绝对收敛；条件收敛级数重排可能改变和甚至发散（黎曼重排定理，数三不考但思想重要）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 绝对收敛 $\Rightarrow$ 收敛，但收敛 $\not\Rightarrow$ 绝对收敛；② 判断绝对收敛用 $|a_n|$ 的正项级数判别法；③ 条件收敛级数的和依赖项序，绝对收敛级数的和与序无关。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断绝对/条件收敛、绝对收敛的传递——2016-19、2017-19、2019-18、2020-4、2023-13、2024-4、2025-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：理解"无穷项相加"的微妙之处——条件收敛是"靠正负抵消的假收敛"。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-series-basic">常数项级数</a><a href="#gs-power-prop">幂级数的性质</a></div></div>
+</article>
+
+<article class="fcard" id="gs-power-radius" data-sub="gaoshu" data-ch="无穷级数" data-star="3">
+<div class="ftitle"><span class="idx">49</span>幂级数的收敛半径与收敛域<span class="en">Radius of Convergence</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 5 题 · 2016/2024/2025</span></div>
+<div class="intu"><b>一句话直觉：</b>幂级数 $\sum a_nx^n$ 在 $|x|&lt;R$ 内收敛、$|x|&gt;R$ 发散——$R$ 是"收敛边界"，像收音机的频道范围。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">收敛半径公式：$\rho=\lim\left|\frac{a_n}{a_{n+1}}\right|$ 或 $\rho=\lim\sqrt[n]{|a_n|}$。收敛区间 $(-R,R)$，端点 $x=\pm R$ 必须<b>单独判敛</b>才能定收敛域。缺项级数（奇偶项）要分别处理。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 端点必须单独判敛，别默认包含；② 缺项级数（如 $\sum x^{2n}$）要分别对奇偶项用公式；③ 变量替换（$x-1$、$2x$）要先化标准形再求 $R$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求收敛半径与收敛域（含缺项级数、变量替换）——2016-19、2017-19、2019-4、2020-14、2023-13、2024-4、2025-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：幂级数是"函数的多项式表示"——泰勒级数、傅里叶级数都是它。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-power-prop">幂级数的性质</a><a href="#gs-power-sum">幂级数的和函数</a></div></div>
+</article>
+
+<article class="fcard" id="gs-power-prop" data-sub="gaoshu" data-ch="无穷级数" data-star="3">
+<div class="ftitle"><span class="idx">50</span>幂级数的性质<span class="en">Properties of Power Series</span><span class="stars st3">★★★</span><span class="chip-pos">整合 3 题 · 2016/2024/2025</span></div>
+<div class="intu"><b>一句话直觉：</b>幂级数在收敛域内"无限可导、可积"——可以逐项求导、逐项积分，像对多项式一样操作。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心性质：和函数在收敛域内连续；可逐项求导 $\left(\sum a_nx^n\right)'=\sum na_nx^{n-1}$；可逐项积分 $\int\sum a_nx^n=\sum\frac{a_n}{n+1}x^{n+1}$。逐项求导/积分后收敛半径不变，但端点收敛性可能改变。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 逐项求导/积分只在收敛域内成立，端点要单独验证；② 逐项积分可能"扩大"收敛域（端点从发散变收敛）；③ 由系数递推证恒等式是常用技巧。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">逐项求导积分求和函数、由系数递推证恒等式——2016-19、2017-19、2019-4、2020-14、2023-13、2024-4、2025-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：幂级数是"解析函数的多项式表示"——解析延拓、特殊函数计算的基础。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-power-radius">幂级数收敛半径</a><a href="#gs-power-sum">幂级数的和函数</a></div></div>
+</article>
+
+<article class="fcard" id="gs-power-sum" data-sub="gaoshu" data-ch="无穷级数" data-star="3">
+<div class="ftitle"><span class="idx">51</span>幂级数的和函数<span class="en">Sum Function</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 5 题 · 2016/2024/2025</span></div>
+<div class="intu"><b>一句话直觉：</b>求幂级数的和函数就是"把无穷项相加化成闭式表达"——先求导化几何级数，再积分回来。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">常用路径：先求导 $S'(x)=\sum na_nx^{n-1}$ 化为几何级数 $\frac{1}{1-x}$ 或 $\frac{1}{(1-x)^2}$，积分回 $S(x)$。常用结果：$\sum\frac{x^n}{n}=-\ln(1-x)$、$\sum x^{2n}=\frac{1}{1-x^2}$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 求和函数后要写收敛域；② 逐项积分时常数项要用 $S(0)$ 定；③ 拆项后分别求和再合并。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求幂级数和函数——2016-19、2017-19、2019-4、2020-14、2023-13、2024-4、2025-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：幂级数和函数是"函数的幂级数表示"——初等函数展开、特殊函数计算。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-power-prop">幂级数的性质</a><a href="#gs-taylor">泰勒公式</a></div></div>
+</article>
+
+<article class="fcard" id="gs-taylor-series" data-sub="gaoshu" data-ch="无穷级数" data-star="3">
+<div class="ftitle"><span class="idx">52</span>初等函数的幂级数展开<span class="en">Taylor Series Expansion</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题 · 2016/2024/2025</span></div>
+<div class="intu"><b>一句话直觉：</b>把 $e^x$、$\sin x$、$\cos x$、$\ln(1+x)$、$(1+x)^\alpha$ 展开成幂级数——泰勒公式的"无穷项版"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心展开式：$e^x=\sum\frac{x^n}{n!}$、$\sin x=\sum(-1)^n\frac{x^{2n+1}}{(2n+1)!}$、$\cos x=\sum(-1)^n\frac{x^{2n}}{(2n)!}$、$\ln(1+x)=\sum(-1)^{n-1}\frac{x^n}{n}$、$(1+x)^\alpha=\sum\binom{\alpha}{n}x^n$。展开式唯一，可逐项比较系数。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 展开式唯一，别张冠李戴；② 先展开再逐项求导/积分得到新展开；③ 收敛域要单独写。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求展开式系数、函数展开成幂级数——2016-19、2017-19、2019-4、2020-14、2023-13、2024-4、2025-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：$e^x$ 的幂级数是数值计算的基础；$\sin x$、$\cos x$ 的展开是信号处理的原型。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-taylor">泰勒公式</a><a href="#gs-power-sum">幂级数的和函数</a></div></div>
+</article>
+
+<article class="fcard" id="gs-num-sum" data-sub="gaoshu" data-ch="无穷级数" data-star="2">
+<div class="ftitle"><span class="idx">53</span>数项级数求和<span class="en">Numerical Series Sum</span><span class="stars st2">★★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>求数项级数的和就是"借幂级数在收敛点取值"——先求和函数，再代端点值。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">方法：构造幂级数 $\sum a_nx^n$，求和函数 $S(x)$，在收敛点 $x=x_0$ 取值 $S(x_0)=\sum a_nx_0^n$。端点值由连续性取极限。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 幂级数在收敛域内连续，端点值可取极限；② 端点收敛性要单独验证；③ 拆项后分别求和再合并。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求数项级数的和——2017-19、2020-14、2023-13、2024-4、2025-3 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：数项级数求和是"级数计算"的终极目标。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gs-power-sum">幂级数的和函数</a><a href="#gs-series-basic">常数项级数</a></div></div>
+</article>
+
+</div>
+</section>
+
+<!-- @@NEXT4@@ -->

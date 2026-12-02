@@ -1,0 +1,298 @@
+@@@@mobile/index.html@@@@
+d
+Ae_2=\begin{pmatrix}2\\-1\end{pmatrix}.
+\]</div>
+<p>任意向量都可以写成</p>
+<div class="display-math">\[
+x=x_1e_1+x_2e_2.
+\]</div>
+<p>由于线性操作保持线性组合，</p>
+<div class="display-math">\[
+Ax=x_1Ae_1+x_2Ae_2.
+\]</div>
+<p>所以矩阵的每一列不是摆设，正是矩阵作用在基向量上的结果。</p>
+<h3><a class="heading-anchor" id="matrix-s4"></a>1.1 矩阵乘向量的列向量解释</h3>
+<p>若</p>
+<div class="display-math">\[
+A=[a_1\ a_2\ \cdots\ a_n],
+\qquad
+x=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix},
+\]</div>
+<p>则</p>
+<div class="display-math">\[
+Ax=x_1a_1+x_2a_2+\cdots+x_na_n.
+\]</div>
+<p>这一个公式，讲清了三个考研概念。</p>
+<ul><li>\(Ax=b\) 是判断 \(b\) 能否由 \(a_1,\ldots,a_n\) 线性表示；</li><li>\(A\) 的列空间是所有可能的输出；</li><li>\(Ax=0\) 的解组成零空间，是被操作送到零向量的输入方向。</li></ul>
+<p>后面讲方程组和向量组时，都会回到这个公式。</p>
+<h2><a class="heading-anchor" id="matrix-s5"></a>2. 矩阵乘法是连续执行操作</h2>
+<p>设 \(B\) 先作用于 \(x\)，再由 \(A\) 作用于结果。连续操作写成</p>
+<div class="display-math">\[
+x\xrightarrow{B}Bx\xrightarrow{A}A(Bx).
+\]</div>
+<p>因此复合操作的矩阵是 \(AB\)：</p>
+<div class="display-math">\[
+(AB)x=A(Bx).
+\]</div>
+<p>乘法顺序就是操作顺序：右边的矩阵先上场，左边的后上场。</p>
+<p>这解释了为什么一般有</p>
+<div class="display-math">\[
+AB\ne BA.
+\]</div>
+<p>先拉伸再旋转，和先旋转再拉伸，结果通常不一样。</p>
+<p>矩阵乘法满足结合律：</p>
+<div class="display-math">\[
+(AB)C=A(BC).
+\]</div>
+<p>结合律的意思是：连续操作可以重新加括号，但顺序不能随便换。</p>
+<h3><a class="heading-anchor" id="matrix-s6"></a>2.1 矩阵乘法的三种理解</h3>
+<p>同一个乘积 \(C=AB\) 有三种读法，考研里全都常考。</p>
+<h4>按元素读</h4>
+<div class="display-math">\[
+c_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+\]</div>
+<p>适合直接计算矩阵乘积。</p>
+<h4>按列读</h4>
+<p>若 \(B=[b_1\ \cdots\ b_p]\)，则</p>
+<div class="display-math">\[
+AB=[Ab_1\ \cdots\ Ab_p].
+\]</div>
+<p>适合处理 \(AX=B\) 和列向量组的线性表示。</p>
+<h4>按行读</h4>
+<p>若 \(A\) 的第 \(i\) 行是 \(r_i^T\)，则 \(AB\) 的第 \(i\) 行是</p>
+<div class="display-math">\[
+r_i^TB.
+\]</div>
+<p>适合理解左乘矩阵和行变换。</p>
+<h2><a class="heading-anchor" id="matrix-s7"></a>3. 单位矩阵是不改变的操作</h2>
+<h3><a class="heading-anchor" id="matrix-s8"></a>为什么需要单位矩阵？</h3>
+<p>要谈“撤回”，得先有个“什么都不做”的参照物。单位矩阵就是它。</p>
+<h3><a class="heading-anchor" id="matrix-s9"></a>单位矩阵是什么？</h3>
+<p>单位矩阵 \(I_n\) 满足</p>
+<div class="display-math">\[
+I_nx=x.
+\]</div>
+<p>所以它是乘法里的“中立元”：</p>
+<div class="display-math">\[
+I_mA=A,\qquad AI_n=A.
+\]</div>
+<p>下标在提醒维数要对得上：\(A\) 是 \(m\times n\)，左乘的 \(I\) 管 \(m\) 行，右乘的管 \(n\) 列。</p>
+<p>单位矩阵不只是个记号，它是判断“能不能撤回”的标尺。</p>
+<p>如果某个矩阵操作 \(A\) 可以撤回，就应该存在另一个操作 \(B\)，使得</p>
+<div class="display-math">\[
+BA=I.
+\]</div>
+<p>对方阵而言，左撤回和右撤回一致，于是写成</p>
+<div class="display-math">\[
+B=A^{-1}.
+\]</div>
+<h3><a class="heading-anchor" id="matrix-s10"></a>单位矩阵还能告诉我们什么？</h3>
+<p>单位矩阵具有一组基础性质：</p>
+<div class="display-math">\[
+I_n^{-1}=I_n,\qquad I_n^T=I_n,\qquad \det I_n=1,\qquad I_n^k=I_n.
+\]</div>
+<p>它与同阶矩阵可交换：</p>
+<div class="display-math">\[
+I_nA=AI_n=A.
+\]</div>
+<p>它还是所有初等矩阵的“母体”：对 \(I_n\) 做一次初等变换，就是一个初等矩阵。</p>
+<p>\(A\) 只要能经一串可逆操作变成 \(I_n\)，就说明它能撤回。后面的求逆、消元、可逆性，全从这一个判断展开。</p>
+<h2><a class="heading-anchor" id="matrix-s11"></a>4. 逆矩阵就是撤回操作</h2>
+<h3><a class="heading-anchor" id="matrix-s12"></a>为什么需要逆矩阵？</h3>
+<p>做完操作常常要还原输入。逆矩阵回答的就是：能不能撤回？怎么撤回？</p>
+<h3><a class="heading-anchor" id="matrix-s13"></a>4.1 最小例子</h3>
+<p>先研究一个只改变第二个坐标的操作：</p>
+<div class="display-math">\[
+(x,y)\mapsto(x,y+3x).
+\]</div>
+<p>矩阵表示为</p>
+<div class="display-math">\[
+E=
+\begin{pmatrix}
+1&0\\
+3&1
+\end{pmatrix}.
+\]</div>
+<p>要撤回这个操作，只需要把第二个坐标减去 \(3x\)：</p>
+<div class="display-math">\[
+(x,y+3x)\mapsto(x,y).
+\]</div>
+<p>撤回矩阵为</p>
+<div class="display-math">\[
+E^{-1}=
+\begin{pmatrix}
+1&0\\
+-3&1
+\end{pmatrix}.
+\]</div>
+<p>直接相乘可得</p>
+<div class="display-math">\[
+E^{-1}E=EE^{-1}=I.
+\]</div>
+<p>\(I\) 的意思是“操作痕迹为零”。逆矩阵不是神秘对象，就是把原操作一步步退回去的操作。</p>
+<h3><a class="heading-anchor" id="matrix-s14"></a>为什么有些矩阵可逆，有些矩阵不可逆？</h3>
+<p>可逆性的核心是信息是否被保留。</p>
+<p>拉伸、压缩、旋转和剪切仍然能区分不同输入。知道输出后，可以沿着相反操作回到输入。</p>
+<p>如果一个平面被压成一条线，同一条压缩方向上的无数个点会挤到同一个输出。输出已经分不清原来是哪个输入，撤回就不可能了。</p>
+<p>用函数的话说：可逆就是一一对应。</p>
+<p>用方程组的话说：每个 \(b\) 都让 \(Ax=b\) 有唯一解。</p>
+<p>用零空间的话说：只有零向量被送到零向量。</p>
+<p>用秩的话说：方阵没丢维数。</p>
+<p>用行列式的话说：面积体积没被压成零。</p>
+<p>五种说法，说的是同一件事。</p>
+<div class="display-math">\[
+\boxed{
+A\text{ 可逆}
+\Longleftrightarrow
+r(A)=n
+\Longleftrightarrow
+|A|\ne0
+\Longleftrightarrow
+Ax=0\text{ 只有零解}
+}
+\]</div>
+<h3><a class="heading-anchor" id="matrix-s15"></a>
+@@@@desktop/matrix.html@@@@
+ath">\[
+Ax=x_1a_1+x_2a_2+\cdots+x_na_n.
+\]</div>
+<p>这一个公式，讲清了三个考研概念。</p>
+<ul><li>\(Ax=b\) 是判断 \(b\) 能否由 \(a_1,\ldots,a_n\) 线性表示；</li><li>\(A\) 的列空间是所有可能的输出；</li><li>\(Ax=0\) 的解组成零空间，是被操作送到零向量的输入方向。</li></ul>
+<p>后面讲方程组和向量组时，都会回到这个公式。</p>
+<h2><a class="heading-anchor" id="matrix-s5"></a>2. 矩阵乘法是连续执行操作</h2>
+<p>设 \(B\) 先作用于 \(x\)，再由 \(A\) 作用于结果。连续操作写成</p>
+<div class="display-math">\[
+x\xrightarrow{B}Bx\xrightarrow{A}A(Bx).
+\]</div>
+<p>因此复合操作的矩阵是 \(AB\)：</p>
+<div class="display-math">\[
+(AB)x=A(Bx).
+\]</div>
+<p>乘法顺序就是操作顺序：右边的矩阵先上场，左边的后上场。</p>
+<p>这解释了为什么一般有</p>
+<div class="display-math">\[
+AB\ne BA.
+\]</div>
+<p>先拉伸再旋转，和先旋转再拉伸，结果通常不一样。</p>
+<p>矩阵乘法满足结合律：</p>
+<div class="display-math">\[
+(AB)C=A(BC).
+\]</div>
+<p>结合律的意思是：连续操作可以重新加括号，但顺序不能随便换。</p>
+
+<div class="figure">
+<img src="../assets/svg/fig08-先后有别.png" alt="矩阵乘法不可交换：AB≠BA" style="width:100%;max-width:860px">
+<figcaption>同样两个操作，换个先后，终点就不同。左图先摁 B 再摁 A（=AB），右图先摁 A 再摁 B（=BA），两个终点各不相同。先穿袜子后穿鞋，反过来谁都不行。</figcaption>
+</div>
+<h3><a class="heading-anchor" id="matrix-s6"></a>2.1 矩阵乘法的三种理解</h3>
+<p>同一个乘积 \(C=AB\) 有三种读法，考研里全都常考。</p>
+<h4>按元素读</h4>
+<div class="display-math">\[
+c_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+\]</div>
+<p>适合直接计算矩阵乘积。</p>
+<h4>按列读</h4>
+<p>若 \(B=[b_1\ \cdots\ b_p]\)，则</p>
+<div class="display-math">\[
+AB=[Ab_1\ \cdots\ Ab_p].
+\]</div>
+<p>适合处理 \(AX=B\) 和列向量组的线性表示。</p>
+
+<div class="figure">
+<img src="../assets/svg/fig09-合表的列.png" alt="矩阵乘积AB的列：A作用于B的每一列" style="width:100%;max-width:680px">
+<figcaption>乘积 AB 的第 j 列，就是用矩阵 A 去"摁"B 的第 j 列。这张图直接给出了矩阵乘法"按列读"的几何含义，也解释了为什么 AX=B 要按列拆成多个 Ax=bⱼ 来解。</figcaption>
+</div>
+<h4>按行读</h4>
+<p>若 \(A\) 的第 \(i\) 行是 \(r_i^T\)，则 \(AB\) 的第 \(i\) 行是</p>
+<div class="display-math">\[
+r_i^TB.
+\]</div>
+<p>适合理解左乘矩阵和行变换。</p>
+<h2><a class="heading-anchor" id="matrix-s7"></a>3. 单位矩阵是不改变的操作</h2>
+<h3><a class="heading-anchor" id="matrix-s8"></a>为什么需要单位矩阵？</h3>
+<p>要谈“撤回”，得先有个“什么都不做”的参照物。单位矩阵就是它。</p>
+<h3><a class="heading-anchor" id="matrix-s9"></a>单位矩阵是什么？</h3>
+<p>单位矩阵 \(I_n\) 满足</p>
+<div class="display-math">\[
+I_nx=x.
+\]</div>
+<p>所以它是乘法里的“中立元”：</p>
+<div class="display-math">\[
+I_mA=A,\qquad AI_n=A.
+\]</div>
+<p>下标在提醒维数要对得上：\(A\) 是 \(m\times n\)，左乘的 \(I\) 管 \(m\) 行，右乘的管 \(n\) 列。</p>
+<p>单位矩阵不只是个记号，它是判断“能不能撤回”的标尺。</p>
+<p>如果某个矩阵操作 \(A\) 可以撤回，就应该存在另一个操作 \(B\)，使得</p>
+<div class="display-math">\[
+BA=I.
+\]</div>
+<p>对方阵而言，左撤回和右撤回一致，于是写成</p>
+<div class="display-math">\[
+B=A^{-1}.
+\]</div>
+<h3><a class="heading-anchor" id="matrix-s10"></a>单位矩阵还能告诉我们什么？</h3>
+<p>单位矩阵具有一组基础性质：</p>
+<div class="display-math">\[
+I_n^{-1}=I_n,\qquad I_n^T=I_n,\qquad \det I_n=1,\qquad I_n^k=I_n.
+\]</div>
+<p>它与同阶矩阵可交换：</p>
+<div class="display-math">\[
+I_nA=AI_n=A.
+\]</div>
+<p>它还是所有初等矩阵的“母体”：对 \(I_n\) 做一次初等变换，就是一个初等矩阵。</p>
+<p>\(A\) 只要能经一串可逆操作变成 \(I_n\)，就说明它能撤回。后面的求逆、消元、可逆性，全从这一个判断展开。</p>
+<h2><a class="heading-anchor" id="matrix-s11"></a>4. 逆矩阵就是撤回操作</h2>
+<h3><a class="heading-anchor" id="matrix-s12"></a>为什么需要逆矩阵？</h3>
+<p>做完操作常常要还原输入。逆矩阵回答的就是：能不能撤回？怎么撤回？</p>
+<h3><a class="heading-anchor" id="matrix-s13"></a>4.1 最小例子</h3>
+<p>先研究一个只改变第二个坐标的操作：</p>
+<div class="display-math">\[
+(x,y)\mapsto(x,y+3x).
+\]</div>
+<p>矩阵表示为</p>
+<div class="display-math">\[
+E=
+\begin{pmatrix}
+1&0\\
+3&1
+\end{pmatrix}.
+\]</div>
+<p>要撤回这个操作，只需要把第二个坐标减去 \(3x\)：</p>
+<div class="display-math">\[
+(x,y+3x)\mapsto(x,y).
+\]</div>
+<p>撤回矩阵为</p>
+<div class="display-math">\[
+E^{-1}=
+\begin{pmatrix}
+1&0\\
+-3&1
+\end{pmatrix}.
+\]</div>
+<p>直接相乘可得</p>
+<div class="display-math">\[
+E^{-1}E=EE^{-1}=I.
+\]</div>
+<p>\(I\) 的意思是“操作痕迹为零”。逆矩阵不是神秘对象，就是把原操作一步步退回去的操作。</p>
+<h3><a class="heading-anchor" id="matrix-s14"></a>为什么有些矩阵可逆，有些矩阵不可逆？</h3>
+<p>可逆性的核心是信息是否被保留。</p>
+<p>拉伸、压缩、旋转和剪切仍然能区分不同输入。知道输出后，可以沿着相反操作回到输入。</p>
+<p>如果一个平面被压成一条线，同一条压缩方向上的无数个点会挤到同一个输出。输出已经分不清原来是哪个输入，撤回就不可能了。</p>
+<p>用函数的话说：可逆就是一一对应。</p>
+<p>用方程组的话说：每个 \(b\) 都让 \(Ax=b\) 有唯一解。</p>
+<p>用零空间的话说：只有零向量被送到零向量。</p>
+<p>用秩的话说：方阵没丢维数。</p>
+<p>用行列式的话说：面积体积没被压成零。</p>
+<p>五种说法，说的是同一件事。</p>
+<div class="display-math">\[
+\boxed{
+A\text{ 可逆}
+\Longleftrightarrow
+r(A)=n
+\Longleftrightarrow
+|A|\ne0
+\Longleftrightarrow
+Ax=0\text{ 只有零解}
+}
+\]</div>
+<h3><a class="heading-anchor" id="matrix-s15"></a>

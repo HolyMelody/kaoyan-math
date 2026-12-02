@@ -1,0 +1,24 @@
+desktop/space.html | 53 | 把 \(B\) 的列记为 \(b_j\)。\(AB\) 的第 \(j\) 列是 \(A b_j\)，因此：
+desktop/space.html | 54 | 同理，\(AB\) 的行空间包含在 \(B\) 的行空间中，所以 \(r(AB)\le r(B)\)。因此：
+desktop/matrix.html | 53 | 设 \(A,B\) 可逆。要验证 \(B^{-1}A^{-1}\) 是 \(AB\) 的逆，只需左右相乘：
+desktop/matrix.html | 49 | 撤销连续操作时，最后做的动作先撤销。这也是矩阵方程 \(AXB=C\) 必须从两侧分别消去的原因。
+desktop/matrix.html | 66 | 如果 \(A\) 不可逆，不能直接写逆矩阵，而应把 \(X\) 的每一列分别看成 \(Ax=b_j\)，再用列空间和秩判断是否有解。
+desktop/matrix.html | 49 | 若 \(A(a)X=B\) 有解，先把 \(B\) 的每一列记为 \(b_j\)。每列都必须满足：
+desktop/matrix.html | 45 | 基础题只需比较一个增广秩，综合题要找出使主元消失的临界参数，再分情形讨论唯一解与无穷多解。
+desktop/structure.html | 137 | 若 \(det(A)=0\)，则 \(A\) 不可逆，齐次方程 \(Ax=0\) 的系数矩阵秩小于未知数个数，因此存在自由变量和非零解。反过来，若存在非零 \(x\) 使 \(Ax=0\)，则 \(A\) 不可能可逆，否则左乘 \(A^{-1}\) 会得到 \(x=0\)。
+desktop/structure.html | 73 | 特征向量满足 \(Ax=\lambda x\)，移项得 \((\lambda I-A)x=0\)。要有非零解，系数矩阵必须不可逆，因此行列式为零。
+desktop/structure.html | 83 | 因为 \(x\ne0\)，所以 \(\lambda^2-3\lambda+2=0\)，特征值只能是 1 或 2。注意这一步只限制特征值，不能单独推出矩阵一定可对角化。
+desktop/structure.html | 83 | 设 \(Ax=\lambda x\)，允许 \(x\) 暂时是复向量。因为 \(A=A^T=\overline{A}^T\)，标量 \(x^*Ax\) 等于它的共轭：
+desktop/structure.html | 152 | 另一方面 \(Ax=\lambda x\)，所以 \(x^*Ax=\lambda x^*x\)。而 \(x^*x&gt;0\) 是实数，于是 \(\lambda x^*x=\overline{\lambda}x^*x\)，从而 \(\lambda=\overline{\lambda}\)，特征值为实数。
+desktop/structure.html | 71 | 设 \(Ax_1=\lambda_1x_1\)，\(Ax_2=\lambda_2x_2\)，且 \(A=A^T\)。同一个数量可以从两边计算：
+desktop/structure.html | 45 | 若 \(\lambda_1\ne\lambda_2\)，则 \(x_1^Tx_2=0\)。
+desktop/structure.html | 191 | 特征方程为 \((\lambda-2)^2(\lambda-3)=0\)。当 \(\lambda=2\) 时，\((A-2I)x=0\) 给出 \(x_3=0\)，特征空间由 \(e_1,e_2\) 张成，几何重数为 2；当 \(\lambda=3\) 时可取 \(x_3=1,x_2=1,x_1=0\)，得到 \(v_3=(0,1,1)^T\)。因此共有 3 个线性无关特征向量。
+desktop/structure.html | 117 | 把 \(AP\) 的三列分别计算，可得 \(AP=P\Lambda\)，左乘 \(P^{-1}\) 即得 \(P^{-1}AP=\Lambda\)。这一步就是完整的“特征方程 → 特征空间 → 重数 → 组装 \(P\) → 验证”。
+desktop/structure.html | 203 | 若 \(A^2=A\) 且 \(r(A)=2\)，则对特征向量有 \(\lambda^2=\lambda\)，所以特征值只能是 0、1。三阶矩阵秩为 2，说明特征值 1 的个数为 2，另一个为 0，因此 \(\det A=0\)。若 \(A\sim B\)，且 A 的特征值为 1、2、3，则 \(B^2-3B\sim A^2-3A\)，其行列式为 \((1^2-3)(2^2-6)(3^2-9)=0\)。
+desktop/structure.html | 42 | 把第 \(i\) 行替换为 \(r_i+kr_j\)。按第 \(i\) 行的线性性：
+desktop/quadratic.html | 59 | 设 \(K^T=-K\)，则标量 \(x^TKx\) 同时等于自己的转置和相反数，所以 \(x^TKx=0\)。因此：
+desktop/quadratic.html | 45 | 实对称矩阵可以正交对角化 \(A=Q\Lambda Q^T\)。令 \(x=Qy\)，则：
+desktop/quadratic.html | 88 | 若所有 \(\lambda_i&gt;0\)，非零 \(y\) 必使上式为正。若某个 \(\lambda_j\le0\)，取 \(y=e_j\) 就得到非正值，所以矩阵不正定。
+desktop/quadratic.html | 108 | 基础：用顺序主子式判断 2×2 对称矩阵 正定。进阶：含参数时先写 \(Delta_1&gt;0,Delta_2&gt;0\)，再求参数区间。综合：若题目给出正交标准形，直接从特征值读取正定性、惯性指数和最小特征值。
+desktop/quadratic.html | 155 | 令 \(y_1=x_1+x_2+x_3\)，\(y_2=x_2+x_3\)。此时 \(f=y_1^2+y_2^2\)，第三个方向没有平方项。为了显式写出第三个自由方向，可令 \(y_3=x_3\)，得到标准形 \(y_1^2+y_2^2+0y_3^2\)，正惯性指数为 2，负惯性指数为 0，零惯性指数为 1。
+desktop/quadratic.html | 83 | 先看能否对某个变量完成平方。若某一步剩余部分没有平方项，先做换元把交叉项变成平方，再读惯性指数。参数使某个平方系数变为零时，必须单独分情形，不能沿用除以该参数的配方。

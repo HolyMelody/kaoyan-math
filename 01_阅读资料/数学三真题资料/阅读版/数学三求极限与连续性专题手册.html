@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学三 · 求极限与连续性专题手册（本质版）</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8; --paper:#ffffff; --ink:#1f2733; --sub:#5b6675;
+    --red:#c1121f; --red-soft:#fdecec; --navy:#15324f; --navy-soft:#e8eff6;
+    --amber:#a8600a; --amber-soft:#fdf1e0; --green:#0f7355; --green-soft:#e5f4ee;
+    --purple:#6b3fa0; --purple-soft:#f0e9f8;
+    --line:#e2e6ea; --shadow:0 2px 12px rgba(20,40,70,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  .katex{font-size:1.02em;position:relative}
+  .banner{background:linear-gradient(125deg,#0f2942 0%,#15324f 45%,#6b3fa0 100%);
+    color:#fff;padding:36px 20px 32px;position:relative;overflow:hidden}
+  .banner .in{max-width:1000px;margin:auto;position:relative;z-index:1}
+  .banner h1{margin:0 0 6px;font-size:28px;letter-spacing:1px;font-weight:800}
+  .banner .sub{font-size:14.5px;opacity:.9}
+  .banner .metaline{margin-top:12px;font-size:13px;opacity:.88}
+  .banner .metaline span{display:inline-block;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);padding:3px 11px;border-radius:999px;margin:2px 6px 0 0}
+  .nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .in{max-width:1000px;margin:auto;padding:9px 20px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+  .nav a{color:var(--navy);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:7px;white-space:nowrap;font-weight:600}
+  .nav a:hover{background:var(--navy-soft)}
+  .nav .spacer{flex:1}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 70px}
+  h2{font-size:22px;margin:44px 0 4px;padding-bottom:9px;border-bottom:3px solid var(--purple);
+    color:var(--navy);font-weight:800;scroll-margin-top:60px}
+  h2 .no{color:var(--purple);margin-right:9px}
+  h2 .star{font-size:14px;color:var(--amber);margin-left:8px;letter-spacing:2px}
+  h3{font-size:16.5px;margin:26px 0 10px;color:var(--navy);padding-left:11px;
+    border-left:4px solid var(--amber);scroll-margin-top:60px}
+  h4{font-size:15px;margin:20px 0 8px;color:var(--navy)}
+  .lead{color:var(--sub);font-size:13.5px;margin:4px 0 14px}
+  .fml{background:#fbfaf7;border:1px dashed #d3ccbc;border-radius:9px;
+    padding:9px 14px;margin:10px 0;overflow-x:auto;text-align:center}
+  .fml .katex{font-size:1.06em}
+  .steps ol{margin:6px 0;padding-left:24px}
+  .steps li{margin:6px 0;font-size:14px}
+  .note{border-left:4px solid var(--navy);background:var(--navy-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .tip{border-left:4px solid var(--green);background:var(--green-soft);
+    padding:11px 15px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-weight:700;white-space:nowrap}
+  td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#f7f9fb}
+  .tblwrap{overflow-x:auto;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--paper);margin:12px 0}
+  td.ctr{text-align:center}
+  td.stars{color:var(--amber);letter-spacing:1px;white-space:nowrap}
+  td.sno{font-weight:800;color:var(--navy);white-space:nowrap}
+  td.kpn{font-weight:700;color:var(--navy)}
+  .kstat{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 8px;
+    padding:6px 10px;background:#f2f6fb;border:1px solid #dde6ef;border-radius:8px;font-size:12px}
+  .kstat .klabel{font-weight:800;color:var(--navy);letter-spacing:1px}
+  .kb{background:#fff;border:1px solid #d5dde5;border-radius:5px;padding:1px 7px;color:#3c4956;font-weight:600}
+  .kb-hot{background:var(--red-soft);border-color:#eec6c9;color:var(--red)}
+  .kb-press{background:var(--purple-soft);border-color:#dcc8ef;color:var(--purple)}
+  .kx{color:var(--sub)}
+  .qbox{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:var(--shadow)}
+  .qmeta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .qt{background:#eef2f6;border:1px solid #d9e1e8;border-radius:5px;padding:1px 8px;font-size:12px;font-weight:700;color:#3c4956}
+  .qt-y{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .qt-press{background:var(--purple-soft);border-color:#dcc8ef;color:var(--purple)}
+  .qt-kp{background:var(--red-soft);border-color:#eec6c9;color:var(--red)}
+  .qt-x{background:var(--amber-soft);border-color:#ecd3ae;color:var(--amber)}
+  .qcross{border-left:4px solid var(--amber);background:var(--amber-soft);
+    padding:8px 12px;border-radius:0 8px 8px 0;margin:6px 0;font-size:13px}
+  .qstem{background:#fbfaf7;border:1px solid #e6e2d8;border-radius:9px;padding:10px 14px;font-size:14.5px}
+  .qstem .opt{margin-top:5px}
+  .qrow{display:grid;grid-template-columns:52px 1fr;gap:4px 10px;margin-top:9px;font-size:13.8px}
+  .qk{font-weight:800;color:var(--navy);white-space:nowrap}
+  .qk-sol{color:var(--green)}
+  .qv{color:#33404f}
+  .qans{margin-top:9px;background:var(--green-soft);border:1px solid #cfe6dc;border-radius:8px;padding:7px 12px;font-size:13.8px}
+  .qrow-pit .qv{color:#8a3324}
+  .lmap{border-left:4px solid var(--purple);background:var(--purple-soft);padding:8px 13px;border-radius:0 8px 8px 0;margin:4px 0 10px;font-size:13px;color:#4a2d70}
+  .flowmap{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;margin:14px 0}
+  .fl-title{font-weight:800;color:var(--navy);font-size:14px;margin:4px 0 10px}
+  .fl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .fl-node{background:var(--navy-soft);border:1px solid #c7d6e5;border-radius:9px;padding:6px 12px;font-size:12.8px;font-weight:700;color:var(--navy);text-align:center;line-height:1.5}
+  .fl-node i{font-weight:400;color:var(--sub);font-style:normal;font-size:11.5px}
+  .fl-arrow{color:var(--purple);font-weight:800;font-size:16px}
+  .fl-tag{margin-top:8px;font-size:12.5px;color:var(--sub)}
+  .fl-tag a{color:var(--purple);text-decoration:none;font-weight:700;margin-right:8px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){
+    body{font-size:14.5px}
+    .banner h1{font-size:23px}
+    .grid2{grid-template-columns:1fr}
+    .nav .in{padding:8px 12px}
+    .qrow{grid-template-columns:1fr;gap:2px}
+    .wrap{padding:0 12px 60px}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner"><div class="in">
+  <h1>数学三 · 求极限与连续性专题手册（本质版）</h1>
+  <div class="sub">一个本质，三件事 —— 极限就是"逼近"：抓主部、做变形、认结构；40 年 116 道真题全纳入</div>
+  <div class="metaline">
+    <span>40 年 116 题 · 每年 2—4 道</span><span>等价无穷小与泰勒：全卷第 1 大公式族（62 题）</span>
+    <span>每题：一句话本质 + 精解 + 答案 + 易错</span>
+  </div>
+</div></div>
+
+<div class="nav"><div class="in">
+  <a href="#top">首页</a><a href="#s1">主线</a><a href="#s2">公式大全</a><a href="#s3">考情</a>
+  <a href="#s4">等价无穷小</a><a href="#s5">未定式</a><a href="#s6">数列与定义</a><a href="#s7">跨章工具</a>
+  <a href="#s8">连续间断</a><a href="#s9">结论</a><a href="#s10">考前</a>
+  <span class="spacer"></span>
+  <a href="公式速记手册.html">公式速记</a>
+  <a href="数学三微分方程与差分方程专题手册.html">微分方程专题</a>
+</div></div>
+
+<div class="wrap" id="top">
+
+
+<h2 id="s1"><span class="no">一</span>全章只有一条主线</h2>
+<p class="lead">极限公式多、方法多，但所有方法都只做一件事：<b>用"足够接近"代替"到达"</b>。看懂这一句，方法就不再是散点。</p>
+
+<div class="flowmap">
+<div class="fl-title">① 极限是什么 —— 不问"到了没有"，只问"无限接近谁"</div>
+<div class="fl-row"><span class="fl-node">过程：x→x₀ 或 n→∞<br><i>永远不到</i></span><span class="fl-arrow">→</span><span class="fl-node">观察函数值的变化<br><i>越来越贴近某数</i></span><span class="fl-arrow">→</span><span class="fl-node">这个数就是极限<br><i>与"该点取值"无关</i></span></div>
+<div class="fl-title" style="margin-top:14px">② 算极限只做三件事</div>
+<div class="fl-row"><span class="fl-node">抓主部<br><i>等价无穷小 / 泰勒</i></span><span class="fl-arrow">·</span><span class="fl-node">做变形<br><i>洛必达 / 有理化 / 取对数</i></span><span class="fl-arrow">·</span><span class="fl-node">认结构<br><i>导数定义 / 积分定义 / 递推</i></span></div>
+<div class="fl-title" style="margin-top:14px">③ 两个使用场景 —— 这是极限频率高的原因</div>
+<div class="fl-row"><span class="fl-node">直接考<br><i>求极限值、比阶、定参数</i></span><span class="fl-arrow">⇄</span><span class="fl-node">当工具用<br><i>导数、积分、级数、渐近线、连续性</i></span></div>
+</div>
+
+<div class="note"><b>一句话总纲：</b>极限 = 逼近；算极限 = 抓主部 + 做变形 + 认结构；连续性、导数、积分、级数、渐近线都建立在极限上，所以极限几乎出现在每张卷子的每一部分。<b>记住这三句，等于记住了全章目录。</b></div>
+
+<h3>三件事分别是什么</h3>
+<div class="tblwrap"><table>
+<tr><th>动作</th><th>什么时候用</th><th>核心工具</th><th>真题里的分量</th></tr>
+<tr><td class="kpn">抓主部</td><td>乘除因子、加减后主部不消</td><td>等价无穷小、泰勒展开</td><td class="stars">★★★★★ 62 题（全卷第 1）</td></tr>
+<tr><td class="kpn">做变形</td><td>主部相消、幂指函数、根式差</td><td>洛必达、通分、有理化、取对数、倒代换</td><td class="stars">★★★ 洛必达仅 4 题独立出现</td></tr>
+<tr><td class="kpn">认结构</td><td>式子长得像导数/积分定义、数列递推</td><td>导数定义、定积分定义、夹逼、单调有界</td><td class="stars">★★★★ 解答题高频切入点</td></tr>
+</table></div>
+<div class="tip"><b>关键认知：</b>教材讲得最多的是洛必达，真题真正的主角却是等价无穷小与泰勒（频率是洛必达的 15 倍）。所以本手册把"抓主部"放在最前面、讲得最透，洛必达只作为一种备用变形手段。</div>
+
+
+<h2 id="s2"><span class="no">二</span>公式大全：极限、连续与求导一次列全 <span class="star">★★★★★</span></h2>
+<p class="lead">前面各章只在"用到时"讲公式，这一章做完整清单。这里的公式几乎都能从四个源头现场推出来：<b>极限的比值定义、泰勒展开、乘积求导、反函数求导</b>。会推就不怕忘——死记是下策。</p>
+
+<h3>2.1 极限的语言与运算（定义级公式）</h3>
+<div class="tblwrap"><table>
+<tr><th>定义 / 公式</th><th>一句话推理与用法</th></tr>
+<tr><td>$\lim\limits_{x\to x_0}f(x)=A\iff\forall\varepsilon>0,\ \exists\delta>0:\ 0<|x-x_0|\lt\delta\Rightarrow|f(x)-A|\lt\varepsilon$</td><td>注意是<b>去心</b>邻域：极限与 $f(x_0)$ 是否有定义、等于多少都无关</td></tr>
+<tr><td>$\lim\limits_{n\to\infty}a_n=A\iff\forall\varepsilon>0,\ \exists N:\ n>N\Rightarrow|a_n-A|\lt\varepsilon$</td><td>把 $\delta$ 换成 $N$ 的同一套语言；"从某一项之后"就是有限项不影响极限</td></tr>
+<tr><td>$\lim\limits_{x\to x_0}f(x)=A\iff f(x_0^-)=f(x_0^+)=A$</td><td>分段点、含绝对值的点必须左右分开算</td></tr>
+<tr><td>$\lim(f\pm g)=\lim f\pm\lim g$，$\lim(fg)=\lim f\cdot\lim g$，$\lim\frac fg=\frac{\lim f}{\lim g}\ (\lim g\ne0)$</td><td>极限的四则运算：前提是参与运算的极限都存在（商的分母非零）</td></tr>
+<tr><td>$\lim f(g(x))=f\big(\lim g(x)\big)$（$f$ 在该点连续）</td><td>复合的极限可以"穿过"连续函数；不连续时不能穿</td></tr>
+<tr><td>保号性：$\lim f=A>0\Rightarrow$ 某去心邻域内 $f>0$</td><td>取 $\varepsilon=A/2$ 即可；用它判断零点定理的符号条件</td></tr>
+<tr><td>有界性：极限存在 $\Rightarrow$ 局部有界</td><td>收敛数列必有界（逆命题不成立，如有界振荡）</td></tr>
+<tr><td>夹逼：$g\le f\le h$ 且 $\lim g=\lim h=A\Rightarrow\lim f=A$</td><td>定义法证明的主武器：两面夹同一个数</td></tr>
+<tr><td>单调有界准则：单调 + 有界 $\Rightarrow$ 收敛</td><td>递推数列的标配；收敛后再对递推式取极限解方程</td></tr>
+<tr><td>柯西准则：$\lim a_n$ 存在 $\iff\forall\varepsilon>0,\exists N,\forall m,n>N:\ |a_m-a_n|\lt\varepsilon$</td><td>不预先知道极限值时用它判收敛</td></tr>
+<tr><td>$\beta=o(\alpha)\iff\lim\frac\beta\alpha=0$；$\beta=O(\alpha)\iff|\beta|\le M|\alpha|$；$\alpha\sim\beta\iff\lim\frac\beta\alpha=1$</td><td>三种"阶"的语言，本质全是比值 $\beta/\alpha$ 的极限</td></tr>
+<tr><td>$\alpha\sim\beta\iff\alpha-\beta=o(\beta)\iff\lim\frac{\alpha-\beta}\beta=0$</td><td>等价替换的理论依据：差是更高阶的小量</td></tr>
+<tr><td>$\lim\limits_{x\to0}\frac{\sin x}{x}=1$；$\lim\limits_{x\to\infty}\left(1+\frac1x\right)^x=e$</td><td>两个重要极限；一般化 $\lim(1+\frac ax)^{bx}=e^{ab}$</td></tr>
+<tr><td>$\lim\frac{f}{g}=\lim\frac{f'}{g'}$（$\frac00$ 或 $\frac\infty\infty$，且导数比极限存在）</td><td>洛必达：只在未定式上用；其他型先化为这两型</td></tr>
+<tr><td>$f(x)=\sum\limits_{k=0}^{n}\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+o((x-x_0)^n)$</td><td>泰勒公式（Peano 余项）；求极限时展开到"首个不消项"即可</td></tr>
+<tr><td>余项拉格朗日型：$R_n=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$</td><td>用来做<b>证明题</b>和误差估计，求极限一般不用</td></tr>
+</table></div>
+
+<h3>2.2 常用泰勒展开与等价无穷小（$x\to0$）</h3>
+<p class="lead">这一张表是全章最值钱的东西。左列给出前几项，右列的等价关系<b>全部由左列删去高阶项得到</b>——所以不用单独背等价表。表中 $x$ 换成任何趋于 0 的 $u(x)$ 都成立。</p>
+<div class="tblwrap"><table>
+<tr><th>函数</th><th>泰勒展开（前几项）</th><th>常用等价 / 差式主部</th></tr>
+<tr><td>$e^x$</td><td>$1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$</td><td>$e^x-1\sim x$；$e^x-1-x\sim\frac{x^2}{2}$</td></tr>
+<tr><td>$a^x$</td><td>$1+x\ln a+\frac{(x\ln a)^2}{2}+o(x^2)$</td><td>$a^x-1\sim x\ln a$</td></tr>
+<tr><td>$\sin x$</td><td>$x-\frac{x^3}{6}+\frac{x^5}{120}+o(x^5)$</td><td>$\sin x\sim x$；$x-\sin x\sim\frac{x^3}{6}$</td></tr>
+<tr><td>$\cos x$</td><td>$1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)$</td><td>$1-\cos x\sim\frac{x^2}{2}$</td></tr>
+<tr><td>$\tan x$</td><td>$x+\frac{x^3}{3}+\frac{2x^5}{15}+o(x^5)$</td><td>$\tan x\sim x$；$\tan x-x\sim\frac{x^3}{3}$</td></tr>
+<tr><td>$\arcsin x$</td><td>$x+\frac{x^3}{6}+\frac{3x^5}{40}+o(x^5)$</td><td>$\arcsin x\sim x$；$\arcsin x-x\sim\frac{x^3}{6}$</td></tr>
+<tr><td>$\arctan x$</td><td>$x-\frac{x^3}{3}+\frac{x^5}{5}+o(x^5)$</td><td>$\arctan x\sim x$；$x-\arctan x\sim\frac{x^3}{3}$</td></tr>
+<tr><td>$\ln(1+x)$</td><td>$x-\frac{x^2}{2}+\frac{x^3}{3}+o(x^3)$</td><td>$\ln(1+x)\sim x$；$\ln(1+x)-x\sim-\frac{x^2}{2}$</td></tr>
+<tr><td>$(1+x)^a$</td><td>$1+ax+\frac{a(a-1)}{2}x^2+o(x^2)$</td><td>$(1+x)^a-1\sim ax$（含 $\sqrt[n]{1+x}-1\sim\frac xn$）</td></tr>
+<tr><td>$\frac1{1-x}$</td><td>$1+x+x^2+x^3+\cdots$</td><td>$\frac1{1-x}-1\sim x$；几何级数的母公式</td></tr>
+<tr><td>$\frac1{1+x}$</td><td>$1-x+x^2-x^3+\cdots$</td><td>把上式的 $x$ 换成 $-x$</td></tr>
+</table></div>
+<div class="tip"><b>怎么记这张表：</b>只记 $e^x,\sin x,\cos x,\ln(1+x),(1+x)^a$ 五个的展开，$\tan,\arcsin,\arctan$ 由 $\sin$ 的展开逐项操作得到（例如 $\arctan'=\frac1{1+x^2}=1-x^2+\cdots$ 再积分）。差式主部一律是"相消后的第一个非零项"。</div>
+
+<h3>2.3 常用极限值与数列极限（直接查）</h3>
+<div class="tblwrap"><table>
+<tr><th>极限</th><th>结果</th><th>为什么</th></tr>
+<tr><td>$\lim\limits_{n\to\infty}\sqrt[n]{n}$，$\lim\limits_{n\to\infty}\sqrt[n]{a}\ (a>0)$</td><td>$1$，$1$</td><td>取对数化为 $\frac{\ln n}{n}\to0$</td></tr>
+<tr><td>$\lim\limits_{n\to\infty}\frac{n^k}{a^n}\ (a>1,k>0)$</td><td>$0$</td><td>指数增长快于任何幂</td></tr>
+<tr><td>$\lim\limits_{n\to\infty}\frac{a^n}{n!}$</td><td>$0$</td><td>比值 $\frac{a}{n+1}\to0$</td></tr>
+<tr><td>$\lim\limits_{n\to\infty}\left(1+\frac1n\right)^n$</td><td>$e$</td><td>第二个重要极限的数列形式</td></tr>
+<tr><td>$\lim\limits_{n\to\infty}\frac1n\sum\limits_{k=1}^{n}f\left(\frac kn\right)$</td><td>$\int_0^1f(x)\,dx$</td><td>定积分定义（黎曼和）；分母是 $n$ 就想到它</td></tr>
+<tr><td>$\lim\limits_{n\to\infty}\sum\limits_{k=1}^{n}f\left(a+\frac{k(b-a)}{n}\right)\frac{b-a}{n}$</td><td>$\int_a^b f(x)\,dx$</td><td>上一行的推广</td></tr>
+</table></div>
+
+<h3>2.4 连续性与间断点（判定公式）</h3>
+<div class="tblwrap"><table>
+<tr><th>概念 / 公式</th><th>判定要点</th></tr>
+<tr><td>$f$ 在 $x_0$ 连续 $\iff \lim\limits_{x\to x_0}f(x)=f(x_0)$</td><td>三件事同时成立：极限存在、有定义、两者相等；等价于 $f(x_0^-)=f(x_0^+)=f(x_0)$</td></tr>
+<tr><td>左连续：$f(x_0^-)=f(x_0)$；右连续：$f(x_0^+)=f(x_0)$</td><td>闭区间端点只要求单侧连续</td></tr>
+<tr><td>可去间断（第一类）</td><td>$\lim f$ 存在但不等于 $f(x_0)$（或无定义）；补一个值就能连续</td></tr>
+<tr><td>跳跃间断（第一类）</td><td>$f(x_0^-)\ne f(x_0^+)$，且两侧都有限；跳跃度为差值的绝对值</td></tr>
+<tr><td>无穷间断（第二类）</td><td>至少一个单侧极限为 $\infty$</td></tr>
+<tr><td>振荡间断（第二类）</td><td>单侧极限不存在但不为无穷，如 $\sin\frac1x$</td></tr>
+<tr><td>零点定理：$f(a)f(b)\lt0\Rightarrow\exists\xi\in(a,b),f(\xi)=0$</td><td>闭区间连续 + 两端异号；证明存在性用</td></tr>
+<tr><td>介值定理：$f$ 连续，$c$ 介于 $f(a),f(b)$ 之间 $\Rightarrow\exists\xi,f(\xi)=c$</td><td>零点定理是它取 $c=0$ 的特例</td></tr>
+<tr><td>最值定理：闭区间上连续必有最大最小值</td><td>证明有界性、不等式时先搬它出来</td></tr>
+<tr><td>可导 $\Rightarrow$ 连续；连续 $\nRightarrow$ 可导</td><td>$|x|$ 在 0 处连续但不可导；分段点先查连续再查左右导数</td></tr>
+</table></div>
+
+<h3>2.5 求导的法则（全部由乘积求导与链式法则生成）</h3>
+<div class="tblwrap"><table>
+<tr><th>法则</th><th>公式</th><th>一句话推理</th></tr>
+<tr><td>导数定义</td><td>$f'(x_0)=\lim\limits_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}=\lim\limits_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$</td><td>增量比的极限；看到差商结构就认出它</td></tr>
+<tr><td>左右导数</td><td>$f'_+(x_0)=\lim\limits_{h\to0^+}\frac{f(x_0+h)-f(x_0)}h$，$f'_-(x_0)$ 类似；可导 $\iff f'_+=f'_-$</td><td>含绝对值、分段函数必查两侧</td></tr>
+<tr><td>四则</td><td>$(u\pm v)'=u'\pm v',\ (uv)'=u'v+uv',\ \left(\frac uv\right)'=\frac{u'v-uv'}{v^2}$</td><td>乘积法则是唯一的"新"规则，其余由极限四则运算直接来</td></tr>
+<tr><td>复合（链式）</td><td>$\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}$</td><td>增量比相乘，中间的 $du$ 约掉</td></tr>
+<tr><td>反函数</td><td>$\frac{dy}{dx}=\frac1{dx/dy}$，即 $(f^{-1})'(y)=\frac1{f'(x)}$</td><td>$y=f(x)$ 两边对 $y$ 求导，得 $1=f'(x)\frac{dx}{dy}$</td></tr>
+<tr><td>隐函数</td><td>$F(x,y)=0$ 两边对 $x$ 求导（$y$ 看作 $x$ 的函数），解出 $y'$</td><td>$y$ 的导数每次都多出一个 $y'$</td></tr>
+<tr><td>参数方程</td><td>$x=x(t),y=y(t)\Rightarrow\frac{dy}{dx}=\frac{y'(t)}{x'(t)}$</td><td>分子分母同除以 $dt$</td></tr>
+<tr><td>微分</td><td>$dy=y'\,dx$；一阶微分形式不变</td><td>微分是导数的线性主部</td></tr>
+</table></div>
+
+<h3>2.6 基本初等函数导数表（考研要求全表）</h3>
+<div class="tblwrap"><table>
+<tr><th>函数</th><th>导数</th><th>函数</th><th>导数</th></tr>
+<tr><td>$C$（常数）</td><td>$0$</td><td>$x^a$</td><td>$a x^{a-1}$</td></tr>
+<tr><td>$e^x$</td><td>$e^x$</td><td>$a^x$</td><td>$a^x\ln a$</td></tr>
+<tr><td>$\ln x,\ \ln|x|$</td><td>$\frac1x$</td><td>$\log_a x$</td><td>$\frac1{x\ln a}$</td></tr>
+<tr><td>$\sin x$</td><td>$\cos x$</td><td>$\cos x$</td><td>$-\sin x$</td></tr>
+<tr><td>$\tan x$</td><td>$\sec^2x=\frac1{\cos^2x}$</td><td>$\cot x$</td><td>$-\csc^2x=-\frac1{\sin^2x}$</td></tr>
+<tr><td>$\sec x$</td><td>$\sec x\tan x$</td><td>$\csc x$</td><td>$-\csc x\cot x$</td></tr>
+<tr><td>$\arcsin x$</td><td>$\frac1{\sqrt{1-x^2}}$</td><td>$\arccos x$</td><td>$-\frac1{\sqrt{1-x^2}}$</td></tr>
+<tr><td>$\arctan x$</td><td>$\frac1{1+x^2}$</td><td>$\operatorname{arccot} x$</td><td>$-\frac1{1+x^2}$</td></tr>
+<tr><td>$\sinh x$（了解）</td><td>$\cosh x$</td><td>$\cosh x$（了解）</td><td>$\sinh x$</td></tr>
+</table></div>
+<div class="tip"><b>不用死记的推出路径：</b>$\tan x=\frac{\sin x}{\cos x}$ 用商法则；$\sec x=(\cos x)^{-1}$、$\cot x=(\tan x)^{-1}$ 用复合；四个反三角全用反函数法则——例如 $y=\arctan x\Rightarrow x=\tan y\Rightarrow1=\sec^2y\cdot y'\Rightarrow y'=\frac1{1+x^2}$。指数对数互为反函数，$(a^x)'=a^x\ln a$ 与 $(\log_a x)'=\frac1{x\ln a}$ 是一对。</div>
+
+<h3>2.7 高阶导数与导数应用公式</h3>
+<div class="tblwrap"><table>
+<tr><th>公式</th><th>说明</th></tr>
+<tr><td>$(uv)^{(n)}=\sum\limits_{k=0}^{n}C_n^k u^{(k)}v^{(n-k)}$</td><td>莱布尼茨公式：把二项式展开里的幂换成导数阶</td></tr>
+<tr><td>$(e^x)^{(n)}=e^x$；$(a^x)^{(n)}=a^x(\ln a)^n$</td><td>指数函数求导不变形，只多常数因子</td></tr>
+<tr><td>$(\sin x)^{(n)}=\sin\left(x+\frac{n\pi}{2}\right)$；$(\cos x)^{(n)}=\cos\left(x+\frac{n\pi}{2}\right)$</td><td>每求一次导相位前进 $\frac\pi2$</td></tr>
+<tr><td>$(\ln x)^{(n)}=(-1)^{n-1}\frac{(n-1)!}{x^n}$；$\left(\frac1{x+a}\right)^{(n)}=\frac{(-1)^n n!}{(x+a)^{n+1}}$</td><td>幂函数求导阶乘规律，$n$ 阶导要会写通式</td></tr>
+<tr><td>$(x^a)^{(n)}=a(a-1)\cdots(a-n+1)x^{a-n}$</td><td>$n$ 次下降幂；$n$ 为正整数时到 $n>a$ 后为 0（$a$ 为非负整数）</td></tr>
+<tr><td>极值：$f'(x_0)=0$ 且 $f'$ 变号；拐点：$f''(x_0)=0$ 且 $f''$ 变号</td><td>"变号"是充分条件；驻点/二阶导为 0 只是可疑点</td></tr>
+<tr><td>渐近线：水平 $\lim\limits_{x\to\infty}f=A$；垂直 $\lim\limits_{x\to x_0}f=\infty$；斜 $k=\lim\frac fx,\ b=\lim(f-kx)$</td><td>极限在几何上的直接应用</td></tr>
+<tr><td>边际：$C'(q),R'(q)$；弹性：$\eta=-\frac pQ\cdot\frac{dQ}{dp}$</td><td>数三特色：边际就是导数，弹性是"百分比之比"</td></tr>
+</table></div>
+
+<div class="note"><b>这一章的用法：</b>不要从头背到尾。做题时哪个公式卡壳，回来查一次，并在旁边写一句"它由什么推出"。查三四次以后，这张表就变成你自己的了——这就是本章存在的意义。</div>
+
+
+<h2 id="s3"><span class="no">三</span>考情统计：频率到底有多高</h2>
+<p class="lead">三份统计交叉核对：40 年 116 道相关真题（极限 102 + 连续性 14），近 11 年含极限考点的题 34 道，其中一半以上把极限当工具。</p>
+
+<h3>3.1 40 年频次</h3>
+<div class="tblwrap"><table>
+<tr><th>考点</th><th>主考</th><th>涉及</th><th>主考年份</th><th>重要度</th></tr>
+<tr><td class="kpn">函数极限与左右极限</td><td class="ctr">32</td><td class="ctr">56</td><td>1987—1989、1991、1993、1994、1997、1999—2002、2004—2008、2010—2014、2016—2026（几乎连年不断）</td><td class="stars">★★★★★</td></tr>
+<tr><td class="kpn">无穷小量及其比较</td><td class="ctr">21</td><td class="ctr">45</td><td>1987—1989、1991—1993、1997、2002、2004—2026（近 23 年年年有）</td><td class="stars">★★★★★</td></tr>
+<tr><td class="kpn">数列极限</td><td class="ctr">10</td><td class="ctr">12</td><td>1990、1998、2006、2010、2014、2015、2018、2019、2022</td><td class="stars">★★★</td></tr>
+<tr><td class="kpn">两个重要极限</td><td class="ctr">3</td><td class="ctr">6</td><td>1991、2002、2011、2012、2019、2021</td><td class="stars">★★</td></tr>
+<tr><td class="kpn">函数连续与间断点</td><td class="ctr">—</td><td class="ctr">—</td><td>近 11 年 6 题；间断点类型判别另 1 题</td><td class="stars">★★★</td></tr>
+<tr><td class="kpn">闭区间上连续函数性质</td><td class="ctr">—</td><td class="ctr">—</td><td>近 11 年 2 题（介值、零点，常作证明工具）</td><td class="stars">★★</td></tr>
+</table></div>
+
+<h3>3.2 全卷公式族排名（2016—2026）</h3>
+<div class="tblwrap"><table>
+<tr><th>公式族</th><th>频率</th><th>排名</th><th>说明</th></tr>
+<tr><td class="kpn">等价无穷小与泰勒展开</td><td class="ctr">62</td><td class="ctr">第 1</td><td>全卷第一大公式族，覆盖全部 11 年</td></tr>
+<tr><td class="kpn">数列极限与黎曼和</td><td class="ctr">7</td><td class="ctr">第 18</td><td>证明题与定积分定义题的主力</td></tr>
+<tr><td class="kpn">导数定义</td><td class="ctr">9</td><td class="ctr">第 15</td><td>"凑导数定义"类极限题密集出现</td></tr>
+<tr><td class="kpn">洛必达法则</td><td class="ctr">4</td><td class="ctr">第 24</td><td>只当工具，极少单独设问</td></tr>
+</table></div>
+
+<h3>3.3 跨章工具分布（近 11 年含极限考点的 34 题）</h3>
+<div class="tblwrap"><table>
+<tr><th>出现的章节</th><th>题数</th><th>典型场景</th></tr>
+<tr><td>一元函数微分学</td><td class="ctr">21</td><td>导数定义、可导性、极值条件、渐近线</td></tr>
+<tr><td>一元函数积分学</td><td class="ctr">9</td><td>变限积分求导、反常积分收敛、积分估值</td></tr>
+<tr><td>连续与间断</td><td class="ctr">6</td><td>分段点连续性、间断点分类</td></tr>
+<tr><td>纯极限题</td><td class="ctr">10</td><td>直接求极限、比阶、参数反求</td></tr>
+</table></div>
+
+<div class="note"><b>这组数据告诉你两件事：</b>① 极限不可能靠"刷本章题"练完，必须跨章看它怎么出现；② 复习时间应重点投在<b>等价无穷小与泰勒</b>，而不是把洛必达练到熟。</div>
+
+
+<h2 id="s4"><span class="no">四</span>抓主部：等价无穷小与泰勒 <span class="star">★★★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">全卷第 1 大公式族 · 62 题</span><span class="kb kb-press">近 23 年年年出现</span><span class="kx">本章最重要的一节</span></div>
+<div class="lmap">📍 主线位置：第一武器。"无穷小"只是说"趋于 0 的量"，比阶就是比谁趋 0 更快；抓主部就是只保留决定极限的那一项。</div>
+
+<h3>4.1 本质：等价就是"比值趋于 1"</h3>
+<div class="fml">$\alpha(x)\sim\beta(x)\iff \lim\dfrac{\alpha(x)}{\beta(x)}=1$</div>
+<p>所以"等价替换"不是什么高深技巧，它就是<b>在求极限时用 1 代替比值</b>。什么情况下能换、什么情况下不能换，全部从这一条定义推出来：</p>
+<div class="tblwrap"><table>
+<tr><th>场景</th><th>能否替换</th><th>一句话推理</th></tr>
+<tr><td>乘、除因子</td><td class="ctr">可以</td><td>$\lim\frac{\alpha\cdot\gamma}{\beta\cdot\delta}=\lim\frac\alpha\beta\cdot\lim\frac\gamma\delta=1\cdot\cdots$，比值因子直接变 1</td></tr>
+<tr><td>加减</td><td class="ctr">一般不可以</td><td>两项主部相消后，决定极限的是被丢掉的次主部（如 $x-\sin x\sim \frac{x^3}{6}$，若把 $\sin x$ 换成 $x$ 就得到 0）</td></tr>
+<tr><td>复合（如 $\sin(e^x-1)$）</td><td class="ctr">内外都可</td><td>$e^x-1\sim x$ 且内层趋于 0，故 $\sin(e^x-1)\sim x$</td></tr>
+</table></div>
+<div class="note"><b>加减什么时候仍能换：</b>只有当两项的<b>最低阶项不相消</b>时。检验方法很简单：先写出各自的主部，若相加不为 0，就可以换；若相消，必须用泰勒展开到第一个不消的阶。<b>"加减不能用等价"这句话本身就是死记——正确说法是"相消时要展开到足够阶"。</b></div>
+
+<h3>4.2 阶的概念：主角是"最先 nonzero 的那一项"</h3>
+<div class="steps"><ol>
+<li>若 $\lim\frac\beta\alpha=0$，称 $\beta$ 比 $\alpha$ <b>高阶</b>无穷小（趋 0 更快），记 $\beta=o(\alpha)$。</li>
+<li>若 $\lim\frac\beta\alpha=c\ne0$，称二者<b>同阶</b>；$c=1$ 就是等价。</li>
+<li>若 $\beta\sim\alpha^k$，称 $\beta$ 是 $\alpha$ 的 <b>$k$ 阶</b>无穷小。<b>定阶问题就是找最低次幂</b>。</li>
+</ol></div>
+<div class="tip"><b>求阶的固定动作：</b>把函数写成"常数 × $x^k$"的形式，$k$ 就是阶。写不出来的（含积分、含幂指）就先展开或换元：<br>
+· $\int_0^{g(x)} h(t)dt$：若 $h(t)\sim t^m$，$g(x)\sim cx^n$，则积分 $\sim\frac{c^{m+1}}{m+1}x^{n(m+1)}$（<b>阶数相乘</b>，如 2021-1、2024-11）。<br>
+· $[1+\text{小量}]^{\text{大量}}$：取对数变乘法，$u^v=e^{v\ln u}$（如 2010-15）。</div>
+
+<h3>4.3 常用等价关系：不要背表，从泰勒前几项推</h3>
+<p>泰勒公式的标准形式（$x\to0$）：</p>
+<div class="fml">$f(x)=f(0)+f'(0)x+\dfrac{f''(0)}{2!}x^2+\dfrac{f^{(3)}(0)}{3!}x^3+o(x^3)$</div>
+<p>把每个函数展开到第一个非零项，就得到等价关系；展开到更高阶，就得到相消后的结果：</p>
+<div class="tblwrap"><table>
+<tr><th>函数</th><th>展开前几项</th><th>一阶等价</th><th>相消时常用的高阶</th></tr>
+<tr><td>$\sin x$</td><td>$x-\frac{x^3}{6}+\frac{x^5}{120}$</td><td>$\sim x$</td><td>$x-\sin x\sim\frac{x^3}{6}$</td></tr>
+<tr><td>$\tan x$</td><td>$x+\frac{x^3}{3}$</td><td>$\sim x$</td><td>$x-\tan x\sim-\frac{x^3}{3}$</td></tr>
+<tr><td>$e^x-1$</td><td>$x+\frac{x^2}{2}+\frac{x^3}{6}$</td><td>$\sim x$</td><td>$e^x-1-x\sim\frac{x^2}{2}$</td></tr>
+<tr><td>$\ln(1+x)$</td><td>$x-\frac{x^2}{2}+\frac{x^3}{3}$</td><td>$\sim x$</td><td>$\ln(1+x)-x\sim-\frac{x^2}{2}$</td></tr>
+<tr><td>$1-\cos x$</td><td>$\frac{x^2}{2}-\frac{x^4}{24}$</td><td>$\sim\frac{x^2}{2}$</td><td>$\cos x-1+\frac{x^2}{2}\sim-\frac{x^4}{24}$</td></tr>
+<tr><td>$(1+x)^\alpha-1$</td><td>$\alpha x+\frac{\alpha(\alpha-1)}2x^2$</td><td>$\sim\alpha x$</td><td>常用于 $\sqrt[n]{1+x}-1\sim\frac xn$</td></tr>
+<tr><td>$\arcsin x,\ \arctan x$</td><td>$x\pm\frac{x^3}{3}$</td><td>$\sim x$</td><td>$\arctan x-x\sim-\frac{x^3}{3}$</td></tr>
+</table></div>
+<div class="note"><b>展到几阶？看分母。</b>分母是 $x^n$，就展到 $x^n$（含 $x^n$ 项）；分母是 $x^2$ 但分子相消到 $x^2$，就展到二阶。<b>不需要背整张表，只要记住上面七个函数的展开式前三项</b>，需要时现场写出即可——这比背"等价无穷小对照表"更可靠，因为它还能处理相消。</div>
+
+<h3>4.4 参数反求：等价与极限等式的逆向题</h3>
+<p>题目给 $\lim\frac{f(x,a)}{g(x)}=c$，求参数 $a$。本质是：<b>极限存在且非零 ⇒ 分子分母同阶 ⇒ 低阶项系数必须为零</b>。动作固定：</p>
+<div class="steps"><ol>
+<li>把分子按 $x$ 的幂次展开（泰勒），写出各阶系数。</li>
+<li>低于分母阶数的项，系数必须令其为 0（否则比值趋于无穷）。</li>
+<li>同阶项系数之比 = 给定极限值，解出参数（2004-1、2009-2、2013-15、2015-15、2018-15、2020-15）。</li>
+</ol></div>
+
+<h3>真题精讲 · 等价无穷小与定阶（31 题）</h3>
+<div class="qbox" id="q1988-10">
+<div class="qmeta"><span class="qt qt-y">1988 · 解10</span><span class="qt">解答题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">求极限 $\lim_{x\to 1}\frac{x^{x}-1}{x\ln x}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x^x=e^{x\ln x}$，用 $e^u-1\sim u$ 一步化简。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">解法一（洛必达法则）：这是 $\frac{0}{0}$ 型未定式，$(x^{x}-1)'=x^{x}(\ln x+1)$，$(x\ln x)'=\ln x+1$，故原式 $=\lim_{x\to1}\frac{x^{x}(\ln x+1)}{\ln x+1}=\lim_{x\to1}x^{x}=1$。解法二（换元）：令 $t=x\ln x$，则 $x^{x}=e^{t}$，且当 $x\to1$ 时 $t\to0$，于是原式 $=\lim_{t\to0}\frac{e^{t}-1}{t}=\lim_{t\to0}e^{t}=1$。</span></div>
+<div class="qans"><b>答案</b>　$1$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">别把 $x^x$ 当幂函数求导。</span></div>
+</div>
+
+<div class="qbox" id="q1989-6">
+<div class="qmeta"><span class="qt qt-y">1989 · 选6</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">设 $f(x)=2^x+3^x-2$，则当 $x\to0$ 时（ ）<div class="opt">A. $f(x)$ 是 $x$ 的等价无穷小量。　B. $f(x)$ 与 $x$ 是同阶但非等价无穷小量。　C. $f(x)$ 是比 $x$ 较高阶的无穷小量。　D. $f(x)$ 是比 $x$ 较低阶的无穷小量。</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$2^x+3^x-2=(2^x-1)+(3^x-1)\sim(\ln2+\ln3)x$，阶由最低次项定。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $2^x=e^{x\ln2}=1+x\ln2+o(x)$，$3^x=e^{x\ln3}=1+x\ln3+o(x)$，得 $f(x)=x(\ln2+\ln3)+o(x)=x\ln6+o(x)$，故 $\lim_{x\to0}\frac{f(x)}{x}=\ln6\approx1.79$。极限存在且不为 $0$，但 $\ln6\ne1$，所以 $f(x)$ 与 $x$ 是同阶但非等价的无穷小量，选 (B)。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">两项相加不能直接相乘等价。</span></div>
+</div>
+
+<div class="qbox" id="q1991-6">
+<div class="qmeta"><span class="qt qt-y">1991 · 选6</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">下列各式中正确的是（ ）<div class="opt">A. $\lim_{x\to 0^{+}}\left(1+\frac{1}{x}\right)^{x}=1$.　B. $\lim_{x\to 0^{+}}\left(1+\frac{1}{x}\right)^{x}=e$.　C. $\lim_{x\to \infty}\left(1-\frac{1}{x}\right)^{x}=-e$.　D. $\lim_{x\to \infty}\left(1+\frac{1}{x}\right)^{-x}=e$.</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">逐项检验极限四则运算与无穷小阶的定义。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】由重要极限 $\lim_{x\to\infty}\left(1+\frac{1}{x}\right)^{x}=e$ 可知：$\lim_{x\to\infty}\left(1-\frac{1}{x}\right)^{x}=\lim_{x\to\infty}\left\{\left[1+\left(-\frac{1}{x}\right)\right]^{-x}\right\}^{-1}=e^{-1}$，$\lim_{x\to\infty}\left(1+\frac{1}{x}\right)^{-x}=\lim_{x\to\infty}\left[\left(1+\frac{1}{x}\right)^{x}\right]^{-1}=e^{-1}$，故 (C)、(D) 均不正确。而 $\lim_{x\to 0^{+}}\left(1+\frac{1}{x}\right)^{x}=e^{\lim_{x\to 0^{+}}x\ln\left(1+\frac{1}{x}\right)}$，令 $t=\frac{1}{x}$（当 $x\to 0^{+}$ 时 $t\to+\infty$），则 $\lim_{x\to 0^{+}}x\ln\left(1+\frac{1}{x}\right)=\lim_{t\to+\infty}\frac{\ln(1+t)}{t}\overset{\text{洛必达}}{=}\lim_{t\to+\infty}\frac{1}{1+t}=0$，所以 $\lim_{x\to 0^{+}}\left(1+\frac{1}{x}\right)^{x}=e^{0}=1$，故选项 (A) 正确。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">极限存在的前提是分母极限非零。</span></div>
+</div>
+
+<div class="qbox" id="q1992-7">
+<div class="qmeta"><span class="qt qt-y">1992 · 选7</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">当 $x\to 0$ 时，下列四个无穷小量中，哪一个是比其他三个更高阶的无穷小量？（ ）<div class="opt">A. $x^{2}$.　B. $1-\cos x$.　C. $\sqrt{1-x^{2}}-1$.　D. $x-\tan x$.</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">把每个无穷小写成 $cx^k$ 的形式，比 $k$ 的大小。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由于 $x\to 0$ 时，$1-\cos x\sim\frac{x^{2}}{2}$，$\sqrt{1-x^{2}}-1\sim-\frac{x^{2}}{2}$，故 $x^{2}$、$1-\cos x$、$\sqrt{1-x^{2}}-1$ 是同阶（二阶）无穷小，可见应选 D。再验证：由泰勒展开 $\tan x=x+\frac{x^{3}}{3}+o(x^{3})$，得 $x-\tan x\sim-\frac{x^{3}}{3}$，是三阶无穷小，确实比其他三个更高阶。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">高阶意味着趋于零更快，不是数值更小。</span></div>
+</div>
+
+<div class="qbox" id="q1997-6">
+<div class="qmeta"><span class="qt qt-y">1997 · 选6</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">设函数 $f(x)=\int_0^{1-\cos x}\sin(t^2)\,dt$，$g(x)=\frac{x^5}{5}+\frac{x^6}{6}$，则当 $x\to0$ 时，$f(x)$ 是 $g(x)$ 的（ ）<div class="opt">A. 低阶无穷小.　B. 高阶无穷小.　C. 等价无穷小.　D. 同阶但不等价的无穷小.</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\int_0^{\varphi(x)}\sin(t^2)dt$ 的阶 = 被积函数阶 × 上限阶。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">只需求极限 $\lim_{x\to0}\frac{f(x)}{g(x)}$。由变上限积分求导公式与等价无穷小：$\lim_{x\to0}\frac{f(x)}{g(x)}=\lim_{x\to0}\frac{\sin((1-\cos x)^2)\sin x}{x^4(1+x)}=\lim_{x\to0}\frac{1}{1+x}\cdot\lim_{x\to0}\frac{x(1-\cos x)^2}{x^4}=\lim_{x\to0}\frac{1}{4}x=0$。故 $f(x)$ 是 $g(x)$ 的高阶无穷小，选 B。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">注意上限是 $1-\cos x\sim x^2/2$，不是 $x$。</span></div>
+</div>
+
+<div class="qbox" id="q2004-1">
+<div class="qmeta"><span class="qt qt-y">2004 · 填1</span><span class="qt">填空题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">若 $\lim\limits_{x\to 0}\dfrac{\sin x}{e^{x}-a}(\cos x-b)=5$，则 $a=$______，$b=$______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">极限为 5 要求分子分母同阶：先令 $a=1$ 消去常数之差，再定 $b$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因为 $\lim\limits_{x\to0}\sin x\cdot(\cos x-b)=0$，而极限值为非零有限的 5，故必有 $\lim\limits_{x\to0}(e^{x}-a)=0$，得 $a=1$。代入原式化为 $\lim\limits_{x\to0}\dfrac{\sin x}{e^{x}-1}(\cos x-b)=\lim\limits_{x\to0}x(\cos x-b)=1-b=5$，故 $b=-4$。因此 $a=1,\ b=-4$。</span></div>
+<div class="qans"><b>答案</b>　$a=1,\ b=-4$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$e^x-a$ 若 $a\ne1$ 分子趋于非零，极限为 0 而非 5。</span></div>
+</div>
+
+<div class="qbox" id="q2007-1">
+<div class="qmeta"><span class="qt qt-y">2007 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">当 $x\to 0^+$ 时，与 $\sqrt{x}$ 等价的无穷小量是（ ）<div class="opt">A. $1-e^{\sqrt{x}}$　B. $\ln(1+\sqrt{x})$　C. $\sqrt{1+\sqrt{x}}-1$　D. $1-\cos\sqrt{x}$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">把每个选项写成 $c\sqrt{x}$ 的形式，看比值是否趋于 1。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $x\to 0^+$ 时 $\sqrt{x}\to 0$，令 $t=\sqrt{x}$。由常用等价无穷小 $e^t-1\sim t$、$\ln(1+t)\sim t$、$\sqrt{1+t}-1\sim \frac{t}{2}$、$1-\cos t\sim\frac{t^2}{2}$，得 $1-e^{\sqrt{x}}\sim-\sqrt{x}$，$\sqrt{1+\sqrt{x}}-1\sim\frac12\sqrt{x}$，$1-\cos\sqrt{x}\sim\frac12 x$，均不与 $\sqrt{x}$ 等价；只有 $\ln(1+\sqrt{x})\sim\sqrt{x}$，故选 B。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\sqrt{x}$ 是 $x^{1/2}$ 阶。</span></div>
+</div>
+
+<div class="qbox" id="q2009-2">
+<div class="qmeta"><span class="qt qt-y">2009 · 选2</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">当 $x\to0$ 时，$f(x)=x-\sin ax$ 与 $g(x)=x^{2}\ln(1-bx)$ 是等价无穷小量，则（ ）。<div class="opt">A. $a=1,\ b=-\dfrac16$　B. $a=1,\ b=\dfrac16$　C. $a=-1,\ b=-\dfrac16$　D. $a=-1,\ b=\dfrac16$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x-\sin ax\sim\frac{a^3x^3}{6}$ 与 $x^2\ln(1-bx)\sim-bx^3$ 同阶等价，比系数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由等价无穷小定义，$\lim\limits_{x\to0}\dfrac{f(x)}{g(x)}=\lim\limits_{x\to0}\dfrac{x-\sin ax}{x^2\ln(1-bx)}=\lim\limits_{x\to0}\dfrac{x-\sin ax}{-bx^3}=\lim\limits_{x\to0}\dfrac{1-a\cos ax}{-3bx^2}=\lim\limits_{x\to0}\dfrac{a^2\sin ax}{-6bx}=\lim\limits_{x\to0}\dfrac{a^3\cos ax}{-6b}=\dfrac{a^3}{-6b}=1$，故 $a^3=-6b$，排除 (B)、(C)。又 $\lim\limits_{x\to0}\dfrac{1-a\cos ax}{-3bx^2}$ 存在，蕴含 $1-a\cos ax\to0\ (x\to0)$，故 $a=1$，排除 (D)。从而 $b=-\dfrac{a^3}{6}=-\dfrac16$，本题选 (A)。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">必须展开到三阶，一阶相消。</span></div>
+</div>
+
+<div class="qbox" id="q2009-9">
+<div class="qmeta"><span class="qt qt-y">2009 · 填9</span><span class="qt">填空题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">$\displaystyle\lim_{x\to0}\frac{e-e^{\cos x}}{\sqrt[3]{1+x^{2}}-1}=$________。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">分子 $e-e^{\cos x}=e(1-e^{-\frac{x^2}{2}})\sim\frac e2 x^2$；分母 $\sim\frac{x^2}{3}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\displaystyle\lim_{x\to0}\frac{e-e^{\cos x}}{\sqrt[3]{1+x^2}-1}=\lim_{x\to0}\frac{e\left(1-e^{\cos x-1}\right)}{\frac13x^2}=\lim_{x\to0}\frac{e(1-\cos x)}{\frac13x^2}=\lim_{x\to0}\frac{e\cdot\frac12x^2}{\frac13x^2}=\frac32e$。</span></div>
+<div class="qans"><b>答案</b>　$\dfrac{3}{2}e$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$(1+x)^{1/3}-1\sim x/3$，系数别丢。</span></div>
+</div>
+
+<div class="qbox" id="q2010-4">
+<div class="qmeta"><span class="qt qt-y">2010 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">设 $f(x)=\ln^{10}x$，$g(x)=x$，$h(x)=e^{\frac{x}{10}}$，则当 $x$ 充分大时有（ ）<div class="opt">A. $g(x)\lt h(x)\lt f(x)$　B. $h(x)\lt g(x)\lt f(x)$　C. $f(x)\lt g(x)\lt h(x)$　D. $g(x)\lt f(x)\lt h(x)$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">比较 $\ln^{10}x,\ x,\ e^{x/10}$ 的增长：对数 &lt; 幂 &lt; 指数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因为 $\lim_{x\to+\infty}\frac{h(x)}{g(x)}=\lim_{x\to+\infty}\frac{e^{\frac{x}{10}}}{x}=\lim_{x\to+\infty}\frac{e^{\frac{x}{10}}}{10}=+\infty$，所以当 $x$ 充分大时 $h(x)\gt g(x)$。又因为 $\lim_{x\to+\infty}\frac{f(x)}{g(x)}=\lim_{x\to+\infty}\frac{\ln^{10}x}{x}=10\lim_{x\to+\infty}\frac{\ln^{9}x\cdot\frac{1}{x}}{1}=10\lim_{x\to+\infty}\frac{\ln^{9}x}{x}=\cdots=10\cdot9\cdots2\lim_{x\to+\infty}\frac{\ln x}{x}=10!\lim_{x\to+\infty}\frac{1}{x}=0$，所以当 $x$ 充分大时 $f(x)\lt g(x)$。故当 $x$ 充分大时 $f(x)\lt g(x)\lt h(x)$，选 (C)。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">不要被 $1/10$ 的小系数迷惑，指数最终压倒一切。</span></div>
+</div>
+
+<div class="qbox" id="q2011-1">
+<div class="qmeta"><span class="qt qt-y">2011 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">已知当 $x \to 0$ 时，函数 $f(x) = 3\sin x - \sin 3x$ 与 $cx^k$ 是等价无穷小量，则（ ）<div class="opt">A. $k = 1$，$c = 4$.　B. $k = 1$，$c = -4$.　C. $k = 3$，$c = 4$.　D. $k = 3$，$c = -4$.</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$3\sin x-\sin3x$ 一阶相消，展开到三阶得 $4x^3$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】因为 $\lim_{x \to 0}\frac{3\sin x - \sin 3x}{cx^k} = \lim_{x \to 0}\frac{\sin x\left(3 - \cos 2x - 2\cos^2 x\right)}{cx^k} = \lim_{x \to 0}\frac{3 - \cos 2x - 2\cos^2 x}{cx^{k-1}}$，而 $3 - \cos 2x - 2\cos^2 x = 3 - \left(2\cos^2 x - 1\right) - 2\cos^2 x = 4 - 4\cos^2 x = 4\sin^2 x$，故上式 $= \lim_{x \to 0}\frac{4\sin^2 x}{cx^{k-1}} = \lim_{x \to 0}\frac{4}{cx^{k-3}} = 1$（其中用了 $\sin^2 x \sim x^2$），所以 $c = 4$，$k = 3$，故选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\sin3x$ 要展成 $3x-\frac{27x^3}{6}$。</span></div>
+</div>
+
+<div class="qbox" id="q2012-15">
+<div class="qmeta"><span class="qt qt-y">2012 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">（本题满分 10 分）求极限 $\lim_{x\to 0}\frac{e^{x^2}-e^{2-2\cos x}}{x^4}$.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$e^{x^2}$ 与 $e^{2-2\cos x}$ 指数都 $\sim x^2$，需相减到 $x^4$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">原式 $=\lim_{x\to 0}e^{2-2\cos x}\cdot\lim_{x\to 0}\frac{e^{x^2-2+2\cos x}-1}{x^4}=\lim_{x\to 0}\frac{e^{x^2-2+2\cos x}-1}{x^4}$（$e^{2-2\cos x}\to 1$）。分子中令 $u=x^2-2+2\cos x\to 0$，用 $e^u-1\sim u$，得原式 $=\lim_{x\to 0}\frac{x^2-2+2\cos x}{x^4}$。由泰勒公式 $\cos x=1-\frac{x^2}{2}+\frac{x^4}{4!}+o(x^4)$：$x^2-2+2\cos x=x^2-2+2-x^2+\frac{2x^4}{24}+o(x^4)=\frac{x^4}{12}+o(x^4)$，故原极限 $=\lim_{x\to 0}\frac{\frac{x^4}{12}+o(x^4)}{x^4}=\frac{1}{12}$。</span></div>
+<div class="qans"><b>答案</b>　$\frac{1}{12}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">展开指数到 $x^4$ 才够，少一阶答案错。</span></div>
+</div>
+
+<div class="qbox" id="q2013-1">
+<div class="qmeta"><span class="qt qt-y">2013 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">当 $x \to 0$ 时，用“$o(x)$”表示比 $x$ 高阶的无穷小量，则下列式子中错误的是（ ）<div class="opt">A. $x \cdot o(x^2) = o(x^3)$　B. $o(x) \cdot o(x^2) = o(x^3)$　C. $o(x^2) + o(x^2) = o(x^2)$　D. $o(x) + o(x^2) = o(x^2)$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">逐项验证 $o(x)$ 定义，用泰勒判阶。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】$o(x) + o(x^2) = o(x)$，故 D 错误。逐项核对：$x \cdot o(x^2)$ 是比 $x^3$ 更高阶的无穷小，即 $x \cdot o(x^2) = o(x^3)$，A 正确；$o(x) \cdot o(x^2)$ 是比 $x^3$ 更高阶的无穷小，B 正确；两个比 $x^2$ 高阶的无穷小之和仍是比 $x^2$ 高阶的无穷小，C 正确；而 $o(x) + o(x^2)$ 的阶由低阶项 $o(x)$ 决定，应为 $o(x)$ 而非 $o(x^2)$，故选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$o(x)$ 要求比值趋于 0，不是有界。</span></div>
+</div>
+
+<div class="qbox" id="q2013-15">
+<div class="qmeta"><span class="qt qt-y">2013 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">当 $x \to 0$ 时，$1 - \cos x \cdot \cos 2x \cdot \cos 3x$ 与 $ax^n$ 为等价无穷小量，求 $n$ 与 $a$ 的值。（本题满分 10 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\cos x\cos2x\cos3x\approx1-\frac{1+4+9}{2}x^2$，故差 $\sim7x^2$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】因为当 $x \to 0$ 时，$1 - \cos x\cos 2x\cos 3x$ 与 $ax^n$ 为等价无穷小，所以 $\lim_{x \to 0}\frac{1 - \cos x\cos 2x\cos 3x}{ax^n} = 1$。又 $1 - \cos x\cos 2x\cos 3x = 1 - \cos x + \cos x - \cos x\cos 2x + \cos x\cos 2x - \cos x\cos 2x\cos 3x = 1 - \cos x + \cos x(1 - \cos 2x) + \cos x\cos 2x(1 - \cos 3x)$，故 $\lim_{x \to 0}\frac{1 - \cos x\cos 2x\cos 3x}{ax^n} = \lim_{x \to 0}\left(\frac{\frac{1}{2}x^2 + o(x^2)}{ax^n} + \frac{\frac{1}{2}(2x)^2 + o(x^2)}{ax^n} + \frac{\frac{1}{2}(3x)^2 + o(x^2)}{ax^n}\right)$，分子最低次幕为 $x^2$，故 $n = 2$，且 $\frac{1}{2a} + \frac{4}{2a} + \frac{9}{2a} = 1$，解得 $a = 7$。</span></div>
+<div class="qans"><b>答案</b>　$n = 2$，$a = 7$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">乘积的一阶修正可相加。</span></div>
+</div>
+
+<div class="qbox" id="q2014-3">
+<div class="qmeta"><span class="qt qt-y">2014 · 选3</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">设 $p(x) = a + bx + cx^2 + dx^3$。当 $x \to 0$ 时，若 $p(x) - \tan x$ 是比 $x^3$ 高阶的无穷小量，则下列选项中错误的是（ ）<div class="opt">A. $a = 0$　B. $b = 1$　C. $c = 0$　D. $d = \frac{1}{6}$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\tan x=x+\frac{x^3}{3}$，比较 $p(x)$ 的系数与 $\tan$ 的展开。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因为 $p(x) - \tan x = a + bx + cx^2 + dx^3 - \tan x$ 当 $x \to 0$ 时是无穷小量，所以 $a = 0$。又 $p(x) - \tan x$ 是比 $x^3$ 高阶的无穷小量，故 $\lim_{x \to 0} \frac{p(x) - \tan x}{x^3} = \lim_{x \to 0} \frac{bx + cx^2 + dx^3 - \tan x}{x^3} = 0$，洛必达一次得 $\lim_{x \to 0} \frac{b + 2cx + 3dx^2 - \sec^2 x}{3x^2}$；若 $b \neq 1$，分子趋于 $b - 1 \neq 0$，极限不存在，所以 $b = 1$。此时原式 $= \lim_{x \to 0} \left(\frac{2c}{3x} - \frac{1}{3} + d\right)$（利用 $\sec^2 x = 1 + \tan^2 x$，$\frac{\tan^2 x}{3x^2} \to \frac{1}{3}$），由极限为 $0$ 得 $c = 0$，$d = \frac{1}{3}$。故（A）（B）（C）均正确，（D）错误，应选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">要求高阶无穷小，则 $x^0,x,x^2,x^3$ 系数都要匹配。</span></div>
+</div>
+
+<div class="qbox" id="q2015-9">
+<div class="qmeta"><span class="qt qt-y">2015 · 填9</span><span class="qt">填空题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">$\lim_{x\to 0}\frac{\ln(\cos x)}{x^2}=$______.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\cos x=1-\frac{x^2}{2}$，$\ln(\cos x)\sim-\frac{x^2}{2}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">利用等价无穷小代换：$\lim_{x\to 0}\frac{\ln(\cos x)}{x^2}=\lim_{x\to 0}\frac{\ln\left[1+(\cos x-1)\right]}{x^2}=\lim_{x\to 0}\frac{\cos x-1}{x^2}=\lim_{x\to 0}\frac{-\frac{1}{2}x^2}{x^2}=-\frac{1}{2}$。</span></div>
+<div class="qans"><b>答案</b>　$-\frac{1}{2}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先算 $\cos x-1$ 再用 $\ln(1+u)\sim u$。</span></div>
+</div>
+
+<div class="qbox" id="q2015-15">
+<div class="qmeta"><span class="qt qt-y">2015 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">设函数 $f(x)=x+a\ln(1+x)+bx\sin x$，$g(x)=kx^3$。若 $f(x)$ 与 $g(x)$ 在 $x\to 0$ 时是等价无穷小，求 $a$，$b$，$k$ 的值.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$f$ 展开到三阶令一、二阶系数为 0，剩余系数给出 $k$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因为 $\lim_{x\to 0}f'(x)=\lim_{x\to 0}\left[1+\frac{a}{1+x}+b(\sin x+x\cos x)\right]=1+a$，$\lim_{x\to 0}g'(x)=\lim_{x\to 0}3kx^2=0$，所以当 $1+a\ne 0$ 时，$\lim_{x\to 0}\frac{f(x)}{g(x)}=\lim_{x\to 0}\frac{f'(x)}{g'(x)}=\infty$，与题设矛盾，故 $1+a=0$，即 $a=-1$。又 $\lim_{x\to 0}f''(x)=\lim_{x\to 0}\left[-\frac{a}{(1+x)^2}+b(2\cos x-x\sin x)\right]=-a+2b=1+2b$，$\lim_{x\to 0}g''(x)=\lim_{x\to 0}6kx=0$，由题设同理可知 $1+2b=0$，即 $b=-\frac{1}{2}$。由于 $\lim_{x\to 0}\frac{f'''(x)}{g'''(x)}=\lim_{x\to 0}\frac{\frac{2a}{(1+x)^3}-b(3\sin x+x\cos x)}{6k}=\frac{2a}{6k}=\frac{a}{3k}=-\frac{1}{3k}$，且 $\lim_{x\to 0}\frac{f(x)}{g(x)}=1$，所以 $-\frac{1}{3k}=1$，即 $k=-\frac{1}{3}$。综上，$a=-1$，$b=-\frac{1}{2}$，$k=-\frac{1}{3}$。</span></div>
+<div class="qans"><b>答案</b>　$a=-1$，$b=-\frac{1}{2}$，$k=-\frac{1}{3}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">等价无穷小要求比值趋于 1，不是仅仅同阶。</span></div>
+</div>
+
+<div class="qbox" id="q2016-9">
+<div class="qmeta"><span class="qt qt-y">2016 · 填9</span><span class="qt">填空题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">已知函数 $f(x)$ 满足 $\lim_{x\to 0}\frac{\sqrt{1+f(x)\sin 2x}-1}{e^{3x}-1}=2$，则 $\lim_{x\to 0}f(x)=$ ______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">分子 $\sqrt{1+f\sin2x}-1\sim f(x)x$，分母 $\sim3x$，故 $\lim f=6$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $x\to 0$ 时，$\sqrt{1+f(x)\sin 2x}-1\sim\frac{1}{2}f(x)\sin 2x$，$\sin 2x\sim 2x$，$e^{3x}-1\sim 3x$，故 $\lim_{x\to 0}\frac{\sqrt{1+f(x)\sin 2x}-1}{e^{3x}-1}=\lim_{x\to 0}\frac{\frac{1}{2}f(x)\sin 2x}{3x}=\lim_{x\to 0}\frac{\frac{1}{2}f(x)\cdot 2x}{3x}=\lim_{x\to 0}\frac{f(x)}{3}=2$，所以 $\lim_{x\to 0}f(x)=6$。</span></div>
+<div class="qans"><b>答案</b>　6</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$f$ 在零点未必连续，但由等式可定其极限。</span></div>
+</div>
+
+<div class="qbox" id="q2017-4">
+<div class="qmeta"><span class="qt qt-y">2017 · 选4</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">若级数 $\sum_{n=2}^{\infty}\left[\sin\dfrac{1}{n}-k\ln\left(1-\dfrac{1}{n}\right)\right]$ 收敛，则 $k=$（ ）<div class="opt">A. $1$　B. $2$　C. $-1$　D. $-2$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">级数收敛要求通项 $\sim c/n^p$ 且 $p\gt 1$，相消后定 $k$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\sin\dfrac{1}{n}=\dfrac{1}{n}+o\left(\dfrac{1}{n^{2}}\right)$，$k\ln\left(1-\dfrac{1}{n}\right)=-\dfrac{k}{n}-\dfrac{k}{2n^{2}}+o\left(\dfrac{1}{n^{2}}\right)$，故通项 $\sin\dfrac{1}{n}-k\ln\left(1-\dfrac{1}{n}\right)=\dfrac{1+k}{n}+\dfrac{k}{2n^{2}}+o\left(\dfrac{1}{n^{2}}\right)$。级数收敛须 $1+k=0$（否则与调和级数同阶，发散），故 $k=-1$。故选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">若一阶项不消，通项 $\sim c/n$ 发散。</span></div>
+</div>
+
+<div class="qbox" id="q2018-15">
+<div class="qmeta"><span class="qt qt-y">2018 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">已知实数 $a,b$ 满足 $\lim_{x\to+\infty}\left[(ax+b)e^{\frac{1}{x}}-x\right]=2$，求 $a,b$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$(ax+b)e^{1/x}=ax+b+a+\frac{a}{2x}+\cdots$，消去 $x$ 项再定常数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $t=\frac{1}{x}$，则 $x\to+\infty$ 时 $t\to0^{+}$，$x=\frac{1}{t}$，原式 $=\lim_{t\to0^{+}}\frac{(a+bt)e^{t}-1}{t}=2$。因 $t\to0^{+}$ 时分母趋于 $0$ 而极限存在，分子必须趋于 $0$：$\lim_{t\to0^{+}}[(a+bt)e^{t}-1]=a-1=0$，得 $a=1$。此时 $\lim_{t\to0^{+}}\frac{(1+bt)e^{t}-1}{t}=\lim_{t\to0^{+}}\left(be^{t}+\frac{e^{t}-1}{t}\right)=b+1$，由题设 $b+1=2$，得 $b=1$。故 $a=1$，$b=1$。</span></div>
+<div class="qans"><b>答案</b>　$a=1$，$b=1$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$e^{1/x}$ 在 $+\infty$ 展开成 $1+\frac1x+\frac1{2x^2}$。</span></div>
+</div>
+
+<div class="qbox" id="q2019-1">
+<div class="qmeta"><span class="qt qt-y">2019 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">当 $x\to0$ 时，若 $x-\tan x$ 与 $x^k$ 是同阶无穷小，则 $k=$（ ）<div class="opt">A. $1$　B. $2$　C. $3$　D. $4$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x-\tan x\sim-\frac{x^3}{3}$，同阶意味着 $k=3$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\tan x$ 的麦克劳林展开式为 $x+\frac{x^3}{3}+o(x^3)$，故 $x-\tan x\sim-\frac13x^3$，它与 $x^k$ 同阶即 $k=3$，选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">同阶不要求系数为 1。</span></div>
+</div>
+
+<div class="qbox" id="q2020-15">
+<div class="qmeta"><span class="qt qt-y">2020 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">已知 $a,b$ 为常数，若 $\left(1+\frac1n\right)^n-e$ 与 $\frac{b}{n^a}$ 在 $n\to+\infty$ 时是等价无穷小，求 $a,b$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\ln[(1+\frac1n)^n/e]=n\ln(1+\frac1n)-1\sim-\frac1{2n}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\left(1+\frac1n\right)^n-e=e^{n\ln(1+\frac1n)}-e=e\left[e^{n\ln(1+\frac1n)-1}-1\right]$。由 $\ln\left(1+\frac1n\right)=\frac1n-\frac{1}{2n^2}+O\left(\frac{1}{n^3}\right)$ 得 $n\ln\left(1+\frac1n\right)-1=-\frac{1}{2n}+O\left(\frac{1}{n^2}\right)\to0$，故 $e^{n\ln(1+\frac1n)-1}-1\sim-\frac{1}{2n}$，从而 $\left(1+\frac1n\right)^n-e\sim-\frac{e}{2n}$。与 $\frac{b}{n^a}$ 等价需 $a=1$，$b=-\frac e2$。</span></div>
+<div class="qans"><b>答案</b>　$a=1$，$b=-\frac{e}{2}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">关键是对数后展开到 $1/n^2$ 项。</span></div>
+</div>
+
+<div class="qbox" id="q2021-1">
+<div class="qmeta"><span class="qt qt-y">2021 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">当 $x\to 0$ 时，$\int_0^{x^2}(e^{t^3}-1)\,dt$ 是 $x^7$ 的（ ）<div class="opt">A. 低阶无穷小　B. 等价无穷小　C. 高阶无穷小　D. 同阶但非等价无穷小</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$e^{t^3}-1\sim t^3$，积分 $\sim\frac{(x^2)^4}{4}=\frac{x^8}{4}$，是 $x^7$ 的高阶。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">记 $F(x)=\int_0^{x^2}(e^{t^3}-1)\,dt$。由变限积分求导 $F'(x)=2x(e^{x^6}-1)$，而 $e^{x^6}-1\sim x^6$，故 $F'(x)\sim 2x^7$，进而 $F(x)\sim\frac{1}{4}x^8$。于是 $\lim\limits_{x\to0}\frac{F(x)}{x^7}=\lim\limits_{x\to0}\frac{x}{4}=0$，$F(x)$ 是 $x^7$ 的高阶无穷小，选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">上限是 $x^2$，代入后阶数为 8。</span></div>
+</div>
+
+<div class="qbox" id="q2022-1">
+<div class="qmeta"><span class="qt qt-y">2022 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">当 $x\to 0$ 时，$\alpha(x),\beta(x)$ 是非零无穷小量，则以下的命题中，① 若 $\alpha(x)\sim\beta(x)$，则 $\alpha^2(x)\sim\beta^2(x)$；② 若 $\alpha^2(x)\sim\beta^2(x)$，则 $\alpha(x)\sim\beta(x)$；③ 若 $\alpha(x)\sim\beta(x)$，则 $\alpha(x)-\beta(x)=o(\alpha(x))$；④ 若 $\alpha(x)-\beta(x)=o(\alpha(x))$，则 $\alpha(x)\sim\beta(x)$，真命题的序号为（ ）<div class="opt">A. ①③　B. ①④　C. ①③④　D. ②③④</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">逐项验证等价、同阶、高阶的定义与运算性质。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">①：由 $\alpha\sim\beta$ 得 $\lim\frac{\alpha}{\beta}=1$，故 $\lim\frac{\alpha^2}{\beta^2}=1$，即 $\alpha^2\sim\beta^2$，真。②：取 $\beta=-\alpha$，则 $\alpha^2\sim\beta^2$，但 $\frac{\alpha}{\beta}=-1$，$\alpha$ 与 $\beta$ 只是同阶而不等价，假。③：$\frac{\alpha-\beta}{\alpha}=1-\frac{\beta}{\alpha}\to0$，故 $\alpha-\beta=o(\alpha)$，真。④：$\frac{\beta}{\alpha}=1-\frac{\alpha-\beta}{\alpha}\to1$，故 $\alpha\sim\beta$，真。故选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$o(x)$ 的乘法要结合阶数判断。</span></div>
+</div>
+
+<div class="qbox" id="q2024-11">
+<div class="qmeta"><span class="qt qt-y">2024 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">$x\to0$ 时，$\int_0^{x}\frac{(1+t^{2})\sin t^{2}}{1+\cos^{2}t}dt$ 与 $x^{k}$ 是同阶无穷小，则 $k=$____。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">被积函数 $\sim t^2$，积分 $\sim x^3/3$，故 $k=3$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$x\to0$ 时被积函数 $\frac{(1+t^{2})\sin t^{2}}{1+\cos^{2}t}\sim\frac{1\cdot t^{2}}{1+1}=\frac{t^{2}}{2}$（用到 $\sin t^{2}\sim t^{2}$，$1+\cos^{2}t\to2$），故 $\int_0^{x}\frac{(1+t^{2})\sin t^{2}}{1+\cos^{2}t}dt\sim\int_0^{x}\frac{t^{2}}{2}dt=\frac{x^{3}}{6}$，与 $x^{3}$ 同阶，$k=3$。</span></div>
+<div class="qans"><b>答案</b>　3</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">分母 $1+\cos^2t\to2$，常数因子不影响阶。</span></div>
+</div>
+
+<div class="qbox" id="q2025-1">
+<div class="qmeta"><span class="qt qt-y">2025 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">抓主部·定阶</span></div>
+<div class="qstem">当 $x\to0^{+}$ 时，下列无穷小量中，与 $x$ 等价的是（ ）<div class="opt">A. $e^{-\sin x}-1$　B. $\sqrt{x+1}-\cos x$　C. $1-\cos\sqrt{2x}$　D. $1-\frac{\ln(1+x)}{x}$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">逐个写出等价主部，与 $x$ 比阶。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">逐项与 $x$ 求比值。A：$e^{-\sin x}-1\sim-\sin x\sim-x$，比值为 $-1$，与 $x$ 不等价。B：$\sqrt{x+1}-\cos x=(\sqrt{x+1}-1)+(1-\cos x)\sim\frac{x}{2}+\frac{x^{2}}{2}\sim\frac{x}{2}$，比值为 $\frac12$。C：$1-\cos\sqrt{2x}\sim\frac12(\sqrt{2x})^{2}=x$，与 $x$ 等价。D：$1-\frac{\ln(1+x)}{x}=\frac{x-\ln(1+x)}{x}\sim\frac{x^{2}/2}{x}=\frac{x}{2}$，比值为 $\frac12$。故选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">注意 $x\to0^+$，$\sqrt{x}$ 类函数阶为 $1/2$。</span></div>
+</div>
+
+
+<h2 id="s5"><span class="no">五</span>未定式流水线：主部不够，再做变形 <span class="star">★★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">40 年约 30 题</span><span class="kb">0/0 型最多</span><span class="kx">1^∞、∞−∞ 是解答题常客</span></div>
+<div class="lmap">📍 主线位置：第二武器。变形的目的只有一个——把"认不出主部"的式子，变成"能抓主部"的式子。</div>
+
+<h3>5.1 统一的四步流水线</h3>
+<div class="steps"><ol>
+<li><b>先抓主部</b>：能用等价替换的先换（乘除因子）。</li>
+<li><b>主部相消就展开</b>：泰勒展开到第一个不消的阶（这是 0/0 型的真正主力）。</li>
+<li><b>还不够再变形</b>：洛必达（求导后重来）、通分（∞−∞ 化 0/0）、取对数（幂指函数）、倒代换（$x\to\infty$ 化 $t\to0$）、有理化（根式差）。</li>
+<li><b>有界量单独处理</b>：$\sin x,\cos x$ 等振荡有界量乘无穷小 → 用夹逼，不要硬算（2007-11）。</li>
+</ol></div>
+<div class="tip"><b>洛必达的正确定位：</b>它是"变形工具"，不是"第一反应"。每次用之前问自己：这个极限的主部是什么？如果等价替换一眼能得出答案，就不必求导。真题里洛必达独立出现仅 4 次，而等价无穷小有 62 次——频率差距就是优先级。</div>
+
+<h3>5.2 七种形态的对应动作</h3>
+<div class="tblwrap"><table>
+<tr><th>形态</th><th>优先动作</th><th>典型题</th></tr>
+<tr><td>$\frac00$</td><td>等价替换 / 泰勒展开；仍是 0/0 再洛必达</td><td>2002-11、2011-15、2012-15</td></tr>
+<tr><td>$\frac\infty\infty$</td><td>抓最高次幂（多项式看次数；指数压多项式）</td><td>1993-1、2007-11</td></tr>
+<tr><td>$1^\infty$</td><td>$u^v=e^{v\ln u}$，用 $v(u-1)$ 求指数极限</td><td>1987-11、1989-11、1991-11、2012-9、2016-15、2022-11</td></tr>
+<tr><td>$\infty-\infty$</td><td>通分化 0/0，或有理化</td><td>1990-1、2004-15、2005-15、2026-12</td></tr>
+<tr><td>$0\cdot\infty$</td><td>倒置一个因子变 $\frac00$ 或 $\frac\infty\infty$</td><td>2001-12、2010-1</td></tr>
+<tr><td>$x\to\infty$ 的振荡</td><td>倒代换 $t=1/x$ + 有界量夹逼</td><td>2007-11、2023-11</td></tr>
+<tr><td>含变限积分</td><td>先求导（微积分基本定理）再抓主部；或先估阶</td><td>1994-14、2002-11、2014-15、2017-15</td></tr>
+</table></div>
+
+<div class="note"><b>$1^\infty$ 型的统一公式（推一遍就不忘）：</b>设 $u\to1,v\to\infty$，则 $u^v=e^{v\ln u}$，而 $\ln u=\ln[1+(u-1)]\sim u-1$，所以 $\lim u^v=e^{\lim v(u-1)}$。<b>这就是"两个重要极限"里 $(1+\frac1x)^x\to e$ 的一般形式，不必单独记。</b></div>
+
+<h3>真题精讲 · 未定式计算（30 题）</h3>
+<div class="qbox" id="q1987-11">
+<div class="qmeta"><span class="qt qt-y">1987 · 解11</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求极限 $\lim_{x \to 0} (1 + x e^x)^{\frac{1}{x}}$．</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$1^\infty$ 型：取对数得 $\frac{\ln(1+xe^x)}x\sim\frac{xe^x}x=e^x\to1$，故极限为 $e$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">这是 $1^\infty$ 型极限。因 $(1 + x e^x)^{\frac{1}{x}} = e^{\frac{\ln(1 + x e^x)}{x}}$，而当 $x \to 0$ 时 $\ln(1 + x e^x) \sim x e^x$，故 $\lim_{x \to 0} \frac{\ln(1 + x e^x)}{x} = \lim_{x \to 0} \frac{x e^x}{x} = \lim_{x \to 0} e^x = 1$，从而 $\lim_{x \to 0} (1 + x e^x)^{\frac{1}{x}} = e^1 = e$。</span></div>
+<div class="qans"><b>答案</b>　$e$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">不要硬套 $(1+\frac1x)^x$，这里的增量是 $xe^x$。</span></div>
+</div>
+
+<div class="qbox" id="q1989-11">
+<div class="qmeta"><span class="qt qt-y">1989 · 解11</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求极限 $\lim_{x\to\infty}\left(\sin\frac{1}{x}+\cos\frac{1}{x}\right)^x$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$1^\infty$ 型：底数 $=\sqrt2\sin(\frac1x+\frac\pi4)$，取对数后 $x(\cdot-1)\to1$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $u=\frac{1}{x}$，当 $x\to\infty$ 时 $u\to0$，原式 $=\lim_{u\to0}(\sin u+\cos u)^{\frac{1}{u}}=e^{\lim_{u\to0}\frac{\ln(\sin u+\cos u)}{u}}$。由洛必达法则，$\lim_{u\to0}\frac{\ln(\sin u+\cos u)}{u}=\lim_{u\to0}\frac{\cos u-\sin u}{\sin u+\cos u}=1$。于是原式 $=e$。</span></div>
+<div class="qans"><b>答案</b>　$e$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\sin t+\cos t=1+t-\frac{t^2}{2}+\cdots$，需展到一阶。</span></div>
+</div>
+
+<div class="qbox" id="q1990-1">
+<div class="qmeta"><span class="qt qt-y">1990 · 填1</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求极限 $\lim\limits_{n\to\infty}\left(\sqrt{n+3\sqrt{n}}-\sqrt{n-\sqrt{n}}\right)=$ ______.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\infty-\infty$ 有理化：分子有理化后 $\sim\frac{4\sqrt n}{2\sqrt n}=2$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">对原式进行分子有理化，分子分母同乘以有理化因子 $\sqrt{n+3\sqrt{n}}+\sqrt{n-\sqrt{n}}$，得 $\lim\limits_{n\to\infty}\dfrac{n+3\sqrt{n}-n+\sqrt{n}}{\sqrt{n+3\sqrt{n}}+\sqrt{n-\sqrt{n}}}=\lim\limits_{n\to\infty}\dfrac{4\sqrt{n}}{\sqrt{n+3\sqrt{n}}+\sqrt{n-\sqrt{n}}}$；再分子分母同时除以 $\sqrt{n}$，得 $\lim\limits_{n\to\infty}\dfrac{4}{\sqrt{1+\frac{3}{\sqrt{n}}}+\sqrt{1-\frac{1}{\sqrt{n}}}}$。因为 $\lim\limits_{n\to\infty}\dfrac{a}{\sqrt{n}}=0$（$a$ 为常数），所以原式 $=\dfrac{4}{1+1}=2$。</span></div>
+<div class="qans"><b>答案</b>　$2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">根式差先乘共轭。</span></div>
+</div>
+
+<div class="qbox" id="q1991-11">
+<div class="qmeta"><span class="qt qt-y">1991 · 解11</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求极限 $\lim_{x\to 0}\left(\frac{e^{x}+e^{2x}+\cdots+e^{nx}}{n}\right)^{\frac{1}{x}}$，其中 $n$ 是给定的自然数.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$1^\infty$ 型：$\frac1x\ln\frac{\sum e^{kx}}n\to\frac{1+n}{2}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】这是 $1^{\infty}$ 型未定式极限。方法一：$\lim_{x\to 0}\left(\frac{e^{x}+e^{2x}+\cdots+e^{nx}}{n}\right)^{\frac{1}{x}}=\lim_{x\to 0}e^{\ln\left(\frac{e^{x}+e^{2x}+\cdots+e^{nx}}{n}\right)^{\frac{1}{x}}}=e^{\lim_{x\to 0}\frac{\ln(e^{x}+e^{2x}+\cdots+e^{nx})-\ln n}{x}}$，其中指数上的极限是 $\frac{0}{0}$ 型，由洛必达法则，$\lim_{x\to 0}\frac{\ln(e^{x}+e^{2x}+\cdots+e^{nx})-\ln n}{x}=\lim_{x\to 0}\frac{e^{x}+2e^{2x}+\cdots+ne^{nx}}{e^{x}+e^{2x}+\cdots+e^{nx}}=\frac{1+2+\cdots+n}{n}=\frac{n(n+1)}{2n}=\frac{n+1}{2}$，所以原极限 $=e^{\frac{n+1}{2}}$。方法二：把底数写成 $1+y$，其中 $y=\frac{e^{x}+e^{2x}+\cdots+e^{nx}}{n}-1$，当 $x\to 0$ 时 $y\to 0$，从而 $\lim_{x\to 0}\left(\frac{e^{x}+\cdots+e^{nx}}{n}\right)^{\frac{1}{x}}=\lim_{x\to 0}\left[(1+y)^{\frac{1}{y}}\right]^{\frac{y}{x}}=e^{\lim_{x\to 0}\frac{y}{x}}$，而 $\lim_{x\to 0}\frac{y}{x}=\frac{(e^{x}-1)+(e^{2x}-1)+\cdots+(e^{nx}-1)}{nx}=\frac{1}{n}\left[\lim_{x\to 0}\frac{e^{x}-1}{x}+\cdots+\lim_{x\to 0}\frac{e^{nx}-1}{x}\right]\overset{\text{等价无穷小}}{=}\frac{1}{n}(1+2+\cdots+n)=\frac{n+1}{2}$，所以原极限 $=e^{\frac{n+1}{2}}$。</span></div>
+<div class="qans"><b>答案</b>　$e^{\frac{n+1}{2}}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">平均值展开的一阶系数是 $\frac{1+2+\cdots+n}{n}$。</span></div>
+</div>
+
+<div class="qbox" id="q1992-6">
+<div class="qmeta"><span class="qt qt-y">1992 · 选6</span><span class="qt">选择题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">设 $F(x)=\dfrac{x^{2}}{x-a}\int_a^x f(t)\,\mathrm{d}t$，其中 $f(x)$ 为连续函数，则 $\lim\limits_{x\to a}F(x)$ 等于（ ）<div class="opt">A. $a^{2}$.　B. $a^{2}f(a)$.　C. $0$.　D. 不存在.</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\frac{x^2}{x-a}\int_a^xf$：积分中值定理给出 $\sim x^2f(\xi)$，再求极限。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\lim\limits_{x\to a}F(x)$ 为 $\frac{0}{0}$ 型的极限未定式。方法 1（洛必达法则）：因子 $x^{2}$ 的极限为 $a^{2}$，故 $\lim\limits_{x\to a}F(x)=a^{2}\lim\limits_{x\to a}\frac{\int_a^x f(t)\,\mathrm{d}t}{x-a}=\lim\limits_{x\to a}\frac{a^{2}f(x)}{1}=a^{2}f(a)$（分子、分母在点 $a$ 处导数都存在，对 $\frac{\int_a^x f(t)\,\mathrm{d}t}{x-a}$ 用洛必达法则，分子导数为 $f(x)$），故应选 B。方法 2（特殊值法）：取 $f(x)=2$，则 $\lim\limits_{x\to a}F(x)=\lim\limits_{x\to a}\frac{x^{2}}{x-a}\int_a^x 2\,\mathrm{d}t=\lim\limits_{x\to a}2x^{2}=2a^{2}$，而 $a^{2}f(a)=2a^{2}$，显然 A、C、D 均不正确，故选 B。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">别忘 $f$ 在 $a$ 处连续才能用中值。</span></div>
+</div>
+
+<div class="qbox" id="q1993-1">
+<div class="qmeta"><span class="qt qt-y">1993 · 填1</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">$\lim\limits_{x\to\infty}\dfrac{3x^{2}+5}{5x+3}\sin\dfrac{2}{x}=$______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\frac{3x^2}{5x}\cdot\frac2x=\frac65$，抓最高次幂与 $\sin\frac2x\sim\frac2x$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">原式 $=2\lim\limits_{x\to\infty}\dfrac{3x^{2}+5}{5x^{2}+3x}\cdot\lim\limits_{x\to\infty}\dfrac{\sin\frac{2}{x}}{\frac{2}{x}}$。后一因子：令 $t=\frac{2}{x}$，$x\to\infty$ 时 $t\to 0$，则 $\lim\limits_{t\to 0}\dfrac{\sin t}{t}=1$；前一因子由洛必达法则 $\lim\limits_{x\to\infty}\dfrac{3x^{2}+5}{5x^{2}+3x}=\lim\limits_{x\to\infty}\dfrac{6x}{10x}=\dfrac{3}{5}$。所以原式 $=2\cdot\dfrac{3}{5}\cdot 1=\dfrac{6}{5}$。</span></div>
+<div class="qans"><b>答案</b>　$\dfrac{6}{5}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">多项式比值约分后再乘等价。</span></div>
+</div>
+
+<div class="qbox" id="q1993-12">
+<div class="qmeta"><span class="qt qt-y">1993 · 解12</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">已知 $\lim\limits_{x\to\infty}\left(\dfrac{x-a}{x+a}\right)^{x}=\displaystyle\int_{a}^{+\infty}4x^{2}\mathrm{e}^{-2x}\,\mathrm{d}x$，求常数 $a$ 的值。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">左边 $1^\infty$ 型得 $e^{-2a}$；右边反常积分算出后解 $a$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">左端：$\lim\limits_{x\to\infty}\left(\dfrac{x-a}{x+a}\right)^{x}=\lim\limits_{x\to\infty}\left(1-\dfrac{2a}{x+a}\right)^{x}$。令 $-\dfrac{2a}{x+a}=t$，则 $x\to\infty$ 时 $t\to 0$，且 $\left(1-\dfrac{2a}{x+a}\right)^{\frac{x+a}{-2a}}=\lim\limits_{t\to 0}(1+t)^{\frac{1}{t}}=e$，所以左端 $=e^{\lim\limits_{x\to\infty}\left(-\frac{2ax}{x+a}\right)}=e^{-2a}$。右端：$\displaystyle\int_{a}^{+\infty}4x^{2}\mathrm{e}^{-2x}\mathrm{d}x=-2\int_{a}^{+\infty}x^{2}\,\mathrm{d}(\mathrm{e}^{-2x})=\left[-2x^{2}\mathrm{e}^{-2x}\right]_{a}^{+\infty}+4\int_{a}^{+\infty}x\mathrm{e}^{-2x}\mathrm{d}x=2a^{2}\mathrm{e}^{-2a}+\left[-2x\mathrm{e}^{-2x}\right]_{a}^{+\infty}+2\int_{a}^{+\infty}\mathrm{e}^{-2x}\mathrm{d}x=2a^{2}\mathrm{e}^{-2a}+2a\mathrm{e}^{-2a}+\mathrm{e}^{-2a}=(2a^{2}+2a+1)\mathrm{e}^{-2a}$。由 $e^{-2a}=(2a^{2}+2a+1)e^{-2a}$ 得 $2a^{2}+2a=0$，即 $a^{2}+a=0$，所以 $a=0$ 或 $a=-1$。</span></div>
+<div class="qans"><b>答案</b>　$a=0$ 或 $a=-1$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">积分上限含参数，先算积分再解方程。</span></div>
+</div>
+
+<div class="qbox" id="q1994-14">
+<div class="qmeta"><span class="qt qt-y">1994 · 解14</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">设函数 $f(x)$ 可导，且 $f(0) = 0$，$F(x) = \int_{0}^{x} t^{n-1} f(x^{n} - t^{n})\,\mathrm{d}t$，求 $\lim\limits_{x \to 0} \dfrac{F(x)}{x^{2n}}$．</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">换元 $u=x^n$ 后除以 $x^n$，凑导数定义 $\lim\frac{F(x^n)}{x^n}=\frac{f'(0)}{2n}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">运用换元法：令 $u = x^{n} - t^{n}$（对 $t$ 积分时 $x$ 视为常数），则 $\mathrm{d}u = -nt^{n-1}\,\mathrm{d}t$，$t: 0 \to x$ 对应 $u: x^{n} \to 0$，故 $F(x) = \dfrac{1}{n}\int_{0}^{x^{n}} f(u)\,\mathrm{d}u$，从而 $F'(x) = \dfrac{1}{n} \cdot n x^{n-1} f(x^{n}) = x^{n-1}f(x^{n})$。$\lim\limits_{x \to 0}\dfrac{F(x)}{x^{2n}}$ 为 $\dfrac{0}{0}$ 型未定式，且分子分母在点 $0$ 处导数都存在，由洛必达法则得 $\lim\limits_{x \to 0}\dfrac{F(x)}{x^{2n}} = \lim\limits_{x \to 0}\dfrac{F'(x)}{2nx^{2n-1}} = \lim\limits_{x \to 0}\dfrac{x^{n-1}f(x^{n})}{2nx^{2n-1}} = \dfrac{1}{2n}\lim\limits_{x \to 0}\dfrac{f(x^{n}) - f(0)}{x^{n} - 0} = \dfrac{1}{2n}f'(0)$．</span></div>
+<div class="qans"><b>答案</b>　$\dfrac{1}{2n}f'(0)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">也可洛必达，但换元后结构更清楚。</span></div>
+</div>
+
+<div class="qbox" id="q2001-12">
+<div class="qmeta"><span class="qt qt-y">2001 · 解12</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">已知 $f(x)$ 在 $(-\infty,+\infty)$ 内可导，且 $\lim\limits_{x\to\infty}f'(x)=e$，$\lim\limits_{x\to\infty}\left(\dfrac{x+c}{x-c}\right)^{x}=\lim\limits_{x\to\infty}\big[f(x)-f(x-1)\big]$，求 $c$ 的值。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">由 $\lim f'=e$ 用洛必达处理 $\frac{f(x)-f(x-2e^{-x})}{e^{-x}}$ 型，定出 $c$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">先算左端极限：$\dfrac{x+c}{x-c}=1+\dfrac{2c}{x-c}$，故 $\lim_{x\to\infty}\left(\dfrac{x+c}{x-c}\right)^{x}=\lim_{x\to\infty}\left(1+\dfrac{2c}{x-c}\right)^{x}=e^{\lim\limits_{x\to\infty}\frac{2cx}{x-c}}=e^{2c}$。再算右端：$f$ 在 $[x-1,x]$ 上连续、在 $(x-1,x)$ 内可导，由拉格朗日中值定理 $f(x)-f(x-1)=f'(\xi)\cdot[x-(x-1)]=f'(\xi)$，其中 $x-1\lt\xi\lt x$；当 $x\to\infty$ 时 $\xi\to\infty$，故 $\lim_{x\to\infty}[f(x)-f(x-1)]=\lim_{\xi\to\infty}f'(\xi)=e$。由 $e^{2c}=e$ 得 $2c=1$，即 $c=\dfrac12$。</span></div>
+<div class="qans"><b>答案</b>　$c=\dfrac12$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">中值定理把函数差换成导数 × 增量。</span></div>
+</div>
+
+<div class="qbox" id="q2002-1">
+<div class="qmeta"><span class="qt qt-y">2002 · 填1</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">设常数 $a\neq \dfrac{1}{2}$，则 $\lim\limits_{n\to\infty}\ln\left[\dfrac{n-2na+1}{n(1-2a)}\right]^n=$______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$1^\infty$ 型：对数后 $\sim n\cdot\frac{2a-1}{n(1-2a)}=-1$，再取指数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">把对数的真数凑成重要极限的形式：$\dfrac{n-2na+1}{n(1-2a)}=1+\dfrac{1}{n(1-2a)}$。于是 $\ln\left[1+\dfrac{1}{n(1-2a)}\right]^n=n\ln\left[1+\dfrac{1}{n(1-2a)}\right]=\dfrac{1}{1-2a}\cdot n(1-2a)\ln\left[1+\dfrac{1}{n(1-2a)}\right]=\dfrac{1}{1-2a}\ln\left[1+\dfrac{1}{n(1-2a)}\right]^{n(1-2a)}$。当 $n\to\infty$ 时方括号内趋于 $\mathrm{e}$，故原极限等于 $\dfrac{1}{1-2a}\ln \mathrm{e}=\dfrac{1}{1-2a}$。（解析 p01）</span></div>
+<div class="qans"><b>答案</b>　$\dfrac{1}{1-2a}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">括号内先化简为 $1+\frac1{n(1-2a)}$。</span></div>
+</div>
+
+<div class="qbox" id="q2002-11">
+<div class="qmeta"><span class="qt qt-y">2002 · 解11</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求极限 $\lim\limits_{x\to0}\dfrac{\int_{0}^{x}\left[\int_{0}^{u^{2}}\arctan(1+t)\mathrm{d}t\right]\mathrm{d}u}{x(1-\cos x)}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">分子是二重积分，先换元化简再洛必达；分母 $\sim x^4$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $x\to0$ 时 $1-\cos x\sim\dfrac{x^{2}}{2}$，故分母 $x(1-\cos x)\sim\dfrac{x^{3}}{2}$。用洛必达法则：$\lim\limits_{x\to0}\dfrac{\int_0^x\left[\int_0^{u^2}\arctan(1+t)\mathrm{d}t\right]\mathrm{d}u}{\frac12 x^3}=\lim\limits_{x\to0}\dfrac{\int_0^{x^2}\arctan(1+t)\mathrm{d}t}{\frac32 x^{2}}$。再用一次洛必达法则：分子导数为 $\arctan(1+x^2)\cdot2x$，分母导数为 $3x$，故原极限 $=\lim\limits_{x\to0}\dfrac{2x\arctan(1+x^2)}{3x}=\dfrac{2}{3}\arctan 1=\dfrac{2}{3}\cdot\dfrac{\pi}{4}=\dfrac{\pi}{6}$。（解析 p05）</span></div>
+<div class="qans"><b>答案</b>　$\dfrac{\pi}{6}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">内层上限是 $u^2$，求导时别漏链式因子。</span></div>
+</div>
+
+<div class="qbox" id="q2004-15">
+<div class="qmeta"><span class="qt qt-y">2004 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求 $\lim\limits_{x\to0}\left(\dfrac{1}{\sin^{2}x}-\dfrac{\cos^{2}x}{x^{2}}\right)$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\infty-\infty$ 通分后泰勒展开到四阶，得 $4/3$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">原式为 $\infty-\infty$ 型，通分得 $\lim\limits_{x\to0}\dfrac{x^{2}-\sin^{2}x\cos^{2}x}{x^{2}\sin^{2}x}=\lim\limits_{x\to0}\dfrac{x^{2}-\frac14\sin^{2}2x}{x^{4}}$（分母用 $\sin^{2}x\sim x^{2}$）。用洛必达法则：$\lim\limits_{x\to0}\dfrac{2x-\frac12\sin4x}{4x^{3}}=\lim\limits_{x\to0}\dfrac{1-\cos4x}{6x^{2}}=\lim\limits_{x\to0}\dfrac{\frac12(4x)^{2}}{6x^{2}}=\dfrac{4}{3}$。</span></div>
+<div class="qans"><b>答案</b>　$\dfrac{4}{3}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\frac1{\sin^2x}$ 需展到 $x^2$ 项。</span></div>
+</div>
+
+<div class="qbox" id="q2005-1">
+<div class="qmeta"><span class="qt qt-y">2005 · 填1</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">极限 $\lim\limits_{x\to\infty}x\sin\dfrac{2x}{x^2+1}=$______.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\sin\frac{2x}{x^2+1}\sim\frac{2x}{x^2+1}$，乘 $x$ 得 2。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $x\to\infty$ 时 $\dfrac{2x}{x^2+1}\to0$，由等价无穷小 $\sin u\sim u$ 得 $\lim\limits_{x\to\infty}x\sin\dfrac{2x}{x^2+1}=\lim\limits_{x\to\infty}x\cdot\dfrac{2x}{x^2+1}=\lim\limits_{x\to\infty}\dfrac{2x^2}{x^2+1}=2$.</span></div>
+<div class="qans"><b>答案</b>　$2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">内层不是 $2/x$ 而是 $2x/(x^2+1)$。</span></div>
+</div>
+
+<div class="qbox" id="q2005-15">
+<div class="qmeta"><span class="qt qt-y">2005 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求 $\lim\limits_{x\to0}\left(\dfrac{1+x}{1-e^{-x}}-\dfrac1x\right)$.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">通分后展开 $e^{-x}$ 到二阶。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">这是 $\infty-\infty$ 型未定式，先通分再用洛必达法则：$\lim\limits_{x\to0}\left(\dfrac{1+x}{1-e^{-x}}-\dfrac1x\right)=\lim\limits_{x\to0}\dfrac{x+x^2-1+e^{-x}}{x(1-e^{-x})}$。因 $1-e^{-x}\sim x\ (x\to0)$，分母等价于 $x^2$，故原式 $=\lim\limits_{x\to0}\dfrac{x+x^2-1+e^{-x}}{x^2}=\lim\limits_{x\to0}\dfrac{1+2x-e^{-x}}{2x}=\lim\limits_{x\to0}\dfrac{2+e^{-x}}{2}=\dfrac32$.</span></div>
+<div class="qans"><b>答案</b>　$\dfrac32$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\frac{1+x}{1-e^{-x}}-\frac1x$ 通分后主部相消。</span></div>
+</div>
+
+<div class="qbox" id="q2006-1">
+<div class="qmeta"><span class="qt qt-y">2006 · 填1</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求极限 $\lim\limits_{n\to\infty}\left(\dfrac{n+1}{n}\right)^{(-1)^n}=$______.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$(1+\frac1n)^{(-1)^n}$：偶数次指数趋于 $1$，奇数次趋于 $e^{-1}$？实际指数 $\to0$，故极限 1。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">记 $u_n=\left(\dfrac{n+1}{n}\right)^{(-1)^n}$，因指数含 $(-1)^n$，按 $n$ 的奇偶分成两个子列。当 $n=2k$ 时 $u_{2k}=\left(\dfrac{2k+1}{2k}\right)^{1}=\dfrac{2k+1}{2k}\to1$；当 $n=2k-1$ 时 $u_{2k-1}=\left(\dfrac{2k}{2k-1}\right)^{-1}=\dfrac{2k-1}{2k}\to1$。奇偶两个子列的极限都等于 $1$，故 $\lim\limits_{n\to\infty}u_n=1$。</span></div>
+<div class="qans"><b>答案</b>　$1$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$(-1)^n/n\to0$，不要误判为 $1^\infty$。</span></div>
+</div>
+
+<div class="qbox" id="q2006-15">
+<div class="qmeta"><span class="qt qt-y">2006 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">设 $f(x,y)=\dfrac{y}{1+xy}-\dfrac{1-y\sin\dfrac{\pi x}{y}}{\arctan x}$，$x\gt0$，$y\gt0$。求：（Ⅰ）$g(x)=\lim\limits_{y\to+\infty}f(x,y)$；（Ⅱ）$\lim\limits_{x\to0^+}g(x)$.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$g(x)=\lim_{y\to0^+}$ 后得 $\frac1x-\frac{1-\pi x}{\arctan x}$，再算 $g'(x)$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）求 $g(x)$ 时把 $x$ 视为常数、$y$ 视为变量。因为 $x\neq0$，$\lim\limits_{y\to+\infty}y\sin\dfrac{\pi x}{y}=\lim\limits_{y\to+\infty}\pi x\cdot\dfrac{\sin(\pi x/y)}{\pi x/y}=\pi x$，$\lim\limits_{y\to+\infty}\dfrac{y}{1+xy}=\lim\limits_{y\to+\infty}\dfrac{1}{\frac{1}{y}+x}=\dfrac{1}{x}$。故 $g(x)=\dfrac{1}{x}-\dfrac{1-\pi x}{\arctan x}$。（Ⅱ）$g(x)=\dfrac{\arctan x-x(1-\pi x)}{x\arctan x}=\dfrac{\arctan x-x+\pi x^2}{x\arctan x}$。当 $x\to0^+$ 时 $x\arctan x\sim x^2$，故 $\lim\limits_{x\to0^+}g(x)=\lim\limits_{x\to0^+}\dfrac{\arctan x-x+\pi x^2}{x^2}=\lim\limits_{x\to0^+}\dfrac{\frac{1}{1+x^2}-1+2\pi x}{2x}=\lim\limits_{x\to0^+}\left(-\dfrac{x}{2(1+x^2)}+\pi\right)=\pi$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）$g(x)=\dfrac{1}{x}-\dfrac{1-\pi x}{\arctan x}$；（Ⅱ）$\pi$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先求极限再求导，次序不能反。</span></div>
+</div>
+
+<div class="qbox" id="q2007-11">
+<div class="qmeta"><span class="qt qt-y">2007 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">$\lim\limits_{x\to+\infty}\frac{x^3+x^2+1}{2^x+x^3}(\sin x+\cos x)=\underline{\qquad}$</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">分式 $\to0$，括号有界，乘积极限为 0。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由洛必达法则，$\lim_{x\to+\infty}\frac{x^3+x^2+1}{2^x+x^3}=\lim\frac{3x^2+2x}{2^x\ln2+3x^2}=\lim\frac{6x+2}{2^x(\ln2)^2+6x}=\lim\frac{6}{2^x(\ln2)^3+6}=0$。又 $|\sin x+\cos x|\le2$ 有界，无穷小乘有界量仍为无穷小，故原极限为 $0$。</span></div>
+<div class="qans"><b>答案</b>　0</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">不要试图求 $\sin x+\cos x$ 的极限。</span></div>
+</div>
+
+<div class="qbox" id="q2008-15">
+<div class="qmeta"><span class="qt qt-y">2008 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">计算 $\lim_{x\to0}\frac{1}{x^2}\ln\frac{\sin x}{x}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\ln\frac{\sin x}{x}=\ln(1-\frac{x^2}{6}+\cdots)\sim-\frac{x^2}{6}$，除以 $x^2$ 得 $-\frac16$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">方法一：$\frac{1}{x^2}\ln\frac{\sin x}{x}=\frac{1}{x^2}\ln\left(1+\frac{\sin x-x}{x}\right)$，因 $\frac{\sin x-x}{x}\to0$，由 $\ln(1+u)\sim u$ 原式 $=\lim_{x\to0}\frac{\sin x-x}{x^3}=\lim_{x\to0}\frac{\cos x-1}{3x^2}=-\lim_{x\to0}\frac{\sin x}{6x}=-\frac16$。方法二：直接用洛必达法则，原式 $=\lim_{x\to0}\frac{x\cos x-\sin x}{2x^2\sin x}=\lim_{x\to0}\frac{x\cos x-\sin x}{2x^3}=\lim_{x\to0}\frac{-x\sin x}{6x^2}=-\frac16$。</span></div>
+<div class="qans"><b>答案</b>　$-\frac16$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先展开 $\sin x/x$ 再取对数。</span></div>
+</div>
+
+<div class="qbox" id="q2010-1">
+<div class="qmeta"><span class="qt qt-y">2010 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">若 $\lim_{x \to 0}\left[\frac{1}{x}-\left(\frac{1}{x}-a\right)e^{x}\right]=1$，则 $a$ 等于（ ）<div class="opt">A. 0　B. 1　C. 2　D. 3</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">通分后 $\frac{1-e^x}{x}+ae^x\to-1+a=1$，故 $a=2$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">将原式通分：$\lim_{x\to0}\left[\frac{1}{x}-\left(\frac{1}{x}-a\right)e^{x}\right]=\lim_{x\to0}\frac{1}{x}\left[1-e^{x}(1-ax)\right]=\lim_{x\to0}\frac{1-e^{x}+axe^{x}}{x}=\lim_{x\to0}\left(\frac{1-e^{x}}{x}+\frac{axe^{x}}{x}\right)=\lim_{x\to0}\frac{1-e^{x}}{x}+\lim_{x\to0}ae^{x}=-1+a=1$，所以 $a=2$，选 (C)。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先通分再取极限，别把 $a$ 的符号弄反。</span></div>
+</div>
+
+<div class="qbox" id="q2010-15">
+<div class="qmeta"><span class="qt qt-y">2010 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">（本题满分 10 分）求极限 $\lim_{x\to+\infty}\left(x^{\frac{1}{x}}-1\right)^{\frac{1}{\ln x}}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$1^\infty$ 型取对数：$\frac{\ln(x^{1/x}-1)}{\ln x}$，用 $x^{1/x}-1\sim\frac{\ln x}{x}$ 得 $-1$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\lim_{x\to+\infty}\left(x^{\frac{1}{x}}-1\right)^{\frac{1}{\ln x}}=\lim_{x\to+\infty}e^{\frac{\ln\left(x^{\frac{1}{x}}-1\right)}{\ln x}}$，其中 $x^{\frac{1}{x}}=e^{\frac{\ln x}{x}}$，故原极限 $=e^{\lim_{x\to+\infty}\frac{\ln\left(e^{\frac{\ln x}{x}}-1\right)}{\ln x}}$，其中 $\lim_{x\to+\infty}\frac{\ln\left(e^{\frac{\ln x}{x}}-1\right)}{\ln x}=\lim_{x\to+\infty}\frac{\left(e^{\frac{\ln x}{x}}-1\right)^{-1}e^{\frac{\ln x}{x}}\cdot\frac{1-\ln x}{x^{2}}}{\frac{1}{x}}=\lim_{x\to+\infty}\frac{e^{\frac{\ln x}{x}}}{\frac{\ln x}{x}}\cdot\frac{1-\ln x}{x}=\lim_{x\to+\infty}e^{\frac{\ln x}{x}}\left(\frac{1}{\ln x}-1\right)=-1$。故原式 $=e^{-1}$。</span></div>
+<div class="qans"><b>答案</b>　$e^{-1}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先化 $x^{1/x}=e^{\frac{\ln x}{x}}$。</span></div>
+</div>
+
+<div class="qbox" id="q2011-9">
+<div class="qmeta"><span class="qt qt-y">2011 · 填9</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">设 $f(x) = \lim_{t \to 0}x(1 + 3t)^{\frac{x}{t}}$，则 $f'(x) = $ ______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$f(x)=\lim x(1+3t)^{x/t}=xe^{3x}$，再求导。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】因为 $f(x) = \lim_{t \to 0}x(1 + 3t)^{\frac{x}{t}} = x\lim_{t \to 0}\left[(1 + 3t)^{\frac{1}{3t}}\right]^{3t\cdot\frac{x}{t}} = x\cdot e^{3x}$，其中用了重要极限 $\lim_{u \to 0}(1 + u)^{\frac{1}{u}} = e$，所以 $f'(x) = e^{3x} + 3x e^{3x} = e^{3x}(1 + 3x)$。</span></div>
+<div class="qans"><b>答案</b>　$e^{3x}(1 + 3x)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先算关于 $t$ 的极限（$1^\infty$ 型）得到 $f$，再求导。</span></div>
+</div>
+
+<div class="qbox" id="q2011-15">
+<div class="qmeta"><span class="qt qt-y">2011 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求极限 $\lim_{x \to 0}\frac{\sqrt{1 + 2\sin x} - x - 1}{x\ln(1 + x)}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">分子展开到二阶：$-\frac{x^2}{2}$ 与分母 $x^2$，得 $-\frac12$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】$\lim_{x \to 0}\frac{\sqrt{1 + 2\sin x} - x - 1}{x\ln(1 + x)} = \lim_{x \to 0}\frac{\sqrt{1 + 2\sin x} - x - 1}{x^2}$（用 $\ln(1 + x) \sim x$）$= \lim_{x \to 0}\frac{\frac{1}{2\sqrt{1 + 2\sin x}}\cdot 2\cos x - 1}{2x}$（洛必达）$= \lim_{x \to 0}\frac{\cos x - \sqrt{1 + 2\sin x}}{2x\sqrt{1 + 2\sin x}}$。分母中的因子 $\sqrt{1 + 2\sin x} \to 1$，先作等价替换得 $\lim_{x \to 0}\frac{\cos x - \sqrt{1 + 2\sin x}}{2x}$，再用洛必达：$= \lim_{x \to 0}\frac{-\sin x - \frac{\cos x}{\sqrt{1 + 2\sin x}}}{2} = -\lim_{x \to 0}\frac{\cos x}{2\sqrt{1 + 2\sin x}} = -\frac{1}{2}$。</span></div>
+<div class="qans"><b>答案</b>　$-\frac{1}{2}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\sqrt{1+2\sin x}$ 先展开到 $x^2$。</span></div>
+</div>
+
+<div class="qbox" id="q2012-9">
+<div class="qmeta"><span class="qt qt-y">2012 · 填9</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">$\lim_{x\to\frac{\pi}{4}}(\tan x)^{\frac{1}{\cos x-\sin x}}=$____.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$1^\infty$ 型，$\tan x-1\sim2(x-\frac\pi4)$，$\cos-\sin\sim-\sqrt2(x-\frac\pi4)$，指数极限 $-\sqrt2$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">属 $1^{\infty}$ 型：$\lim_{x\to\frac{\pi}{4}}(\tan x)^{\frac{1}{\cos x-\sin x}}=e^{\lim_{x\to\frac{\pi}{4}}(\tan x-1)\frac{1}{\cos x-\sin x}}$。记 $L=\lim_{x\to\frac{\pi}{4}}\frac{\tan x-\tan\frac{\pi}{4}}{\cos x-\sin x}$，利用 $\tan x-\tan\frac{\pi}{4}=\tan\left(x-\frac{\pi}{4}\right)\left(1+\tan x\tan\frac{\pi}{4}\right)$ 与 $\cos x-\sin x=-\sqrt{2}\sin\left(x-\frac{\pi}{4}\right)$，得 $L=\lim_{x\to\frac{\pi}{4}}\frac{\tan\left(x-\frac{\pi}{4}\right)(1+\tan x)}{-\sqrt{2}\sin\left(x-\frac{\pi}{4}\right)}=\lim_{x\to\frac{\pi}{4}}\frac{\left(x-\frac{\pi}{4}\right)(1+\tan x)}{-\sqrt{2}\left(x-\frac{\pi}{4}\right)}=-\frac{2}{\sqrt{2}}=-\sqrt{2}$，故原极限 $=e^{-\sqrt{2}}$。</span></div>
+<div class="qans"><b>答案</b>　$e^{-\sqrt{2}}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">在 $x=\pi/4$ 展开，不是 $x=0$。</span></div>
+</div>
+
+<div class="qbox" id="q2014-15">
+<div class="qmeta"><span class="qt qt-y">2014 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">（本题满分 10 分）求极限 $\lim_{x \to +\infty} \frac{\int_1^x \left[t^2\left(e^{\frac{1}{t}} - 1\right) - t\right] \mathrm{d}t}{x^2 \ln\left(1 + \frac{1}{x}\right)}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">被积函数 $t^2(e^{1/t}-1)-t\sim\frac1{2t}$，积分 $\sim\frac12\ln x$，分母 $\sim\ln x$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因为 $x \to +\infty$ 时 $x^2\ln\left(1 + \frac{1}{x}\right) \sim x^2 \cdot \frac{1}{x} = x$，所以原式 $= \lim_{x \to +\infty} \frac{\int_1^x \left[t^2\left(e^{\frac{1}{t}} - 1\right) - t\right] \mathrm{d}t}{x}$。由洛必达法则及变限积分求导公式，原式 $= \lim_{x \to +\infty} \left[x^2\left(e^{\frac{1}{x}} - 1\right) - x\right]$。令 $u = \frac{1}{x}$，当 $x \to +\infty$ 时 $u \to 0^+$，则上式 $= \lim_{u \to 0^+} \frac{e^u - 1 - u}{u^2} = \lim_{u \to 0^+} \frac{e^u - 1}{2u} = \frac{1}{2}$。</span></div>
+<div class="qans"><b>答案</b>　$\frac{1}{2}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先对被积函数抓主部再积分。</span></div>
+</div>
+
+<div class="qbox" id="q2016-15">
+<div class="qmeta"><span class="qt qt-y">2016 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求极限 $\lim_{x\to 0}(\cos 2x+2x\sin x)^{\frac{1}{x^4}}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$1^\infty$ 型，$\cos2x+2x\sin x=1+\frac{x^4}{3}+\cdots$，指数极限 $1/3$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因为 $(\cos 2x+2x\sin x)^{\frac{1}{x^4}}=e^{\frac{\ln(\cos 2x+2x\sin x)}{x^4}}$，先求指数上的极限。用洛必达法则：$\lim_{x\to0}\frac{\ln(\cos2x+2x\sin x)}{x^4}=\lim_{x\to0}\frac{1}{\cos2x+2x\sin x}\cdot\frac{-2\sin2x+2\sin x+2x\cos x}{4x^3}$，因 $\cos2x+2x\sin x\to1$，故它等于 $\lim_{x\to0}\frac{-2\sin2x+2\sin x+2x\cos x}{4x^3}=\lim_{x\to0}\frac{-2\cos2x+2\cos x-x\sin x}{6x^2}=\lim_{x\to0}\frac{4\sin2x-3\sin x-x\cos x}{12x}=\frac{4\cdot2-3-1}{12}=\frac{1}{3}$。所以原极限 $=e^{\frac{1}{3}}$。</span></div>
+<div class="qans"><b>答案</b>　$e^{\frac{1}{3}}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">底数的一阶、二阶项都相消，必须展到四阶。</span></div>
+</div>
+
+<div class="qbox" id="q2017-15">
+<div class="qmeta"><span class="qt qt-y">2017 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">求 $\lim_{x\to0^{+}}\dfrac{\int_{0}^{x}\sqrt{x-t}\,e^{t}dt}{\sqrt{x^{3}}}$（本题满分 10 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">换元 $u=x-t$，分子 $\sim e^0\int_0^x\sqrt u\,du=\frac23x^{3/2}$，除以 $x^{3/2}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $x-t=u$，则 $t=x-u$，$dt=-du$，$\int_{0}^{x}\sqrt{x-t}\,e^{t}dt=e^{x}\int_{0}^{x}\sqrt{u}\,e^{-u}du$。于是原式 $=\lim_{x\to0^{+}}\dfrac{e^{x}\int_{0}^{x}\sqrt{u}\,e^{-u}du}{\sqrt{x^{3}}}=\lim_{x\to0^{+}}\dfrac{\int_{0}^{x}\sqrt{u}\,e^{-u}du}{\sqrt{x^{3}}}$（因 $e^{x}\to1$）。此为 $\dfrac{0}{0}$ 型，用洛必达法则：$=\lim_{x\to0^{+}}\dfrac{\sqrt{x}\,e^{-x}}{\dfrac{3}{2}\sqrt{x}}=\dfrac{2}{3}$。</span></div>
+<div class="qans"><b>答案</b>　$\dfrac{2}{3}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">含参积分先换元把 $x$ 移出被积函数。</span></div>
+</div>
+
+<div class="qbox" id="q2019-9">
+<div class="qmeta"><span class="qt qt-y">2019 · 填9</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">$\lim_{n\to\infty}\left[\frac{1}{1\cdot2}+\frac{1}{2\cdot3}+\cdots+\frac{1}{n(n+1)}\right]^n=$ ____</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">括号内裂项求和 $=\frac{n}{n+1}\to1$，$\left(\frac{n}{n+1}\right)^n\to e^{-1}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">括号内之和为 $\sum_{k=1}^{n}\left(\frac1k-\frac1{k+1}\right)=1-\frac{1}{n+1}=\frac{n}{n+1}$，故原式 $=\lim_{n\to\infty}\left(\frac{n}{n+1}\right)^n=\lim_{n\to\infty}\left(1-\frac{1}{n+1}\right)^n=e^{-1}$。</span></div>
+<div class="qans"><b>答案</b>　$e^{-1}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先求和再取 $n$ 次幂，不要直接套重要极限。</span></div>
+</div>
+
+<div class="qbox" id="q2022-11">
+<div class="qmeta"><span class="qt qt-y">2022 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">$\lim\limits_{x\to0}\left(\frac{1+e^x}{2}\right)^{\cot x}=$ ______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$1^\infty$ 型，$\frac{1+e^x}{2}=1+\frac x2+\cdots$，$\cot x\sim\frac1x$，指数 $\to\frac12$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">这是 $1^\infty$ 型。取对数，记 $L$ 为原极限，则 $\ln L=\lim\limits_{x\to0}\cot x\ln\frac{1+e^x}{2}=\lim\limits_{x\to0}\frac{\ln\left(1+\frac{e^x-1}{2}\right)}{\tan x}$。用 $\ln(1+u)\sim u$（$u=\frac{e^x-1}{2}\to0$）与 $\tan x\sim x$、$e^x-1\sim x$，得 $\ln L=\lim\limits_{x\to0}\frac{\frac{e^x-1}{2}}{x}=\frac12$，故 $L=e^{1/2}=\sqrt e$。</span></div>
+<div class="qans"><b>答案</b>　$\sqrt e$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\cot x$ 在 $x\to0$ 时 $\sim1/x$。</span></div>
+</div>
+
+<div class="qbox" id="q2023-11">
+<div class="qmeta"><span class="qt qt-y">2023 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">$\lim\limits_{x\to+\infty}x^2\left(2-x\sin\frac{1}{x}-\cos\frac{1}{x}\right)=$______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">令 $t=1/x$，原式 $=\frac{2-\frac{\sin t}{t}-\cos t}{t^2}\to\frac23$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $t=\frac1x\to0^+$，则 $x\sin\frac1x=\frac{\sin t}{t}$，原式 $=\lim\limits_{t\to0^+}\frac{2-\frac{\sin t}{t}-\cos t}{t^2}$。用 $\sin t=t-\frac{t^3}{6}+o(t^3)$、$\cos t=1-\frac{t^2}{2}+o(t^2)$，得分子 $=2-\left(1-\frac{t^2}{6}+o(t^2)\right)-\left(1-\frac{t^2}{2}+o(t^2)\right)=\frac23t^2+o(t^2)$。故原极限 $=\frac23$。</span></div>
+<div class="qans"><b>答案</b>　$\frac{2}{3}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\frac{\sin t}{t}$ 与 $\cos t$ 都要展到 $t^2$ 项。</span></div>
+</div>
+
+<div class="qbox" id="q2026-12">
+<div class="qmeta"><span class="qt qt-y">2026 · 填12</span><span class="qt">填空题</span><span class="qt qt-kp">未定式计算</span></div>
+<div class="qstem">$\lim_{x\to0}\frac1x\left(\frac{\sqrt{1+x^{2}}}{\sin x}-\frac{1}{\tan x}\right)=$ ______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">通分后 $\frac{\sqrt{1+x^2}-\cos x}{x\sin x}$，分子 $\sim x^2$，分母 $\sim x^2$，极限为 1。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">先通分：$\frac{\sqrt{1+x^{2}}}{\sin x}-\frac{1}{\tan x}=\frac{\sqrt{1+x^{2}}}{\sin x}-\frac{\cos x}{\sin x}=\frac{\sqrt{1+x^{2}}-\cos x}{\sin x}$。故原式 $=\lim_{x\to0}\frac{\sqrt{1+x^{2}}-\cos x}{x\sin x}=\lim_{x\to0}\frac{\sqrt{1+x^{2}}-\cos x}{x^{2}}$。拆成两段：$\lim_{x\to0}\frac{\sqrt{1+x^{2}}-1}{x^{2}}+\lim_{x\to0}\frac{1-\cos x}{x^{2}}=\frac12+\frac12=1$。</span></div>
+<div class="qans"><b>答案</b>　1</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">别错通分成 $\sqrt{1+x^2}\cos x-\sin x$。</span></div>
+</div>
+
+
+<h2 id="s6"><span class="no">六</span>数列极限与定义法：认出结构 <span class="star">★★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-hot">数列极限主考 10 题</span><span class="kb kb-press">解答题证明题集中</span><span class="kx">导数定义 / 黎曼和是高频入口</span></div>
+<div class="lmap">📍 主线位置：第三武器。这类题的特征是"式子本身不好算，但它长得像某个定义"——认出来就赢了一半。</div>
+
+<h3>6.1 凑导数定义</h3>
+<div class="fml">$f'(x_0)=\lim\limits_{h\to0}\dfrac{f(x_0+h)-f(x_0)}{h}$</div>
+<p>识别信号：分子是"两个函数值之差"，分母是"自变量的差"，且两者同步趋于 0。常见变体：</p>
+<div class="steps"><ol>
+<li>分母是 $h^2$、分子是 $f(h^2)$：把 $h^2$ 整体看作增量（2006-8）。</li>
+<li>出现 $\frac{\sin f(x)-\sin a}{x-a}$：外层是 $\sin$，内层是 $f$，答案是 $\cos a\cdot f'(a)$（2020-1、2025-18）。</li>
+<li>出现 $\frac{f(x_0+\alpha h)-f(x_0+\beta h)}{h}$：拆成两个标准差商相减，答案是 $(\alpha-\beta)f'(x_0)$。</li>
+</ol></div>
+
+<h3>6.2 凑定积分定义（黎曼和）</h3>
+<div class="fml">$\lim\limits_{n\to\infty}\dfrac1n\sum_{k=1}^{n}f\!\left(\dfrac kn\right)=\int_0^1 f(x)\,dx$</div>
+<p>识别信号：分母有 $n$，求和项含 $\frac kn$ 形式的自变量。**先提出 $\frac1n$，再认出 $f(\cdot)$**。数列极限与黎曼和公式族近 11 年出现 7 次。</p>
+
+<h3>6.3 递推数列：单调有界 + 极限方程</h3>
+<div class="steps"><ol>
+<li><b>证收敛</b>：用单调有界准则——先证 $x_{n+1}-x_n$ 定号（单调），再证有界（常用归纳法）。</li>
+<li><b>求极限</b>：设 $\lim x_n=A$，对递推式两边取极限，解关于 $A$ 的方程。</li>
+<li><b>两端夹逼</b>：把 $x_n$ 夹在两个极限相同的数列之间（如 $\frac{n}{\sqrt{n^2+n}}\to1$）。</li>
+</ol></div>
+<div class="tip">2018-19 是标准模板：$x_ne^{x_{n+1}}=e^{x_n}-1$，先证 $0<x_{n+1}<x_n$（单调减有下界），再取极限得 $Ae^A=e^A-1$，唯一解 $A=0$。</div>
+
+<h3>6.4 两个存在性定理的分工</h3>
+<div class="tblwrap"><table>
+<tr><th>定理</th><th>用在哪</th><th>一句话</th></tr>
+<tr><td>夹逼准则</td><td>和式、$n$ 次方根、含振荡因子的极限</td><td>两边极限相等，中间被迫相等</td></tr>
+<tr><td>单调有界准则</td><td>递推数列、由积分/级数定义的数列</td><td>单调且有界 ⇒ 必收敛（不用求极限也能证存在）</td></tr>
+<tr><td>保号性 + 介值定理</td><td>证明"存在 $a$ 使 $f(a)=$ 某值"</td><td>极限非 0 ⇒ 某点之后同号 ⇒ 两端异号 ⇒ 介值</td></tr>
+</table></div>
+
+<h3>真题精讲 · 数列、定义与证明（20 题）</h3>
+<div class="qbox" id="q1998-1">
+<div class="qmeta"><span class="qt qt-y">1998 · 填1</span><span class="qt">填空题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">设曲线 $f(x)=x^n$ 在点 $(1,1)$ 处的切线与 $x$ 轴的交点为 $(\xi_n,0)$，则 $\lim_{n\to\infty}f(\xi_n)=$______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">切线交点是 $\xi_n=1-\frac1n$，$f(\xi_n)=(1-\frac1n)^n\to e^{-1}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">曲线 $y=x^n$ 在点 $(1,1)$ 处的切线斜率为 $y'|_{x=1}=(x^n)'|_{x=1}=nx^{n-1}|_{x=1}=n$，切线方程为 $y-1=n(x-1)$。令 $y=0$ 得切线与 $x$ 轴交点的横坐标 $\xi_n=1-\frac{1}{n}$。于是 $\lim_{n\to\infty}f(\xi_n)=\lim_{n\to\infty}\xi_n^n=\lim_{n\to\infty}(1-\frac{1}{n})^n=\frac{1}{e}$。</span></div>
+<div class="qans"><b>答案</b>　$\frac{1}{e}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">别把 $\xi_n$ 当成切点横坐标 1。</span></div>
+</div>
+
+<div class="qbox" id="q1998-15">
+<div class="qmeta"><span class="qt qt-y">1998 · 解15</span><span class="qt">解答题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">设有两条抛物线 $y=nx^2+\frac{1}{n}$ 和 $y=(n+1)x^2+\frac{1}{n+1}$，记它们交点的横坐标的绝对值为 $a_n$。(1) 求这两条抛物线所围成的平面图形的面积 $S_n$；(2) 求级数 $\sum_{n=1}^{\infty}\frac{S_n}{a_n}$ 的和。（本题满分 6 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$a_n=\frac1{\sqrt{n(n+1)}}$，$S_n=\frac43a_n^3$，用夹逼求 $\lim nS_n$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">(1) 由 $nx^2+\frac1n=(n+1)x^2+\frac{1}{n+1}$ 得 $x^2=\frac1n-\frac{1}{n+1}=\frac{1}{n(n+1)}$，故 $a_n=\frac{1}{\sqrt{n(n+1)}}$。图形关于 $y$ 轴对称，故 $S_n=2\int_0^{a_n}\left[nx^2+\frac1n-(n+1)x^2-\frac{1}{n+1}\right]dx=2\int_0^{a_n}\left[\frac{1}{n(n+1)}-x^2\right]dx=2\left[\frac{a_n}{n(n+1)}-\frac{a_n^3}{3}\right]$。由于 $\frac{a_n}{n(n+1)}=a_n^3$，得 $S_n=\frac{4}{3}a_n^3=\frac{4}{3n(n+1)\sqrt{n(n+1)}}$。(2) $\frac{S_n}{a_n}=\frac{4}{3}a_n^2=\frac{4}{3n(n+1)}=\frac{4}{3}\left(\frac1n-\frac{1}{n+1}\right)$，故 $\sum_{n=1}^{\infty}\frac{S_n}{a_n}=\frac43\lim_{n\to\infty}\sum_{k=1}^{n}\left(\frac1k-\frac{1}{k+1}\right)=\frac43\lim_{n\to\infty}\left(1-\frac{1}{n+1}\right)=\frac43$。</span></div>
+<div class="qans"><b>答案</b>　(1) $S_n=\frac{4}{3}a_n^3=\frac{4}{3n(n+1)\sqrt{n(n+1)}}$，其中 $a_n=\frac{1}{\sqrt{n(n+1)}}$；(2) $\sum_{n=1}^{\infty}\frac{S_n}{a_n}=\frac{4}{3}$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">面积表达式先化简再取极限。</span></div>
+</div>
+
+<div class="qbox" id="q1999-11">
+<div class="qmeta"><span class="qt qt-y">1999 · 解11</span><span class="qt">解答题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">曲线 $y=\frac{1}{\sqrt{x}}$ 的切线与 $x$ 轴和 $y$ 轴围成一个图形，记切点的横坐标为 $a$。试求切线方程和这个图形的面积。当切点沿曲线趋于无穷远时，该面积的变化趋势如何？</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">面积 $S=\frac94a$ 随 $a\to\infty$ 而无限增大。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">在切点 $\left(a,\frac1{\sqrt a}\right)$ 处斜率 $y'\big|_{x=a}=-\frac{1}{2a^{3/2}}$，切线方程为 $y-\frac1{\sqrt a}=-\frac{1}{2a^{3/2}}(x-a)$。令 $x=0$ 得 $y$ 轴交点 $R\!\left(0,\frac{3}{2\sqrt a}\right)$；令 $y=0$ 得 $x$ 轴交点 $Q(3a,0)$。切线与两坐标轴围成直角三角形，面积 $S=\frac12\cdot 3a\cdot\frac{3}{2\sqrt a}=\frac94\sqrt a$。当切点沿 $x$ 轴正向趋于无穷远时 $a\to+\infty$，$S\to+\infty$；当切点沿 $y$ 轴正向趋于无穷远时 $a\to0^+$，$S\to0$。</span></div>
+<div class="qans"><b>答案</b>　切线方程：$y-\frac{1}{\sqrt a}=-\frac{1}{2a^{3/2}}(x-a)$；图形面积 $S=\frac94\sqrt a$；切点沿 $x$ 轴正向趋于无穷远（$a\to+\infty$）时 $S\to+\infty$，沿 $y$ 轴正向趋于无穷远（$a\to0^+$）时 $S\to0$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">题目问变化趋势，不是有限极限。</span></div>
+</div>
+
+<div class="qbox" id="q2000-6">
+<div class="qmeta"><span class="qt qt-y">2000 · 选6</span><span class="qt">选择题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">设对任意的 $x$，总有 $\varphi(x)\leq f(x)\leq g(x)$，且 $\lim_{x\to\infty}[g(x)-\varphi(x)]=0$，则 $\lim_{x\to\infty}f(x)$（ ）<div class="opt">A. 存在且等于零。　B. 存在但不一定为零。　C. 一定不存在。　D. 不一定存在。</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">夹逼准则要求两边夹的数列极限相等；这里差趋于 0 不足以保证。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">用排除法。例1：取 $\frac{x^2}{x^2+1}\leq f(x)\leq\frac{x^2+1}{x^2+2}$，两端之差 $\frac{1}{(x^2+1)(x^2+2)}\to0$，且两端极限均为 $1$，由夹逼准则 $\lim f(x)=1\neq0$，故排除 (A)、(C)。例2：取 $\frac{x^6+x^2}{x^4+1}\leq f(x)\leq\frac{x^6+2x^2}{x^4+1}$，两端之差 $\frac{x^2}{x^4+1}\to0$，但 $\frac{x^6+x^2}{x^4+1}=x^2$，故 $f(x)\geq x^2\to+\infty$，极限不存在，(B) 也不成立。故选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$\lim(g-\varphi)=0$ 但公共极限可能不存在。</span></div>
+</div>
+
+<div class="qbox" id="q2010-18">
+<div class="qmeta"><span class="qt qt-y">2010 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">（本题满分 10 分）（I）比较 $\int_{0}^{1}|\ln t|\left[\ln(1+t)\right]^{n}\mathrm{d}t$ 与 $\int_{0}^{1}t^{n}|\ln t|\,\mathrm{d}t$（$n=1,2,\cdots$）的大小，说明理由；（II）记 $u_{n}=\int_{0}^{1}|\ln t|\left[\ln(1+t)\right]^{n}\mathrm{d}t$（$n=1,2,\cdots$），求极限 $\lim_{n\to\infty}u_{n}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">用 $0\le\ln(1+t)\le t$ 放缩比较积分，再用夹逼。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（I）当 $0\lt x\lt1$ 时 $0\lt\ln(1+x)\lt x$，故 $[\ln(1+t)]^{n}\lt t^{n}$（$0\lt t\lt1$），而 $|\ln t|\gt0$（$0\lt t\lt1$），所以 $|\ln t|\left[\ln(1+t)\right]^{n}\lt|\ln t|\,t^{n}$ 在 $(0,1)$ 内成立且两函数不恒等，则 $\int_{0}^{1}|\ln t|\left[\ln(1+t)\right]^{n}\mathrm{d}t\lt\int_{0}^{1}|\ln t|\,t^{n}\,\mathrm{d}t$（$n=1,2,\cdots$）。（II）$\int_{0}^{1}|\ln t|\,t^{n}\,\mathrm{d}t=-\int_{0}^{1}\ln t\cdot t^{n}\,\mathrm{d}t=-\frac{1}{n+1}\int_{0}^{1}\ln t\,\mathrm{d}(t^{n+1})=-\frac{1}{n+1}\left[\ln t\cdot t^{n+1}\right]_{0}^{1}+\frac{1}{n+1}\int_{0}^{1}t^{n+1}\cdot\frac{1}{t}\,\mathrm{d}t=0+\frac{1}{n+1}\int_{0}^{1}t^{n}\,\mathrm{d}t=\frac{1}{(n+1)^{2}}$（其中 $\lim_{t\to0^{+}}t^{n+1}\ln t=0$），故由（I）得 $0\lt u_{n}\lt\int_{0}^{1}|\ln t|\,t^{n}\,\mathrm{d}t=\frac{1}{(n+1)^{2}}$，根据夹逼定理得 $0\le\lim_{n\to\infty}u_{n}\le\lim_{n\to\infty}\frac{1}{(n+1)^{2}}=0$，所以 $\lim_{n\to\infty}u_{n}=0$。</span></div>
+<div class="qans"><b>答案</b>　（I）$\int_{0}^{1}|\ln t|\left[\ln(1+t)\right]^{n}\mathrm{d}t\lt\int_{0}^{1}t^{n}|\ln t|\,\mathrm{d}t$（$n=1,2,\cdots$）；（II）$\lim_{n\to\infty}u_{n}=0$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">比较积分时先建立被积函数的不等式。</span></div>
+</div>
+
+<div class="qbox" id="q2013-19">
+<div class="qmeta"><span class="qt qt-y">2013 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">设函数 $f(x)$ 在 $[0, +\infty)$ 上可导，$f(0) = 0$ 且 $\lim_{x \to +\infty} f(x) = 2$。证明：（Ⅰ）存在 $a \gt 0$，使得 $f(a) = 1$；（Ⅱ）对（Ⅰ）中的 $a$，存在 $\xi \in (0, a)$，使得 $f'(\xi) = \frac{1}{a}$。（本题满分 10 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">由 $\lim f=2$ 与保号性取点使 $f\gt 3/2$，再用介值定理取 1。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【证明】（Ⅰ）因为 $\lim_{x \to +\infty} f(x) = 2$，所以存在 $X \gt 0$，当 $x \gt X$ 时有 $f(x) \gt \frac{3}{2}$。取 $x_0 \gt X$，则 $f(x_0) \gt \frac{3}{2} \gt 1$，而 $f(0) = 0 \lt 1$；$f(x)$ 在 $[0, x_0]$ 上连续（可导必连续），根据连续函数介值定理，存在 $a \in (0, x_0)$ 使得 $f(a) = 1$，显然 $a \gt 0$。（Ⅱ）$f(x)$ 在 $[0, a]$ 上连续、在 $(0, a)$ 内可导，根据拉格朗日中值定理，存在 $\xi \in (0, a)$ 使得 $f(a) - f(0) = f'(\xi)(a - 0)$，即 $f'(\xi) \cdot a = 1 - 0 = 1$，故 $f'(\xi) = \frac{1}{a}$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）由极限保号性取 $x_0$ 使 $f(x_0) \gt \frac{3}{2}$，在 $[0, x_0]$ 上用介值定理得存在 $a \gt 0$ 使 $f(a) = 1$；（Ⅱ）在 $[0, a]$ 上用拉格朗日中值定理得 $f'(\xi) = \frac{f(a) - f(0)}{a - 0} = \frac{1}{a}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">保号性 + 介值定理是存在性证明的标准组合。</span></div>
+</div>
+
+<div class="qbox" id="q2014-1">
+<div class="qmeta"><span class="qt qt-y">2014 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">设 $\lim_{n \to \infty} a_n = a$，且 $a \neq 0$，则当 $n$ 充分大时有（ ）<div class="opt">A. $|a_n| \gt \frac{|a|}{2}$　B. $|a_n| \lt \frac{|a|}{2}$　C. $a_n \gt a - \frac{1}{n}$　D. $a_n \lt a + \frac{1}{n}$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">极限非零的保号性：充分大时 $a_n$ 与 $a$ 同号且远离 0。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因为 $\lim_{n \to \infty} a_n = a \neq 0$，所以 $\forall \varepsilon \gt 0$，存在 $N$，当 $n \gt N$ 时，有 $|a_n - a| \lt \varepsilon$，即 $a - \varepsilon \lt a_n \lt a + \varepsilon$，则 $|a| - \varepsilon \lt |a_n| \leq |a| + \varepsilon$。取 $\varepsilon = \frac{|a|}{2}$，则知当 $n$ 充分大时 $|a_n| \gt \frac{|a|}{2}$，故应选 A。（C）（D）可举反例排除：取 $a_n = a - \frac{1}{\sqrt{n}}$（$n$ 充分大），则 $a_n \gt a - \frac{1}{n}$ 不成立；取 $a_n = a + \frac{1}{\sqrt{n}}$，则 $a_n \lt a + \frac{1}{n}$ 不成立。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">不要误以为数列从第一项起就满足。</span></div>
+</div>
+
+<div class="qbox" id="q2015-1">
+<div class="qmeta"><span class="qt qt-y">2015 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">设 $\{x_n\}$ 为数列，下列命题中不正确的是（ ）<div class="opt">A. 若 $\lim_{n\to\infty}x_n=a$，则 $\lim_{n\to\infty}x_{2n}=\lim_{n\to\infty}x_{2n+1}=a$.　B. 若 $\lim_{n\to\infty}x_{2n}=\lim_{n\to\infty}x_{2n+1}=a$，则 $\lim_{n\to\infty}x_n=a$.　C. 若 $\lim_{n\to\infty}x_n=a$，则 $\lim_{n\to\infty}x_{3n}=\lim_{n\to\infty}x_{3n+1}=a$.　D. 若 $\lim_{n\to\infty}x_{3n}=\lim_{n\to\infty}x_{3n+1}=a$，则 $\lim_{n\to\infty}x_n=a$.</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">逐项检验数列极限的四则运算与子列性质。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $\lim_{n\to\infty}x_n=a$ 可知，对任意 $\varepsilon\gt 0$，存在 $N\in\mathbf{N}^{+}$，当 $n\gt N$ 时恒有 $|x_n-a|\lt\varepsilon$。对 $\{x_n\}$ 的任一子列 $\{x_{n_k}\}$，同样存在 $K\in\mathbf{N}^{+}$，当 $k\gt K$ 时 $n_k\gt N$，恒有 $|x_{n_k}-a|\lt\varepsilon$，故由极限定义知 $\lim_{k\to\infty}x_{n_k}=a$，选项 A、C 正确。对于 B：由 $\lim_{n\to\infty}x_{2n}=\lim_{n\to\infty}x_{2n+1}=a$，对任意 $\varepsilon\gt 0$，存在 $N_1,N_2\in\mathbf{N}^{+}$，当 $n\gt N_1$ 时恒有 $|x_{2n}-a|\lt\varepsilon$，当 $n\gt N_2$ 时恒有 $|x_{2n+1}-a|\lt\varepsilon$，取 $N=2\max\{N_1,N_2\}$，则当 $n\gt N$ 时恒有 $|x_n-a|\lt\varepsilon$，即 $\lim_{n\to\infty}x_n=a$，选项 B 正确。选项 D 错误，反例：取 $x_n=a+\frac{1}{n}$（$n=3m$ 或 $n=3m-1$，$m\ge 1$），而 $x_n=n$（$n=3m-2$），易知 $\lim_{n\to\infty}x_{3n}=\lim_{n\to\infty}x_{3n+1}=a$，而 $\lim_{n\to\infty}x_n$ 不存在。故应选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">子列收敛推不出原数列收敛。</span></div>
+</div>
+
+<div class="qbox" id="q2018-2">
+<div class="qmeta"><span class="qt qt-y">2018 · 选2</span><span class="qt">选择题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">设函数 $f(x)$ 在 $[0,1]$ 上二阶可导，且 $\int_0^1 f(x)\,dx=0$，则（ ）<div class="opt">A. 当 $f'(x)\lt 0$ 时，$f\left(\frac{1}{2}\right)\lt 0$　B. 当 $f''(x)\lt 0$ 时，$f\left(\frac{1}{2}\right)\lt 0$　C. 当 $f'(x)\gt 0$ 时，$f\left(\frac{1}{2}\right)\lt 0$　D. 当 $f''(x)\gt 0$ 时，$f\left(\frac{1}{2}\right)\lt 0$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\int_0^1f=0$ 配合二阶可导，用反证与积分中值定理判断。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">取 $f(x)=x-\frac{1}{2}$，满足 $\int_0^1f(x)dx=0$，而 $f\left(\frac{1}{2}\right)=0$，排除 A、C；取 $f(x)=\sqrt{x}-\frac{2}{3}$，满足 $\int_0^1f(x)dx=0$，$f''(x)=-\frac{1}{4}x^{-\frac{3}{2}}\lt 0$，而 $f\left(\frac{1}{2}\right)=\frac{\sqrt{2}}{2}-\frac{2}{3}\gt 0$，排除 B。对 D：在 $x_0=\frac{1}{2}$ 处用泰勒公式 $f(x)=f\left(\frac{1}{2}\right)+f'\left(\frac{1}{2}\right)\left(x-\frac{1}{2}\right)+\frac{f''(\xi_x)}{2}\left(x-\frac{1}{2}\right)^2$，两边在 $[0,1]$ 上积分，因 $\int_0^1\left(x-\frac{1}{2}\right)dx=0$，得 $0=f\left(\frac{1}{2}\right)+\frac{1}{2}\int_0^1f''(\xi_x)\left(x-\frac{1}{2}\right)^2dx$，若 $f''\gt 0$，则后一项为正，故 $f\left(\frac{1}{2}\right)\lt 0$。故选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">连续函数积分为零不等于函数恒为零。</span></div>
+</div>
+
+<div class="qbox" id="q2018-19">
+<div class="qmeta"><span class="qt qt-y">2018 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">设数列 $\{x_n\}$ 满足：$x_1\gt0$，$x_ne^{x_{n+1}}=e^{x_n}-1$（$n=1,2,\cdots$）。证明 $\{x_n\}$ 收敛，并求 $\lim\limits_{n\to\infty}x_n$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">单调有界：$x_{n+1}\lt x_n$ 且 $x_n\gt 0$，取极限解 $Ae^A=e^A-1$ 得 $A=0$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $x_1\ne0$ 得 $e^{x_2}=\frac{e^{x_1}-1}{x_1}$。对 $e^{x}$ 在 $[0,x_1]$ 上用拉格朗日中值定理，存在 $\xi\in(0,x_1)$ 使 $\frac{e^{x_1}-1}{x_1}=e^{\xi}$，故 $e^{x_2}=e^{\xi}$，即 $0\lt x_2\lt x_1$。假设 $0\lt x_{n+1}\lt x_n$，同理 $e^{x_{n+2}}=\frac{e^{x_{n+1}}-1}{x_{n+1}}=e^{\eta}$，$\eta\in(0,x_{n+1})$，得 $0\lt x_{n+2}\lt x_{n+1}$。故 $\{x_n\}$ 单调减少且有下界 $0$，由单调有界准则收敛。设 $\lim\limits_{n\to\infty}x_n=a$，对递推式取极限得 $ae^{a}=e^{a}-1$。令 $f(x)=xe^{x}-e^{x}+1$，则 $f'(x)=xe^{x}$，当 $x\gt0$ 时 $f'(x)\gt0$，$f$ 在 $[0,+\infty)$ 上严格单调增加，而 $f(0)=0$，故 $a=0$ 是方程在 $[0,+\infty)$ 上的唯一解，即 $\lim\limits_{n\to\infty}x_n=0$。</span></div>
+<div class="qans"><b>答案</b>　$\{x_n\}$ 单调减少且有下界 $0$，故收敛，且 $\lim\limits_{n\to\infty}x_n=0$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">取极限前必须先证收敛，否则设 $A$ 无依据。</span></div>
+</div>
+
+<div class="qbox" id="q2019-19">
+<div class="qmeta"><span class="qt qt-y">2019 · 解19</span><span class="qt">解答题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">设 $a_n=\int_0^1x^n\sqrt{1-x^2}\,dx\ (n=0,1,2,\cdots)$。（Ⅰ）证明数列 $\{a_n\}$ 单调递减，且 $a_n=\frac{n-1}{n+2}a_{n-2}\ (n=2,3,\cdots)$；（Ⅱ）求 $\lim_{n\to\infty}\frac{a_n}{a_{n-1}}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">由递推式 $a_n=\frac{n-1}{n+2}a_{n-2}$，比值 $\to1$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）$a_{n+1}-a_n=\int_0^1x^n(x-1)\sqrt{1-x^2}dx$，在 $[0,1]$ 上被积函数 $\le0$ 且不恒为零，故 $a_{n+1}\lt a_n$，即 $\{a_n\}$ 单调递减。当 $n\ge2$ 时，取 $u=x^{n-1}$，$dv=x\sqrt{1-x^2}dx$，得 $v=-\frac13(1-x^2)^{\frac32}$，于是 $a_n=\frac{n-1}{3}\int_0^1x^{n-2}(1-x^2)^{\frac32}dx=\frac{n-1}{3}\int_0^1x^{n-2}(1-x^2)\sqrt{1-x^2}dx=\frac{n-1}{3}(a_{n-2}-a_n)$，即 $\frac{n+2}{3}a_n=\frac{n-1}{3}a_{n-2}$，故 $a_n=\frac{n-1}{n+2}a_{n-2}$。（Ⅱ）因 $a_n\gt0$ 且单调递减，故 $0\lt\frac{a_n}{a_{n-1}}\lt1$；又由递推式 $\frac{a_n}{a_{n-1}}=\frac{n-1}{n+2}\cdot\frac{a_{n-2}}{a_{n-1}}\gt\frac{n-1}{n+2}$，由夹逼准则得 $\lim_{n\to\infty}\frac{a_n}{a_{n-1}}=1$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）证明见解析；（Ⅱ）$\lim_{n\to\infty}\frac{a_n}{a_{n-1}}=1$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">偶数项与奇数项分别处理。</span></div>
+</div>
+
+<div class="qbox" id="q2022-2">
+<div class="qmeta"><span class="qt qt-y">2022 · 选2</span><span class="qt">选择题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">已知 $a_n=\sqrt[n]{n}-\frac{(-1)^n}{n}\ (n=1,2,\cdots)$，则 $\{a_n\}$（ ）<div class="opt">A. 有最大值，有最小值　B. 有最大值，没有最小值　C. 没有最大值，有最小值　D. 没有最大值，没有最小值</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$n^{1/n}\to1$，$\frac{(-1)^n}{n}\to0$，故 $a_n\to1$ 且非单调。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$\lim\limits_{n\to\infty}a_n=\lim\sqrt[n]{n}-\lim\frac{(-1)^n}{n}=1-0=1$。由极限定义，在 $1$ 的邻域如 $(0.99,1.01)$ 之外只有有限项，故最值若存在必在有限项中取得。$a_1=1+1=2\gt1.01$，$a_2=\sqrt2-\frac12\approx0.914\lt0.99$，所以最大值、最小值都存在。奇数项 $a_{2k-1}=\sqrt[2k-1]{2k-1}+\frac1{2k-1}\gt1$，且 $n\ge3$ 时 $\sqrt[n]{n}$ 单调递减，故奇数项最大者为 $a_1=2$；偶数项中 $a_2\approx0.914$，而 $n\ge4$ 时 $\sqrt[n]{n}-\frac1n\gt1$（如 $a_4=\sqrt2-\frac14\approx1.164$），故偶数项最小者为 $a_2$。因此最大值为 $a_1=2$，最小值为 $a_2=\sqrt2-\frac12$，选 A。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">奇偶项交替导致不单调。</span></div>
+</div>
+
+<div class="qbox" id="q2023-20">
+<div class="qmeta"><span class="qt qt-y">2023 · 解20</span><span class="qt">解答题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">设函数 $f(x)$ 在 $[-a,a]$ 上具有 2 阶连续导数，证明：（Ⅰ）若 $f(0)=0$，则存在 $\xi\in(-a,a)$，使得 $f''(\xi)=\frac{1}{a^2}[f(a)+f(-a)]$；（Ⅱ）若 $f(x)$ 在 $(-a,a)$ 内取得极值，则存在 $\eta\in(-a,a)$，使得 $|f''(\eta)|\ge\frac{1}{2a^2}|f(a)-f(-a)|$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">泰勒中值定理：在 0 展开到二阶，用 $f''(\xi)$ 表达式。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（Ⅰ）由带拉格朗日余项的泰勒公式，$f(x)=f(0)+f'(0)x+\frac{f''(m)}{2!}x^2=f'(0)x+\frac{f''(m)}{2}x^2$，其中 $m$ 介于 $0$ 与 $x$ 之间。取 $x=a$、$x=-a$ 得 $f(a)=f'(0)a+\frac{f''(\eta_1)}{2}a^2$，$f(-a)=-f'(0)a+\frac{f''(\eta_2)}{2}a^2$，其中 $-a\lt\eta_2\lt0\lt\eta_1\lt a$。两式相加消去 $f'(0)$：$f(a)+f(-a)=\frac{a^2}{2}[f''(\eta_1)+f''(\eta_2)]$，即 $\frac{f''(\eta_1)+f''(\eta_2)}{2}=\frac{f(a)+f(-a)}{a^2}$。因 $f''$ 在 $[\eta_2,\eta_1]$ 上连续，其最小值 $m$ 与最大值 $M$ 满足 $m\le\frac{f''(\eta_1)+f''(\eta_2)}{2}\le M$，由介值定理存在 $\xi\in[\eta_2,\eta_1]\subset(-a,a)$ 使 $f''(\xi)=\frac{f(a)+f(-a)}{a^2}$。（Ⅱ）设 $f$ 在 $x_0\in(-a,a)$ 取极值，则 $f'(x_0)=0$，在 $x_0$ 处展开：$f(x)=f(x_0)+\frac{f''(m)}{2}(x-x_0)^2$。取 $x=-a$、$x=a$ 两式相减：$f(a)-f(-a)=\frac{f''(\xi_2)}{2}(a-x_0)^2-\frac{f''(\xi_1)}{2}(a+x_0)^2$，故 $|f(a)-f(-a)|\le\frac{M}{2}\left[(a-x_0)^2+(a+x_0)^2\right]=\frac{M}{2}\cdot2(a^2+x_0^2)\le2Ma^2$，其中 $M=\max\limits_{[-a,a]}|f''|$。取 $\eta$ 使 $|f''(\eta)|=M$，则 $|f''(\eta)|\ge\frac{1}{2a^2}|f(a)-f(-a)|$。</span></div>
+<div class="qans"><b>答案</b>　（Ⅰ）（Ⅱ）均为证明题，结论成立，证明过程见解析</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">在对称区间用 $f(a)+f(-a)$ 消去一阶项。</span></div>
+</div>
+
+<div class="qbox" id="q2024-20">
+<div class="qmeta"><span class="qt qt-y">2024 · 解20</span><span class="qt">解答题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">（本题满分 $12$ 分）设 $f(x)$ 具有二阶导数，且 $f'(0)=f'(1)$，$|f''(x)|\le1$，证明：（1）$x\in(0,1)$ 时，$\left|f(x)-f(0)(1-x)-f(1)x\right|\le\frac{x(1-x)}{2}$；（2）$\left|\int_0^{1}f(x)dx-\frac{f(0)+f(1)}{2}\right|\le\frac{1}{12}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">泰勒公式带拉格朗日余项，用 $|f''|\le1$ 估计余项。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）把 $f(x)$ 分别在 $x=0$ 与 $x=1$ 处泰勒展开到二阶：$f(x)=f(0)+f'(0)x+\frac12f''(\xi_1)x^{2}$，$f(x)=f(1)+f'(1)(x-1)+\frac12f''(\xi_2)(x-1)^{2}$，其中 $\xi_1,\xi_2\in(0,1)$。第一式乘 $(1-x)$、第二式乘 $x$ 后相加，利用 $f'(0)=f'(1)$ 消去一阶项（$(1-x)f'(0)x+xf'(0)(x-1)=0$），得 $f(x)=f(0)(1-x)+f(1)x+\frac{x(1-x)}{2}\left[xf''(\xi_1)+(1-x)f''(\xi_2)\right]$。于是 $\left|f(x)-f(0)(1-x)-f(1)x\right|\le\frac{x(1-x)}{2}\left[x|f''(\xi_1)|+(1-x)|f''(\xi_2)|\right]\le\frac{x(1-x)}{2}\left[x+(1-x)\right]=\frac{x(1-x)}{2}$。（2）由（1）两边在 $[0,1]$ 上积分，注意 $\int_0^{1}\left[f(0)(1-x)+f(1)x\right]dx=\frac{f(0)+f(1)}{2}$，得 $\left|\int_0^{1}f(x)dx-\frac{f(0)+f(1)}{2}\right|\le\int_0^{1}\frac{x(1-x)}{2}dx=\frac12\left(\frac12-\frac13\right)=\frac{1}{12}$。</span></div>
+<div class="qans"><b>答案</b>　（1）（2）均为证明题，结论成立，证明过程见解析</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">在 $x=0,1$ 处分别展开再线性组合。</span></div>
+</div>
+
+<div class="qbox" id="q2025-20">
+<div class="qmeta"><span class="qt qt-y">2025 · 解20</span><span class="qt">解答题</span><span class="qt qt-kp">数列与定义</span></div>
+<div class="qstem">（本题满分 12 分）设函数 $f(x)$ 在区间 $(a,b)$ 内可导，证明导函数 $f'(x)$ 在 $(a,b)$ 内严格单调增加的充分必要条件是：对 $(a,b)$ 内任意的 $x_1,x_2,x_3$，当 $x_1\lt x_2\lt x_3$ 时，$\frac{f(x_2)-f(x_1)}{x_2-x_1}\lt\frac{f(x_3)-f(x_2)}{x_3-x_2}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">用差商的单调性（凸性）刻画导数单调，必要性用中值定理。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">必要性：设 $f'$ 在 $(a,b)$ 内严格单调增加。对任意 $x_1\lt x_2\lt x_3$，由拉格朗日中值定理，存在 $\xi_1\in(x_1,x_2)$、$\xi_2\in(x_2,x_3)$ 使 $\frac{f(x_2)-f(x_1)}{x_2-x_1}=f'(\xi_1)$，$\frac{f(x_3)-f(x_2)}{x_3-x_2}=f'(\xi_2)$；因 $\xi_1\lt x_2\lt\xi_2$ 且 $f'$ 严格增，$f'(\xi_1)\lt f'(\xi_2)$，即得所证不等式。充分性：设对任意 $x_1\lt x_2\lt x_3$ 该不等式成立。任取 $a\lt c_1\lt c_2\lt b$，取定点 $a_0\in(a,c_1)$，对任意 $x\in(c_1,c_2)$，由条件（分别以 $a_0,c_1,x$ 与 $c_1,x,c_2$ 为三点）得 $\frac{f(c_1)-f(a_0)}{c_1-a_0}\lt\frac{f(x)-f(c_1)}{x-c_1}\lt\frac{f(c_2)-f(x)}{c_2-x}$。令 $x\to c_1^{+}$，由极限保序性得 $f'(c_1)\le\frac{f(c_2)-f(c_1)}{c_2-c_1}$；令 $x\to c_2^{-}$ 得 $\frac{f(c_2)-f(c_1)}{c_2-c_1}\le f'(c_2)$。再取 $c_1\lt d\lt c_2$，由条件又有 $\frac{f(d)-f(c_1)}{d-c_1}\lt\frac{f(c_2)-f(d)}{c_2-d}$，结合上面两个不等式得 $f'(c_1)\le\frac{f(d)-f(c_1)}{d-c_1}\lt\frac{f(c_2)-f(d)}{c_2-d}\le f'(c_2)$，即 $f'(c_1)\lt f'(c_2)$，故 $f'$ 在 $(a,b)$ 内严格单调增加。</span></div>
+<div class="qans"><b>答案</b>　略（证明题）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">充分性要把三点条件转成差商比较。</span></div>
+</div>
+
+
+<h2 id="s7"><span class="no">七</span>极限作为工具：跨章怎么用 <span class="star">★★★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb kb-press">近 11 年 34 题含极限考点</span><span class="kb">21 题在微分学</span><span class="kx">9 题积分 · 6 题连续</span></div>
+<div class="lmap">📍 主线位置：这一节解释"为什么极限频率这么高"——它不只在极限题里出现，而是所有分析的底层语言。</div>
+
+<h3>7.1 四个高频接口</h3>
+<div class="tblwrap"><table>
+<tr><th>接口</th><th>极限出现的方式</th><th>你的动作</th></tr>
+<tr><td class="kpn">导数定义 / 可导性</td><td>差商极限、分段点左右导数、由极限等式反求 $f(0),f'(0)$</td><td>凑定义；注意分子分母"同步趋于 0"（2025-18、2003-1）</td></tr>
+<tr><td class="kpn">渐近线</td><td>$k=\lim\frac{f(x)}x$，$b=\lim[f(x)-kx]$</td><td>求极限判水平/铅直/斜渐近线；指数小量如 $e^{-\sqrt x}$ 不影响渐近线（2007-6、2014-2、2026-1）</td></tr>
+<tr><td class="kpn">级数判敛</td><td>通项比阶：$\lim\frac{u_n}{1/n^p}=c$</td><td>等价无穷小抓 $p$，再照 $p$ 级数判（2017-4）</td></tr>
+<tr><td class="kpn">反常积分收敛</td><td>比较判别：$x\to\infty$ 时衰减阶、$x\to0$ 时奇异阶</td><td>抓主部定阶，与 $\frac1{x^p}$ / $\frac1{x^q}$ 比较（2026-13）</td></tr>
+</table></div>
+
+<h3>7.2 三个判别原则</h3>
+<div class="steps"><ol>
+<li><b>极限存在 ⇔ 左右极限存在且相等。</b>凡分段点、绝对值、$\arctan\frac1x$、$e^{1/x}$、$(-1)^n$，一律分左右（1987-1、2021-17）。</li>
+<li><b>有界量 × 无穷小 = 无穷小。</b>$\sin x,\cos x$、$(-1)^n$ 乘一个趋于 0 的量，极限就是 0，用夹逼即可（2007-11）。</li>
+<li><b>极限保号性。</b>$\lim f=a>0$ ⇒ 某邻域内 $f>0$；这是证明不等式、存在性的跳板（2013-19、2000-6）。</li>
+</ol></div>
+
+<div class="note"><b>跨章题的应试要点：</b>先认清"这题最终问的是什么"——若问的是渐近线、可导性、收敛性，极限只是中间一步。<b>主部抓得快，整题就快</b>；纠缠于洛必达的求导细节反而慢。</div>
+
+<h3>真题精讲 · 跨章工具（22 题）</h3>
+<div class="qbox" id="q1987-1">
+<div class="qmeta"><span class="qt qt-y">1987 · 判1</span><span class="qt">判断题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">判断下列命题是否正确：$\lim_{x \to 0} e^{\frac{1}{x}} = \infty$．</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">左右极限分别为 $+\infty$ 与 0，不相等，极限不存在。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$x \to 0^+$ 时 $\frac{1}{x} \to +\infty$，$e^{\frac{1}{x}} \to +\infty$；而 $x \to 0^-$ 时 $\frac{1}{x} \to -\infty$，$e^{\frac{1}{x}} \to 0$。左、右极限一个为 $0$、一个为 $+\infty$，不相等，故 $\lim_{x \to 0} e^{\frac{1}{x}}$ 不存在，既不是 $\infty$ 也不等于 $\infty$，命题错误。</span></div>
+<div class="qans"><b>答案</b>　×（错误）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">不要只算一侧。</span></div>
+</div>
+
+<div class="qbox" id="q1988-5">
+<div class="qmeta"><span class="qt qt-y">1988 · 判5</span><span class="qt">判断题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">若 $\lim_{x\to x_{0}}f(x)$ 与 $\lim_{x\to x_{0}}f(x)g(x)$ 均存在，则 $\lim_{x\to x_{0}}g(x)$ 必存在。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\lim f=0$ 时 $fg$ 的极限存在无法推出 $g$ 的极限存在，反例 $g=\sin\frac1x$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">反例：取 $f(x)=x$，$g(x)=\sin\frac{1}{x}$，$x_{0}=0$。则 $\lim_{x\to0}f(x)=0$，$\lim_{x\to0}f(x)g(x)=\lim_{x\to0}x\sin\frac{1}{x}=0$ 都存在，但 $\lim_{x\to0}\sin\frac{1}{x}$ 振荡不存在，故命题不成立。只有当 $\lim_{x\to x_{0}}f(x)\ne0$ 时，才能由 $\lim f(x)g(x)$ 反解出 $\lim g(x)=\frac{\lim f(x)g(x)}{\lim f(x)}$。</span></div>
+<div class="qans"><b>答案</b>　错误（×）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">除以极限为 0 的量不合法。</span></div>
+</div>
+
+<div class="qbox" id="q1988-16">
+<div class="qmeta"><span class="qt qt-y">1988 · 解16</span><span class="qt">解答题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">已知某商品的需求量 $D$ 和供给量 $S$ 都是价格 $p$ 的函数：$D=D(p)=\frac{a}{p^{2}}$，$S=S(p)=bp$，其中 $a\gt0$ 和 $b\gt0$ 为常数；价格 $p$ 是时间 $t$ 的函数且满足方程 $\frac{dp}{dt}=k[D(p)-S(p)]$（$k$ 为正的常数）。假设当 $t=0$ 时价格为 1，试求：(1) 需求量等于供给量时的均衡价格 $p_{e}$；(2) 价格函数 $p(t)$；(3) 极限 $\lim_{t\to+\infty}p(t)$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\frac{dp}{dt}=k(D-S)$ 是可分离方程；令 $t\to\infty$ 用指数衰减求稳态。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">(1) 均衡价格满足 $D(p)=S(p)$：$\frac{a}{p^{2}}=bp$，即 $p^{3}=\frac{a}{b}$，故 $p_{e}=\left(\frac{a}{b}\right)^{1/3}$。(2) 将 $D$、$S$ 代入价格方程并配方：$\frac{dp}{dt}=k\left(\frac{a}{p^{2}}-bp\right)=\frac{kb}{p^{2}}\left(\frac{a}{b}-p^{3}\right)=\frac{kb}{p^{2}}(p_{e}^{3}-p^{3})$。分离变量：$\frac{p^{2}dp}{p^{3}-p_{e}^{3}}=-kb\,dt$，两边积分得 $\frac{1}{3}\ln\left|p^{3}-p_{e}^{3}\right|=-kbt+C_{1}$，即 $p^{3}=p_{e}^{3}+Ce^{-3kbt}$。由初始条件 $p(0)=1$ 得 $C=1-p_{e}^{3}$，故价格函数为 $p(t)=\left[p_{e}^{3}+(1-p_{e}^{3})e^{-3kbt}\right]^{1/3}$。(3) 因 $k\gt0$，$b\gt0$，当 $t\to+\infty$ 时 $e^{-3kbt}\to0$，故 $\lim_{t\to+\infty}p(t)=\left(p_{e}^{3}\right)^{1/3}=p_{e}$，即价格随时间趋于均衡价格。</span></div>
+<div class="qans"><b>答案</b>　(1) $p_{e}=\left(\frac{a}{b}\right)^{1/3}$；(2) $p(t)=\left[p_{e}^{3}+(1-p_{e}^{3})e^{-3kbt}\right]^{1/3}$；(3) $\lim_{t\to+\infty}p(t)=p_{e}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">均衡价格是极限，不用解出 $p(t)$ 也能猜到。</span></div>
+</div>
+
+<div class="qbox" id="q1994-6">
+<div class="qmeta"><span class="qt qt-y">1994 · 选6</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">曲线 $y = e^{\frac{1}{x^{2}}} \arctan \dfrac{x^{2} + x - 1}{(x + 1)(x - 2)}$ 的渐近线有（ ）<div class="opt">A. 1 条　B. 2 条　C. 3 条　D. 4 条</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">渐近线由 $\lim_{x\to\infty}\frac{y}{x}$ 和 $\lim_{x\to x_0}y$ 决定。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$x \to \infty$ 时 $e^{\frac{1}{x^{2}}} \to 1$，$\arctan \dfrac{x^{2} + x - 1}{(x + 1)(x - 2)} \to \arctan 1 = \dfrac{\pi}{4}$，故 $y = \dfrac{\pi}{4}$ 为该曲线的一条水平渐近线。又 $x \to 0$ 时 $e^{\frac{1}{x^{2}}} \to +\infty$，而 $\arctan \dfrac{x^{2} + x - 1}{(x + 1)(x - 2)} \to \arctan \dfrac{1}{2}$（有限且非零），故 $x = 0$ 为该曲线的一条铅直渐近线。在 $x = -1$ 与 $x = 2$ 处分母为零，$\arctan$ 因子趋于 $\pm\dfrac{\pi}{2}$ 为有界量，而 $e^{\frac{1}{x^{2}}}$ 在这两点取有限值，函数值不趋于无穷，不产生铅直渐近线。故该曲线的渐近线共有 $2$ 条，选 (B)。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">注意 $e^{1/x^2}$ 在 $x\to0$ 时趋于 $+\infty$。</span></div>
+</div>
+
+<div class="qbox" id="q1997-11">
+<div class="qmeta"><span class="qt qt-y">1997 · 解11</span><span class="qt">解答题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">在经济学中，称函数 $Q(x)=A[\delta K^{-x}+(1-\delta)L^{-x}]^{-\frac{1}{x}}$ 为固定替代弹性生产函数，而称函数 $\overline{Q}=AK^{\delta}L^{1-\delta}$ 为 Cobb-Douglas 生产函数（简称 C-D 生产函数）。试证明：当 $x\to0$ 时，固定替代弹性生产函数变为 C-D 生产函数，即有 $\lim_{x\to0}Q(x)=\overline{Q}$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$1^\infty$ 型生产函数：取对数后用 $\ln$ 的线性近似，得几何平均。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因 $Q(x)\gt0$，取对数：$\ln Q(x)=\ln A-\frac{1}{x}\ln[\delta K^{-x}+(1-\delta)L^{-x}]$。而 $\lim_{x\to0}\frac{\ln[\delta K^{-x}+(1-\delta)L^{-x}]}{x}$ 为 $\frac00$ 型，用洛必达法则得原式 $=\lim_{x\to0}\frac{-\delta K^{-x}\ln K-(1-\delta)L^{-x}\ln L}{\delta K^{-x}+(1-\delta)L^{-x}}=-\delta\ln K-(1-\delta)\ln L=-\ln(K^{\delta}L^{1-\delta})$。故 $\lim_{x\to0}\ln Q(x)=\ln A+\ln(K^{\delta}L^{1-\delta})=\ln\overline Q$，从而 $\lim_{x\to0}Q(x)=AK^{\delta}L^{1-\delta}=\overline Q$。</span></div>
+<div class="qans"><b>答案</b>　$\lim_{x\to0}Q(x)=AK^{\delta}L^{1-\delta}=\overline{Q}$（证明见解析）</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">指数 $-\frac1x$ 与内层同时趋于极限。</span></div>
+</div>
+
+<div class="qbox" id="q2003-7">
+<div class="qmeta"><span class="qt qt-y">2003 · 选7</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">设 $f(x)$ 为不恒等于零的奇函数，且 $f'(0)$ 存在，则函数 $g(x)=\dfrac{f(x)}{x}$（ ）<div class="opt">A. 在 $x=0$ 处左极限不存在。　B. 有跳跃间断点 $x=0$。　C. 在 $x=0$ 处右极限不存在。　D. 有可去间断点 $x=0$。</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$g(x)=f(x)/x$ 在 0 处的极限就是 $f'(0)$，且 $g$ 为偶函数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $f(x)$ 为奇函数得 $f(0)=0$。$x=0$ 处 $g(x)$ 无定义，是间断点；而 $\lim\limits_{x\to 0}g(x)=\lim\limits_{x\to 0}\dfrac{f(x)}{x}=\lim\limits_{x\to 0}\dfrac{f(x)-f(0)}{x-0}=f'(0)$ 存在，故 $x=0$ 是可去间断点，选 (D)。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">奇函数的 $f'(0)$ 未必为 0。</span></div>
+</div>
+
+<div class="qbox" id="q2004-7">
+<div class="qmeta"><span class="qt qt-y">2004 · 选7</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">函数 $f(x)=\dfrac{|x|\sin(x-2)}{x(x-1)(x-2)^{2}}$ 在下列哪个区间内有界（ ）<div class="opt">A. $(-1,0)$　B. $(0,1)$　C. $(1,2)$　D. $(2,3)$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">有界性看奇点与无穷远处极限：三个奇点中只有一个可去。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $x\neq0,1,2$ 时 $f$ 连续，只有以 $0,1,2$ 为端点的区间才可能出现无界。对 $x\in(-1,0)$，利用 $|x|=-x$ 约去分母的 $x$ 得 $f(x)=-\dfrac{\sin(x-2)}{(x-1)(x-2)^{2}}$，故 $\lim\limits_{x\to-1^{+}}f(x)$ 与 $\lim\limits_{x\to0^{-}}f(x)$ 均存在且有限，于是 $f$ 在 $(-1,0)$ 内有界。而 $\lim\limits_{x\to1}f(x)=\infty,\ \lim\limits_{x\to2}f(x)=\infty$，故其余区间无界。选 (A)。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">分子分母因式分解后逐个点判断。</span></div>
+</div>
+
+<div class="qbox" id="q2004-8">
+<div class="qmeta"><span class="qt qt-y">2004 · 选8</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">设 $f(x)$ 在 $(-\infty,+\infty)$ 内有定义，且 $\lim\limits_{x\to\infty}f(x)=a$，$g(x)=\begin{cases}f\left(\dfrac{1}{x}\right),&amp;x\neq0,\\0,&amp;x=0,\end{cases}$ 则（ ）<div class="opt">A. $x=0$ 必是 $g(x)$ 的第一类间断点。　B. $x=0$ 必是 $g(x)$ 的第二类间断点。　C. $x=0$ 必是 $g(x)$ 的连续点。　D. $g(x)$ 在点 $x=0$ 处的连续性与 $a$ 的取值有关。</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\lim f(x)=a$ 意味着 $f(1/x)$ 在 $x\to0$ 时趋于 $a$，讨论分段点连续性。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $t=\dfrac{1}{x}$，当 $x\to0$ 时 $|t|\to\infty$，故 $\lim\limits_{x\to0}g(x)=\lim\limits_{t\to\infty}f(t)=a$。而 $g(0)=0$：若 $a=0$，则 $\lim\limits_{x\to0}g(x)=g(0)$，$g$ 在 $x=0$ 连续；若 $a\neq0$，极限存在但不等于函数值，$x=0$ 是第一类（可去）间断点。因此连续性与 $a$ 的取值有关，选 (D)。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">复合后左右对应 $x\to\pm\infty$。</span></div>
+</div>
+
+<div class="qbox" id="q2006-8">
+<div class="qmeta"><span class="qt qt-y">2006 · 选8</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">设函数 $f(x)$ 在 $x=0$ 处连续，且 $\lim\limits_{h\to0}\dfrac{f(h^2)}{h^2}=1$，则（ ）<div class="opt">A. $f(0)=0$ 且 $f'_-(0)$ 存在　B. $f(0)=1$ 且 $f'_-(0)$ 存在　C. $f(0)=0$ 且 $f'_+(0)$ 存在　D. $f(0)=1$ 且 $f'_+(0)$ 存在</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\lim\frac{f(h^2)}{h^2}=1$ 令 $t=h^2\to0^+$，得右导数 $f'_+(0)=1$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">令 $x=h^2$，当 $h\to0$ 时 $x\to0^+$，故 $\lim\limits_{x\to0^+}\dfrac{f(x)}{x}=1$。于是 $\lim\limits_{x\to0^+}f(x)=\lim\limits_{x\to0^+}\dfrac{f(x)}{x}\cdot x=1\times0=0$，又 $f$ 在 $x=0$ 处连续，故 $f(0)=0$。从而 $f'_+(0)=\lim\limits_{x\to0^+}\dfrac{f(x)-f(0)}{x}=\lim\limits_{x\to0^+}\dfrac{f(x)}{x}=1$ 存在，选 C。题设只能给出右导数，不能确定左导数。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">只能得右导数，不是双侧导数。</span></div>
+</div>
+
+<div class="qbox" id="q2007-6">
+<div class="qmeta"><span class="qt qt-y">2007 · 选6</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">曲线 $y=\frac1x+\ln(1+e^x)$ 渐近线的条数为（ ）<div class="opt">A. 0　B. 1　C. 2　D. 3</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">三条渐近线：$x=0$（铅直）、$y=0$（左水平）、$y=x$（右斜）。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）$x\to0$ 时 $\frac1x\to\infty$，故 $x=0$ 是铅直渐近线。（2）$x\to-\infty$ 时 $\frac1x\to0,\ \ln(1+e^x)\to0$，故 $y=0$ 是水平渐近线。（3）$x\to+\infty$ 时 $a=\lim\frac{y}{x}=\lim\frac1{x^2}+\lim\frac{\ln(1+e^x)}{x}=0+\lim\frac{e^x}{1+e^x}=1$；$b=\lim(y-x)=\lim[\frac1x+\ln(1+e^x)-x]=\lim[\frac1x+\ln\frac{1+e^x}{e^x}]=0+\ln1=0$，故 $y=x$ 是斜渐近线。共 3 条，选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">左右两侧行为不同要分别看。</span></div>
+</div>
+
+<div class="qbox" id="q2012-11">
+<div class="qmeta"><span class="qt qt-y">2012 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">设连续函数 $z=f(x,y)$ 满足 $\lim_{\substack{x\to 0\\y\to 1}}\frac{f(x,y)-2x+y-2}{\sqrt{x^2+(y-1)^2}}=0$，则 $\left.dz\right|_{(0,1)}=$____.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\lim\frac{f-2x+y-2}{\sqrt{x^2+(y-1)^2}}=0$ 说明可微且 $df=2dx-dy$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">极限为 0 说明分子是分母（点 $(0,1)$ 到 $(x,y)$ 的距离 $\rho=\sqrt{x^2+(y-1)^2}$）的高阶无穷小：$f(x,y)-2x+y-2=o(\rho)$，即 $f(x,y)=2x-y+2+o\left(\sqrt{x^2+(y-1)^2}\right)$。与可微定义 $f(x,y)=f(0,1)+f_x'(0,1)x+f_y'(0,1)(y-1)+o(\rho)$ 对照（此处 $f(0,1)=2$），得 $f_x'(0,1)=2$，$f_y'(0,1)=-1$，故 $\left.dz\right|_{(0,1)}=2dx-dy$。</span></div>
+<div class="qans"><b>答案</b>　$2dx-dy$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">这是可微的定义式，不是偏导定义。</span></div>
+</div>
+
+<div class="qbox" id="q2014-2">
+<div class="qmeta"><span class="qt qt-y">2014 · 选2</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">下列曲线中有渐近线的是（ ）<div class="opt">A. $y = x + \sin x$　B. $y = x^2 + \sin x$　C. $y = x + \sin \frac{1}{x}$　D. $y = x^2 + \sin \frac{1}{x}$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">渐近线由 $\lim\frac{f(x)}x$ 与 $\lim(f-kx)$ 判断。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由渐近线定义可知，四个选项的曲线均不存在水平渐近线和垂直渐近线。对于 $y = x + \sin \frac{1}{x}$，可知 $a = \lim_{x \to \infty} \frac{f(x)}{x} = \lim_{x \to \infty} \frac{x + \sin \frac{1}{x}}{x} = \lim_{x \to \infty} \left(1 + \frac{1}{x} \sin \frac{1}{x}\right) = 1$，$b = \lim_{x \to \infty} \left[f(x) - ax\right] = \lim_{x \to \infty} \sin \frac{1}{x} = 0$，所以 $y = x$ 是 $y = x + \sin \frac{1}{x}$ 的斜渐近线，故应选 C。（A）中 $\lim_{x \to \infty} \left[f(x) - x\right] = \lim_{x \to \infty} \sin x$ 不存在，（B）（D）中 $\lim_{x \to \infty} \frac{f(x)}{x} = \infty$，均无斜渐近线。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">幂指函数与根式的增长阶要分清。</span></div>
+</div>
+
+<div class="qbox" id="q2017-18">
+<div class="qmeta"><span class="qt qt-y">2017 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">已知方程 $\dfrac{1}{\ln(1+x)}-\dfrac{1}{x}=k$ 在区间 $(0,1)$ 内有实根，确定常数 $k$ 的取值范围（本题满分 10 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$k$ 的取值范围 = 函数 $\frac1{\ln(1+x)}-\frac1x$ 在 $(0,1)$ 上的值域。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">记 $f(x)=\dfrac{1}{\ln(1+x)}-\dfrac{1}{x}-k$，$x\in(0,1)$，则 $f'(x)=\dfrac{(1+x)\ln^{2}(1+x)-x^{2}}{x^{2}(1+x)\ln^{2}(1+x)}$。记 $g(x)=(1+x)\ln^{2}(1+x)-x^{2}$，则 $g'(x)=\ln^{2}(1+x)+2\ln(1+x)-2x$，$g''(x)=\dfrac{2[\ln(1+x)-x]}{1+x}\lt 0$ $(x\in(0,1))$，故 $g'(x)\lt g'(0)=0$，从而 $g(x)\lt g(0)=0$，即 $f'(x)\lt 0$，$f$ 在 $(0,1)$ 内单调递减。又 $\lim_{x\to0^{+}}f(x)=\lim_{x\to0^{+}}\left(\dfrac{1}{\ln(1+x)}-\dfrac{1}{x}-k\right)=\dfrac{1}{2}-k$，$f(1)=\dfrac{1}{\ln 2}-1-k$，故 $f(x)=0$ 在 $(0,1)$ 内有实根当且仅当 $\dfrac{1}{2}-k\gt 0$ 且 $\dfrac{1}{\ln 2}-1-k\lt 0$，即 $\dfrac{1}{\ln 2}-1\lt k\lt \dfrac{1}{2}$。</span></div>
+<div class="qans"><b>答案</b>　$\left(\dfrac{1}{\ln 2}-1,\ \dfrac{1}{2}\right)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">用端点极限与单调性求值域。</span></div>
+</div>
+
+<div class="qbox" id="q2020-1">
+<div class="qmeta"><span class="qt qt-y">2020 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">设 $\lim\limits_{x\to a}\frac{f(x)-a}{x-a}=b$，则 $\lim\limits_{x\to a}\frac{\sin f(x)-\sin a}{x-a}=$（ ）<div class="opt">A. $b\sin a$　B. $b\cos a$　C. $b\sin f(a)$　D. $b\cos f(a)$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\frac{\sin f(x)-\sin a}{x-a}\to\cos a\cdot f'(a)=b\cos a$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由拉格朗日中值定理，$\sin f(x)-\sin a=\cos\xi\,(f(x)-a)$，其中 $\xi$ 介于 $f(x)$ 与 $a$ 之间；由已知极限存在知 $f(x)\to a$（$x\to a$），故 $\xi\to a$，$\cos\xi\to\cos a$。于是原式 $=\lim\limits_{x\to a}\cos\xi\cdot\frac{f(x)-a}{x-a}=\cos a\cdot b=b\cos a$，选 B。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">用复合函数求导或导数定义。</span></div>
+</div>
+
+<div class="qbox" id="q2021-3">
+<div class="qmeta"><span class="qt qt-y">2021 · 选3</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">设函数 $f(x)=ax-b\ln x\ (a\gt 0)$ 有两个零点，则 $\frac{b}{a}$ 的取值范围是（ ）<div class="opt">A. $(e,+\infty)$　B. $(0,e)$　C. $(0,\frac{1}{e})$　D. $(\frac{1}{e},+\infty)$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">零点问题转化为方程 $ax=b\ln x$，用导数研究交点个数。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">若 $b\le 0$，则 $f'(x)=a-\frac{b}{x}\gt0$，$f$ 在 $(0,+\infty)$ 严格单调，$f(0^+)=-\infty$、$f(+\infty)=+\infty$，只有一个零点，故须 $b\gt0$。此时 $f'(x)=a-\frac{b}{x}=0$ 得唯一驻点 $x=\frac{b}{a}$，且 $f''(x)=\frac{b}{x^2}\gt0$，$x=\frac{b}{a}$ 是最小值点。$f$ 在 $(0,\frac{b}{a})$ 减、$(\frac{b}{a},+\infty)$ 增且两端都趋于 $+\infty$，故有两个零点等价于最小值小于零：$f\left(\frac{b}{a}\right)=b-b\ln\frac{b}{a}\lt0$，即 $\ln\frac{b}{a}\gt1$，$\frac{b}{a}\gt e$。选 A。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">参数范围来自极值与端点极限。</span></div>
+</div>
+
+<div class="qbox" id="q2021-17">
+<div class="qmeta"><span class="qt qt-y">2021 · 解17</span><span class="qt">解答题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">已知 $\lim\limits_{x\to 0}\left[a\arctan\frac{1}{x}+(1+|x|)^{\frac{1}{x}}\right]$ 存在，求 $a$ 的值。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x\to0^+$ 与 $x\to0^-$ 时两项极限不同，令左右相等定 $a$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">分别求左右极限。$x\to0^+$ 时 $\arctan\frac1x\to\frac{\pi}{2}$，$(1+|x|)^{\frac1x}=(1+x)^{\frac1x}\to e$，极限为 $\frac{\pi}{2}a+e$。$x\to0^-$ 时 $\arctan\frac1x\to-\frac{\pi}{2}$，$(1+|x|)^{\frac1x}=(1-x)^{\frac1x}=\left[(1-x)^{-\frac1x}\right]^{-1}\to e^{-1}$，极限为 $-\frac{\pi}{2}a+\frac1e$。极限存在须左右极限相等：$\frac{\pi}{2}a+e=-\frac{\pi}{2}a+\frac1e$，解得 $a=\frac{1}{\pi}\left(\frac1e-e\right)$。</span></div>
+<div class="qans"><b>答案</b>　$a=\dfrac{1}{\pi}\left(\dfrac{1}{e}-e\right)$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$(1+|x|)^{1/x}$ 左右分别趋于 $e$ 与 $e^{-1}$。</span></div>
+</div>
+
+<div class="qbox" id="q2023-1">
+<div class="qmeta"><span class="qt qt-y">2023 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">已知函数 $f(x,y)=\ln(y+|x\sin y|)$，则<div class="opt">A. $\left.\frac{\partial f}{\partial x}\right|_{(0,1)}$ 不存在，$\left.\frac{\partial f}{\partial y}\right|_{(0,1)}$ 存在。　B. $\left.\frac{\partial f}{\partial x}\right|_{(0,1)}$ 存在，$\left.\frac{\partial f}{\partial y}\right|_{(0,1)}$ 不存在。　C. $\left.\frac{\partial f}{\partial x}\right|_{(0,1)}$，$\left.\frac{\partial f}{\partial y}\right|_{(0,1)}$ 均存在。　D. $\left.\frac{\partial f}{\partial x}\right|_{(0,1)}$，$\left.\frac{\partial f}{\partial y}\right|_{(0,1)}$ 均不存在。</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">多元函数的偏导存在性用定义，注意绝对值在 0 点不可导。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由偏导数定义，$\left.\frac{\partial f}{\partial x}\right|_{(0,1)}=\lim\limits_{x\to0}\frac{f(x,1)-f(0,1)}{x}=\lim\limits_{x\to0}\frac{\ln(1+|x\sin 1|)}{x}=\lim\limits_{x\to0}\frac{|x|}{x}\sin 1$，左右极限分别为 $\sin 1$ 与 $-\sin 1$，故不存在。又 $f(0,y)=\ln y$，$\left.\frac{\partial f}{\partial y}\right|_{(0,1)}=\lim\limits_{y\to1}\frac{\ln y}{y-1}=1$，存在；也可直接对 $y$ 求偏导得 $\frac1y$，在 $y=1$ 处为 $1$。故选 A。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先判断 $\sin y$ 的符号再求偏导。</span></div>
+</div>
+
+<div class="qbox" id="q2024-1">
+<div class="qmeta"><span class="qt qt-y">2024 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">已知 $f(x)=\lim\limits_{n\to\infty}\frac{1+x}{1+nx^{2n}}$，则 $f(x)$（ ）<div class="opt">A. 在 $x=1$，$x=-1$ 处均连续。　B. 在 $x=1$ 处连续，$x=-1$ 处不连续。　C. 在 $x=1$，$x=-1$ 处均不连续。　D. 在 $x=1$ 处不连续，$x=-1$ 处连续。</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x^{2n}$ 在 $|x|\lt 1$ 趋于 0，$|x|\gt 1$ 趋于无穷，分段求 $f(x)$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $|x|\lt1$ 时 $nx^{2n}\to0$，故 $f(x)=\lim\limits_{n\to\infty}\frac{1+x}{1+nx^{2n}}=1+x$；当 $|x|\gt1$ 时 $1+nx^{2n}\to+\infty$，$f(x)=0$；当 $x=1$ 时 $f(1)=\lim\limits_{n\to\infty}\frac{2}{1+n}=0$；当 $x=-1$ 时 $f(-1)=\lim\limits_{n\to\infty}\frac{0}{1+n}=0$。故 $f(x)=\begin{cases}1+x,&amp;-1\lt x\lt1,\\ 0,&amp;x\le-1\ \text{或}\ x\ge1.\end{cases}$ 在 $x=1$ 处 $\lim\limits_{x\to1^-}f(x)=2\ne f(1)=0$，不连续；在 $x=-1$ 处 $\lim\limits_{x\to-1^+}f(x)=\lim\limits_{x\to-1^+}(1+x)=0=f(-1)$，连续。故选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">分段点 $x=\pm1$ 要单独算。</span></div>
+</div>
+
+<div class="qbox" id="q2025-11">
+<div class="qmeta"><span class="qt qt-y">2025 · 填11</span><span class="qt">填空题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">设 $g(x)$ 是函数 $f(x)=\frac{1}{2}\ln\frac{3+x}{3-x}$ 的反函数，则曲线 $y=g(x)$ 的渐近线方程为______.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">反函数渐近线对应原函数的值域边界：$x\to3^-$ 时 $g(x)\to+\infty$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $y=\frac12\ln\frac{3+x}{3-x}$ 得 $\frac{3+x}{3-x}=e^{2y}$，解出 $x=\frac{3(e^{2y}-1)}{1+e^{2y}}$，即 $g(x)=\frac{3(e^{2x}-1)}{1+e^{2x}}$。当 $x\to+\infty$ 时 $g(x)=\frac{3(1-e^{-2x})}{1+e^{-2x}}\to3$，当 $x\to-\infty$ 时 $g(x)\to-3$，故曲线 $y=g(x)$ 有两条水平渐近线 $y=3$ 与 $y=-3$。（$f$ 的值域为 $(-\infty,+\infty)$，$g$ 无竖直渐近线。）</span></div>
+<div class="qans"><b>答案</b>　$y=3$ 和 $y=-3$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">反函数的水平渐近线来自原函数的铅直渐近线。</span></div>
+</div>
+
+<div class="qbox" id="q2025-18">
+<div class="qmeta"><span class="qt qt-y">2025 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">（本题满分 12 分）设函数 $f(x)$ 在 $x=0$ 处连续，且 $\lim_{x\to0}\frac{xf(x)-e^{2\sin x}+1}{\ln(1+x)+\ln(1-x)}=-3$，证明 $f(x)$ 在 $x=0$ 处可导，并求 $f'(0)$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">由极限等式与连续性先求 $f(0)=2$，再凑导数定义求 $f'(0)=5$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">因 $\ln(1+x)+\ln(1-x)=\ln(1-x^{2})\sim-x^{2}\to0$ 而极限存在，故分子趋于 $0$：$\lim_{x\to0}[xf(x)-e^{2\sin x}+1]=0$，由 $x\to0$、$e^{2\sin x}\to1$ 及 $f$ 在 $0$ 处连续得 $f(0)=2$。把分子改写为 $x[f(x)-f(0)]+2x-e^{2\sin x}+1$，则 $-3=\lim_{x\to0}\frac{x[f(x)-f(0)]}{-x^{2}}+\lim_{x\to0}\frac{2x-e^{2\sin x}+1}{-x^{2}}=-\lim_{x\to0}\frac{f(x)-f(0)}{x}+\lim_{x\to0}\frac{2-2\cos xe^{2\sin x}}{-2x}$，其中后一极限 $=\lim_{x\to0}\frac{\cos xe^{2\sin x}-1}{x}=2$（因 $\cos xe^{2\sin x}=e^{2\sin x+\ln\cos x}=e^{2x+O(x^{2})}=1+2x+O(x^{2})$）。故 $-3=-\lim_{x\to0}\frac{f(x)-f(0)}{x}+2$，即 $\lim_{x\to0}\frac{f(x)-f(0)}{x}=5$，说明 $f$ 在 $x=0$ 处可导且 $f'(0)=5$。</span></div>
+<div class="qans"><b>答案</b>　$f(0)=2$，$f'(0)=5$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">分母 $\ln(1+x)+\ln(1-x)\sim-x^2$。</span></div>
+</div>
+
+<div class="qbox" id="q2026-1">
+<div class="qmeta"><span class="qt qt-y">2026 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">曲线 $y=xe^{\frac{1}{x}}$（ ）<div class="opt">A. 无水平渐近线，无铅直渐近线　B. 有水平渐近线，有铅直渐近线　C. 无水平渐近线，有铅直渐近线　D. 有水平渐近线，无铅直渐近线</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x\to0^+$ 时 $xe^{1/x}\to+\infty$，$x\to-\infty$ 时斜渐近线 $y=x$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$x\to+\infty$ 时 $xe^{1/x}\to+\infty$，$x\to-\infty$ 时 $xe^{1/x}\to-\infty$，故无水平渐近线。$x=0$ 处函数无定义，且 $\lim_{x\to0^{+}}xe^{1/x}=\lim_{t\to+\infty}\frac{e^{t}}{t}=+\infty$，故 $x=0$ 是铅直渐近线。选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">指数项只在单侧发散。</span></div>
+</div>
+
+<div class="qbox" id="q2026-13">
+<div class="qmeta"><span class="qt qt-y">2026 · 填13</span><span class="qt">填空题</span><span class="qt qt-kp">跨章工具</span></div>
+<div class="qstem">设 $P$ 为常数，若反常积分 $\int_0^{+\infty}\frac{\arctan x}{x^{P}(x+1)}dx$ 收敛，则 $P$ 的取值范围是 ______</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">在 0 处 integrand $\sim x^{1-P}$ 需 $P\lt 2$；在 $\infty$ 处 $\sim x^{-P-1}$ 需 $P\gt 0$；交集 $0\lt P\lt 2$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">拆成 $\int_0^1$ 与 $\int_1^{+\infty}$ 两段。$x\to0^{+}$ 时 $\frac{\arctan x}{x^{P}(x+1)}\sim\frac{1}{x^{P-1}}$，故 $\int_0^1$ 收敛要求 $P-1\lt1$，即 $P\lt2$。$x\to+\infty$ 时 $\frac{\arctan x}{x^{P}(x+1)}\sim\frac{\pi}{2}\cdot\frac{1}{x^{P+1}}$，故 $\int_1^{+\infty}$ 收敛要求 $P+1\gt1$，即 $P\gt0$。综上 $0\lt P\lt2$。</span></div>
+<div class="qans"><b>答案</b>　$0 \lt P \lt 2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">两端都要检验，$\arctan x\sim x$ 只在 0 处成立。</span></div>
+</div>
+
+
+<h2 id="s8"><span class="no">八</span>连续与间断点 <span class="star">★★★</span></h2>
+<div class="kstat"><span class="klabel">考情</span><span class="kb">近 11 年约 7 题</span><span class="kb-press">分段点为主</span><span class="kx">本质是"极限值 = 函数值"</span></div>
+<div class="lmap">📍 主线位置：连续性不是新东西，它就是极限的一次应用：<b>函数在该点有定义、极限存在、两者相等</b>。</div>
+
+<h3>8.1 三个条件，一个公式</h3>
+<div class="fml">$f$ 在 $x_0$ 连续 $\iff \lim\limits_{x\to x_0^-}f(x)=\lim\limits_{x\to x_0^+}f(x)=f(x_0)$</div>
+<p>所以连续性题的动作永远是：<b>算左右极限 → 与函数值比</b>。分段点必须分左右， 其余点 初等函数自动连续。</p>
+
+<h3>8.2 间断点分类表</h3>
+<div class="tblwrap"><table>
+<tr><th>类型</th><th>判定</th><th>例子</th></tr>
+<tr><td>可去间断（第一类）</td><td>左右极限<b>都存在且相等</b>，但不等于函数值（或无定义）</td><td>$\frac{\sin x}{x}$ 在 $x=0$</td></tr>
+<tr><td>跳跃间断（第一类）</td><td>左右极限<b>都存在但不相等</b></td><td>分段函数在分界点</td></tr>
+<tr><td>无穷间断（第二类）</td><td>至少一个单侧极限为 $\infty$</td><td>$\frac1x$ 在 $x=0$</td></tr>
+<tr><td>振荡间断（第二类）</td><td>至少一个单侧极限振荡不存在</td><td>$\sin\frac1x$ 在 $x=0$</td></tr>
+</table></div>
+<div class="tip"><b>分类口诀：</b>先看左右极限"在不在"——都不在或有一个不在 = 第二类；都在再看"等不等"——相等 = 可去，不等 = 跳跃。<b>可去间断常考"补充定义"：把函数值改成那个共同极限即可</b>（2003-13、2009-1、2013-2）。</div>
+
+<h3>8.3 闭区间上连续函数的性质（证明题工具）</h3>
+<div class="steps"><ol>
+<li><b>介值定理</b>：$f$ 在 $[a,b]$ 连续，则介于 $f(a)$ 与 $f(b)$ 之间的任何值都能取到。用来证"存在 $\xi$ 使 $f(\xi)=c$"。</li>
+<li><b>零点定理</b>：$f(a)f(b)<0$ ⇒ 存在 $\xi$ 使 $f(\xi)=0$。配合极限保号性使用（2013-19）。</li>
+<li><b>最值定理</b>：连续函数在有界闭区间上必取到最大最小值。用来证明有界性、不等式（2004-7、2020-18）。</li>
+</ol></div>
+
+<h3>真题精讲 · 连续、间断与性质（13 题）</h3>
+<div class="qbox" id="q1987-6">
+<div class="qmeta"><span class="qt qt-y">1987 · 选6</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">下列函数在其定义域内连续的是（ ）<div class="opt">A. $f(x) = \ln x + \sin x$　B. $f(x) = \begin{cases} \sin x, &amp; x \le 0, \\ \cos x, &amp; x \gt 0 \end{cases}$　C. $f(x) = \begin{cases} x + 1, &amp; x \lt 0, \\ 0, &amp; x = 0, \\ x - 1, &amp; x \gt 0 \end{cases}$　D. $f(x) = \begin{cases} \dfrac{1}{\sqrt{|x|}}, &amp; x \neq 0, \\ 0, &amp; x = 0 \end{cases}$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">逐项检验函数在定义域内的连续性，注意分母零点与分段点。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（A）$\ln x + \sin x$ 是初等函数，定义域为 $(0, +\infty)$，初等函数在其定义区间内连续，故在定义域内连续，应选 (A)。（B）在 $x = 0$ 处 $f(0) = \sin 0 = 0$，而 $\lim_{x \to 0^+} f(x) = \cos 0 = 1 \neq f(0)$，右间断。（C）$\lim_{x \to 0^-} f(x) = 1$，$\lim_{x \to 0^+} f(x) = -1$，$f(0) = 0$，三者互不相等，在 $x = 0$ 处间断。（D）$\lim_{x \to 0} \frac{1}{\sqrt{|x|}} = +\infty$，在 $x = 0$ 处无界、间断。故只有 (A) 正确。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">定义域内连续不等于在整个实轴连续。</span></div>
+</div>
+
+<div class="qbox" id="q1990-2">
+<div class="qmeta"><span class="qt qt-y">1990 · 填2</span><span class="qt">填空题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设函数 $f(x)$ 有连续的导函数，$f(0)=0$ 且 $f'(0)=b$，若函数 $F(x)=\begin{cases}\dfrac{f(x)+a\sin x}{x}, &amp; x\neq 0,\\ A, &amp; x=0\end{cases}$ 在 $x=0$ 处连续，则常数 $A=$ ______.</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$F$ 在 0 处连续要求 $\lim\frac{f(x)+a\sin x}{x}=f'(0)+a=A$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由于 $F(x)$ 在 $x=0$ 处连续，故 $A=F(0)=\lim\limits_{x\to 0}F(x)$。$\lim\limits_{x\to 0}F(x)$ 为 $\dfrac{0}{0}$ 型的极限未定式，又 $f(x)$ 在点 $0$ 处导数存在（$f'$ 连续），由洛必达法则 $A=\lim\limits_{x\to 0}\dfrac{f(x)+a\sin x}{x}=\lim\limits_{x\to 0}\dfrac{f'(x)+a\cos x}{1}=f'(0)+a\cos 0=b+a$。</span></div>
+<div class="qans"><b>答案</b>　$b+a$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">用导数定义拆极限。</span></div>
+</div>
+
+<div class="qbox" id="q1992-11">
+<div class="qmeta"><span class="qt qt-y">1992 · 解11</span><span class="qt">解答题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设函数 $f(x)=\begin{cases}\dfrac{\ln[\cos(x-1)]}{1-\sin\dfrac{\pi}{2}x}, &amp; x\neq 1,\\ 1, &amp; x=1,\end{cases}$ 问函数 $f(x)$ 在 $x=1$ 处是否连续？若不连续，修改函数在 $x=1$ 处的定义使之连续。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x=1$ 处分母 $1-\sin\frac{\pi x}{2}\sim\frac{\pi^2(x-1)^2}{4}$，分子 $\sim-\frac{(x-1)^2}{2}$，极限 $-\frac4{\pi^2}$ 不等于 $f(1)=1$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">函数 $f(x)$ 在 $x=x_{0}$ 处连续，则要求 $\lim\limits_{x\to x_{0}}f(x)=f(x_{0})$。方法 1：利用洛必达法则求 $\lim\limits_{x\to 1}f(x)$，因为它是 $\frac{0}{0}$ 型的极限未定式，且分子分母在点 $1$ 处导数都存在，连续应用两次洛必达法则，有 $\lim\limits_{x\to 1}\dfrac{\ln\cos(x-1)}{1-\sin\frac{\pi}{2}x}=\lim\limits_{x\to 1}\dfrac{-\frac{\sin(x-1)}{\cos(x-1)}}{-\frac{\pi}{2}\cos\frac{\pi}{2}x}=\dfrac{2}{\pi}\lim\limits_{x\to 1}\dfrac{\tan(x-1)}{\cos\frac{\pi}{2}x}=\dfrac{2}{\pi}\lim\limits_{x\to 1}\dfrac{\frac{1}{\cos^{2}(x-1)}}{-\frac{\pi}{2}\sin\frac{\pi}{2}x}=-\dfrac{4}{\pi^{2}}$。而 $f(1)=1$，故 $\lim\limits_{x\to 1}f(x)\neq f(1)$，所以 $f(x)$ 在 $x=1$ 处不连续。若令 $f(1)=-\dfrac{4}{\pi^{2}}$，则函数 $f(x)$ 在 $x=1$ 处连续。方法 2：利用变量代换与等价无穷小代换，令 $t=x-1$，则 $\ln\cos t=\ln[1+(\cos t-1)]\sim\cos t-1\sim-\dfrac{t^{2}}{2}$，$1-\cos\dfrac{\pi t}{2}\sim\dfrac{1}{2}\left(\dfrac{\pi t}{2}\right)^{2}=\dfrac{\pi^{2}t^{2}}{8}$，故 $\lim\limits_{x\to 1}f(x)=\lim\limits_{t\to 0}\dfrac{\ln\cos t}{1-\cos\frac{\pi}{2}t}=\lim\limits_{t\to 0}\dfrac{-\frac{1}{2}t^{2}}{\frac{\pi^{2}}{8}t^{2}}=-\dfrac{4}{\pi^{2}}$。以下同方法 1。</span></div>
+<div class="qans"><b>答案</b>　$f(x)$ 在 $x=1$ 处不连续（$\lim\limits_{x\to 1}f(x)=-\dfrac{4}{\pi^{2}}\neq f(1)=1$）；重新定义 $f(1)=-\dfrac{4}{\pi^{2}}$ 后，$f(x)$ 在 $x=1$ 处连续。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">分母是二阶零点，别当一阶。</span></div>
+</div>
+
+<div class="qbox" id="q1993-6">
+<div class="qmeta"><span class="qt qt-y">1993 · 选6</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设函数 $f(x)=\begin{cases}\sqrt{|x|}\,\sin\dfrac{1}{x^{2}}, &amp; x\neq 0,\\ 0, &amp; x=0,\end{cases}$ 则 $f(x)$ 在 $x=0$ 处（ ）<div class="opt">A. 极限不存在.　B. 极限存在但不连续.　C. 连续但不可导.　D. 可导.</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$|x|\sin\frac1{x^2}$ 被 $\sqrt{|x|}$ 控制，趋于 0，故连续。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $x\to 0$ 时，$\sin\dfrac{1}{x^{2}}$ 为有界变量，$\sqrt{|x|}$ 为无穷小量，故 $\lim\limits_{x\to 0}f(x)=\lim\limits_{x\to 0}\sqrt{|x|}\sin\dfrac{1}{x^{2}}=0$，且 $f(0)=0$，于是 $f(x)$ 在 $x=0$ 处连续，(A)(B) 不正确。又 $\lim\limits_{x\to 0^{+}}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to 0^{+}}\dfrac{\sqrt{x}\sin\frac{1}{x^{2}}}{x}=\lim\limits_{x\to 0^{+}}\dfrac{1}{\sqrt{x}}\sin\dfrac{1}{x^{2}}$ 不存在（$\frac{1}{\sqrt{x}}\to+\infty$ 与振荡因子相乘无极限），同理左侧差商极限也不存在，所以 $f(x)$ 在 $x=0$ 处不可导，选 (C)。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">振荡因子有界，用夹逼。</span></div>
+</div>
+
+<div class="qbox" id="q1995-11">
+<div class="qmeta"><span class="qt qt-y">1995 · 解11</span><span class="qt">解答题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设 $f(x)=\begin{cases}\dfrac{2}{x^{2}}\left(1-\cos x\right), &amp; x\lt0,\\ 1, &amp; x=0,\\ \dfrac{1}{x}\int_{0}^{x}\cos\left(t^{2}\right)dt, &amp; x\gt0,\end{cases}$ 试讨论 $f(x)$ 在 $x=0$ 处的连续性和可导性。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">左段 $1-\cos x\sim x^2/2$ 得极限 1；右段变限积分求导也得 1。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">连续性：$\lim\limits_{x\to0^{-}}f(x)=\lim\limits_{x\to0^{-}}\dfrac{2(1-\cos x)}{x^{2}}=\lim\limits_{x\to0^{-}}\dfrac{2\cdot\frac{1}{2}x^{2}}{x^{2}}=1$；由洛必达法则 $\lim\limits_{x\to0^{+}}f(x)=\lim\limits_{x\to0^{+}}\dfrac{\int_{0}^{x}\cos t^{2}dt}{x}=\lim\limits_{x\to0^{+}}\dfrac{\cos x^{2}}{1}=1$。故 $f(0-0)=f(0+0)=f(0)=1$，即 $f(x)$ 在 $x=0$ 处连续。可导性：$f'_{+}(0)=\lim\limits_{x\to0^{+}}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^{+}}\dfrac{\frac{1}{x}\int_{0}^{x}\cos t^{2}dt-1}{x}=\lim\limits_{x\to0^{+}}\dfrac{\int_{0}^{x}\cos t^{2}dt-x}{x^{2}}=\lim\limits_{x\to0^{+}}\dfrac{\cos x^{2}-1}{2x}=\lim\limits_{x\to0^{+}}\dfrac{-\frac{1}{2}x^{4}}{2x}=0$；$f'_{-}(0)=\lim\limits_{x\to0^{-}}\dfrac{f(x)-f(0)}{x-0}=\lim\limits_{x\to0^{-}}\dfrac{\frac{2}{x^{2}}(1-\cos x)-1}{x}=\lim\limits_{x\to0^{-}}\dfrac{2(1-\cos x)-x^{2}}{x^{3}}=\lim\limits_{x\to0^{-}}\dfrac{2\sin x-2x}{3x^{2}}=\lim\limits_{x\to0^{-}}\dfrac{2(\cos x-1)}{6x}=0$。即 $f'_{+}(0)=f'_{-}(0)=0$，故 $f(x)$ 在 $x=0$ 处可导，且 $f'(0)=0$。</span></div>
+<div class="qans"><b>答案</b>　$f(x)$ 在 $x=0$ 处连续且可导，且 $f'(0)=0$。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">两侧都要算到与 $f(0)=1$ 比较。</span></div>
+</div>
+
+<div class="qbox" id="q1996-11">
+<div class="qmeta"><span class="qt qt-y">1996 · 解11</span><span class="qt">解答题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设 $f(x)=\begin{cases}\dfrac{g(x)-e^{-x}}{x}, &amp; x\neq 0,\\0, &amp; x=0,\end{cases}$ 其中 $g(x)$ 有二阶连续导数，且 $g(0)=1$，$g'(0)=-1$。（1）求 $f'(x)$；（2）讨论 $f'(x)$ 在 $(-\infty,+\infty)$ 上的连续性。（本题满分 6 分）</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">先由连续性定 $g''(0)$，再求 $f'(x)$ 并验证连续性。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">（1）$g(x)$ 有二阶连续导数，故 $x\neq 0$ 时 $f'(x)$ 可直接计算：$f'(x)=\frac{x\left[g'(x)+e^{-x}\right]-\left[g(x)-e^{-x}\right]}{x^2}=\frac{xg'(x)-g(x)+(x+1)e^{-x}}{x^2}$；$x=0$ 时需用导数的定义：$f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to 0}\frac{g(x)-e^{-x}}{x^2}$，由洛必达法则得 $\lim_{x\to 0}\frac{g'(x)+e^{-x}}{2x}=\lim_{x\to 0}\frac{g''(x)-e^{-x}}{2}=\frac{g''(0)-1}{2}$。所以 $f'(x)=\begin{cases}\dfrac{xg'(x)-g(x)+(x+1)e^{-x}}{x^2}, &amp; x\neq 0,\\\dfrac{g''(0)-1}{2}, &amp; x=0.\end{cases}$（2）$f'(x)$ 在 $x=0$ 点的连续性要用定义来判定：$\lim_{x\to 0}f'(x)=\lim_{x\to 0}\frac{xg'(x)-g(x)+(x+1)e^{-x}}{x^2}$，由洛必达法则（分子分母各求导，分子导数为 $g'(x)+xg''(x)-g'(x)+e^{-x}-(x+1)e^{-x}=x\left[g''(x)-e^{-x}\right]$）得 $\lim_{x\to 0}\frac{g''(x)-e^{-x}}{2}=\frac{g''(0)-1}{2}=f'(0)$；而 $f'(x)$ 在 $x\neq 0$ 处是连续函数，所以 $f'(x)$ 在 $(-\infty,+\infty)$ 上为连续函数。</span></div>
+<div class="qans"><b>答案</b>　$f'(x)=\begin{cases}\dfrac{xg'(x)-g(x)+(x+1)e^{-x}}{x^2}, &amp; x\neq 0,\\\dfrac{g''(0)-1}{2}, &amp; x=0,\end{cases}$ 且 $f'(x)$ 在 $(-\infty,+\infty)$ 上为连续函数。</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$g$ 的二阶导数信息藏在上式的极限里。</span></div>
+</div>
+
+<div class="qbox" id="q1998-7">
+<div class="qmeta"><span class="qt qt-y">1998 · 选7</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设函数 $f(x)=\lim_{n\to\infty}\frac{1+x}{1+x^{2n}}$，讨论函数 $f(x)$ 的间断点，其结论为（ ）<div class="opt">A. 不存在间断点.　B. 存在间断点 $x=1$.　C. 存在间断点 $x=0$.　D. 存在间断点 $x=-1$.</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$f(x)=\lim\frac{1+x}{1+x^{2n}}$ 分 $|x|\lt 1,=1,\gt 1$ 三段，判断间断点类型。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">先求 $f(x)$ 的分段表达式（不能隔着极限号讨论连续性）：当 $|x|\lt1$ 时 $x^{2n}\to0$，$f(x)=1+x$；当 $|x|\gt1$ 时 $x^{2n}\to+\infty$，$f(x)=0$；当 $x=1$ 时 $f(1)=\frac{2}{2}=1$；当 $x=-1$ 时 $f(-1)=\frac{0}{2}=0$。即 $f(x)=\begin{cases}0,&amp;x\le-1\text{ 或 }x\gt1,\\1+x,&amp;|x|\lt1,\\1,&amp;x=1.\end{cases}$ 在 $x=-1$ 处，$\lim_{x\to-1^-}f(x)=\lim_{x\to-1^+}f(x)=0=f(-1)$，故连续；在 $x=1$ 处，$\lim_{x\to1^-}f(x)=\lim_{x\to1^-}(1+x)=2$，$\lim_{x\to1^+}f(x)=0$，左右极限不等，故 $x=1$ 是第一类间断点。选 B。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$x=-1$ 处分母为 2 而非 0。</span></div>
+</div>
+
+<div class="qbox" id="q1999-14">
+<div class="qmeta"><span class="qt qt-y">1999 · 解14</span><span class="qt">解答题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设有微分方程 $y'-2y=\varphi(x)$，其中 $\varphi(x)=\begin{cases}2,&amp;x\lt1,\\0,&amp;x\gt1,\end{cases}$ 试求在 $(-\infty,+\infty)$ 内的连续函数 $y=y(x)$，使之在 $(-\infty,1)$ 和 $(1,+\infty)$ 内都满足所给方程，且满足条件 $y(0)=0$。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">分段微分方程的解在 $x=1$ 处用连续性拼接。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">在两个区间上分别求解：(1) 当 $x\lt1$ 时 $y'-2y=2$，通解 $y=-1+C_1e^{2x}$；(2) 当 $x\gt1$ 时 $y'-2y=0$，通解 $y=C_2e^{2x}$。由 $y(0)=0$（$0\lt1$）得 $-1+C_1=0$，即 $C_1=1$，故 $x\lt1$ 时 $y=e^{2x}-1$。又 $y(x)$ 在 $(-\infty,+\infty)$ 内连续，在 $x=1$ 处有 $\lim_{x\to1^-}(e^{2x}-1)=e^2-1=\lim_{x\to1^+}C_2e^{2x}=C_2e^2$，得 $C_2=1-e^{-2}$，且 $y(1)=e^2-1$。所以 $y(x)=\begin{cases}e^{2x}-1,&amp;x\leqslant1,\\(1-e^{-2})e^{2x},&amp;x\gt1.\end{cases}$</span></div>
+<div class="qans"><b>答案</b>　$y(x)=\begin{cases}e^{2x}-1,&amp;x\leqslant1,\\(1-e^{-2})e^{2x},&amp;x\gt1.\end{cases}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">连续性是唯一的拼接条件。</span></div>
+</div>
+
+<div class="qbox" id="q2001-7">
+<div class="qmeta"><span class="qt qt-y">2001 · 选7</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设 $g(x)=\int_0^x f(u)\,du$，其中 $f(x)=\begin{cases}\dfrac{1}{2}(x^2+1),&amp;0\le x\lt1,\\[2mm]\dfrac13(x-1),&amp;1\le x\le2,\end{cases}$ 则 $g(x)$ 在区间 $(0,2)$ 内（ ）<div class="opt">A. 无界。　B. 递减。　C. 不连续。　D. 连续。</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$g(x)=\int_0^xf$ 必连续（积分函数连续），但 $f$ 有跳跃。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $0\le x\lt1$ 时，$g(x)=\int_0^x\dfrac12(u^2+1)du=\dfrac16x^3+\dfrac12x$；当 $1\le x\le2$ 时，$g(x)=\int_0^1\dfrac12(u^2+1)du+\int_1^x\dfrac13(u-1)du=\dfrac23+\dfrac16(x-1)^2$。因为 $\lim_{x\to1^-}g(x)=\dfrac16+\dfrac12=\dfrac23$，$\lim_{x\to1^+}g(x)=\dfrac23$，且 $g(1)=\dfrac23$，故 $g$ 在 $x=1$ 处连续，从而在整个 $[0,2]$ 上连续，选 D。又当 $0\lt x\lt1$ 时 $g'(x)=\dfrac12(x^2+1)\gt0$，当 $1\lt x\lt2$ 时 $g'(x)=\dfrac13(x-1)\gt0$，故 $g$ 单调递增且 $0\le g(x)\le g(2)=\dfrac56$，排除 A、B。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">变上限积分把跳跃点变得连续。</span></div>
+</div>
+
+<div class="qbox" id="q2002-6">
+<div class="qmeta"><span class="qt qt-y">2002 · 选6</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设函数 $f(x)$ 在闭区间 $[a,b]$ 上有定义，在开区间 $(a,b)$ 内可导，则（ ）<div class="opt">A. 当 $f(a)f(b)\lt0$ 时，存在 $\xi\in(a,b)$，使 $f(\xi)=0$。　B. 对任何 $\xi\in(a,b)$，有 $\lim\limits_{x\to\xi}[f(x)-f(\xi)]=0$。　C. 当 $f(a)=f(b)$ 时，存在 $\xi\in(a,b)$，使 $f'(\xi)=0$。　D. 存在 $\xi\in(a,b)$，使 $f(b)-f(a)=f'(\xi)(b-a)$。</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">闭区间连续、开区间可导，未必端点可导也未必导数连续。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由题设 $f(x)$ 在 $(a,b)$ 内可导，故 $f(x)$ 在 $(a,b)$ 内连续，于是对 $(a,b)$ 内任意一点 $\xi$，有 $\lim\limits_{x\to\xi}f(x)=f(\xi)$，即 $\lim\limits_{x\to\xi}[f(x)-f(\xi)]=0$，故选 (B)。排除法：(A) 可取 $f(x)=1\ (x\in(a,b])$、$f(a)=-1$，则 $f(a)f(b)\lt0$，但 $f$ 在 $(a,b)$ 内无零点；(C)(D) 可取 $f(x)=x\ (x\in(-1,1])$、$f(-1)=1$，则 $f(-1)=f(1)=1$，但 $f'(x)=1$ 在 $(-1,1)$ 内恒不为零，既不满足罗尔中值定理的结论也不满足拉格朗日中值定理的结论。（解析 p03—p04）</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">逐项举反例排除。</span></div>
+</div>
+
+<div class="qbox" id="q2003-1">
+<div class="qmeta"><span class="qt qt-y">2003 · 填1</span><span class="qt">填空题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设 $f(x)=\begin{cases}x^{\lambda}\cos\dfrac{1}{x},&amp;x\neq 0,\\ 0,&amp;x=0,\end{cases}$ 其导函数在 $x=0$ 处连续，则 $\lambda$ 的取值范围是______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">导函数连续要求 $\lambda\gt 2$：$f'\sim\lambda x^{\lambda-1}\cos\frac1x+\cdots$，需阶数 $\gt 1$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $x\neq 0$ 时可直接按公式求导：$f'(x)=\lambda x^{\lambda-1}\cos\dfrac{1}{x}+x^{\lambda-2}\sin\dfrac{1}{x}$；当 $x=0$ 时用导数定义得 $f'(0)=\lim\limits_{x\to 0}\dfrac{x^{\lambda}\cos\frac{1}{x}}{x}=0$（需 $\lambda\gt 1$）。要使导函数在 $x=0$ 处连续，须 $\lim\limits_{x\to 0}f'(x)=f'(0)=0$，这要求 $\lambda-1\gt 0$ 且 $\lambda-2\gt 0$，即 $\lambda\gt 2$。此时两个幂次项极限均为 0，故导函数连续。</span></div>
+<div class="qans"><b>答案</b>　$\lambda \gt 2$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">边界 $\lambda=2$ 时振荡不收敛。</span></div>
+</div>
+
+<div class="qbox" id="q2003-13">
+<div class="qmeta"><span class="qt qt-y">2003 · 解13</span><span class="qt">解答题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设 $f(x)=\dfrac{1}{\pi x}+\dfrac{1}{\sin\pi x}-\dfrac{1}{\pi(1-x)}$，$x\in\left[\dfrac{1}{2},1\right)$，试补充定义 $f(1)$ 使得 $f(x)$ 在 $\left[\dfrac{1}{2},1\right]$ 上连续。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x\to1^-$ 时三项合并求极限得 $\frac1\pi$，补充定义即可连续。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">只需计算左极限：$\lim\limits_{x\to 1^{-}}f(x)=\dfrac{1}{\pi}+\lim\limits_{x\to 1^{-}}\left[\dfrac{1}{\sin\pi x}-\dfrac{1}{\pi(1-x)}\right]=\dfrac{1}{\pi}+\dfrac{1}{\pi}\lim\limits_{x\to 1^{-}}\dfrac{\pi(1-x)-\sin\pi x}{(1-x)\sin\pi x}$。通分后为 $\dfrac{0}{0}$ 型，用洛必达法则：分子导数 $-\pi-\pi\cos\pi x$，分母导数 $-\sin\pi x+(1-x)\pi\cos\pi x$，当 $x\to 1^{-}$ 时该比值趋于 0（等价地令 $y=1-x\to 0^{+}$，$\frac{1}{\sin\pi y}-\frac{1}{\pi y}\to 0$）。故 $\lim\limits_{x\to 1^{-}}f(x)=\dfrac{1}{\pi}$。定义 $f(1)=\dfrac{1}{\pi}$，即使得 $f(x)$ 在 $\left[\dfrac{1}{2},1\right]$ 上连续。</span></div>
+<div class="qans"><b>答案</b>　$f(1)=\dfrac{1}{\pi}$</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">先通分再用 $\sin\pi x$ 的等价。</span></div>
+</div>
+
+<div class="qbox" id="q2007-2">
+<div class="qmeta"><span class="qt qt-y">2007 · 选2</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设函数 $f(x)$ 在 $x=0$ 处连续，下列命题错误的是（ ）<div class="opt">A. 若 $\lim\limits_{x\to0}\frac{f(x)}{x}$ 存在，则 $f(0)=0$.　B. 若 $\lim\limits_{x\to0}\frac{f(x)+f(-x)}{x}$ 存在，则 $f(0)=0$.　C. 若 $\lim\limits_{x\to0}\frac{f(x)}{x}$ 存在，则 $f'(0)$ 存在.　D. 若 $\lim\limits_{x\to0}\frac{f(x)-f(-x)}{x}$ 存在，则 $f'(0)$ 存在.</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">连续函数的 $\frac{f(x)-f(0)}x$ 极限未必存在；逐项举反例。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $\lim_{x\to0}\frac{f(x)}{x}$ 存在及 $f$ 在 $x=0$ 连续，得 $f(0)=\lim_{x\to0}f(x)=\lim_{x\to0}\frac{f(x)}{x}\cdot x=0$，故 A 正确；进而 $\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0}\frac{f(x)}{x}$ 存在，由导数定义知 $f'(0)$ 存在，C 正确。又 $\lim_{x\to0}[f(x)+f(-x)]=2f(0)$，而 $2f(0)=\lim_{x\to0}\frac{f(x)+f(-x)}{x}\cdot x=0$，得 $f(0)=0$，B 正确。反例 $f(x)=|x|$：$\lim_{x\to0}\frac{f(x)-f(-x)}{x}=0$ 存在，但 $f'_-(0)=-1\ne f'_+(0)=1$，$f'(0)$ 不存在，故 D 错误。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">连续不等于可导。</span></div>
+</div>
+
+<div class="qbox" id="q2008-1">
+<div class="qmeta"><span class="qt qt-y">2008 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设函数 $f(x)$ 在区间 $[-1,1]$ 上连续，则 $x=0$ 是函数 $g(x)=\frac{\int_0^x f(t)\mathrm{d}t}{x}$ 的（ ）<div class="opt">A. 跳跃间断点　B. 可去间断点　C. 无穷间断点　D. 振荡间断点</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\frac{\int_0^xf}{x}$ 在 0 处极限为 $f(0)$，故为可去间断（若未定义）。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由洛必达法则（或积分中值定理），$\lim_{x\to0}g(x)=\lim_{x\to0}\frac{\int_0^x f(t)\mathrm{d}t}{x}=\lim_{x\to0}f(x)=f(0)$，极限存在且有限，但 $g(x)$ 在 $x=0$ 处无定义，故 $x=0$ 是可去间断点。</span></div>
+<div class="qans"><b>答案</b>　B</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">用积分中值或洛必达。</span></div>
+</div>
+
+<div class="qbox" id="q2008-9">
+<div class="qmeta"><span class="qt qt-y">2008 · 填9</span><span class="qt">填空题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">设函数 $f(x)=\begin{cases}x^2+1,&amp;|x|\le c,\\ \frac{2}{|x|},&amp;|x|\gt c\end{cases}$ 在 $(-\infty,+\infty)$ 内连续，则 $c=$______。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">分段点连续要求 $c^2+1=2/c$，解得 $c=1$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $\frac{2}{|x|}$ 在 $x=0$ 无定义可知 $c\gt0$。在分段点 $x=c$ 处连续要求 $c^2+1=\frac{2}{c}$，即 $c^3+c-2=0$，$(c-1)(c^2+c+2)=0$，故 $c=1$。</span></div>
+<div class="qans"><b>答案</b>　1</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">别忘 $c\gt 0$ 的条件。</span></div>
+</div>
+
+<div class="qbox" id="q2009-1">
+<div class="qmeta"><span class="qt qt-y">2009 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">函数 $f(x)=\dfrac{x-x^{3}}{\sin \pi x}$ 的可去间断点的个数为（ ）。<div class="opt">A. 1　B. 2　C. 3　D. 无穷多个</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x-x^3=x(1-x)(1+x)$，只有使分母为零但分子也 zeros 的点可去。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">当 $x$ 取任意整数时 $\sin\pi x=0$，$f(x)$ 无意义，故间断点有无穷多个；可去间断点即极限存在的间断点，须是分子 $x-x^{3}=0$ 的根，即 $x=0,\pm1$。由洛必达法则：$\lim\limits_{x\to0}\dfrac{x-x^3}{\sin\pi x}=\lim\limits_{x\to0}\dfrac{1-3x^2}{\pi\cos\pi x}=\dfrac1\pi$；$\lim\limits_{x\to1}\dfrac{x-x^3}{\sin\pi x}=\lim\limits_{x\to1}\dfrac{1-3x^2}{\pi\cos\pi x}=\dfrac{-2}{-\pi}=\dfrac2\pi$；$\lim\limits_{x\to-1}\dfrac{x-x^3}{\sin\pi x}=\dfrac2\pi$。三个极限均存在，故可去间断点为 $0,\pm1$，共 3 个。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">逐个整数点检验。</span></div>
+</div>
+
+<div class="qbox" id="q2013-2">
+<div class="qmeta"><span class="qt qt-y">2013 · 选2</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">函数 $f(x) = \frac{|x|^x - 1}{x(x + 1)\ln|x|}$ 的可去间断点的个数为（ ）<div class="opt">A. $0$　B. $1$　C. $2$　D. $3$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$|x|^x=e^{x\ln|x|}$ 在 $x=0^+$ 有定义，分析各奇点可去性。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">【解析】由题意可知 $f(x)$ 的间断点只可能为 $x = 0, \pm 1$。当 $x \to 0^+$ 时，$|x|^x = x^x = e^{x\ln x}$，$f(x) = \frac{e^{x\ln x} - 1}{x(x + 1)\ln x} \sim \frac{x\ln x}{x(x + 1)\ln x} = \frac{1}{x + 1} \to 1$；当 $x \to 0^-$ 时，$|x|^x = e^{x\ln(-x)}$，同理 $f(x) \sim \frac{x\ln(-x)}{x(x + 1)\ln(-x)} = \frac{1}{x + 1} \to 1$，故 $x = 0$ 为可去间断点。当 $x \to 1$ 时，$f(x) \sim \frac{x\ln x}{x(x + 1)\ln x} = \frac{1}{x + 1} \to \frac{1}{2}$，故 $x = 1$ 为可去间断点。当 $x \to -1$ 时，$f(x) \sim \frac{1}{x + 1} \to \infty$，故 $x = -1$ 为第二类（无穷）间断点。综上，可去间断点有 2 个，选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$x=-1$ 处分母也为零。</span></div>
+</div>
+
+<div class="qbox" id="q2017-1">
+<div class="qmeta"><span class="qt qt-y">2017 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">若函数 $f(x)=\begin{cases}\dfrac{1-\cos\sqrt{x}}{ax}, &amp; x\gt 0,\\ b, &amp; x\le 0\end{cases}$ 在 $x=0$ 处连续，则（ ）<div class="opt">A. $ab=\dfrac{1}{2}$　B. $ab=-\dfrac{1}{2}$　C. $ab=0$　D. $ab=2$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x\to0^+$ 时 $\frac{1-\cos\sqrt x}{ax}\to\frac1{2a}$，连续要求 $b=\frac1{2a}$。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">由 $f(x)$ 在 $x=0$ 处连续得 $f(0)=b=\lim_{x\to0^{+}}f(x)=\lim_{x\to0^{+}}\dfrac{1-\cos\sqrt{x}}{ax}$；当 $x\to0^{+}$ 时 $1-\cos\sqrt{x}\sim\dfrac{x}{2}$，故 $b=\lim_{x\to0^{+}}\dfrac{x}{2ax}=\dfrac{1}{2a}$，即 $ab=\dfrac{1}{2}$。故选 A。</span></div>
+<div class="qans"><b>答案</b>　A</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">左段恒为 $b$，右段是单侧极限。</span></div>
+</div>
+
+<div class="qbox" id="q2018-1">
+<div class="qmeta"><span class="qt qt-y">2018 · 选1</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">下列函数中，在 $x=0$ 处不可导的是（ ）<div class="opt">A. $f(x)=|x|\sin|x|$　B. $f(x)=|x|\sin\sqrt{|x|}$　C. $f(x)=\cos|x|$　D. $f(x)=\cos\sqrt{|x|}$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$x=0$ 处不可导的选项是 $|x|$ 型尖点或含绝对值幂次不足。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">对 D：$f(0)=1$，$f'_+(0)=\lim_{x\to0^+}\frac{\cos\sqrt{x}-1}{x}$，令 $u=\sqrt{x}$，由 $\cos u-1\sim-\frac{u^2}{2}$ 得 $\cos\sqrt{x}-1\sim-\frac{x}{2}$，故 $f'_+(0)=-\frac{1}{2}$；$f'_-(0)=\lim_{x\to0^-}\frac{\cos\sqrt{-x}-1}{x}=\lim_{x\to0^-}\frac{\frac{1}{2}(-x)}{x}=\frac{1}{2}$。左右导数不相等，故 $f$ 在 $x=0$ 处不可导。A：$|x|\sin|x|$ 在 $0$ 处导数为 $0$；B：$|x|\sin\sqrt{|x|}\sim|x|^{\frac{3}{2}}$，可导且导数为 $0$；C：$\cos|x|=\cos x$ 处处可导。故选 D。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">用左右导数是否相等判断。</span></div>
+</div>
+
+<div class="qbox" id="q2020-2">
+<div class="qmeta"><span class="qt qt-y">2020 · 选2</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">函数 $f(x)=\frac{e^{\frac{1}{x-1}}\ln|1+x|}{(e^x-1)(x-2)}$ 的第二类间断点的个数为（ ）<div class="opt">A. $1$ 个　B. $2$ 个　C. $3$ 个　D. $4$ 个</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">逐个奇点看单侧极限是否无穷或振荡：第二类包括无穷与振荡。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">间断点为 $x=-1,0,1,2$。$x=-1$ 时 $\ln|1+x|\to-\infty$，$f(x)\to-\infty$，为第二类间断点；$x=0$ 时 $\lim\limits_{x\to0}f(x)=\lim\limits_{x\to0}\frac{e^{-1}\cdot x}{x\cdot(-2)}=-\frac{1}{2e}$，为可去间断点；$x=1$ 时 $x\to1^+$ 有 $e^{\frac{1}{x-1}}\to+\infty$，单侧极限为无穷，为第二类间断点；$x=2$ 时 $f(x)\to\infty$，为第二类间断点。故第二类间断点共 3 个，选 C。</span></div>
+<div class="qans"><b>答案</b>　C</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">$x=1$ 处 $e^{1/(x-1)}$ 左右不同。</span></div>
+</div>
+
+<div class="qbox" id="q2021-2">
+<div class="qmeta"><span class="qt qt-y">2021 · 选2</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">函数 $f(x)=\begin{cases}\dfrac{e^x-1}{x},&amp;x\neq 0,\\1,&amp;x=0\end{cases}$ 在 $x=0$ 处（ ）<div class="opt">A. 连续且取极大值　B. 连续且取极小值　C. 可导且导数为零　D. 可导且导数不为零</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$\frac{e^x-1}{x}\to1=f(0)$，故连续；导数也存在。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">先看连续：$\lim\limits_{x\to0}\frac{e^x-1}{x}=1=f(0)$，故 $f$ 在 $x=0$ 连续。再看可导：$f'(0)=\lim\limits_{x\to0}\frac{\frac{e^x-1}{x}-1}{x}=\lim\limits_{x\to0}\frac{e^x-1-x}{x^2}=\lim\limits_{x\to0}\frac{\frac{x^2}{2}+o(x^2)}{x^2}=\frac{1}{2}$，故 $f$ 在 $x=0$ 可导且导数不为零，选 D。由 $f(x)=1+\frac{x}{2}+o(x)$ 可知 $x\to0$ 时 $f(x)$ 在 $1$ 两侧取值，$x=0$ 不是极值点。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">这是可去奇点的标准补定义。</span></div>
+</div>
+
+<div class="qbox" id="q2023-2">
+<div class="qmeta"><span class="qt qt-y">2023 · 选2</span><span class="qt">选择题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">函数 $f(x)=\begin{cases}\frac{1}{\sqrt{1+x^2}},&amp;x\le 0,\\ (x+1)\cos x,&amp;x\gt 0\end{cases}$ 的一个原函数为<div class="opt">A. $F(x)=\begin{cases}\ln(\sqrt{1+x^2}-x),&amp;x\le 0,\\ (x+1)\cos x-\sin x,&amp;x\gt 0\end{cases}$　B. $F(x)=\begin{cases}\ln(\sqrt{1+x^2}-x)+1,&amp;x\le 0,\\ (x+1)\cos x-\sin x,&amp;x\gt 0\end{cases}$　C. $F(x)=\begin{cases}\ln(\sqrt{1+x^2}+x),&amp;x\le 0,\\ (x+1)\sin x+\cos x,&amp;x\gt 0\end{cases}$　D. $F(x)=\begin{cases}\ln(\sqrt{1+x^2}+x)+1,&amp;x\le 0,\\ (x+1)\sin x+\cos x,&amp;x\gt 0\end{cases}$</div></div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">原函数连续必在分段点无跳跃，先检查两段在 0 处函数值。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">分段积分：$x\le0$ 时 $\int\frac{dx}{\sqrt{1+x^2}}=\ln(x+\sqrt{1+x^2})+C_1$；$x\gt0$ 时 $\int(x+1)\cos x\,dx=(x+1)\sin x+\cos x+C_2$。原函数须在 $x=0$ 处连续：左值 $C_1$，右值 $1+C_2$，故 $C_1=1+C_2$，取 $C_2=0$、$C_1=1$ 得 D。验证：左支导数在 $0$ 处为 $1$，右支导数 $(x+1)\cos x$ 在 $0$ 处为 $1$，均等于 $f(0)=1$，故 D 确为原函数。</span></div>
+<div class="qans"><b>答案</b>　D</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">原函数的连续性由积分保证，但表达式必须匹配。</span></div>
+</div>
+
+<div class="qbox" id="q2026-18">
+<div class="qmeta"><span class="qt qt-y">2026 · 解18</span><span class="qt">解答题</span><span class="qt qt-kp">连续与间断</span></div>
+<div class="qstem">已知函数 $g(x)$ 连续，设 $f(x)=\int_0^{x^{2}}g(xt)dt$，求 $f'(x)$ 的表达式，并判断 $f'(x)$ 在 $x=0$ 处的连续性。</div>
+<div class="qrow q-idearow"><span class="qk">本质</span><span class="qv">$f'(0)$ 用定义算，再证 $\lim_{x\to0}f'(x)=f'(0)$ 得连续。</span></div>
+<div class="qrow q-solrow"><span class="qk qk-sol">精解</span><span class="qv">$x=0$ 时 $f(0)=0$。$x\neq0$ 时令 $u=xt$，得 $f(x)=\frac1x\int_0^{x^{3}}g(u)du$。由导数定义，$f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x}=\lim_{x\to0}\frac{\int_0^{x^{3}}g(u)du}{x^{2}}=\lim_{x\to0}\frac{3x^{2}g(x^{3})}{2x}=0$。$x\neq0$ 时用商法则，$f'(x)=\frac{3x^{2}g(x^{3})\cdot x-\int_0^{x^{3}}g(u)du}{x^{2}}=3xg(x^{3})-\frac{1}{x^{2}}\int_0^{x^{3}}g(u)du$。又 $\lim_{x\to0}f'(x)=\lim_{x\to0}3xg(x^{3})-\lim_{x\to0}\frac{\int_0^{x^{3}}g(u)du}{x^{2}}=0-0=0=f'(0)$，故 $f'(x)$ 在 $x=0$ 处连续。</span></div>
+<div class="qans"><b>答案</b>　$f'(x)=\begin{cases}3xg(x^{3})-\frac{\int_0^{x^{3}}g(u)du}{x^{2}},&amp;x\neq0,\\0,&amp;x=0,\end{cases}$，且 $f'(x)$ 在 $x=0$ 处连续</div>
+<div class="qrow qrow-pit"><span class="qk">易错</span><span class="qv">换元 $u=xt$ 处理含参积分。</span></div>
+</div>
+
+
+<h2 id="s9"><span class="no">九</span>结论清单：每一条都能现场推出来</h2>
+<p class="lead">把散落在各题里的结论集中起来。你会发现它们只来自三台推理机器：<b>比值定义、泰勒展开、极限四则运算</b>。</p>
+
+<div class="tblwrap"><table>
+<tr><th>序号</th><th>结论</th><th>最简推理</th></tr>
+<tr><td>①</td><td>$\alpha\sim\beta\iff\lim\frac\alpha\beta=1$</td><td>这就是等价的定义，其余性质都从它推出</td></tr>
+<tr><td>②</td><td>乘除因子可等价替换</td><td>$\lim\frac{\alpha\gamma}{\beta\delta}=\lim\frac\alpha\beta\cdot\lim\frac\gamma\delta$，比值因子等于 1</td></tr>
+<tr><td>③</td><td>加减不能直接替换；相消时需展开到首个不消项</td><td>$x-\sin x$：若替换 $\sin x\to x$ 得 0，但真实主部是 $\frac{x^3}{6}$</td></tr>
+<tr><td>④</td><td>$x-\sin x\sim\frac{x^3}{6}$，$x-\tan x\sim-\frac{x^3}{3}$，$\ln(1+x)-x\sim-\frac{x^2}{2}$</td><td>泰勒展开到第一个非零的差项</td></tr>
+<tr><td>⑤</td><td>$1-\cos x\sim\frac{x^2}{2}$，$(1+x)^\alpha-1\sim\alpha x$</td><td>泰勒一阶项 / 二项式展开</td></tr>
+<tr><td>⑥</td><td>$1^\infty$ 型：$\lim u^v=e^{\lim v(u-1)}$</td><td>$u^v=e^{v\ln u}$，$\ln u=\ln[1+(u-1)]\sim u-1$</td></tr>
+<tr><td>⑦</td><td>$\infty-\infty$ 通分或有理化；$0\cdot\infty$ 倒置</td><td>都化为 $\frac00$ 或 $\frac\infty\infty$ 后再抓主部</td></tr>
+<tr><td>⑧</td><td>多项式比阶看最高次；指数压过多项式</td><td>$\lim\frac{x^k}{e^x}=0$，指数增长快于任何幂</td></tr>
+<tr><td>⑨</td><td>有界量 × 无穷小 → 0</td><td>夹逼：$|\text{有界}|\le M$，$M\cdot\text{无穷小}\to0$</td></tr>
+<tr><td>⑩</td><td>$\int_0^{g(x)}h(t)dt$ 的阶 = $h$ 的阶 × $g$ 的阶</td><td>$h\sim t^m,\ g\sim cx^n\Rightarrow$ 积分 $\sim\frac{c^{m+1}}{m+1}x^{n(m+1)}$</td></tr>
+<tr><td>⑪</td><td>$\lim\frac{f(x_0+h)-f(x_0)}h=f'(x_0)$ 的变体</td><td>把分母整体看作增量，凑差商结构</td></tr>
+<tr><td>⑫</td><td>$\lim_{n\to\infty}\frac1n\sum f(\frac kn)=\int_0^1f$</td><td>黎曼和定义</td></tr>
+<tr><td>⑬</td><td>单调有界数列必收敛</td><td>单调有界准则；求极限时对递推式取极限解方程</td></tr>
+<tr><td>⑭</td><td>夹逼准则：两边极限相等则中间相等</td><td>由定义，任给 $\varepsilon$ 两边最终落入同一邻域</td></tr>
+<tr><td>⑮</td><td>极限存在 ⇔ 左右极限存在且相等</td><td>定义：双侧趋近必须给出同一值</td></tr>
+<tr><td>⑯</td><td>极限保号性：$\lim f=a>0\Rightarrow$ 邻域内 $f>0$</td><td>取 $\varepsilon=\frac a2$，则 $f>\frac a2>0$</td></tr>
+<tr><td>⑰</td><td>$\lim\frac{f g}{h}$ 中若 $\lim f$ 存在且非零，可分离极限</td><td>极限四则运算（分母极限非零）</td></tr>
+<tr><td>⑱</td><td>连续 = 左右极限存在且等于函数值</td><td>连续的极限定义</td></tr>
+<tr><td>⑲</td><td>可去间断：左右极限存在且相等但 $\ne f(x_0)$</td><td>改一点函数值即可连续</td></tr>
+<tr><td>⑳</td><td>跳跃间断：左右极限存在但不相等</td><td>差值是跳跃度</td></tr>
+<tr><td>㉑</td><td>第二类间断：至少一个单侧极限不存在或无穷</td><td>振荡、无穷均属此类</td></tr>
+<tr><td>㉒</td><td>零点定理：$f(a)f(b)<0\Rightarrow\exists\xi,f(\xi)=0$</td><td>连续函数介值性取 0</td></tr>
+</table></div>
+
+<div class="tip">真正独立的只有三条：<b>等价的比值定义（①）、泰勒展开（③④⑤）、极限四则运算（②⑨⑰）</b>。其余都是它们在不同场景的改写。</div>
+
+
+<h2 id="s10"><span class="no">十</span>考前速记与易错清单</h2>
+
+<h3>10.1 一页纸</h3>
+<div class="steps"><ol>
+<li><b>本质</b>：极限 = 逼近；算极限 = 抓主部 + 做变形 + 认结构。</li>
+<li><b>优先级</b>：等价/泰勒（62 题）> 定义法 > 洛必达（4 题）。</li>
+<li><b>替换规则</b>：乘除可换；加减相消时必须展开到首个不消项。</li>
+<li><b>展几阶</b>：看分母阶数；差式要展到相消后的第一个非零项。</li>
+<li><b>$1^\infty$</b>：$u^v=e^{v\ln u}$，指数极限 $v(u-1)$。</li>
+<li><b>数列</b>：单调有界证收敛，取极限解方程；和式先想黎曼和。</li>
+<li><b>跨章</b>：渐近线、可导性、级数判敛、反常积分都在用极限抓主部。</li>
+<li><b>连续</b>：左右极限 = 函数值；间断分类先看左右极限"在不在、等不等"。</li>
+</ol></div>
+
+<h3>10.2 最高频的八个坑</h3>
+<div class="tblwrap"><table>
+<tr><th>坑</th><th>正确做法</th></tr>
+<tr><td>加减直接等价替换</td><td>$x-\sin x$ 不能得 0，要展到 $\frac{x^3}{6}$</td></tr>
+<tr><td>$1^\infty$ 直接套 $(1+\frac1n)^n\to e$</td><td>先算指数极限 $v(u-1)$，答案不一定是 $e$</td></tr>
+<tr><td>忽略振荡有界因子</td><td>$\sin x$ 乘无穷小用夹逼，不要硬算极限（2007-11）</td></tr>
+<tr><td>分段点只看一侧</td><td>左右极限都要算，相等才存在（1987-1、2021-17）</td></tr>
+<tr><td>含积分的极限直接洛必达</td><td>先估阶（$h\sim t^m$ 则积分阶相乘），不够再求导</td></tr>
+<tr><td>泰勒展开阶数不够</td><td>分母 $x^4$ 就必须展到 $x^4$，少一阶答案就错</td></tr>
+<tr><td>把"极限存在"当"可导"</td><td>可导要求差商极限存在；仅连续不够（2006-8、2018-1）</td></tr>
+<tr><td>间断点分类漏掉振荡型</td><td>$\sin\frac1x$ 型单侧极限不存在，属第二类</td></tr>
+</table></div>
+
+<div class="note"><b>最后一句：</b>这一章的题做多了会发现"好像每次都在学新方法"。其实方法就三类，结论就 22 条，而且每条都能两行推出。<b>把第九章那张表看熟，做题先问"这是抓主部、变形，还是认结构"</b>，比盲目刷题有效得多。</div>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "$", right: "$", display: false}
+    ], throwOnError: false});
+  }
+});
+</script>
+<script id="st-cfg">window.ST_CFG={"name": "求极限与连续性专题手册", "cards": [{"sel": ".qbox", "keySel": ".qt-y"}], "headSel": ".qbox > .qmeta", "answers": [".q-idearow", ".q-solrow", ".qans"]};</script>
+<script id="st-engine">/* 自测模式引擎 v1 */
+(function () {
+  "use strict";
+  var CFG = window.ST_CFG || {};
+  var NAME = CFG.name || document.title || "manual";
+  var LS = "stkv3:" + NAME + ":";
+  var LS_MODE = "stmode3:" + NAME;
+  function $(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function setItem(k, v) { try { if (v === null) localStorage.removeItem(LS + k); else localStorage.setItem(LS + k, v); } catch (e) {} }
+  function getItem(k) { try { return localStorage.getItem(LS + k); } catch (e) { return null; } }
+  function getMode() { try { return localStorage.getItem(LS_MODE) || "off"; } catch (e) { return "off"; } }
+  function setMode(v) { try { localStorage.setItem(LS_MODE, v); } catch (e) {} }
+  var cards = [];
+  (CFG.cards || []).forEach(function (c) {
+    $(c.sel).forEach(function (el, i) {
+      var key = null;
+      if (c.keySel) { var kn = el.querySelector(c.keySel); if (kn) key = (kn.textContent || "").trim().replace(/\s+/g, " "); }
+      if (!key && el.id) key = el.id;
+      if (!key) key = (c.prefix || "card") + "-" + i;
+      el.classList.add("st-card"); el.setAttribute("data-stk", key);
+      cards.push({ el: el, key: key });
+    });
+  });
+  (CFG.answers || []).forEach(function (sel) { $(sel).forEach(function (el) { el.classList.add("st-ans"); }); });
+  var ansAll = $(".st-ans");
+  ansAll.forEach(function (el) {
+    if (el.previousElementSibling && el.previousElementSibling.classList && el.previousElementSibling.classList.contains("st-reveal")) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "st-reveal"; btn.textContent = "👁 先自己写，再看解答";
+    btn.addEventListener("click", function () {
+      var open = el.classList.toggle("st-open");
+      btn.textContent = open ? "▲ 收起解答" : "👁 先自己写，再看解答";
+    });
+    el.parentNode.insertBefore(btn, el);
+  });
+  function applyMark(card) {
+    var v = getItem(card.key);
+    card.el.classList.remove("st-known", "st-unknown");
+    if (v === "1") card.el.classList.add("st-known");
+    else if (v === "0") card.el.classList.add("st-unknown");
+    var w = card.el.querySelector(".st-mark");
+    if (w) {
+      w.setAttribute("data-v", v === null ? "" : v);
+      var b1 = w.querySelector(".st-yes"), b0 = w.querySelector(".st-no");
+      if (b1 && b0) { b1.classList.toggle("st-on", v === "1"); b0.classList.toggle("st-on", v === "0"); }
+    }
+  }
+  var heads = CFG.headSel ? $(CFG.headSel) : [];
+  cards.forEach(function (card) {
+    var el = card.el, h = null, dist = 1e9;
+    heads.forEach(function (hd) {
+      if (el.contains(hd)) { var d = 0, p = hd; while (p && p !== el) { p = p.parentElement; d++; } if (d < dist) { dist = d; h = hd; } }
+    });
+    if (!h) h = el;
+    var wrap = h.querySelector(".st-markwrap");
+    if (!wrap) {
+      wrap = document.createElement("span"); wrap.className = "st-markwrap";
+      wrap.innerHTML = '<span class="st-mark"><button type="button" class="st-yes" title="标记为已掌握">✓ 会</button><button type="button" class="st-no" title="标记为没掌握">✗ 没会</button></span>';
+      if (h === el) el.insertBefore(wrap, el.firstChild); else h.appendChild(wrap);
+      wrap.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t.classList.contains("st-yes") && !t.classList.contains("st-no")) return;
+        ev.preventDefault(); ev.stopPropagation();
+        var v = t.classList.contains("st-yes") ? "1" : "0";
+        var cur = getItem(card.key);
+        setItem(card.key, cur === v ? null : v);
+        applyMark(card); refreshCount();
+      });
+    }
+    applyMark(card);
+  });
+  var bar = document.createElement("div");
+  bar.id = "st-bar";
+  bar.innerHTML = '<div class="st-row"><button type="button" id="st-exam">考试模式：关</button><button type="button" id="st-filter">只看未掌握：关</button></div>' +
+    '<div class="st-row"><span id="st-count">统计中…</span></div>' +
+    '<div class="st-row"><button type="button" id="st-reset" class="st-warn">重置标记</button><span class="st-credit">自测引擎</span></div>';
+  document.body.appendChild(bar);
+  function refreshCount() {
+    var y = 0, n = 0;
+    cards.forEach(function (c) { var v = getItem(c.key); if (v === "1") y++; else if (v === "0") n++; });
+    document.getElementById("st-count").textContent = "✓ 会 " + y + " · ✗ 没会 " + n + " / 共 " + cards.length + " 卡";
+  }
+  function getFilter() { return document.body.classList.contains("st-filter"); }
+  function setExam(on) {
+    document.body.classList.toggle("st-exam", on);
+    document.getElementById("st-exam").textContent = "考试模式：" + (on ? "开" : "关");
+    document.getElementById("st-exam").classList.toggle("st-active", on);
+    setMode((on ? "exam" : "noexam") + (getFilter() ? "+filter" : ""));
+  }
+  function setFilter(on) {
+    document.body.classList.toggle("st-filter", on);
+    document.getElementById("st-filter").textContent = "只看未掌握：" + (on ? "开" : "关");
+    document.getElementById("st-filter").classList.toggle("st-active", on);
+    setMode((document.body.classList.contains("st-exam") ? "exam" : "noexam") + (on ? "+filter" : ""));
+  }
+  document.getElementById("st-exam").addEventListener("click", function () { setExam(!document.body.classList.contains("st-exam")); });
+  document.getElementById("st-filter").addEventListener("click", function () { setFilter(!getFilter()); });
+  document.getElementById("st-reset").addEventListener("click", function () {
+    if (!window.confirm("确定清除本手册全部" + cards.length + "条掌握度标记？")) return;
+    cards.forEach(function (c) { setItem(c.key, null); applyMark(c); }); refreshCount();
+  });
+  var mode = getMode();
+  if (mode.indexOf("exam") === 0) setExam(true); else if (CFG.examDefault) setExam(true);
+  if (mode.indexOf("filter") >= 0) setFilter(true);
+  refreshCount();
+})();
+</script>
+
+</body>
+</html>

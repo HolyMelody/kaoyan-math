@@ -1,0 +1,62 @@
+要撤回这个操作，只需要把第二个坐标减去 \(3x\)：</p>
+<div class="display-math">\[
+(x,y+3x)\mapsto(x,y).
+\]</div>
+<p>撤回的操作同样抄成矩阵，只需把系数 3 换成 \(-3\)：</p>
+<div class="display-math">\[
+E^{-1}=
+\begin{pmatrix}
+1&0\\
+-3&1
+\end{pmatrix}.
+\]</div>
+<p>直接相乘可得</p>
+<div class="display-math">\[
+E^{-1}E=EE^{-1}=I.
+\]</div>
+<p>\(I\) 的意思是“操作痕迹为零”。逆矩阵不是神秘对象，就是把原操作一步步退回去的操作。</p>
+<h3><a class="heading-anchor" id="matrix-s14"></a>为什么有些矩阵可逆，有些矩阵不可逆？</h3>
+<p>可逆性的核心是信息是否被保留。</p>
+<p>拉伸、压缩、旋转和剪切仍然能区分不同输入。知道输出后，可以沿着相反操作回到输入。</p>
+<p>如果一个平面被压成一条线，同一条压缩方向上的无数个点会挤到同一个输出。输出已经分不清原来是哪个输入，撤回就不可能了。</p>
+<p>用函数的话说：可逆就是一一对应。</p>
+<p>用方程组的话说：每个 \(b\) 都让 \(Ax=b\) 有唯一解。</p>
+<p>用零空间的话说：只有零向量被送到零向量。</p>
+<p>用秩的话说：方阵没丢维数。</p>
+<p>用行列式的话说：面积体积没被压成零。</p>
+<p>五种说法，说的是同一件事。</p>
+<div class="display-math">\[
+\boxed{
+A\text{ 可逆}
+\Longleftrightarrow
+r(A)=n
+\Longleftrightarrow
+|A|\ne0
+\Longleftrightarrow
+Ax=0\text{ 只有零解}
+}
+\]</div>
+<h3><a class="heading-anchor" id="matrix-s15"></a>逆矩阵和其他概念是什么关系？</h3>
+<p>可逆性同时连接行列式、秩、方程组和零空间：</p>
+<div class="display-math">\[
+A\text{ 可逆}
+\Longleftrightarrow
+\det A\ne0
+\Longleftrightarrow
+r(A)=n
+\Longleftrightarrow
+N(A)=\{0\}.
+\]</div>
+<p>所以逆矩阵不是孤立的计算技巧，它就是“信息没丢”这件事的操作写法。</p>
+<h3><a class="heading-anchor" id="matrix-s16"></a>逆矩阵有没有替代方法？</h3>
+<p>有三种常用表达：</p>
+<ul><li>初等行变换法：最能体现撤回过程；</li><li>伴随矩阵法：\(A^{-1}=A^*/\det A\)，适合理论推导和低阶矩阵；</li><li>解矩阵方程法：通过 \(AX=I\) 或 \(XA=I\) 直接求出。</li></ul>
+<p>三种方法结果一样，选哪个看题目给了什么结构。</p>
+<h3><a class="heading-anchor" id="matrix-s17"></a>4.2 逆矩阵的基本性质</h3>
+<p>若 \(A,B\) 可逆，则</p>
+<div class="display-math">\[
+(AB)^{-1}=B^{-1}A^{-1}.
+\]</div>
+<p>验证很直接：</p>
+<div class="display-math">\[
+(B^{-1}A^{-1})(AB

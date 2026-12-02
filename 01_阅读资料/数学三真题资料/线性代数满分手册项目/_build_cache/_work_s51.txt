@@ -1,0 +1,111 @@
+5.1 三类初等矩阵</h3>
+<h4>交换型</h4>
+<p>交换两行这个操作，它的逆就是再做一次交换。</p>
+<h4>倍乘型</h4>
+<p>把第 \(i\) 行乘 \(c\ne0\)。这个操作的逆，是把第 \(i\) 行乘 \(1/c\)。</p>
+<h4>倍加型</h4>
+<p>把第 \(i\) 行加上第 \(j\) 行的 \(c\) 倍。这个操作的逆，是把第 \(i\) 行加上第 \(j\) 行的 \(-c\) 倍。</p>
+<h3><a class="heading-anchor" id="matrix-s22"></a>5.2 左行右列</h3>
+<p>若 \(E\) 是 \(m\) 阶初等矩阵，则</p>
+<div class="display-math">\[
+EA
+\]</div>
+<p>表示对 \(A\) 做对应的行变换。</p>
+<p>若 \(Q\) 是 \(n\) 阶初等矩阵，则</p>
+<div class="display-math">\[
+AQ
+\]</div>
+<p>表示对 \(A\) 做对应的列变换。</p>
+<p>道理很简单：左乘时，新矩阵的每一行都是原来各行的组合；右乘时，每一列都是原来各列的组合。</p>
+<p>这条要形成条件反射：</p>
+<div class="display-math">\[
+\boxed{\text{左乘改行，右乘改列}}
+\]</div>
+<h3><a class="heading-anchor" id="matrix-s23"></a>初等矩阵有哪些必须掌握的性质？</h3>
+<p>每个初等矩阵都可逆，且逆矩阵仍是同类初等矩阵。</p>
+<p>交换型：</p>
+<div class="display-math">\[
+E_{ij}^{-1}=E_{ij},\qquad \det E_{ij}=-1.
+\]</div>
+<p>倍乘型：</p>
+<div class="display-math">\[
+E_i(c)^{-1}=E_i(1/c),\qquad \det E_i(c)=c.
+\]</div>
+<p>倍加型：</p>
+<div class="display-math">\[
+E_{ij}(c)^{-1}=E_{ij}(-c),\qquad \det E_{ij}(c)=1.
+\]</div>
+<p>转置关系为：</p>
+<div class="display-math">\[
+E_{ij}^T=E_{ij},\qquad E_i(c)^T=E_i(c),\qquad E_{ij}(c)^T=E_{ji}(c).
+\]</div>
+<p>初等矩阵都满秩，乘积还是可逆。所以任意可逆方阵，都能拆成一串初等矩阵相乘。</p>
+<h3><a class="heading-anchor" id="matrix-s24"></a>初等矩阵解决了哪些问题？</h3>
+<ul><li>左乘实现行变换；</li><li>右乘实现列变换；</li><li>连乘实现高斯消元；</li><li>逆矩阵记录撤回过程；</li><li>行列式变化可以逐步记录；</li><li>秩不发生变化；</li><li>矩阵等价可以写成 \(B=PAQ\)；</li><li>方程组的行等价变形可以写成 \(PAx=Pb\)。</li></ul>
+<p>所以初等矩阵不是普通考点，它是把“操作”翻译成“能算的语言”的工具。</p>
+<h3><a class="heading-anchor" id="matrix-s25"></a>初等矩阵能不能被别的工具替代？</h3>
+<p>数值题用消元，低阶题用伴随公式，判断题用秩和可逆的等价链——方法不同，干的是同一件事：把复杂操作拆成可撤回的基本动作。初等矩阵是最清楚的底层语言。</p>
+<h3><a class="heading-anchor" id="matrix-s26"></a>5.3 五联表</h3>
+<div class="table-scroll"><table><thead><tr><th>类型</th><th>左乘</th><th>右乘</th><th>行列式</th><th>逆矩阵</th></tr></thead><tbody><tr><td>交换型</td><td>交换两行</td><td>交换两列</td><td>\(-1\)</td><td>自身</td></tr><tr><td>倍乘型</td><td>第 \(i\) 行乘 \(c\)</td><td>第 \(i\) 列乘 \(c\)</td><td>\(c\)</td><td>倍乘 \(1/c\)</td></tr><tr><td>倍加型</td><td>第 \(i\) 行加 \(c\) 倍第 \(j\) 行</td><td>第 \(j\) 列加 \(c\) 倍第 \(i\) 列</td><td>\(1\)</td><td>倍加 \(-c\)</td></tr></tbody></table></div>
+<p>这张表把五个考研语言放在一起：</p>
+<p>操作位置、行列变化、列行列式、撤回方式和转置关系。</p>
+<p>假设连续初等行变换把 \(A\) 化为 \(I\)，对应初等矩阵为 \(E_1,\ldots,E_k\)，则</p>
+<div class="display-math">\[
+E_k\cdots E_2E_1A=I.
+\]</div>
+<p>因此</p>
+<div class="display-math">\[
+A^{-1}=E_k\cdots E_2E_1.
+\]</div>
+<p>实际计算时，把同样的行变换同时作用于 \(I\)：</p>
+<div class="display-math">\[
+[A\mid I]\longrightarrow[I\mid A^{-1}].
+\]</div>
+<p>右半边记录的就是所有撤回操作的合成结果。</p>
+<h3><a class="heading-anchor" id="matrix-s27"></a>6.1 一个完整例子</h3>
+<p>求</p>
+<div class="display-math">\[
+A=
+\begin{pmatrix}
+1&1\\
+2&3
+\end{pmatrix}
+\]</div>
+<p>的逆矩阵。</p>
+<p>写增广矩阵：</p>
+<div class="display-math">\[
+\left[
+\begin{array}{cc|cc}
+1&1&1&0\\
+2&3&0&1
+\end{array}
+\right].
+\]</div>
+<p>先做</p>
+<div class="display-math">\[
+R_2\leftarrow R_2-2R_1,
+\]</div>
+<p>得到</p>
+<div class="display-math">\[
+\left[
+\begin{array}{cc|cc}
+1&1&1&0\\
+0&1&-2&1
+\end{array}
+\right].
+\]</div>
+<p>再做</p>
+<div class="display-math">\[
+R_1\leftarrow R_1-R_2,
+\]</div>
+<p>得到</p>
+<div class="display-math">\[
+\left[
+\begin{array}{cc|cc}
+1&0&3&-1\\
+0&1&-2&1
+\end{array}
+\right].
+\]</div>
+<p>所以</p>
+<div class="displa

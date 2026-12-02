@@ -1,0 +1,32 @@
+变换</a><a  href="structure.html">不变量与结构分解</a><a class="active" href="quadratic.html">二次型与正定</a></nav><button id="openSearch" title="全局搜索（Ctrl+K）">⌕ 搜索 <kbd>Ctrl K</kbd></button></header><div class="desktop-layout"><aside class="chapter-rail"><div class="rail-label">FOUR THEMES · 学习路线</div><nav><a href="index.html" ><span>00</span>全局导读</a><a href="space.html" ><span>01</span>方程组与空间</a><a href="matrix.html" ><span>02</span>矩阵及其运算、逆矩阵、伴随矩阵与秩</a><a href="structure.html" ><span>03</span>不变量、特征方向与结构分解</a><a href="quadratic.html" class="active"><span>04</span>二次型、正交与正定</a></nav><div class="rail-foot"><a href="labs.html">交互实验室 →</a><a href="../mobile/index.html">手机阅读版 ↗</a><a href="../精华版/index.html">公式精华版 ↗</a><span id="localProgress">进度保存在本机</span></div></aside><main class="desktop-book book"><h1><a class="heading-anchor" id="quadratic-s1"></a>主题四：二次型、正交与正定</h1>
+<blockquote>配套操作：<a href="labs.html#quad">二次型等高线</a>｜<a href="labs.html#gram">Gram–Schmidt 正交化</a></blockquote>
+<h2><a class="heading-anchor" id="quadratic-s2"></a>这一主题要解决什么问题</h2>
+<p>矩阵描述的是向量怎样被搬动。现在换一个问题：</p>
+<blockquote>一个矩阵怎样描述不同方向上的平方量？怎样判断这个量是否在所有非零方向上都为正？</blockquote>
+<p>这就是二次型和正定性。</p>
+<div class="display-math">\[
+\begin{gathered}\text{内积}\rightarrow\text{正交}\rightarrow\text{实对称矩阵}\\\rightarrow\text{二次型}\rightarrow\text{合同}\rightarrow\text{正定性}\end{gathered}
+\]</div>
+<h2><a class="heading-anchor" id="quadratic-s3"></a>1. 二次型是矩阵的“方向测量器”</h2>
+<h3><a class="heading-anchor" id="quadratic-s4"></a>为什么需要二次型？</h3>
+<p>线性函数只会按比例放大缩小输出。可长度、能量、误差、曲面形状这些量，常带平方项和交叉项——这就需要二次型。 考虑</p>
+<div class="display-math">\[
+f(x_1,x_2)=x_1^2+2x_1x_2+2x_2^2.
+\]</div>
+<p>它不是线性函数。向量扩大两倍时，函数值扩大四倍。</p>
+<p>把它写成矩阵形式：</p>
+<div class="display-math">\[
+f(x)=x^TAx,
+\qquad
+A=
+\begin{pmatrix}
+1&1\\
+1&2
+\end{pmatrix}.
+\]</div>
+<p>交叉项 \(2x_1x_2\) 由对称的两个位置分摊，所以矩阵里对应元素是 1。</p>
+<p>二次型要研究的，就是 \(x^TAx\) 在各个方向上的符号和大小。</p>
+<h3><a class="heading-anchor" id="quadratic-sanli2"></a>三个二次型：椭圆、双曲线、退化成直线</h3>
+<p><b>例 1（正定型）：</b>\(f=x_1^2+x_2^2\)，等高线 \(x_1^2+x_2^2=c\) 是一圈圈椭圆（这里是圆）——从原点向任何方向都在往上走。</p>
+<p><b>例 2（不定型）：</b>\(f=x_1x_2\)，等高线 \(x_1x_2=c\) 是双曲线——沿 \(x_1=x_2\) 方向取正值、沿 \(x_1=-x_2\) 方向取负值，符号随方向变。</p>
+<p><b>例 3（退化型）：</b>\(f=(x_1+x_2)^2\)，等高线是两条平行直线 \(x_1+x

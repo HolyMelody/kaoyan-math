@@ -1,0 +1,244 @@
+<section class="chapter" id="c-llt" data-sub="gailv" data-ch="大数定律和中心极限定理">
+<h2><span class="no">十八</span>大数定律和中心极限定理<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">大数定律说"样本均值趋于期望"，中心极限定理说"足够多的独立因素叠加趋向正态"——概率论的两大支柱。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gl-llt" data-sub="gailv" data-ch="大数定律和中心极限定理" data-star="2">
+<div class="ftitle"><span class="idx">121</span>大数定律与切比雪夫不等式<span class="en">Law of Large Numbers</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>大数定律说"试验次数足够多时，样本均值依概率收敛于期望"——抛硬币 1000 次正面次数接近 500。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">切比雪夫不等式：$P\{|X-EX|\ge\varepsilon\}\le\frac{D(X)}{\varepsilon^2}$。大数定律：独立同分布且期望存在则 $\bar X_n\xrightarrow{P}\mu$（辛钦大数定律）；伯努利大数定律是其特例。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"大数定律"由伯努利 1713 年提出雏形，辛钦 1929 年给出严格证明。切比雪夫不等式以俄国数学家切比雪夫命名——它是"方差控制概率"的工具。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 大数定律是"依概率收敛"不是"逐点收敛"；② 切比雪夫不等式给出概率上界，不是精确值；③ 独立同分布条件可放宽（辛钦条件）。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断依概率收敛的极限值、估计概率下界——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：大数定律是"保险精算"的基础——大量独立风险的平均损失趋于期望；也是"统计推断"的理论基础。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-clt">中心极限定理</a><a href="#gl-variance">方差与标准差</a></div></div>
+</article>
+
+<article class="fcard" id="gl-clt" data-sub="gailv" data-ch="大数定律和中心极限定理" data-star="2">
+<div class="ftitle"><span class="idx">122</span>中心极限定理<span class="en">Central Limit Theorem</span><span class="stars st2">★★</span><span class="chip-pos">考纲在册 · 真题零直接证据</span></div>
+<div class="intu"><b>一句话直觉：</b>中心极限定理说"足够多的独立同分布随机变量之和，标准化后趋向正态分布"——为什么自然界到处是正态分布。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">棣莫弗-拉普拉斯定理（二项分布的正态近似）；列维-林德伯格定理（一般独立同分布的中心极限定理）。标准化：$Z_n=\frac{\sum X_i-n\mu}{\sqrt{n}\sigma}\xrightarrow{d}N(0,1)$。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"中心极限"一词由乔治·波利亚 1920 年提出——它解释了"为什么正态分布无处不在"：大量独立微小因素的叠加趋向正态。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 中心极限定理是"依分布收敛"不是"依概率收敛"；② 要求独立同分布（或满足林德伯格条件）；③ 二项分布的正态近似要求 $np,npq$ 都够大。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">正态近似计算概率——考纲在册但真题零直接证据，作为概念理解必备。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：中心极限定理是"统计推断"的理论基础——抽样分布近似正态、置信区间构造、假设检验。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-normal">正态分布</a><a href="#gl-llt">大数定律</a></div></div>
+</article>
+
+</div>
+</section>
+
+<section class="chapter" id="c-stat" data-sub="gailv" data-ch="数理统计">
+<h2><span class="no">十九</span>数理统计<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">数理统计是"从样本推断总体"——统计量、抽样分布、参数估计。本章 9 条，概率论的应用部分。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gl-stat-basic" data-sub="gailv" data-ch="数理统计" data-star="2">
+<div class="ftitle"><span class="idx">123</span>总体、样本与统计量<span class="en">Population, Sample, Statistic</span><span class="stars st2">★★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>总体是"全部个体"，样本是"抽取的子集"，统计量是"样本的函数"（不含未知参数）。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：总体（研究对象的全体）、个体（单个对象）、简单随机样本（独立同分布抽取）、统计量（样本的函数，不含未知参数）。样本均值、样本方差是常用统计量。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 统计量不含未知参数；② 样本均值 $\bar X$、样本方差 $S^2$ 是统计量；③ 简单随机样本要求独立同分布。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断是否为统计量、样本矩计算——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：统计量是"数据的摘要"——样本均值、样本方差、样本比例。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-sample-moment">样本均值方差样本矩</a><a href="#gl-estimation">参数估计</a></div></div>
+</article>
+
+<article class="fcard" id="gl-sample-moment" data-sub="gailv" data-ch="数理统计" data-star="2">
+<div class="ftitle"><span class="idx">124</span>样本均值、样本方差与样本矩<span class="en">Sample Moments</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题 · 整合 1 题 · 1 工具</span></div>
+<div class="intu"><b>一句话直觉：</b>样本均值是"样本的平均"，样本方差是"样本的离散程度"，样本矩是"样本的特征数"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$\bar X=\frac{1}{n}\sum X_i$；$S^2=\frac{1}{n-1}\sum(X_i-\bar X)^2$（注意分母是 $n-1$ 不是 $n$）；样本矩 $\frac{1}{n}\sum X_i^k$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 样本方差分母是 $n-1$（无偏估计）；② $E(\bar X)=\mu$、$D(\bar X)=\frac{\sigma^2}{n}$；③ $E(S^2)=\sigma^2$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求统计量的期望方差、经验分布函数——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：样本均值是"数据的中心"，样本方差是"数据的离散"——描述性统计的核心。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-stat-basic">总体样本统计量</a><a href="#gl-chi2">χ² 分布</a></div></div>
+</article>
+
+<article class="fcard" id="gl-chi2" data-sub="gailv" data-ch="数理统计" data-star="2">
+<div class="ftitle"><span class="idx">125</span>χ² 分布<span class="en">Chi-Square</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题 · 整合 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>$\chi^2$ 分布是"$n$ 个独立标准正态的平方和"——$\chi^2(n)$，自由度 $n$。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$\chi^2(n)=\sum_{i=1}^n Z_i^2$（$Z_i\sim N(0,1)$ 独立）。性质：$\sum(X_i-\mu)^2/\sigma^2\sim\chi^2(n)$；$(n-1)S^2/\sigma^2\sim\chi^2(n-1)$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 自由度是"独立平方项的个数"；② $\chi^2$ 分布只取正值；③ $\chi^2$ 分布与正态分布的关系：$\chi^2(1)$ 是标准正态的平方。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断统计量服从何种分布、自由度计数——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：$\chi^2$ 分布是"拟合优度检验"的基础——观察频数与期望频数的差异。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-t-dist">t 分布</a><a href="#gl-f-dist">F 分布</a></div></div>
+</article>
+
+<article class="fcard" id="gl-t-dist" data-sub="gailv" data-ch="数理统计" data-star="2">
+<div class="ftitle"><span class="idx">126</span>t 分布<span class="en">Student's t</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>$t$ 分布是"正态分布除以卡方分布的平方根"——$t=\frac{U}{\sqrt{V/k}}$，$U\sim N(0,1)$、$V\sim\chi^2(k)$。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$t=\frac{U}{\sqrt{V/k}}$（$U$、$V$ 独立）。性质：$\sqrt{n}(\bar X-\mu)/S\sim t(n-1)$；$t$ 分布对称，$t(\infty)=N(0,1)$。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"t 分布"由戈塞特（Gosset）1908 年在《Biometrika》上以"Student"笔名发表——他是吉尼斯啤酒公司的统计学家，因公司规定员工不能用真名发表而用笔名。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $t$ 分布自由度是 $n-1$（样本量减一）；② $t(\infty)=N(0,1)$；③ $t$ 分布比正态分布"胖尾"（方差更大）。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">构造 $t$ 统计量、判断分布——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：$t$ 分布是"小样本推断"的基础——t 检验、置信区间——样本量小时用 $t$ 分布代替正态分布。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-chi2">χ² 分布</a><a href="#gl-normal-sampling">正态总体抽样分布</a></div></div>
+</article>
+
+<article class="fcard" id="gl-f-dist" data-sub="gailv" data-ch="数理统计" data-star="2">
+<div class="ftitle"><span class="idx">127</span>F 分布<span class="en">F Distribution</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>$F$ 分布是"两个 $\chi^2$ 分布之比"——$F=\frac{\chi^2(n_1)/n_1}{\chi^2(n_2)/n_2}$，用于方差比检验。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$F=\frac{(\chi^2(n_1)/n_1)}{(\chi^2(n_2)/n_2)}$（两 $\chi^2$ 独立）。性质：两样本方差比服从 $F(n_1-1,n_2-1)$（需同方差或按比例调整）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $F$ 分布只取正值；② 自由度是 $(n_1,n_2)$；③ $F$ 分布与 $t$ 分布的关系：$t^2\sim F(1,n-1)$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断方差比服从 $F$ 分布——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：$F$ 分布是"方差分析"的基础——ANOVA、方差齐性检验。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-chi2">χ² 分布</a><a href="#gl-t-dist">t 分布</a></div></div>
+</article>
+
+<article class="fcard" id="gl-normal-sampling" data-sub="gailv" data-ch="数理统计" data-star="2">
+<div class="ftitle"><span class="idx">128</span>正态总体的抽样分布<span class="en">Sampling Distribution</span><span class="stars st2">★★</span><span class="chip-pos">整合 3 题</span></div>
+<div class="intu"><b>一句话直觉：</b>正态总体的抽样分布是"样本统计量的分布"——$\bar X$ 和 $S^2$ 独立（Fisher 定理），这是构造 $t$ 统计量的关键。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">Fisher 定理：正态总体下 $\bar X$ 与 $S^2$ 独立；$\sqrt{n}(\bar X-\mu)/\sigma\sim N(0,1)$；$(n-1)S^2/\sigma^2\sim\chi^2(n-1)$。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"Fisher 定理"由 R.A. Fisher 提出——他是现代统计学之父，方差分析、最大似然估计、实验设计都由他奠基。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $\bar X$ 与 $S^2$ 独立是正态总体的特殊性质；② $t$ 统计量 $\sqrt{n}(\bar X-\mu)/S\sim t(n-1)$；③ 抽样分布是"统计量的分布"不是"样本的分布"。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断统计量分布、构造枢轴量——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：抽样分布是"统计推断"的基础——置信区间、假设检验都建立在抽样分布上。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-t-dist">t 分布</a><a href="#gl-chi2">χ² 分布</a></div></div>
+</article>
+
+<article class="fcard" id="gl-moment-est" data-sub="gailv" data-ch="数理统计" data-star="2">
+<div class="ftitle"><span class="idx">129</span>矩估计法<span class="en">Method of Moments</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>矩估计是"用样本矩代替总体矩"——$E(X)=\bar X$，$E(X^2)=\frac{1}{n}\sum X_i^2$，解方程得参数。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">方法：用样本矩 $\frac{1}{n}\sum X_i^k$ 代替总体矩 $E(X^k)$，建立方程组求参数。一阶矩、二阶矩是常用。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 矩估计可能不是无偏估计；② 方程个数=参数个数；③ 矩估计计算简单但不一定最优。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求矩估计量——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：矩估计是"简单直观"的估计方法——不需要分布假设，但效率可能不如最大似然。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-mle">最大似然估计</a><a href="#gl-unbiased">无偏性</a></div></div>
+</article>
+
+<article class="fcard" id="gl-mle" data-sub="gailv" data-ch="数理统计" data-star="3">
+<div class="ftitle"><span class="idx">130</span>最大似然估计<span class="en">Maximum Likelihood Estimation</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 7 题</span></div>
+<div class="intu"><b>一句话直觉：</b>最大似然是"让已发生数据概率最大的参数"——$\hat\theta=\arg\max L(\theta)$，$L$ 是似然函数。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：似然函数 $L(\theta)=\prod f(x_i;\theta)$（连续）或 $\prod p(x_i;\theta)$（离散）。方法：对数似然 $\ln L(\theta)=\sum\ln f(x_i;\theta)$，求导=0 得似然方程。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"最大似然"由 Fisher 提出——他认为"最可能的参数就是最好的估计"。似然函数不是概率（参数是变量不是随机变量），这是理解它的关键。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 离散用分布律连乘，连续用密度连乘；② 无解时取边界；③ 分段总体先写参数范围；④ 对数似然求导=0 只是必要条件。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求最大似然估计量（含多参数、分段密度）——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过，是概率论出现频次最高的考点之一。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：最大似然是"参数估计"的主流方法——医学试验、机器学习（MLE 是监督学习的基础）。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-moment-est">矩估计法</a><a href="#gl-unbiased">无偏性</a></div></div>
+</article>
+
+<article class="fcard" id="gl-unbiased" data-sub="gailv" data-ch="数理统计" data-star="3">
+<div class="ftitle"><span class="idx">131</span>无偏性与有效性<span class="en">Unbiasedness &amp; Efficiency</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>无偏是"期望等于真值"——$E(\hat\theta)=\theta$；有效是"方差最小"——无偏估计中方差最小者最有效。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$E(\hat\theta)=\theta$ 称 $\hat\theta$ 无偏；无偏估计中方差最小者称有效（均方误差最小）。数三考纲未列"评选标准"，但真题以"确定系数使 $E(\hat\theta)=\theta$"实考。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 题干通常不出现"无偏"二字，要识别"使期望=参数"的问法；② 有效性是"无偏估计中方差最小"；③ 均方误差 $E(T_c-\theta)^2$ 包含偏差和方差。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求使估计无偏的系数、求使均方误差最小的系数——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：无偏性是"估计的公平性"——医学试验中无偏估计是监管要求。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-mle">最大似然估计</a><a href="#gl-moment-est">矩估计法</a></div></div>
+</article>
+
+</div>
+</section>
+
+<!-- ============ 全部词条索引 ============ -->
+<section class="chapter" id="starIndex" data-sub="all" data-ch="索引">
+<h2><span class="no">★</span>全部词条索引<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">131 个词条按学科分组，点击跳转。</p>
+<div class="chapter-body">
+<div class="kv"><span class="k">高等数学</span><div class="v">
+<a href="#gs-func">函数的概念与表示</a><a href="#gs-prop">函数性质</a><a href="#gs-seq-limit">数列极限</a><a href="#gs-func-limit">函数极限</a><a href="#gs-important-limits">两个重要极限</a><a href="#gs-infinitesimal">无穷小量</a><a href="#gs-continuity">函数连续</a><a href="#gs-closed-prop">闭区间性质</a><br>
+<a href="#gs-deriv-def">导数定义</a><a href="#gs-diff-geom">导数几何意义</a><a href="#gs-diff-rules">求导法则</a><a href="#gs-differential">微分</a><a href="#gs-mvt">微分中值定理</a><a href="#gs-taylor">泰勒公式</a><a href="#gs-lhopital">洛必达</a><a href="#gs-mono">单调性</a><a href="#gs-extreme">极值</a><a href="#gs-concave">凹凸拐点渐近线</a><a href="#gs-maxmin">最大最小值</a><a href="#gs-econ-app">导数经济应用</a><br>
+<a href="#gs-indef">原函数与不定积分</a><a href="#gs-int-table">基本积分公式</a><a href="#gs-change-var">换元积分</a><a href="#gs-by-parts">分部积分</a><a href="#gs-int-def">定积分概念</a><a href="#gs-vlt">变上限积分</a><a href="#gs-int-sym">定积分对称性</a><a href="#gs-improper">反常积分</a><a href="#gs-int-app">定积分几何应用</a><a href="#gs-int-econ">定积分经济应用</a><br>
+<a href="#gs-multi-limit">二元极限</a><a href="#gs-partial">偏导数</a><a href="#gs-total-diff">全微分</a><a href="#gs-multi-chain">多元复合求导</a><a href="#gs-multi-implicit">多元隐函数</a><a href="#gs-multi-extreme">多元极值</a><a href="#gs-lagrange">拉格朗日乘数法</a><br>
+<a href="#gs-double-concept">二重积分概念</a><a href="#gs-double-cartesian">直角坐标</a><a href="#gs-double-polar">极坐标</a><a href="#gs-double-exchange">交换次序</a><a href="#gs-double-sym">二重积分对称性</a><a href="#gs-double-improper">反常二重积分</a><br>
+<a href="#gs-series-basic">常数项级数</a><a href="#gs-geo-p">几何/p级数</a><a href="#gs-pos-test">正项级数判别</a><a href="#gs-alternating">交错级数</a><a href="#gs-cond-abs">绝对/条件收敛</a><a href="#gs-power-radius">幂级数收敛域</a><a href="#gs-power-prop">幂级数性质</a><a href="#gs-power-sum">幂级数和函数</a><a href="#gs-taylor-series">初等函数展开</a><a href="#gs-num-sum">数项级数求和</a><br>
+<a href="#gs-ode-basic">微分方程概念</a><a href="#gs-ode-sep">可分离变量</a><a href="#gs-ode-homogeneous">齐次方程</a><a href="#gs-ode-linear">一阶线性</a><a href="#gs-ode-structure">解的结构</a><a href="#gs-ode-2nd">二阶齐次</a><a href="#gs-ode-nonhom">二阶非齐次</a><a href="#gs-ode-econ">微分方程经济应用</a><a href="#gs-diff-eq">差分方程</a>
+</div></div>
+<div class="kv"><span class="k">线性代数</span><div class="v">
+<a href="#xd-det-concept">行列式概念</a><a href="#xd-det-expand">行列式展开</a><a href="#xd-det-compute">行列式计算</a><a href="#xd-cramer">克拉默法则</a><br>
+<a href="#xd-matrix-op">矩阵运算</a><a href="#xd-matrix-inv">逆矩阵与伴随</a><a href="#xd-elementary">初等变换</a><a href="#xd-matrix-rank">矩阵的秩</a><a href="#xd-block">分块矩阵</a><a href="#xd-matrix-eq">矩阵方程</a><br>
+<a href="#xd-vector-concept">向量概念</a><a href="#xd-vector-repr">线性表示</a><a href="#xd-vector-dep">线性相关</a><a href="#xd-vector-max">极大无关组</a><a href="#xd-vector-equiv">向量组等价</a><a href="#xd-vector-inner">内积与正交</a><a href="#xd-schmidt">施密特正交化</a><br>
+<a href="#xd-eq-hom">齐次方程组</a><a href="#xd-eq-nonhom">非齐次方程组</a><a href="#xd-eq-param">含参方程组</a><br>
+<a href="#xd-eigen-basic">特征值特征向量</a><a href="#xd-similar">相似矩阵</a><a href="#xd-diag">可对角化</a><a href="#xd-power">高次幂</a><a href="#xd-eigen-orth">实对称矩阵</a><br>
+<a href="#xd-quad-concept">二次型概念</a><a href="#xd-quad-contract">合同矩阵</a><a href="#xd-quad-rank">二次型秩</a><a href="#xd-quad-inertia">惯性定理</a><a href="#xd-quad-standard">标准形规范形</a><a href="#xd-quad-pos">正定二次型</a>
+</div></div>
+<div class="kv"><span class="k">概率统计</span><div class="v">
+<a href="#gl-prob-basic">概率基本性质</a><a href="#gl-classical">古典几何概型</a><a href="#gl-combinatorics">排列组合</a><a href="#gl-cond-prob">条件概率</a><a href="#gl-bayes">全概率贝叶斯</a><a href="#gl-independence">事件独立性</a><a href="#gl-bernoulli">独立重复试验</a><br>
+<a href="#gl-cdf">分布函数</a><a href="#gl-pmf">离散分布律</a><a href="#gl-pdf">连续概率密度</a><a href="#gl-binomial">常见离散分布</a><a href="#gl-uniform-exp">常见连续分布</a><a href="#gl-normal">正态分布</a><a href="#gl-rv-function">随机变量函数分布</a><br>
+<a href="#gl-joint">联合分布</a><a href="#gl-marginal">边缘分布</a><a href="#gl-cond-dist">条件分布</a><a href="#gl-rv-indep">随机变量独立性</a><a href="#gl-region-prob">区域概率</a><a href="#gl-area-prob">二维函数分布</a><br>
+<a href="#gl-expectation">数学期望</a><a href="#gl-func-expectation">函数期望</a><a href="#gl-variance">方差标准差</a><a href="#gl-cov">协方差</a><a href="#gl-corr">相关系数</a><a href="#gl-indep-corr">独立与不相关</a><a href="#gl-moment">矩</a><br>
+<a href="#gl-llt">大数定律</a><a href="#gl-clt">中心极限定理</a><br>
+<a href="#gl-stat-basic">总体样本统计量</a><a href="#gl-sample-moment">样本矩</a><a href="#gl-chi2">χ²分布</a><a href="#gl-t-dist">t分布</a><a href="#gl-f-dist">F分布</a><a href="#gl-normal-sampling">正态抽样分布</a><a href="#gl-moment-est">矩估计</a><a href="#gl-mle">最大似然</a><a href="#gl-unbiased">无偏有效</a>
+</div></div>
+</div>
+</section>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s){return document.querySelector(s)};
+  var cards=[].slice.call(document.querySelectorAll('.fcard'));
+  var chapters=[].slice.call(document.querySelectorAll('.chapter'));
+  var fSub=$('#fSub'),fCh=$('#fCh'),fStar=$('#fStar'),search=$('#searchBox'),count=$('#count');
+
+  try{
+    if(window.renderMathInElement){
+      renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false,strict:'ignore'});
+    }else{document.body.classList.add('no-katex')}
+  }catch(e){document.body.classList.add('no-katex')}
+
+  function refreshChapters(){
+    var sub=fSub.value;
+    var seen={},opts=['<option value="all">全部章节</option>'];
+    chapters.forEach(function(ch){
+      if(sub!=='all'&&ch.dataset.sub!==sub)return;
+      var key=ch.id;
+      if(seen[key])return;seen[key]=1;
+      opts.push('<option value="'+key+'">'+ch.querySelector('h2').textContent.replace('折叠/展开','').trim()+'</option>');
+    });
+    fCh.innerHTML=opts.join('');
+  }
+  fSub.addEventListener('change',function(){refreshChapters();apply()});
+  refreshChapters();
+
+  function apply(){
+    var q=search.value.trim().toLowerCase(),sub=fSub.value,ch=fCh.value,st=fStar.value,n=0;
+    cards.forEach(function(c){
+      var ok=true;
+      if(sub!=='all'&&c.dataset.sub!==sub)ok=false;
+      if(ch!=='all'){var sec=c.closest('.chapter');if(!sec||sec.id!==ch)ok=false;}
+      if(st!=='all'&&c.dataset.star!==st)ok=false;
+      if(q&&c.textContent.toLowerCase().indexOf(q)<0)ok=false;
+      c.style.display=ok?'':'none';
+      if(ok)n++;
+    });
+    chapters.forEach(function(s){
+      var vis=[].slice.call(s.querySelectorAll('.fcard')).some(function(c){return c.style.display!=='none'});
+      s.style.display=vis?'':'none';
+      if(!vis&&q)s.classList.remove('collapsed');
+    });
+    count.textContent='显示 '+n+' / '+cards.length+' 个词条';
+  }
+  [fCh,fStar].forEach(function(el){el.addEventListener('change',apply)});
+  search.addEventListener('input',apply);
+  apply();
+
+  $('#resetBtn').addEventListener('click',function(){
+    fSub.value='all';refreshChapters();fCh.value='all';fStar.value='all';search.value='';apply();
+  });
+
+  document.addEventListener('click',function(e){
+    if(e.target.classList.contains('fold-btn')){
+      e.target.closest('.chapter').classList.toggle('collapsed');
+    }
+  });
+  window.addEventListener('beforeprint',function(){
+    document.body.classList.add('print-mode');
+    cards.forEach(function(c){c.style.display=''});
+    chapters.forEach(function(s){s.style.display='';s.classList.remove('collapsed')});
+  });
+  window.addEventListener('afterprint',function(){document.body.classList.remove('print-mode');apply()});
+
+  $('#tocToggle').addEventListener('click',function(){document.body.classList.toggle('toc-open')});
+  document.addEventListener('click',function(e){
+    if(window.innerWidth<=900&&e.target.closest('.toc a'))document.body.classList.remove('toc-open');
+  });
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    $('#bar').style.width=(max>0?h.scrollTop/max*100:0)+'%';
+    $('#backtop').classList.toggle('show',h.scrollTop>400);
+  });
+  $('#backtop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>

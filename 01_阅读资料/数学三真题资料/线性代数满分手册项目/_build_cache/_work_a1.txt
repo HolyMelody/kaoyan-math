@@ -1,0 +1,21 @@
+e_2=(0,1)^T\) 分别是“只动横坐标、只动纵坐标”的单位点：</p>
+<div class="display-math">\[
+Ae_1=\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+Ae_2=\begin{pmatrix}2\\-1\end{pmatrix}.
+\]</div>
+<p>任意向量都可以写成</p>
+<div class="display-math">\[
+x=x_1e_1+x_2e_2.
+\]</div>
+<p>由于线性操作保持线性组合，</p>
+<div class="display-math">\[
+Ax=x_1Ae_1+x_2Ae_2.
+\]</div>
+<p>所以矩阵的每一列不是摆设，正是矩阵作用在基向量上的结果。</p>
+<h3><a class="heading-anchor" id="matrix-s4"></a>1.1 矩阵乘向量的列向量解释</h3>
+<p>若</p>
+<div class="display-math">\[
+A=[a_1\ a_2\ \cdots\ a_n],
+\qquad
+x=\begi

@@ -1,0 +1,162 @@
+<!-- ============ 概率论与数理统计 ============ -->
+<section class="chapter" id="c-event" data-sub="gailv" data-ch="随机事件和概率">
+<h2><span class="no">十四</span>随机事件和概率<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">概率是"不确定性的数学化"——古典概型数数，公理化定义量化。本章 7 条，概率论的入口。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gl-prob-basic" data-sub="gailv" data-ch="随机事件和概率" data-star="3">
+<div class="ftitle"><span class="idx">94</span>概率的概念与基本性质<span class="en">Probability Basics</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题 · 整合 6 题 · 公式族第 3 名（31 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>概率是"事件发生的可能性大小"——介于 0 和 1 之间，1 是必然，0 是不可能。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">公理化定义：$P(\Omega)=1$、$P(A)\ge0$、可数可加性。基本公式：加法公式 $P(A\cup B)=P(A)+P(B)-P(AB)$、减法公式 $P(A-B)=P(A)-P(AB)$、容斥公式。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"概率"译自 probability，词源是拉丁语 probare（检验/证明）——最初是"可证明的"，后来引申为"可能性"。伯努利 1713 年《猜度术》首次系统化概率，拉普拉斯 1812 年给出古典定义。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 容斥公式的符号交替（加、减、加）；② $P(A-B)=P(A)-P(AB)$ 要求 $B\subseteq A$ 才直接成立，一般写 $P(A\bar B)=P(A)-P(AB)$；③ "恰有一个发生"的容斥表达要小心。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">事件概率计算、充要条件判断、容斥——2016-23、2017-7、2018-8、2019-7、2020-7、2021-8、2022-16、2023-9、2024-10、2025-16、2026-10、2026-8、2026-9 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：保险精算、风险评估、A/B 测试——一切"不确定性"的量化。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-cond-prob">条件概率</a><a href="#gl-bayes">全概率与贝叶斯</a></div></div>
+</article>
+
+<article class="fcard" id="gl-classical" data-sub="gailv" data-ch="随机事件和概率" data-star="2">
+<div class="ftitle"><span class="idx">95</span>古典概型与几何概型<span class="en">Classical &amp; Geometric Probability</span><span class="stars st2">★★</span><span class="chip-pos">主考点 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>古典概型是"数数"——$P=\frac{\text{有利事件数}}{\text{总事件数}}$；几何概型是"量度之比"——$P=\frac{\text{有利区域度量}}{\text{总区域度量}}$。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">古典概型要求<b>等可能性</b>（每个基本事件概率相等）；几何概型用长度/面积/体积之比。取球、排队、分组分配是古典概型常客。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 古典概型必须确认等可能性；② 几何概型的"度量"要选对（长度、面积、体积）；③ 排列组合要先分类再计数。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">古典概率、几何概率、取球与排队问题——2016-7、2017-7、2018-14、2019-12、2020-7、2021-8、2022-9、2023-9、2024-9、2025-9、2026-8、2026-9 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：抽奖概率、蒙特卡洛方法、排队论——古典概型是概率论的起点。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-prob-basic">概率的基本性质</a><a href="#gl-combinatorics">排列组合</a></div></div>
+</article>
+
+<article class="fcard" id="gl-combinatorics" data-sub="gailv" data-ch="随机事件和概率" data-star="1">
+<div class="ftitle"><span class="idx">96</span>排列组合<span class="en">Permutation &amp; Combination</span><span class="stars st1">★</span><span class="chip-pos">专项 · 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>排列是"有顺序的选法"，组合是"无顺序的选法"——$A_n^k=\frac{n!}{(n-k)!}$，$C_n^k=\frac{n!}{k!(n-k)!}$。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心公式：排列 $A_n^k$、组合 $C_n^k$、重复排列。分组分配要先分类再计数（均匀分组除以组数的阶乘）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 排列有顺序，组合无顺序；② 均匀分组要除以组数的阶乘；③ "先分类再计数"是基本原则。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">计数型概率问题——2020-7 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：抽奖组合、密码学密钥空间、排队方案数——计数是概率的基础。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-classical">古典概型</a><a href="#gl-cond-prob">条件概率</a></div></div>
+</article>
+
+<article class="fcard" id="gl-cond-prob" data-sub="gailv" data-ch="随机事件和概率" data-star="3">
+<div class="ftitle"><span class="idx">97</span>条件概率与乘法公式<span class="en">Conditional Probability</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 7 题</span></div>
+<div class="intu"><b>一句话直觉：</b>条件概率是"知道 $B$ 发生后，$A$ 的概率"——$P(A|B)=\frac{P(AB)}{P(B)}$，分母是 $B$ 的概率。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$P(A|B)=\frac{P(AB)}{P(B)}$（$P(B)&gt;0$）。乘法公式：$P(AB)=P(A|B)P(B)=P(B|A)P(A)$。尾概率之比可化为条件概率。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 条件概率分母是条件事件的概率，别用 $P(A)$；② $P(A|B)\ne P(B|A)$（贝叶斯公式才联系它们）；③ 条件概率仍是概率（满足归一性）。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">条件概率计算、由条件概率反求参数——2016-23、2017-7、2018-8、2019-7、2020-7、2021-8、2022-16、2023-9、2024-10、2025-16、2026-10、2026-8、2026-9 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：医学诊断（已知症状推断疾病）、推荐系统（已知用户行为推断偏好）——条件概率是"更新信念"的工具。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-bayes">全概率与贝叶斯</a><a href="#gl-prob-basic">概率的基本性质</a></div></div>
+</article>
+
+<article class="fcard" id="gl-bayes" data-sub="gailv" data-ch="随机事件和概率" data-star="3">
+<div class="ftitle"><span class="idx">98</span>全概率公式与贝叶斯公式<span class="en">Total Probability &amp; Bayes</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 1 题 · 整合 3 题</span></div>
+<div class="intu"><b>一句话直觉：</b>全概率是"按原因分解"——$P(A)=\sum P(A|B_i)P(B_i)$；贝叶斯是"逆推原因"——$P(B_i|A)=\frac{P(A|B_i)P(B_i)}{P(A)}$。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">完备事件组 $B_1,...,B_n$（两两互斥且 $\cup B_i=\Omega$）。全概率公式：$P(A)=\sum P(A|B_i)P(B_i)$。贝叶斯公式：$P(B_i|A)=\frac{P(A|B_i)P(B_i)}{\sum P(A|B_j)P(B_j)}$。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">贝叶斯（Bayes）是18世纪英国牧师/数学家，1763年遗作中提出"逆概率"——从结果推原因。全概率公式是"正向分解"，贝叶斯公式是"逆向推断"——这对思想是机器学习朴素贝叶斯分类器的理论基础。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 完备事件组必须两两互斥且穷尽；② 全概率分解可含离散-连续混合、无穷级数求和；③ 贝叶斯公式分母用全概率公式展开。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">全概率分解（含离散-连续混合、无穷级数求和）——2016-23、2017-7、2018-8、2019-7、2020-7、2021-8、2022-16、2023-9、2024-10、2025-16、2026-10、2026-8、2026-9 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：贝叶斯公式是"诊断"的数学化——已知症状推断疾病概率、已知点击推断用户偏好——垃圾邮件过滤、医疗诊断的核心。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-cond-prob">条件概率</a><a href="#gl-independence">事件的独立性</a></div></div>
+</article>
+
+<article class="fcard" id="gl-independence" data-sub="gailv" data-ch="随机事件和概率" data-star="3">
+<div class="ftitle"><span class="idx">99</span>事件的独立性<span class="en">Independence</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 1 题 · 整合 1 题 · 2 工具</span></div>
+<div class="intu"><b>一句话直觉：</b>独立是"互不影响"——$P(AB)=P(A)P(B)$，知道 $A$ 发生不改变 $B$ 的概率。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：两事件独立 iff $P(AB)=P(A)P(B)$；三事件相互独立要求两两独立且 $P(ABC)=P(A)P(B)P(C)$。独立 $\Rightarrow$ 不相容的反面（非零概率时）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 互不相容与独立不同时成立（非零概率时）；② 三事件"两两独立"不推出"相互独立"；③ 独立性的充要条件是 $P(AB)=P(A)P(B)$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断独立性、由独立性求概率、独立性的充要条件——2016-23、2017-7、2018-8、2019-7、2020-7、2021-8、2022-16、2023-9、2024-10、2025-16、2026-10、2026-8、2026-9 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：独立性是"假设检验"的基础——医学试验中治疗与康复独立、保险中多个风险独立。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-cond-prob">条件概率</a><a href="#gl-rv-indep">随机变量的独立性</a></div></div>
+</article>
+
+<article class="fcard" id="gl-bernoulli" data-sub="gailv" data-ch="随机事件和概率" data-star="2">
+<div class="ftitle"><span class="idx">100</span>独立重复试验<span class="en">Bernoulli Trials</span><span class="stars st2">★★</span><span class="chip-pos">整合 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>独立重复试验是"同一试验做 n 次"——每次成功概率 $p$ 相同且互相独立，成功次数服从二项分布。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：n 重伯努利试验，成功概率 $p$。二项概率：$P\{X=k\}=C_n^kp^k(1-p)^{n-k}$。$X$ 服从二项分布 $B(n,p)$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 每次试验必须独立同分布；② "至少一次成功"用对立事件 $1-(1-p)^n$；③ 二项分布的期望 $np$、方差 $np(1-p)$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">独立重复试验概率、反求 $p$——2016-22、2017-22、2017-23、2018-22、2021-22、2022-8、2023-9、2025-22、2025-9、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：产品抽检、医学试验、保险理赔次数——二项分布是"计数"的基础分布。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-binomial">常见离散分布</a><a href="#gl-independence">事件的独立性</a></div></div>
+</article>
+
+</div>
+</section>
+
+<section class="chapter" id="c-dist" data-sub="gailv" data-ch="随机变量及其分布">
+<h2><span class="no">十五</span>随机变量及其分布<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">随机变量是"把随机结果数字化"——分布函数、密度函数描述"取值的可能性"。本章 7 条，概率论的核心。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="gl-cdf" data-sub="gailv" data-ch="随机变量及其分布" data-star="3">
+<div class="ftitle"><span class="idx">101</span>分布函数<span class="en">Distribution Function</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题 · 整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>分布函数 $F(x)=P\{X\le x\}$ 是"累积概率"——像"到目前为止已经发生的概率总和"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$F(x)=P\{X\le x\}$。性质：单调不减、右连续、$F(-\infty)=0$、$F(+\infty)=1$。由 $F$ 求概率：$P\{a&lt;X\le b\}=F(b)-F(a)$；连续型 $F'=f$。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"分布函数"译自 distribution function，最早由科莫福尔斯（Kolmogorov）1933年在公理化概率论中定义——它是"随机变量的完整描述"。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $F$ 右连续不左连续；② $P\{a<X\le b\}=F(b)-F(a)$ 要求右闭左开；③ 连续型 $F$ 是连续的，离散型 $F$ 是阶梯函数。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求分布函数、由分布函数求概率——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：分布函数是"累积分布"——金融中的 VaR（风险价值）、可靠性中的失效率。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-pmf">离散型分布律</a><a href="#gl-pdf">连续型概率密度</a></div></div>
+</article>
+
+<article class="fcard" id="gl-pmf" data-sub="gailv" data-ch="随机变量及其分布" data-star="2">
+<div class="ftitle"><span class="idx">102</span>离散型随机变量的分布律<span class="en">PMF</span><span class="stars st2">★★</span><span class="chip-pos">整合 3 题</span></div>
+<div class="intu"><b>一句话直觉：</b>分布律是"每个可能取值的概率"——$P\{X=x_k\}=p_k$，归一性 $\sum p_k=1$。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$p_k=P\{X=x_k\}$，$\sum p_k=1$。由期望条件与归一性联立定概率是常见题型。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 分布律必须归一 $\sum p_k=1$；② 离散型随机变量只能取可数个值；③ 由数字特征反求概率要联立方程。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求分布律、由数字特征反求概率——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 均涉及。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：离散分布对应"计数"——掷骰子、抽奖、排队人数。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-cdf">分布函数</a><a href="#gl-binomial">常见离散分布</a></div></div>
+</article>
+
+<article class="fcard" id="gl-pdf" data-sub="gailv" data-ch="随机变量及其分布" data-star="3">
+<div class="ftitle"><span class="idx">103</span>连续型随机变量的概率密度<span class="en">PDF</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>概率密度是"概率的密度"——$f(x)$ 在 $x$ 附近的"集中程度"，$P\{a<X\le b\}=\int_a^b f(x)dx$。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$f(x)\ge0$，$\int_{-\infty}^{\infty}f(x)dx=1$。$P\{a<X\le b\}=\int_a^b f(x)dx$；$F(x)=\int_{-\infty}^x f(t)dt$，$F'=f$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 密度可以大于 1（不是概率）；② 单点概率为零 $P\{X=a\}=0$；③ 由密度求概率要积分，别直接代值。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求密度中的常数、由密度求概率——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：连续分布对应"测量值"——身高、温度、时间——概率密度是"可能性分布"的连续版。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-cdf">分布函数</a><a href="#gl-normal">正态分布</a></div></div>
+</article>
+
+<article class="fcard" id="gl-binomial" data-sub="gailv" data-ch="随机变量及其分布" data-star="3">
+<div class="ftitle"><span class="idx">104</span>常见离散分布<span class="en">Discrete Distributions</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 1 题 · 整合 3 题 · 公式族第 14 名（10 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>四大离散分布——0-1 分布（一次试验）、二项分布（n 次试验）、泊松分布（稀有事件）、几何分布（首次成功）。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心分布：<b>0-1 分布</b> $B(1,p)$；<b>二项分布</b> $B(n,p)$：$P\{X=k\}=C_n^kp^k(1-p)^{n-k}$，$E=np$、$D=np(1-p)$；<b>泊松分布</b> $P(n)$：$P\{X=k\}=\frac{\lambda^k}{k!}e^{-\lambda}$，$E=D=\lambda$；<b>几何分布</b>：$P\{X=k\}=p(1-p)^{k-1}$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 泊松分布是"n 大 p 小"的二项分布近似（$\lambda=np$）；② 几何分布是"首次成功"的等待时间；③ 二项分布的可加性：$B(n_1,p)+B(n_2,p)=B(n_1+n_2,p)$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">识别分布、近似计算、分布的可加性——2016-22、2017-22、2017-23、2018-22、2021-22、2022-8、2023-9、2025-22、2025-9、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：二项分布对应"n 次独立试验的成功次数"，泊松分布对应"单位时间内的稀有事件数"（呼叫中心来电、放射性衰变）。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-uniform-exp">常见连续分布</a><a href="#gl-normal">正态分布</a></div></div>
+</article>
+
+<article class="fcard" id="gl-uniform-exp" data-sub="gailv" data-ch="随机变量及其分布" data-star="2">
+<div class="ftitle"><span class="idx">105</span>常见连续分布<span class="en">Continuous Distributions</span><span class="stars st2">★★</span><span class="chip-pos">整合 3 题</span></div>
+<div class="intu"><b>一句话直觉：</b>均匀分布是"等可能"的连续版，指数分布是"无记忆性"的等待时间分布。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心分布：<b>均匀分布</b> $U(a,b)$：$f(x)=\frac{1}{b-a}$，$E=\frac{a+b}{2}$；<b>指数分布</b> $E(\lambda)$：$f(x)=\lambda e^{-\lambda x}$（$x\ge0$），$E=D=\frac{1}{\lambda}$，无记忆性 $P\{X&gt;s+t|X&gt;s\}=P\{X&gt;t\}$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 指数分布的无记忆性是"设备老化无关"的理想化假设；② 均匀分布的概率=长度/面积比；③ 指数分布与泊松分布是"连续-离散"对应（到达间隔 vs 到达次数）。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">识别分布、求参数、计算概率——2016-22、2017-22、2017-23、2018-22、2021-22、2022-8、2023-9、2025-22、2025-9、2026-22 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：均匀分布对应"等可能的连续量"（随机数生成），指数分布对应"无记忆的等待时间"（设备故障、顾客到达）。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-binomial">常见离散分布</a><a href="#gl-normal">正态分布</a></div></div>
+</article>
+
+<article class="fcard" id="gl-normal" data-sub="gailv" data-ch="随机变量及其分布" data-star="3">
+<div class="ftitle"><span class="idx">106</span>正态分布<span class="en">Normal Distribution</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题 · 整合 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>正态分布是"钟形曲线"——$N(\mu,\sigma^2)$，$\mu$ 是中心，$\sigma^2$ 是离散程度，标准化后查 $\Phi$ 表。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$X\sim N(\mu,\sigma^2)$，密度 $f(x)=\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$。标准化：$Z=\frac{X-\mu}{\sigma}\sim N(0,1)$。线性组合仍正态；$P\{|Z|&lt;a\}=2\Phi(a)-1$。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"正态"是误译——Gauss 称之为"误差函数"（error function），Quetelet 称之为"平均人"（l'homme moyen），中文译成"正态"暗示"正常"，其实它只是"最常见的连续分布"，与"正常"无关。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $\Phi$ 是标准正态分布函数，$\Phi(-x)=1-\Phi(x)$；② 线性组合 $aX+bY$ 仍正态（独立时）；③ 正态分布的对称性：$P\{X\le\mu\}=0.5$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">标准化计算、比较概率大小、正态近似——2016-22、2017-22、2018-22、2021-22、2022-8、2023-9、2025-22、2025-9、2026-22 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：正态分布是"自然界最常见的分布"——身高、智商、测量误差——中心极限定理保证"足够多的独立因素叠加趋向正态"。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-llt">中心极限定理</a><a href="#gl-pdf">连续型概率密度</a></div></div>
+</article>
+
+<article class="fcard" id="gl-rv-function" data-sub="gailv" data-ch="随机变量及其分布" data-star="3">
+<div class="ftitle"><span class="idx">107</span>随机变量函数的分布<span class="en">Distribution of Function</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 7 题</span></div>
+<div class="intu"><b>一句话直觉：</b>求 $Y=g(X)$ 的分布就是"换个变量"——先求分布函数 $F_Y(y)=P\{g(X)\le y\}$，再求导得密度。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">方法：分布函数法 $F_Y(y)=P\{g(X)\le y\}=\int_{g(x)\le y}f_X(x)dx$，再求导 $f_Y(y)=F_Y'(y)$。单调变换有公式 $f_Y(y)=f_X(x)\left|\frac{dx}{dy}\right|$。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 分段按 $g$ 的值域划分；② $g$ 不单调时要分段积分；③ 最大值最小值分布 $Z=\max(X,Y)$、$Z=\min(X,Y)$ 是常考题型。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求 $Y=g(X)$ 的密度、最大值最小值分布、$Z=X+Y$ 的分布——2016-22、2017-22、2018-22、2019-14、2020-17、2021-22、2022-8、2023-9、2024-12、2025-22、2026-22 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：函数变换对应"变量转换"——温度单位转换、汇率换算、信号变换。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#gl-cdf">分布函数</a><a href="#gl-multi-func">二维函数的分布</a></div></div>
+</article>
+
+</div>
+</section>
+
+<!-- @@NEXT8@@ -->

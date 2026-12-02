@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <rect width="820" height="360" fill="#f7fafb" rx="12"/>
+
+  <!-- 标题 -->
+  <text x="410" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#103452">秩 = 像空间维数，n−r = 零空间维数</text>
+  <text x="410" y="54" text-anchor="middle" font-size="13" fill="#5b6d7e">矩阵 A 把输入空间分成两部分：送出去的方向（秩）和被压成零的方向（零空间）</text>
+
+  <!-- ══════ 输入空间 左椭圆 ══════ -->
+  <ellipse cx="175" cy="195" rx="140" ry="110" fill="#e8f9f6" stroke="#0b7d78" stroke-width="2"/>
+  <text x="175" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#0b7d78">输入空间  ℝⁿ</text>
+
+  <!-- 零空间区域（椭圆内下部） -->
+  <ellipse cx="175" cy="255" rx="80" ry="45" fill="#fdeee9" stroke="#c0563f" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="175" y="250" text-anchor="middle" font-size="12" font-weight="700" fill="#c0563f">零空间 N(A)</text>
+  <text x="175" y="266" text-anchor="middle" font-size="11" fill="#c0563f">dim = n − r</text>
+  <text x="175" y="282" text-anchor="middle" font-size="11" fill="#c0563f">Ax = 0 的全部解</text>
+
+  <!-- 非零空间方向（上部） -->
+  <text x="175" y="145" text-anchor="middle" font-size="12" fill="#0b7d78">独立方向</text>
+  <text x="175" y="162" text-anchor="middle" font-size="11" fill="#5b6d7e">dim = r（秩）</text>
+  <!-- 几条小箭头示意独立方向 -->
+  <line x1="140" y1="175" x2="140" y2="135" stroke="#0b7d78" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="175" y1="180" x2="195" y2="142" stroke="#0b7d78" stroke-width="2" marker-end="url(#arr-g)"/>
+  <line x1="210" y1="175" x2="225" y2="138" stroke="#0b7d78" stroke-width="2" marker-end="url(#arr-g)"/>
+
+  <!-- 零向量被压成零的示意 -->
+  <line x1="145" y1="250" x2="120" y2="250" stroke="#c0563f" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <line x1="205" y1="260" x2="225" y2="260" stroke="#c0563f" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+  <!-- ══════ 箭头 A ══════ -->
+  <text x="410" y="168" text-anchor="middle" font-size="28" fill="#4a6fa5" font-weight="700">A</text>
+  <line x1="325" y1="185" x2="490" y2="185" stroke="#4a6fa5" stroke-width="3" marker-end="url(#arr-b)"/>
+  <!-- 零空间被压扁 -->
+  <line x1="325" y1="255" x2="490" y2="255" stroke="#c0563f" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arr-r)"/>
+  <text x="410" y="248" text-anchor="middle" font-size="11" fill="#c0563f">Ax=0，压成零向量</text>
+
+  <!-- ══════ 输出空间 右椭圆（像空间） ══════ -->
+  <ellipse cx="645" cy="195" rx="140" ry="110" fill="#f0f4ff" stroke="#4a6fa5" stroke-width="2"/>
+  <text x="645" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#4a6fa5">输出空间  ℝᵐ</text>
+
+  <!-- 列空间（像空间）区域 -->
+  <ellipse cx="645" cy="175" rx="90" ry="65" fill="#dce8ff" stroke="#4a6fa5" stroke-width="1.5"/>
+  <text x="645" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#4a6fa5">列空间 C(A)</text>
+  <text x="645" y="172" text-anchor="middle" font-size="11" fill="#4a6fa5">dim = r（秩）</text>
+  <text x="645" y="188" text-anchor="middle" font-size="11" fill="#4a6fa5">所有 Ax 的集合</text>
+
+  <!-- 列空间外（到不了的部分） -->
+  <text x="645" y="268" text-anchor="middle" font-size="11" fill="#5b6d7e">列空间之外：</text>
+  <text x="645" y="284" text-anchor="middle" font-size="11" fill="#5b6d7e">Ax=b 无解</text>
+
+  <!-- 零向量 -->
+  <circle cx="490" cy="255" r="6" fill="#c0563f"/>
+  <text x="490" y="273" text-anchor="middle" font-size="11" fill="#c0563f">0</text>
+
+  <!-- ══════ 底部等式说明 ══════ -->
+  <rect x="60" y="318" width="700" height="32" rx="7" fill="#103452"/>
+  <text x="410" y="339" text-anchor="middle" font-size="13.5" font-weight="700" fill="white">rank-nullity 定理：r(A) + dim N(A) = n　　输出维数 + 被压维数 = 输入总维数</text>
+
+  <defs>
+    <marker id="arr-g" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#0b7d78"/>
+    </marker>
+    <marker id="arr-b" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#4a6fa5"/>
+    </marker>
+    <marker id="arr-r" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#c0563f"/>
+    </marker>
+  </defs>
+</svg>

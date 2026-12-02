@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" width="960" height="372" role="img" aria-label="二次型等高线的三种形状：闭合椭圆、双曲线、平行直线">
+<title>二次型等高线的三种形状：闭合椭圆、双曲线、平行直线</title>
+<defs>
+<marker id="arrI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5b6b7c"/></marker>
+<marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0f766e"/></marker>
+<marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#c2410c"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="372" fill="#ffffff"/>
+<text x="160.0" y="40.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="600">正定：一圈一圈闭合</text>
+<text x="160.0" y="64.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">f = x₁² + x₂² ＞ 0 恒成立</text>
+<text x="160.0" y="352.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">c 越大圈越大</text>
+<text x="480.0" y="40.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="600">不定：被撕成两瓣</text>
+<text x="480.0" y="64.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">f = x₁x₂ 正负都有</text>
+<text x="480.0" y="352.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">绿: xy = 0.45   橙: xy = −0.45</text>
+<text x="800.0" y="40.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="600">半正定：平行直线</text>
+<text x="800.0" y="64.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">f = (x₁+x₂)² 有方向归零</text>
+<text x="800.0" y="352.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#5b6b7c" text-anchor="middle" font-weight="400">k = ±0.35 与 ±0.85</text>
+<line x1="80" y1="212" x2="240" y2="212" stroke="#9aa7b3" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#arrI)" marker-start="url(#arrI)"/>
+<line x1="160" y1="292" x2="160" y2="132" stroke="#9aa7b3" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#arrI)" marker-start="url(#arrI)"/>
+<text x="247.0" y="224.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#9aa7b3" text-anchor="start" font-weight="400">x₁</text>
+<text x="167.0" y="126.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#9aa7b3" text-anchor="start" font-weight="400">x₂</text>
+<circle cx="160" cy="212" r="26" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-opacity="0.95"/>
+<circle cx="160" cy="212" r="50" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-opacity="0.55"/>
+<circle cx="160" cy="212" r="74" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-opacity="0.55"/>
+<circle cx="160" cy="212" r="3.2" fill="#0f766e"/>
+<line x1="400" y1="212" x2="560" y2="212" stroke="#9aa7b3" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#arrI)" marker-start="url(#arrI)"/>
+<line x1="480" y1="292" x2="480" y2="132" stroke="#9aa7b3" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#arrI)" marker-start="url(#arrI)"/>
+<text x="567.0" y="224.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#9aa7b3" text-anchor="start" font-weight="400">x₁</text>
+<text x="487.0" y="126.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#9aa7b3" text-anchor="start" font-weight="400">x₂</text>
+<path d="M 504.3,131.5 L 505.7,135.9 L 507.2,139.8 L 508.6,143.4 L 510.0,146.6 L 511.4,149.5 L 512.8,152.2 L 514.2,154.6 L 515.6,156.9 L 517.0,159.0 L 518.4,160.9 L 519.8,162.7 L 521.2,164.4 L 522.6,166.0 L 524.0,167.5 L 525.4,168.8 L 526.8,170.1 L 528.2,171.3 L 529.6,172.5 L 531.0,173.6 L 532.4,174.6 L 533.8,175.6 L 535.2,176.5 L 536.6,177.4 L 538.0,178.2 L 539.5,179.0 L 540.9,179.8 L 542.3,180.5 L 543.7,181.2 L 545.1,181.9 L 546.5,182.5 L 547.9,183.1 L 549.3,183.7 L 550.7,184.3 L 552.1,184.8 L 553.5,185.3 L 554.9,185.8 L 556.3,186.3 L 557.7,186.8 L 559.1,187.2 L 560.5,187.7" fill="none" stroke="#0f766e" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M 455.7,292.5 L 454.3,288.1 L 452.8,284.2 L 451.4,280.6 L 450.0,277.4 L 448.6,274.5 L 447.2,271.8 L 445.8,269.4 L 444.4,267.1 L 443.0,265.0 L 441.6,263.1 L 440.2,261.3 L 438.8,259.6 L 437.4,258.0 L 436.0,256.5 L 434.6,255.2 L 433.2,253.9 L 431.8,252.7 L 430.4,251.5 L 429.0,250.4 L 427.6,249.4 L 426.2,248.4 L 424.8,247.5 L 423.4,246.6 L 422.0,245.8 L 420.5,245.0 L 419.1,244.2 L 417.7,243.5 L 416.3,242.8 L 414.9,242.1 L 413.5,241.5 L 412.1,240.9 L 410.7,240.3 L 409.3,239.7 L 407.9,239.2 L 406.5,238.7 L 405.1,238.2 L 403.7,237.7 L 402.3,237.2 L 400.9,236.8 L 399.5,236.3" fill="none" stroke="#0f766e" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M 504.3,292.5 L 505.7,288.1 L 507.2,284.2 L 508.6,280.6 L 510.0,277.4 L 511.4,274.5 L 512.8,271.8 L 514.2,269.4 L 515.6,267.1 L 517.0,265.0 L 518.4,263.1 L 519.8,261.3 L 521.2,259.6 L 522.6,258.0 L 524.0,256.5 L 525.4,255.2 L 526.8,253.9 L 528.2,252.7 L 529.6,251.5 L 531.0,250.4 L 532.4,249.4 L 533.8,248.4 L 535.2,247.5 L 536.6,246.6 L 538.0,245.8 L 539.5,245.0 L 540.9,244.2 L 542.3,243.5 L 543.7,242.8 L 545.1,242.1 L 546.5,241.5 L 547.9,240.9 L 549.3,240.3 L 550.7,239.7 L 552.1,239.2 L 553.5,238.7 L 554.9,238.2 L 556.3,237.7 L 557.7,237.2 L 559.1,236.8 L 560.5,236.3" fill="none" stroke="#c2410c" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M 455.7,131.5 L 454.3,135.9 L 452.8,139.8 L 451.4,143.4 L 450.0,146.6 L 448.6,149.5 L 447.2,152.2 L 445.8,154.6 L 444.4,156.9 L 443.0,159.0 L 441.6,160.9 L 440.2,162.7 L 438.8,164.4 L 437.4,166.0 L 436.0,167.5 L 434.6,168.8 L 433.2,170.1 L 431.8,171.3 L 430.4,172.5 L 429.0,173.6 L 427.6,174.6 L 426.2,175.6 L 424.8,176.5 L 423.4,177.4 L 422.0,178.2 L 420.5,179.0 L 419.1,179.8 L 417.7,180.5 L 416.3,181.2 L 414.9,181.9 L 413.5,182.5 L 412.1,183.1 L 410.7,183.7 L 409.3,184.3 L 407.9,184.8 L 406.5,185.3 L 405.1,185.8 L 403.7,186.3 L 402.3,186.8 L 400.9,187.2 L 399.5,187.7" fill="none" stroke="#c2410c" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="720" y1="212" x2="880" y2="212" stroke="#9aa7b3" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#arrI)" marker-start="url(#arrI)"/>
+<line x1="800" y1="292" x2="800" y2="132" stroke="#9aa7b3" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#arrI)" marker-start="url(#arrI)"/>
+<text x="887.0" y="224.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#9aa7b3" text-anchor="start" font-weight="400">x₁</text>
+<text x="807.0" y="126.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="11.5" fill="#9aa7b3" text-anchor="start" font-weight="400">x₂</text>
+<line x1="742.6" y1="131.5" x2="880.5" y2="269.4" stroke="#0f766e" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="775.6" y1="131.5" x2="880.5" y2="236.4" stroke="#0f766e" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="719.5" y1="154.6" x2="857.4" y2="292.5" stroke="#0f766e" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="719.5" y1="187.6" x2="824.4" y2="292.5" stroke="#0f766e" stroke-width="2.3" stroke-linecap="round"/>
+<line x1="719.5" y1="292.5" x2="880.5" y2="131.5" stroke="#c2410c" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="840.0" y="112.0" font-family="Source Han Sans SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" font-size="12.5" fill="#c2410c" text-anchor="start" font-weight="600" stroke="#ffffff" stroke-width="3.2" paint-order="stroke">f ≡ 0</text>
+</svg>

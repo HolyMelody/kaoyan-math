@@ -1,0 +1,53 @@
+<h3><a class="heading-anchor" id="matrix-s13"></a>4.1 最小例子：三个例子看懂逆矩阵</h3>
+<p>平面上的点用两个数表示：横坐标 \(x\)，纵坐标 \(y\)。下面连续做三个操作，看矩阵怎么记、撤回怎么写。</p>
+<p><b>例 1：纵坐标加 3 倍横坐标。</b></p>
+<div class="display-math">\[
+(x,y)\mapsto(x,\,y+3x).
+\]</div>
+<p>新坐标怎么算：</p>
+<div class="display-math">\[
+\begin{aligned}
+\text{新横坐标}&=1\cdot x+0\cdot y,\\
+\text{新纵坐标}&=3\cdot x+1\cdot y.
+\end{aligned}
+\]</div>
+<p>系数抄进矩阵，\((x,y)\) 竖成列向量：</p>
+<div class="display-math">\[
+E=\begin{pmatrix}1&0\\3&1\end{pmatrix},
+\qquad
+E\begin{pmatrix}x\\y\end{pmatrix}
+=\begin{pmatrix}x\\y+3x\end{pmatrix}.
+\]</div>
+<p>矩阵的每一行就是一条“新坐标公式”——行看系数，列看基向量的像。</p>
+<p>撤回：纵坐标减 3 倍横坐标。</p>
+<div class="display-math">\[
+(x,\,y+3x)\mapsto(x,\,y+3x-3x)=(x,y).
+\]</div>
+<p>抄成矩阵，记操作后的点 \((u,v)=(x,\,y+3x)\)：</p>
+<div class="display-math">\[
+(u,v)\mapsto(u,\,v-3u)=(x,y),
+\qquad
+E^{-1}=\begin{pmatrix}1&0\\-3&1\end{pmatrix}.
+\]</div>
+<div class="display-math">\[
+E^{-1}E=EE^{-1}=I.
+\]</div>
+<p><b>例 2：横坐标乘 2。</b></p>
+<div class="display-math">\[
+(x,y)\mapsto(2x,\,y),
+\qquad
+E=\begin{pmatrix}2&0\\0&1\end{pmatrix}.
+\]</div>
+<p>撤回：横坐标除以 2。</p>
+<div class="display-math">\[
+(u,v)=(2x,y)\ \Rightarrow\ (u,v)\mapsto\left(\frac{u}{2},\,v\right)=(x,y),
+\qquad
+E^{-1}=\begin{pmatrix}1/2&0\\0&1\end{pmatrix}.
+\]</div>
+<p><b>例 3：纵坐标直接清零——撤不回。</b></p>
+<div class="display-math">\[
+(x,y)\mapsto(x,\,0),
+\qquad
+E=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]</div>
+<p>不管原来的 \(y\) 是多少，输出都是 \((x,0)\)：不同的输入挤到同一个输出，撤回不存在。这就是下一节“有些矩阵不可逆”的原因。</p>

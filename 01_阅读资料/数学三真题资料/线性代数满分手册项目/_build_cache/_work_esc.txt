@@ -1,0 +1,15 @@
+：方程组与空间</h3>
+<p>它解决“能不能表示、能不能到达、解有多少”的问题。</p>
+<div class="display-math">\[
+Ax=b
+\rightarrow
+\text{线性表示}
+\rightarrow
+\text{列空间}
+\rightarrow
+\text{秩}
+\rightarrow
+\text{零空间}
+\rightarrow
+\text{通解}
+\]</div

@@ -1,0 +1,13 @@
+ta-star="5">
+<h2>3　特征值与特征向量：不变方向</h2>
+<p><b>定义：</b>若存在非零向量 \(x\) 与数 \(\lambda\) 使</p>
+\[
+Ax=\lambda x,\qquad x\ne0,
+\]
+<p>则称 \(\lambda\) 为特征值，\(x\) 为对应特征向量。几何上，\(x\) 所在直线在 \(A\) 作用下保持方向，只被伸缩 \(\lambda\) 倍；\(\lambda<0\) 时方向反转，\(\lambda=0\) 时该方向被抹掉。</p>
+<p><b>求法：</b>\(Ax=\lambda x\Longleftrightarrow(\lambda I-A)x=0\)，非零解存在当且仅当</p>
+\[
+|\lambda I-A|=0\quad\text{（特征方程）},\qquad f(\lambda)=|\lambda I-A|\ \text{（特征多项式）}.
+\]
+<p><b>常用结论：</b>不同特征值对应的特征向量线性无关；\(k\) 重特征值至多给出 \(k\) 个线性无关特征向量；\(A\) 可对角化当且仅当它有 \(n\) 个线性无关特征向量，等价于每个重根的几何重数等于代数重数。</p>
+<div class="lab" data-lab="eigen" data-title="实验 3-2　特征方向：单位

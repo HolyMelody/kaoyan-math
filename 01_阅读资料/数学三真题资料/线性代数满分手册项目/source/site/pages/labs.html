@@ -1,0 +1,101 @@
+<h1>交互实验室：先看对象怎么变，再给公式</h1>
+
+<p class="lead">这里的每个实验都对应一个具体考研概念。控件改变的是矩阵或向量，画面显示的是它们作用的结果，右侧读数给出可以在纸上复算的数值。图形用来建立直觉，不能替代定义和推导；所有结论都要能回到代数运算验证。</p>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>使用说明</h2>
+<ul>
+<li>拖动滑块或画布上的向量端点，观察网格、面积、方向与解集的变化；</li>
+<li>所有实验都给出当前矩阵与关键数值，可用草稿纸复算；</li>
+<li>实验卡片下方的"考研连接"写明它在真题里的用途与边界；</li>
+<li>全部脚本、样式与字体都在项目目录内，断网、双击打开均可运行。</li>
+</ul>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>主线一　方程组与空间</h2>
+
+<div class="lab-card"><div class="lab-head"><b>实验 1　线性组合与张成空间</b><span>主题一 · 列图像 · 线性表示</span></div>
+<p>拖动两个向量 \(a_1,a_2\) 的端点与两个系数滑块，看 \(x_1a_1+x_2a_2\) 落在哪里。当两向量共线时，它们只能张成一条直线，秩从 2 降到 1。</p>
+<div class="lab" data-lab="span" data-title="线性组合与张成空间"></div>
+<p class="lab-link"><b>考研连接：</b>\(b\in\operatorname{span}\{a_1,a_2\}\) 就是 \(Ax=b\) 有解；线性相关 ⇔ 齐次方程组有非零解。对应考点：线性组合与线性表示、线性相关性。</p>
+</div>
+
+<div class="lab-card"><div class="lab-head"><b>实验 2　高斯消元：主元、阶梯形与自由变量</b><span>主题一 · 消元 · 基础解系</span></div>
+<p>逐步执行行变换，观察主元位置、秩与自由变量个数。阶梯形中出现全零行时，齐次方程组的非零解开始出现。</p>
+<div class="lab" data-lab="gauss" data-title="高斯消元与主元"></div>
+<p class="lab-link"><b>考研连接：</b>\(r(A)+\dim N(A)=n\)；非齐次通解 = 特解 + 基础解系。对应考点：齐次/非齐次方程组、含参数方程组讨论。</p>
+</div>
+
+<div class="lab-card"><div class="lab-head"><b>实验 3　秩与张成维数（二维 / 三维）</b><span>主题一 · 秩 · 像空间</span></div>
+<p>调整三阶矩阵，观察三个列向量张成的是整个空间、一个平面还是一条直线，同时读出秩与行列式。</p>
+<div class="lab" data-lab="rank" data-title="秩与张成维数"></div>
+<p class="lab-link"><b>考研连接：</b>秩是 40 年频次最高的考点（67 题）。满秩 ⇔ 列空间为全空间 ⇔ 任意 \(b\) 可表示；2025 年第 5 题即此结构。</p>
+</div>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>主线二　矩阵与线性变换</h2>
+
+<div class="lab-card"><div class="lab-head"><b>实验 4　矩阵对二维网格的拉伸、旋转与剪切</b><span>主题二 · 操作观 · 基向量的像</span></div>
+<p>调节 \(2\times2\) 矩阵的四个元素，或用预设按钮切换到旋转、剪切、拉伸、压扁。观察 \(e_1,e_2\) 被送到哪里——它们正是矩阵的第一列与第二列。</p>
+<div class="lab" data-lab="grid" data-title="矩阵对二维网格的变换"></div>
+<p class="lab-link"><b>考研连接：</b>矩阵由基向量的像唯一确定；列共线 ⇔ 行列式为零 ⇔ 不可逆。图形解释了"为什么压扁就撤不回"。</p>
+</div>
+
+<div class="lab-card"><div class="lab-head"><b>实验 5　矩阵乘法的先后顺序</b><span>主题二 · AB 与 BA · 复合</span></div>
+<p>左右两块画布分别执行 \(AB\) 与 \(BA\)，动画逐帧播放。结合律成立意味着 \((AB)C=A(BC)\)，但交换律一般不成立。</p>
+<div class="lab" data-lab="composition" data-title="AB 与 BA 的复合顺序"></div>
+<p class="lab-link"><b>考研连接：</b>\((AB)^{-1}=B^{-1}A^{-1}\)、\((AB)^{\mathrm T}=B^{\mathrm T}A^{\mathrm T}\)；\((A+B)^2\) 不能按标量展开，除非 \(AB=BA\)。</p>
+</div>
+
+<div class="lab-card"><div class="lab-head"><b>实验 6　初等行变换与 \([A\mid I]\) 求逆</b><span>主题二 · 初等矩阵 · 左行右列</span></div>
+<p>逐条选择交换、倍乘、倍加三种行变换，看增广矩阵左块如何变成 \(I\)，右块同时变成 \(A^{-1}\)。也可一键自动消元。</p>
+<div class="lab" data-lab="rowreduce" data-title="[A│I] 逐步求逆"></div>
+<p class="lab-link"><b>考研连接：</b>2022 年第 15 题要求把文字描述的两次变换翻译成初等矩阵乘法 \(P_1AP_2=B\)；2021 年第 7 题直接用 \(PAQ\) 化对角。</p>
+</div>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>主线三　不变量与结构分解</h2>
+
+<div class="lab-card"><div class="lab-head"><b>实验 7　行列式的面积倍率、方向翻转与压扁</b><span>主题三 · 有向面积 · 可逆性</span></div>
+<p>拖动两列向量，实时读出有向面积 \(\det A\)。跨过共线位置时符号翻转；共线时面积为零，网格被压成一条线。</p>
+<div class="lab" data-lab="det" data-title="行列式与面积倍率"></div>
+<p class="lab-link"><b>考研连接：</b>\(|AB|=|A||B|\)、\(|kA|=k^n|A|\)、\(|A^*|=|A|^{n-1}\)；行列式为零要立刻转入秩与齐次方程组。</p>
+</div>
+
+<div class="lab-card"><div class="lab-head"><b>实验 8　特征方向与特征值</b><span>主题三 · 不变方向 · 伸缩倍数</span></div>
+<p>单位圆在 \(A\) 下变成椭圆；拖动方向探针，找出作用后方向不变的两条直线，读数给出对应伸缩倍数 \(\lambda\)。</p>
+<div class="lab" data-lab="eigen" data-title="特征方向与特征值"></div>
+<p class="lab-link"><b>考研连接：</b>特征方程 \(|\lambda I-A|=0\)、\(\sum\lambda_i=\operatorname{tr}A\)、\(\prod\lambda_i=|A|\)；2024 年第 15 题由秩条件反推特征值。</p>
+</div>
+
+<div class="lab-card"><div class="lab-head"><b>实验 9　对角化之后计算 \(A^k\)</b><span>主题三 · 高次幂 · 矩阵多项式</span></div>
+<p>拖动 \(k\) 看网格在 \(A^k\) 下沿两个特征方向分别伸缩 \(\lambda_1^k,\lambda_2^k\) 倍，同时显示 \(P\Lambda^kP^{-1}\) 的数值结果。</p>
+<div class="lab" data-lab="power" data-title="对角化与高次幂"></div>
+<p class="lab-link"><b>考研连接：</b>2016 年第 21 题计算 \(A^{99}\)；可对角化要求重根的几何重数等于代数重数。</p>
+</div>
+</section>
+
+<section class="kb" data-level="A" data-star="5">
+<h2>主线四　二次型、正交与正定</h2>
+
+<div class="lab-card"><div class="lab-head"><b>实验 10　二次型的椭圆、双曲与退化图形</b><span>主题四 · 标准形 · 惯性指数</span></div>
+<p>调节 \(a,b,c\) 观察 \(ax_1^2+2bx_1x_2+cx_2^2=1\) 的等高线：椭圆（正定）、双曲线（不定）、平行直线（退化）。读数给出特征值、顺序主子式与惯性指数。</p>
+<div class="lab" data-lab="quad" data-title="二次型等高线与正定性"></div>
+<p class="lab-link"><b>考研连接：</b>正交变换法得到的系数就是特征值；正定 ⇔ 特征值全正 ⇔ 顺序主子式全正；2025 年第 7 题即后者。</p>
+</div>
+
+<div class="lab-card"><div class="lab-head"><b>实验 11　正交投影与正交化</b><span>主题四 · 内积 · 长度不变</span></div>
+<p>拖动向量 \(u,v\)，看 \(v\) 在 \(u\) 方向上的投影、残差与直角标记；逐步执行正交化与单位化，最后比较 \(Q^{\mathrm T}Q\) 与 \(I\)。</p>
+<div class="lab" data-lab="projection" data-title="正交投影与正交化"></div>
+<p class="lab-link"><b>考研连接：</b>\(Q^{\mathrm T}Q=I\)、\(Q^{-1}=Q^{\mathrm T}\)、\(|Q|=\pm1\)；实对称矩阵不同特征值的特征向量自动正交。Gram–Schmidt 全过程属理解拓展，不列入数学三必考。</p>
+</div>
+</section>
+
+<section class="kb" data-level="B" data-star="4">
+<h2>实验设计依据</h2>
+<p>交互形式参考了本地下载的 <code>linalg-tools</code>（逐格高亮、逐步行变换、"自由探索 + 练习"双模式）、<code>Visualization-of-linear-Algebra</code> 的"就地内嵌站"与"结论可复算"约定、<code>span-lab</code> 的二维/三维张成对照，以及 The Art of Linear Algebra 的矩阵多视角与 MIT 18.06 的递进顺序。所有画布、图形与脚本均为本项目原创实现，按四主线重新组织，未复制第三方代码或图片。</p>
+<p><a href="review.html">真题与自测 →</a>　·　<a href="index.html">回到全局导读</a></p>
+</section>

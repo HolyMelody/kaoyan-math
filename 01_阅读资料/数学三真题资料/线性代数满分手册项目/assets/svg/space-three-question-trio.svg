@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="方程组的三个问题：b 在不在列空间、零空间有多大、解集是特解加零空间">
+<title>方程组的三个问题：解存在吗、解唯一吗、解长什么样</title>
+<defs>
+<marker id="ah1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#0b7d78"/></marker>
+<marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#b3543f"/></marker>
+<marker id="ah3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#9a5d13"/></marker>
+</defs>
+<style>text{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}</style>
+<rect x="8" y="8" width="312" height="344" rx="10" fill="#fbfcfd" stroke="#dde5ec"/>
+<text x="24" y="34" font-size="14" font-weight="bold" fill="#183953">① 有没有解：b 在不在 C(A) 里</text>
+<text x="24" y="56" font-size="11" fill="#6b7d8d">两个列向量张成一张平面，b 落上去就能拼出来</text>
+<line x1="72" y1="186" x2="256" y2="186" stroke="#cbd6e0" stroke-width="1"/>
+<line x1="164" y1="94" x2="164" y2="278" stroke="#cbd6e0" stroke-width="1"/>
+<path d="M140 220 L226 220 L268 144 L182 144 Z" fill="#0b7d78" opacity="0.10" stroke="#0b7d78" stroke-width="1.2"/>
+<line x1="164" y1="186" x2="224" y2="214" stroke="#0b7d78" stroke-width="3.4" marker-end="url(#ah1)"/>
+<line x1="164" y1="186" x2="248" y2="152" stroke="#0b7d78" stroke-width="3.4" marker-end="url(#ah1)"/>
+<text x="226" y="226" font-size="11" fill="#0b7d78">a₁</text>
+<text x="252" y="146" font-size="11" fill="#0b7d78">a₂</text>
+<text x="204" y="136" font-size="11" fill="#6b7d8d">C(A)</text>
+<circle cx="208" cy="182" r="5" fill="#b3543f"/>
+<text x="216" y="188" font-size="11" font-weight="bold" fill="#b3543f">b</text>
+<circle cx="290" cy="204" r="5" fill="#b3543f" opacity="0.45"/>
+<text x="298" y="210" font-size="11" fill="#b3543f">b′</text>
+<text x="24" y="292" font-size="11" fill="#33475c">b 在平面内 → 有解；b′ 在平面外 → 无解</text>
+<text x="36" y="320" font-size="11" fill="#6b7d8d">判定：r(A) 与 r(A,b) 是否相等</text>
+<rect x="328" y="8" width="312" height="344" rx="10" fill="#fbfcfd" stroke="#dde5ec"/>
+<text x="344" y="34" font-size="14" font-weight="bold" fill="#183953">② 唯一吗：零空间有多大</text>
+<text x="344" y="56" font-size="11" fill="#6b7d8d">N(A) 只有原点 → 唯一；N(A) 是一条线 → 无穷多</text>
+<line x1="392" y1="186" x2="576" y2="186" stroke="#cbd6e0" stroke-width="1"/>
+<line x1="484" y1="94" x2="484" y2="278" stroke="#cbd6e0" stroke-width="1"/>
+<circle cx="484" cy="186" r="6" fill="#b3543f"/>
+<text x="352" y="174" font-size="11" fill="#b3543f">N(A)={0}：只能加零</text>
+<line x1="506" y1="248" x2="568" y2="156" stroke="#0b7d78" stroke-width="4" opacity="0.85"/>
+<text x="574" y="152" font-size="11" fill="#0b7d78">N(A)</text>
+<text x="372" y="292" font-size="11" fill="#33475c">维数 = 自由度 = n − r(A)</text>
+<text x="354" y="320" font-size="11" fill="#6b7d8d">自由变量有几个，这条线就是几维的</text>
+<rect x="648" y="8" width="312" height="344" rx="10" fill="#fbfcfd" stroke="#dde5ec"/>
+<text x="664" y="34" font-size="14" font-weight="bold" fill="#183953">③ 解长什么样：把 N(A) 平移出去</text>
+<text x="664" y="56" font-size="11" fill="#6b7d8d">特解决定平移量，零空间决定方向</text>
+<line x1="712" y1="186" x2="896" y2="186" stroke="#cbd6e0" stroke-width="1"/>
+<line x1="804" y1="94" x2="804" y2="278" stroke="#cbd6e0" stroke-width="1"/>
+<line x1="748" y1="244" x2="882" y2="128" stroke="#0b7d78" stroke-width="2.5" opacity="0.5"/>
+<text x="750" y="258" font-size="11" fill="#0b7d78" opacity="0.9">N(A)</text>
+<line x1="764" y1="226" x2="898" y2="110" stroke="#0b7d78" stroke-width="4.5"/>
+<text x="834" y="104" font-size="11" fill="#0b7d78">x₀ + N(A)</text>
+<line x1="804" y1="186" x2="820" y2="178" stroke="#9a5d13" stroke-width="3" marker-end="url(#ah3)"/>
+<circle cx="820" cy="178" r="5" fill="#9a5d13"/>
+<text x="734" y="184" font-size="11" fill="#9a5d13">x₀ 特解</text>
+<text x="674" y="292" font-size="11" fill="#33475c">通解 = 一个特解 + 齐次通解</text>
+<text x="684" y="320" font-size="11" fill="#6b7d8d">齐次通解就是零空间的全部方向</text>
+</svg>

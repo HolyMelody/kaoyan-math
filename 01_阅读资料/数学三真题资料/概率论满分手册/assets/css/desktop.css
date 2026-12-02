@@ -1,0 +1,147 @@
+/* 电脑互动版：四主线三栏阅读框架 */
+body.desktop{font:17px/1.95 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;background:#eef2f5}
+.desktop-header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:22px;padding:0 26px;min-height:64px;background:var(--navy);color:#fff;border-bottom:3px solid var(--teal)}
+.brand{font-weight:800;font-size:17px;color:#fff;white-space:nowrap;letter-spacing:.04em}.brand:hover{text-decoration:none}.brand span{color:#79ded1;margin-left:5px}
+.desktop-header>nav{display:flex;align-self:stretch;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}.desktop-header>nav a{display:flex;align-items:center;white-space:nowrap;padding:0 11px;font-size:12.8px;color:#c7d8e5;border-bottom:3px solid transparent}.desktop-header>nav a:hover,.desktop-header>nav a.active{color:#fff;background:#ffffff12;border-bottom-color:#5ed3c4;text-decoration:none}
+.desktop-header>button{font:12.5px system-ui;border:1px solid #ffffff4d;background:#ffffff14;color:#e8f2f7;border-radius:6px;padding:6px 10px;cursor:pointer;white-space:nowrap}.desktop-header kbd{font:10px system-ui;margin-left:6px;opacity:.75}
+.desktop-layout{display:grid;grid-template-columns:206px minmax(0,1fr) 196px;gap:22px;max-width:1520px;margin:0 auto;padding:24px 22px 60px}.desktop-layout .desktop-book{margin:0;max-width:none;padding:34px 46px 64px;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);min-height:auto}.desktop-book h1{margin-top:4px}.page-footer{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);text-align:center}
+.chapter-rail,.section-toc{position:sticky;top:88px;max-height:calc(100vh - 108px);overflow:auto;align-self:start;font-size:13px}.rail-label,.section-toc>div:first-child{font:700 10.5px/1.5 system-ui;letter-spacing:.14em;color:#8a9aa8;margin:8px 0 12px}.chapter-rail nav{display:grid;gap:3px}.chapter-rail nav a{display:flex;gap:9px;padding:8px 10px;color:#51697d;border-radius:7px;line-height:1.5}.chapter-rail nav a:hover{text-decoration:none;background:#f7ead7}.chapter-rail nav a.active{background:#fbeed3;color:var(--teal);font-weight:700}.chapter-rail nav a span{font:11px Consolas,monospace;color:#93a8b8;padding-top:2px}.chapter-rail nav a.active span{color:var(--teal)}
+.rail-foot{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:7px}.rail-foot a{font-size:12.5px;color:var(--teal)}.rail-foot span{font-size:11.5px;color:#93a8b8}.section-toc nav{display:grid;gap:1px;max-height:56vh;overflow:auto}.section-toc nav a{display:block;padding:4px 8px;font-size:12.3px;color:#5b7083;border-left:2px solid transparent;line-height:1.5}.section-toc nav a:hover{text-decoration:none;background:#fbf1e2}.section-toc nav a.h3{padding-left:18px;font-size:11.8px;color:#7a8c9d}.qa-indicator{margin-top:18px;padding:8px 10px;background:#fbeed3;color:#92600a;border-radius:6px;font-size:11.8px;line-height:1.6}.qa-indicator.error{background:#fdeee9;color:#a33c28}
+dialog#searchDialog{width:min(680px,92vw);border:1px solid var(--line);border-radius:12px;padding:0;box-shadow:0 20px 60px #10345240}dialog#searchDialog::backdrop{background:#10345259}dialog#searchDialog form{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line)}dialog#searchDialog input{flex:1;font:15px system-ui;padding:8px 11px;border:1px solid var(--line);border-radius:7px;outline:none}dialog#searchDialog input:focus{border-color:var(--teal)}dialog#searchDialog form button{font:13px system-ui;border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 12px;cursor:pointer}#searchResults{max-height:60vh;overflow:auto;padding:10px 14px 16px}#searchResults a{display:block;padding:9px 10px;border-radius:7px;border-bottom:1px solid #f0f4f6}#searchResults a:hover{background:#eef8f6;text-decoration:none}#searchResults b{display:block;font-size:14px}#searchResults small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.5}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:20;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);box-shadow:var(--shadow);cursor:pointer;font-size:17px}.back-top:hover{background:var(--teal);color:#fff}
+@media(max-width:1280px){.desktop-layout{grid-template-columns:190px minmax(0,1fr);gap:16px}.section-toc{display:none}.desktop-header>nav a{font-size:12px;padding:0 7px}}
+@media(max-width:1000px){.desktop-header{gap:12px;padding:0 14px;flex-wrap:wrap}.desktop-header>nav{order:3;flex-basis:100%;height:42px}.desktop-header>button{margin-left:auto}.desktop-layout{grid-template-columns:1fr;padding:14px}.chapter-rail{display:none}.desktop-layout .desktop-book{padding:24px 20px 50px}}
+.proof-note{margin:10px 0;padding:10px 14px;border-left:4px solid #1876ae;background:#eef7fc;color:#355268;line-height:1.75}.proof-note b{color:#103452}
+.inline-lab{margin:16px 0;padding:16px;border:1px solid #cfe0e8;border-radius:12px;background:#fbfdfe}.inline-lab-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.inline-lab-head p{margin:5px 0;color:#5e7282}.inline-lab-tag{background:#fdeeda;color:#b45309;border-radius:999px;padding:3px 9px;font-size:12px}.inline-lab-body{display:grid;grid-template-columns:minmax(280px,1fr) 260px;gap:14px;align-items:center}.inline-lab svg{width:100%;background:#f5fafb;border:1px solid #e0ebf0;border-radius:8px}.inline-lab-controls{display:grid;gap:8px}.inline-lab-controls button{padding:7px 9px;border:1px solid #bfd2dc;background:#fff;border-radius:6px;cursor:pointer}.inline-lab-controls button.selected{background:#b45309;color:#fff;border-color:#b45309}.inline-lab-readout{padding:10px;background:#173a56;color:#fff;border-radius:7px;font:14px/1.6 Consolas,"Microsoft YaHei",sans-serif}.inline-lab .small{font-size:13px;color:#66788b}@media(max-width:750px){.inline-lab-body{grid-template-columns:1fr}.inline-lab-head{display:block}}
+.early-index{margin:22px 0;padding:18px;border:1px solid #dce5eb;border-radius:12px;background:#fff}.early-index table{min-width:760px}.early-index td,.early-index th{padding:8px;border:1px solid #dce5eb}.early-index th{background:#eef7fa;color:#103452}
+.proof-ladder{margin:24px 0}.proof-card{margin:12px 0;padding:14px 16px;border:1px solid #dce5eb;border-left:4px solid #b45309;border-radius:9px;background:#fff}.proof-card h3{margin:0 0 7px;color:#103452}.proof-card p{margin:6px 0}.proof-card .display-math{margin:8px 0}
+
+/* ---------- 证明阶梯：阶梯感 ---------- */
+.proof-ladder{margin:22px 0 8px}
+.proof-ladder>h2{border-left:4px solid var(--teal);padding-left:12px;border-bottom:none}
+.proof-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0;box-shadow:0 1px 3px rgba(16,52,82,.05)}
+.proof-card h3{margin:0 0 6px;font-size:15.5px;color:var(--navy)}
+.proof-card h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--teal);margin-right:8px;vertical-align:1px}
+.proof-card:nth-of-type(2) h3::before{background:#4a6fa5}
+.proof-card:nth-of-type(3) h3::before{background:#7a4a9e}
+.proof-card:nth-of-type(4) h3::before{background:#b3543f}
+.proof-card p{font-size:14px;line-height:1.8}
+
+/* ---------- 真题卡片年份徽章强化 ---------- */
+.exam-card{border-radius:0 10px 10px 0}
+.exam-card .tag{border-radius:5px}
+
+/* ---------- 公式编号感与悬停 ---------- */
+.display-math{border-radius:0 8px 8px 0}
+.desktop-book .display-math{transition:box-shadow .15s}
+.desktop-book .display-math:hover{box-shadow:0 2px 10px rgba(11,125,120,.10)}
+
+/* ---------- 打印：去交互、留内容 ---------- */
+@media print{
+  .desktop-header,.chapter-rail,.section-toc,.back-top,.copy-math,dialog,#searchDialog,.book-toc,.toc-tab,.toc-mask{display:none!important}
+  body.desktop{background:#fff}
+  .desktop-layout{display:block;padding:0;max-width:none}
+  .desktop-layout .desktop-book{border:none;box-shadow:none;padding:0;max-width:none}
+  .display-math,.proof-card,.exam-card{break-inside:avoid}
+  .book h2{break-after:avoid}
+}
+
+/* ---------- 左侧目录抽屉（与移动版一致） ---------- */
+.book-toc{
+  position:fixed;top:0;left:0;height:100%;width:min(320px,84vw);
+  max-height:none;right:auto;margin:0;padding:22px 14px 30px;
+  background:#f6f8f4;border:1px solid #d5ddd2;border-left:none;
+  border-radius:0 12px 12px 0;
+  box-shadow:0 0 44px rgba(60,50,30,.30);
+  font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;
+  transform:translateX(-106%);
+  transition:transform .3s cubic-bezier(.2,.8,.3,1);
+  z-index:70;overflow:auto;
+}
+.book-toc.open{transform:none}
+.book-toc a{display:block;color:#3c4a3a;text-decoration:none;padding:6px 9px;border-radius:6px;border-left:3px solid transparent}
+.book-toc a:hover{background:#eef1ea}
+.book-toc a.active{background:#f7ead7;color:#92400e;font-weight:700;border-left-color:#b45309}
+.book-toc a.h2{font-weight:600;margin-top:8px}
+.book-toc a.h3{padding-left:22px;font-size:12.5px;color:#7a8c9d}
+.toc-tab{
+  position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:65;
+  padding:16px 8px;border:none;cursor:pointer;border-radius:0 12px 12px 0;
+  background:linear-gradient(160deg,#b45309,#d97706);
+  color:#fff;font-size:14px;font-weight:700;letter-spacing:.28em;
+  writing-mode:vertical-rl;text-orientation:upright;
+  box-shadow:3px 0 16px rgba(11,125,120,.35),0 1px 3px rgba(0,0,0,.12);
+  transition:left .2s,box-shadow .2s;
+}
+.toc-tab:hover{left:2px;box-shadow:4px 0 20px rgba(11,125,120,.45)}
+.toc-tab:active{transform:translateY(-50%) scale(.96)}
+.toc-mask{
+  position:fixed;inset:0;z-index:64;
+  background:rgba(46,48,38,.38);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+}
+.toc-mask.on{opacity:1;visibility:visible}
+
+/* ---------- 概率手册：正文偏密，整体放大字号与留白 ---------- */
+.desktop-layout .desktop-book{padding:44px 64px 90px}
+.desktop-book p{font-size:16.8px;line-height:1.95;margin:13px 0}
+.desktop-book li{margin:8px 0;font-size:16.5px}
+.desktop-book h2{font-size:26px;margin:52px 0 20px}
+.desktop-book h3{font-size:21px;margin:36px 0 12px}
+.desktop-book h4{font-size:18px}
+.desktop-book table{font-size:15.5px;line-height:1.75}
+.desktop-book th,td{padding:10px 13px}
+.desktop-book .pitfall,.desktop-book .extension{font-size:16.5px;padding:14px 18px}
+.desktop-book .exam-card p{font-size:15.8px;line-height:1.85}
+.desktop-book .exam-card .tag{font-size:12.5px}
+.desktop-book .small,.desktop-book .small-note{font-size:14.5px}
+.desktop-book .fline{font-size:16px;padding:10px 14px}
+.desktop-book .card{padding:18px 22px}
+.desktop-book .display-math{padding:16px 22px;margin:22px 0}
+.desktop-book .display-math .katex{font-size:1.12em}
+.desktop-book .katex{font-size:1.12em}
+.desktop-book blockquote{font-size:16.5px;padding:12px 20px}
+.desktop-book .selftest{font-size:15.5px;padding:13px 18px}
+.desktop-book .proof-card p{font-size:15.5px}
+.desktop-book .q-item{font-size:15.5px;padding:13px 16px}
+@media(max-width:1000px){.desktop-layout .desktop-book{padding:26px 22px 60px}}
+
+/* 例子块（三个例子：生成 / 换结构 / 反例） */
+.eg{border-left:3px solid #b9c4cf;background:#f7f9fa;padding:8px 12px;margin:14px 0;border-radius:4px}
+.eg>b{display:block;margin-bottom:6px;color:#1f2933}
+
+
+/* 老手通道 */
+.expert{border:1px dashed #c9d6e0;background:#f7fafc;border-radius:10px;padding:12px 16px;margin:18px 0;color:#28414f}
+.expert>b{color:#0b7d78}
+/* 例题解答折叠 */
+details.ans{margin-top:10px;background:#fff;border:1px solid #dce5eb;border-radius:8px;padding:10px 14px}
+details.ans summary{cursor:pointer;color:#0b7d78;font-weight:600}
+details.ans p{margin:.5em 0}
+
+.lead{background:var(--soft);border-left:3px solid var(--teal);padding:8px 13px;margin:10px 0 16px;font-size:15.5px;color:#123a52;line-height:1.75;border-radius:0 6px 6px 0}
+.lead b{color:var(--navy)}
+
+/* 可见解答：书里的解不该藏在点击后面 */
+.ans-open {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-left: 3px solid #c8b89a;
+  background: #fbf9f4;
+  border-radius: 0 6px 6px 0;
+}
+.ans-open .ans-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: #8a7a5c;
+}
+.qa-open {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 1px dashed #d8d0bd;
+  border-radius: 8px;
+}
+.qa-open .qa-q {
+  margin: 0 0 6px;
+}

@@ -1,0 +1,301 @@
+/* ============================================================
+   移动书籍版专属样式：纸质书感
+   只作用于 body.mobile 页面；共享基线在 book.css
+   ============================================================ */
+
+/* ---------- 桌面底色与纸张 ---------- */
+body.mobile{
+  background:#dfe4df;
+  background-image:radial-gradient(1200px 500px at 50% -10%,#eef1ec 0%,#dfe4df 60%);
+}
+.book{
+  max-width:720px;
+  margin:18px auto;
+  padding:40px 34px 96px;
+  background:#f7f8f4;
+  border:1px solid #d9ddd4;
+  border-radius:8px;
+  box-shadow:0 1px 3px rgba(50,60,55,.10),0 14px 40px rgba(50,60,55,.16);
+}
+
+/* ---------- 阅读进度条 ---------- */
+#readProgress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,#0b7d78,#43b3a4);
+  transition:width .08s linear;
+  pointer-events:none;
+}
+
+/* ---------- 章节扉页感 ---------- */
+.book h1{
+  
+  font-size:30px;
+  line-height:1.5;
+  margin:6px 0 26px;
+  padding-top:20px;
+  border-top:3px double #b8bfb4;
+}
+.book-section{--acc:#0b7d78}
+.book-section#guide{--acc:#8a7a2f}
+.book-section#space{--acc:#0b7d78}
+.book-section#matrix{--acc:#2f5f9e}
+.book-section#structure{--acc:#7a4a9e}
+.book-section#quadratic{--acc:#b3543f}
+/* 章首 h1 用章节色做顶线，与 h2 的左边条呼应 */
+.book-section>h1{border-top-color:var(--acc)}
+
+/* ---------- 节标题：左侧色条，去掉下划线 ---------- */
+.book h2{
+  font-size:20px;
+  margin:44px 0 14px;
+  padding:3px 0 3px 14px;
+  border-bottom:none;
+  border-left:4px solid var(--acc,#0b7d78);
+  scroll-margin-top:76px;
+}
+.book h3{
+  font-size:17.5px;
+  margin:18px 0 8px;
+  padding-left:10px;
+  border-left:3px solid #d0d8d0;
+  scroll-margin-top:76px;
+}
+.book h4{font-size:16px;margin:22px 0 8px}
+
+/* ---------- 正文 ---------- */
+.book p{margin:9px 0;line-height:1.95}
+.book .lead{
+  background:#eef1ea;
+  border-left-color:#9aa88f;
+}
+.book blockquote{
+  background:#eef1ea;
+  border-left-color:#9aa88f;
+  color:#3c463c;
+}
+
+/* ---------- 公式：稿纸感 ---------- */
+.book .display-math{
+  background:#eef2ee;
+  border:1px solid #d5ddd2;
+  border-left:4px solid var(--acc,#0b7d78);
+  border-radius:0 8px 8px 0;
+  padding:9px 12px;
+  margin:8px 0;
+}
+.book .katex{font-size:1.03em}
+
+/* ---------- 表格 ---------- */
+.book th{background:#33475c}
+.book tbody tr:nth-child(even){background:#eef1ea}
+
+/* ---------- 提示块 ---------- */
+.pitfall{background:#fdf0ea;border-left-color:#c0563f}
+.extension{background:#eef4fb;border-left-color:#4a6fa5}
+.proof-note{background:#eef7f3}
+
+/* ---------- 真题卡片 ---------- */
+.exam-card{
+  background:#fff;
+  border:1px solid #d5ddd2;
+  border-left:5px solid #2f5f9e;
+  border-radius:0 8px 8px 0;
+}
+.exam-card .tag{
+  background:#2f5f9e;
+  letter-spacing:.06em;
+}
+
+/* ---------- 证明阶梯 ---------- */
+.proof-ladder{
+  border-left:2px solid #d5ddd2;
+  padding-left:16px;
+  margin:22px 0;
+}
+.proof-card{
+  background:#fff;
+  border:1px solid #d5ddd2;
+  border-left:4px solid var(--acc,#0b7d78);
+  border-radius:0 8px 8px 0;
+  box-shadow:0 1px 3px rgba(74,64,40,.07);
+}
+.proof-card h3{color:#103452}
+
+/* ---------- 交互小实验 ---------- */
+.inline-lab{
+  background:#fff;
+  border:1px solid #d5ddd2;
+  border-radius:10px;
+}
+.inline-lab-tag{
+  background:#eef1ea;
+  color:#7a6a2f;
+}
+
+/* ---------- 目录：左侧抽屉 + 常驻悬浮按钮 ---------- */
+.book-toc{
+  position:fixed;top:0;left:0;height:100%;width:min(320px,84vw);
+  max-height:none;right:auto;margin:0;padding:22px 14px 30px;
+  background:#f6f8f4;border:1px solid #d5ddd2;border-left:none;
+  border-radius:0 12px 12px 0;
+  box-shadow:0 0 44px rgba(60,50,30,.30);
+  font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;
+  transform:translateX(-106%);
+  transition:transform .3s cubic-bezier(.2,.8,.3,1);
+  z-index:70;overflow:auto;
+}
+.book-toc.open{transform:none}
+.book-toc a{display:block;color:#3c4a3a;text-decoration:none;padding:6px 9px;border-radius:6px;border-left:3px solid transparent}
+.book-toc a:hover{background:#eef1ea}
+.book-toc a.active{background:#e7efec;color:#0b655f;font-weight:700;border-left-color:#0b7d78}
+.book-toc a.h2{font-weight:600;margin-top:8px}
+.book-toc a.h3{padding-left:22px;font-size:12.5px;color:#7a8c9d}
+.toc-tab{
+  position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:65;
+  padding:16px 8px;border:none;cursor:pointer;border-radius:0 12px 12px 0;
+  background:linear-gradient(160deg,#0b7d78,#17a392);
+  color:#fff;font-size:14px;font-weight:700;letter-spacing:.28em;
+  writing-mode:vertical-rl;text-orientation:upright;
+  box-shadow:3px 0 16px rgba(11,125,120,.35),0 1px 3px rgba(0,0,0,.12);
+  transition:left .2s,box-shadow .2s;
+}
+.toc-tab:hover{left:2px;box-shadow:4px 0 20px rgba(11,125,120,.45)}
+.toc-tab:active{transform:translateY(-50%) scale(.96)}
+.toc-mask{
+  position:fixed;inset:0;z-index:64;
+  background:rgba(46,48,38,.38);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+}
+.toc-mask.on{opacity:1;visibility:visible}
+
+/* ---------- 选区与焦点 ---------- */
+::selection{background:#0b7d7840}
+.book a:focus-visible,.book button:focus-visible{outline:2px solid var(--acc,#0b7d78);outline-offset:2px}
+
+/* ---------- 窄屏 ---------- */
+@media(max-width:680px){
+  body.mobile{background:#dfe4df}
+  .book{
+    margin:0;
+    padding:26px 18px 80px;
+    border:none;
+    border-radius:0;
+    box-shadow:none;
+    max-width:none;
+  }
+  .book h1{font-size:25px;padding-top:14px}
+  .book h2{font-size:18.5px;margin:36px 0 12px}
+  .book .display-math{font-size:.92em;padding:10px 12px}
+  .book-nav{background:rgba(247,248,244,.95)}
+}
+
+
+/* ---------- 导语与引文：保持黑体，可读性优先 ---------- */
+.book .lead{font-weight:600}
+
+/* ---------- 顶部导航：不再粘连 ---------- */
+.book-nav{
+  gap:8px;
+  padding:10px 0;
+  background:rgba(247,248,244,.96);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid #d5ddd2;
+}
+.book-nav a{
+  padding:5px 12px;
+  border-radius:999px;
+  border:1px solid #d5ddd2;
+  background:#fff;
+  font-size:13px;
+  white-space:nowrap;
+}
+.book-nav a:hover{background:#eef1ea;text-decoration:none}
+.book-nav button{
+  border-radius:999px;
+  border:1px solid #0b7d78;
+  background:#0b7d78;
+  color:#fff;
+  font-weight:600;
+}
+.book-nav button:hover{background:#0a6b66}
+@media(max-width:560px){
+  .book-nav{gap:6px;flex-wrap:wrap}
+  .book-nav a{padding:4px 9px;font-size:12px}
+  .book-nav a[href$="index.html"]:first-child{display:none}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  #readProgress,.book-nav,.book-toc,.copy-math{display:none!important}
+  body.mobile{background:#fff}
+  .book{max-width:none;margin:0;padding:0;border:none;box-shadow:none;background:#fff}
+  .book h2{break-after:avoid}
+  .display-math{break-inside:avoid}
+  .proof-card,.exam-card{break-inside:avoid}
+}
+
+/* ---------- 章节标题装饰 ---------- */
+.book-section>h1{position:relative;padding-bottom:18px}
+.book-section>h1::after{
+  content:"";display:block;width:54px;height:3px;border-radius:2px;
+  background:var(--acc,#0b7d78);margin-top:16px;opacity:.85;
+}
+/* 章间分隔：非首章顶部留一条淡纹理线 */
+.book-section+.book-section{margin-top:8px}
+
+/* ---------- 纸张纹理（极淡） ---------- */
+.book{
+  background-color:#f7f8f4;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(90,110,95,.018) 0 1px,transparent 1px 3px),
+    linear-gradient(180deg,#f7f8f4 0%,#eef1ea 100%);
+}
+
+/* ---------- 图注与插图 ---------- */
+.figure{background:#f6f8f4;border-color:#d5ddd2}
+.figure figcaption{font-family:"Noto Serif SC","Source Han Serif SC","SimSun",serif}
+
+/* ---------- 考点小标签（内容侧后续使用） ---------- */
+.mtag{display:inline-block;font-size:11px;line-height:1.6;padding:0 8px;border-radius:999px;margin:0 3px;vertical-align:1px;white-space:nowrap}
+.mtag.must{background:#f9e9e4;color:#a33c28}
+.mtag.hot{background:#f3eedd;color:#8a5a00}
+.mtag.ok{background:#e7f0e8;color:#1d6b3a}
+.mtag.ext{background:#e9eef8;color:#35548c}
+
+/* ---------- 真题卡片再强化 ---------- */
+.exam-card{background:#f8f9f5}
+.exam-card .tag{box-shadow:0 1px 2px rgba(47,95,158,.25)}
+
+/* ---------- 隐藏锚点的可访问性 ---------- */
+.heading-anchor{scroll-margin-top:70px}
+
+
+.expert{background:#f6f8ff;border:1px dashed #8fa6c8;border-left:4px solid #8fa6c8;padding:12px 16px;margin:18px 0;border-radius:0 8px 8px 0;font-size:15.2px;color:#28405c}
+.expert b{color:var(--navy)}
+details.ans{background:#fbfdff;border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:14px 0}
+details.ans summary{cursor:pointer;font-weight:700;color:var(--teal)}
+details.ans[open] summary{margin-bottom:8px}
+
+/* 可见解答：书里的解不该藏在点击后面 */
+.ans-open {
+  margin: 10px 0 4px;
+  padding: 10px 14px;
+  border-left: 3px solid #c8b89a;
+  background: #fbf9f4;
+  border-radius: 0 6px 6px 0;
+}
+.ans-open .ans-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: .08em;
+  color: #8a7a5c;
+}
+.qa-open {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 1px dashed #d8d0bd;
+  border-radius: 8px;
+}
+.qa-open .qa-q {
+  margin: 0 0 6px;
+}

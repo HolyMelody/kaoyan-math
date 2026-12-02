@@ -1,0 +1,167 @@
+<section class="chapter" id="c-eq" data-sub="xiandai" data-ch="线性方程组">
+<h2><span class="no">十一</span>线性方程组<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">线性方程组是"n 个线性方程联立"——解的结构由秩决定。本章 3 条，线代的核心章节。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="xd-eq-hom" data-sub="xiandai" data-ch="线性方程组" data-star="3">
+<div class="ftitle"><span class="idx">80</span>齐次线性方程组<span class="en">Homogeneous System</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 2 题 · 整合 6 题</span></div>
+<div class="intu"><b>一句话直觉：</b>齐次方程组 $Ax=0$ 永远有零解，有非零解 iff 秩&lt;n——解空间维数=$n-r(A)$。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心结论：有非零解 iff $r(A)&lt;n$；基础解系含 $n-r(A)$ 个向量；通解=基础解系的线性组合。用初等行变换化阶梯形求基础解系。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 基础解系的向量个数=$n-r(A)$，别数错；② 自由变量的个数=$n-r(A)$；③ 通解写成"特解+齐次通解"形式。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求基础解系与通解、由解空间维数反求秩——2016-20、2017-2、2018-18、2019-16、2020-10、2021-11、2022-13、2023-22、2024-18、2025-13、2026-17、2026-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：齐次方程组对应"无外力时的自然状态"——经济模型中的均衡、物理中的自由振动。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-eq-nonhom">非齐次线性方程组</a><a href="#xd-vector-max">极大线性无关组</a></div></div>
+</article>
+
+<article class="fcard" id="xd-eq-nonhom" data-sub="xiandai" data-ch="线性方程组" data-star="3">
+<div class="ftitle"><span class="idx">81</span>非齐次线性方程组<span class="en">Nonhomogeneous System</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 7 题 · 整合 3 题 · 公式族第 23 名</span></div>
+<div class="intu"><b>一句话直觉：</b>非齐次方程组 $Ax=b$ 的解结构是"特解+齐次通解"——有解 iff $r(A)=r(A,b)$。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心结论：有解 iff $r(A)=r(A,b)$；无解 iff $r(A)&lt;r(A,b)$；解唯一 iff $r(A)=n$；无穷多解 iff $r(A)&lt;n$。通解=特解+齐次通解。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 有解的充要条件是 $r(A)=r(A,b)$，不是 $r(A)=n$；② 通解=特解+齐次通解；③ 含参方程组要按参数分类讨论。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断解的情况、求通解、由无解/无穷多解定参数——2016-20、2017-2、2018-18、2019-5、2019-16、2020-10、2021-11、2022-10、2022-13、2023-22、2024-18、2025-13、2026-17、2026-3 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：非齐次方程组对应"有外力时的状态"——经济模型中的带外力均衡、工程中的带载荷系统。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-eq-hom">齐次线性方程组</a><a href="#xd-matrix-eq">矩阵方程</a></div></div>
+</article>
+
+<article class="fcard" id="xd-eq-param" data-sub="xiandai" data-ch="线性方程组" data-star="2">
+<div class="ftitle"><span class="idx">82</span>含参数方程组的讨论<span class="en">Parametric System</span><span class="stars st2">★★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>含参数方程组是"系数里有未知数"——按参数取值分类讨论，主元是否为零决定解的情况。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">参数出现在系数矩阵或右端项时，按主元是否为零分类讨论；行阶梯形末行决定解的情况（$0=0$ 无穷多解，$0=c\ne0$ 无解）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 参数在系数矩阵和右端项时要分别讨论；② 主元为零时秩会下降；③ 分类讨论要完整（一般情形+特殊情形）。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">含参方程组解的个数讨论——2018-20、2019-5、2022-10 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：含参讨论是"参数化族"的思想——一族方程共享结构。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-eq-nonhom">非齐次线性方程组</a><a href="#xd-eq-hom">齐次线性方程组</a></div></div>
+</article>
+
+</div>
+</section>
+
+<section class="chapter" id="c-eigen" data-sub="xiandai" data-ch="特征值与特征向量">
+<h2><span class="no">十二</span>特征值与特征向量<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">特征值是"矩阵变换中方向不变的伸缩率"——$A\xi=\lambda\xi$，$\lambda$ 是特征值，$\xi$ 是特征向量。本章 5 条，线代的高频重点。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="xd-eigen-basic" data-sub="xiandai" data-ch="特征值与特征向量" data-star="3">
+<div class="ftitle"><span class="idx">83</span>特征值与特征向量<span class="en">Eigenvalue &amp; Eigenvector</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 3 题 · 整合 14 题 · 公式族第 9 名（15 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>特征向量是"变换后方向不变的向量"——$A$ 只是把它伸缩 $\lambda$ 倍；特征值就是这个伸缩率。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$A\xi=\lambda\xi$（$\xi\ne0$）。特征多项式 $|\lambda E-A|=0$，特征方程求 $\lambda$，再解 $(\lambda E-A)\xi=0$ 求 $\xi$。性质：$\sum\lambda_i=\mathrm{tr}\,A$、$\prod\lambda_i=|A|$、几何重数≤代数重数。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"特征值"译自 eigenvalue，"eigen"是德语"自身的"——特征向量是"变换下自身方向不变的向量"。这个概念是 20 世纪数学最重要的突破之一，今天的主成分分析、量子力学、Google PageRank 都建立在它上面。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 特征值可为负、可为复数（实矩阵也可能有复特征值）；② 几何重数=n-$r(\lambda E-A)$≤代数重数；③ $f(A)=0$ 限制特征值取值。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求特征值特征向量、由秩条件反推特征值、由矩阵方程定特征值——2016-5、2016-6、2017-5、2017-6、2017-21、2018-5、2020-21、2021-5、2021-21、2022-5、2023-21、2024-5、2024-10、2025-6、2026-7 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：特征值是"系统的固有模式"——振动分析、量子力学能级、推荐系统的隐因子。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-similar">相似矩阵</a><a href="#xd-diag">可对角化</a></div></div>
+</article>
+
+<article class="fcard" id="xd-similar" data-sub="xiandai" data-ch="特征值与特征向量" data-star="3">
+<div class="ftitle"><span class="idx">84</span>相似矩阵<span class="en">Similar Matrices</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 6 题</span></div>
+<div class="intu"><b>一句话直觉：</b>相似矩阵是"同一线性变换在不同基下的表示"——$B=P^{-1}AP$，特征值、行列式、秩、迹都不变。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$B=P^{-1}AP$（$P$ 可逆）。性质：相似保持特征值、迹、行列式、秩；$A^T$、$A^{-1}$、$f(A)$ 保持相似；$A+A^T$ 一般不保持。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 相似是"等价关系"（自反、对称、传递）；② $A$ 与 $A^T$ 相似但 $A+A^T$ 一般不相似；③ 相似不保持"对称性"（实对称矩阵相似于对角矩阵，但对称矩阵不一定相似于对称矩阵）。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断相似、由相似不变量定参数、构造 $P$ 使 $P^{-1}AP=B$——2016-5、2016-6、2017-5、2017-6、2017-21、2018-5、2020-21、2021-5、2021-21、2022-5、2023-21、2024-5、2024-10、2025-6、2026-7 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：相似变换是"换基"——把复杂矩阵变成对角矩阵（特征值）或三角矩阵（Jordan 标准形）。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-eigen-basic">特征值与特征向量</a><a href="#xd-diag">可对角化</a></div></div>
+</article>
+
+<article class="fcard" id="xd-diag" data-sub="xiandai" data-ch="特征值与特征向量" data-star="3">
+<div class="ftitle"><span class="idx">85</span>矩阵的可对角化<span class="en">Diagonalization</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题 · 整合 5 题</span></div>
+<div class="intu"><b>一句话直觉：</b>可对角化是"能找到 n 个线性无关的特征向量"——$A=P\Lambda P^{-1}$，$\Lambda$ 是特征值对角阵。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">充要条件：$A$ 有 $n$ 个线性无关的特征向量。推论：$n$ 个互异特征值必可对角化；重根需几何重数=代数重数。$P$ 的列是特征向量，$\Lambda$ 的对角元是对应特征值（顺序一致）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① $P$ 的列顺序与 $\Lambda$ 的对角元顺序必须一致；② 重根时几何重数=代数重数才可对角化；③ 实对称矩阵必可正交对角化。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断可否对角化、求 $P$ 与 $\Lambda$、由可对角化定参数——2016-5、2016-6、2017-5、2017-6、2017-21、2018-5、2020-21、2021-5、2021-21、2022-5、2023-21、2024-5、2024-10、2025-6、2026-7 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：对角化是"解耦"——把耦合系统变成独立子系统（如振动模态分解）。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-eigen-basic">特征值与特征向量</a><a href="#xd-power">矩阵的高次幂</a></div></div>
+</article>
+
+<article class="fcard" id="xd-power" data-sub="xiandai" data-ch="特征值与特征向量" data-star="2">
+<div class="ftitle"><span class="idx">86</span>矩阵的高次幂<span class="en">Matrix Power</span><span class="stars st2">★★</span><span class="chip-pos">主考点 2 题</span></div>
+<div class="intu"><b>一句话直觉：</b>矩阵的高次幂是"反复做同一变换"——可对角化时 $A^n=P\Lambda^nP^{-1}$，对角元直接取 $n$ 次幂。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心公式：$A^n=P\Lambda^nP^{-1}$（$A$ 可对角化时）。特殊技巧：$A=GH$ 时 $A^n=G(HG)^{n-1}H$ 降阶；幂零矩阵二项展开 $(I+E)^k=I+kE$（$E^2=0$）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 不可对角化时不能直接用 $P\Lambda^nP^{-1}$；② $A=GH$ 降阶技巧要求 $HG$ 是低阶矩阵；③ 幂零矩阵 $E^k=0$ 时 $(I+E)^n$ 可二项展开。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求 $A^n$、求秩 1 矩阵的幂——2016-5、2017-6、2018-5、2020-21、2021-5、2022-5、2023-21、2024-5、2025-6、2026-7 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：矩阵幂是"迭代过程"——马尔可夫链稳态、图的邻接矩阵幂（路径计数）。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-diag">可对角化</a><a href="#xd-eigen-basic">特征值与特征向量</a></div></div>
+</article>
+
+<article class="fcard" id="xd-eigen-orth" data-sub="xiandai" data-ch="特征值与特征向量" data-star="3">
+<div class="ftitle"><span class="idx">87</span>实对称矩阵<span class="en">Real Symmetric Matrix</span><span class="stars st3">★★★</span><span class="chip-pos">整合 2 题 · 二次型基础</span></div>
+<div class="intu"><b>一句话直觉：</b>实对称矩阵是"最规则"的矩阵——特征值全为实数，特征向量可选成正交组，必可正交对角化。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">核心性质：特征值全为实数；不同特征值的特征向量自动正交；必可正交对角化 $Q^TAQ=\Lambda$（$Q$ 正交矩阵）。这是二次型标准形的理论基础。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 实对称矩阵必可正交对角化，但一般矩阵不行；② 不同特征值的特征向量自动正交，同特征值的需施密特正交化；③ 正交矩阵满足 $Q^TQ=I$。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">正交变换化标准形、求正交矩阵 $Q$——2017-21、2018-20、2019-6、2020-20、2021-5、2022-21、2023-6、2025-7 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：实对称矩阵对应"自伴算子"——量子力学中的可观测量、结构力学中的刚度矩阵。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-diag">可对角化</a><a href="#xd-quad-standard">二次型标准形</a></div></div>
+</article>
+
+</div>
+</section>
+
+<section class="chapter" id="c-quad" data-sub="xiandai" data-ch="二次型">
+<h2><span class="no">十三</span>二次型<button class="fold-btn" type="button">折叠/展开</button></h2>
+<p class="lead">二次型是"二次齐次多项式"——$f=x^TAx$，正定性对应"全正"。本章 6 条，线代的收官章节。</p>
+<div class="chapter-body">
+
+<article class="fcard" id="xd-quad-concept" data-sub="xiandai" data-ch="二次型" data-star="2">
+<div class="ftitle"><span class="idx">88</span>二次型及其矩阵表示<span class="en">Quadratic Form</span><span class="stars st2">★★</span><span class="chip-pos">整合 5 题</span></div>
+<div class="intu"><b>一句话直觉：</b>二次型是"二次齐次多项式"——$f=x^TAx$，矩阵 $A$ 的元素决定二次项系数。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$f(x_1,...,x_n)=\sum_{i,j}a_{ij}x_ix_j=x^TAx$（$A$ 对称）。注意交叉项系数为矩阵元素的两倍（$a_{ij}=a_{ji}$ 时 $2a_{ij}x_ix_j$）。二次型的秩即矩阵的秩。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 交叉项系数是矩阵元素的两倍；② 二次型矩阵通常取对称矩阵；③ 平方和型二次型直接对应线性方程组的系数矩阵。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">写出二次型矩阵、由平方和形式判正定——2016-11、2017-2、2018-18、2019-16、2020-10、2021-11、2022-13、2023-22、2024-18、2025-13、2026-17、2026-3 均涉及。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：二次型对应"能量函数"——物理中的动能、经济中的效用函数。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-quad-rank">二次型的秩</a><a href="#xd-quad-standard">标准形与规范形</a></div></div>
+</article>
+
+<article class="fcard" id="xd-quad-contract" data-sub="xiandai" data-ch="二次型" data-star="2">
+<div class="ftitle"><span class="idx">89</span>合同变换与合同矩阵<span class="en">Congruent Matrices</span><span class="stars st2">★★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>合同是"坐标变换下的二次型等价"——$C^TAC$，保持秩与惯性指数但不保持特征值。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$B=C^TAC$（$C$ 可逆）称 $A$ 与 $B$ 合同。合同不变量：秩、正惯性指数、负惯性指数。合同≠相似（相似保持特征值，合同不保持）。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 合同保持秩与惯性指数，不保持特征值；② 相似保持特征值，不保持惯性指数；③ 合同是"二次型的等价关系"，相似是"矩阵的等价关系"。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断合同关系、区分相似与合同——2018-20 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：合同是"二次型标准形"的理论基础，也是"惯性定理"的前提。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-similar">相似矩阵</a><a href="#xd-quad-standard">标准形与规范形</a></div></div>
+</article>
+
+<article class="fcard" id="xd-quad-rank" data-sub="xiandai" data-ch="二次型" data-star="1">
+<div class="ftitle"><span class="idx">90</span>二次型的秩<span class="en">Rank of Quadratic Form</span><span class="stars st1">★</span><span class="chip-pos">整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>二次型的秩是"规范形中平方项的个数"——秩越高，二次型越"复杂"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：二次型矩阵的秩。规范形中平方项个数等于秩。由规范形反求秩与参数是常见题型。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 二次型秩=矩阵秩；② 规范形中平方项个数=秩；③ 秩与惯性指数无直接关系（秩=正惯性指数+负惯性指数）。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">由规范形反求秩与参数——2018-20 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：秩是"二次型分类"的基本不变量。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-quad-standard">标准形与规范形</a><a href="#xd-matrix-rank">矩阵的秩</a></div></div>
+</article>
+
+<article class="fcard" id="xd-quad-inertia" data-sub="xiandai" data-ch="二次型" data-star="3">
+<div class="ftitle"><span class="idx">91</span>惯性定理与惯性指数<span class="en">Inertia Theorem</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 4 题</span></div>
+<div class="intu"><b>一句话直觉：</b>惯性定理说"二次型的正负项个数是不变量"——无论怎么合同变换，正惯性指数和负惯性指数不变。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：正惯性指数 $p$（正项个数）、负惯性指数 $q$（负项个数）。惯性定理：规范形由 $p,q$ 唯一确定。特征值符号个数即惯性指数。</div></div>
+<div class="kv"><span class="k">名字背后</span><div class="v">"惯性"一词来自力学——二次型的"惯性"是"在合同变换下保持不变的性质"，类似刚体的转动惯量不随坐标系改变。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 惯性指数是"合同不变量"，不是"相似不变量"；② 特征值符号个数=惯性指数（实对称矩阵）；③ 规范形唯一由 $p,q$ 确定。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">求惯性指数、写规范形——2017-21、2018-20、2019-6、2020-20、2021-5、2022-21、2023-6、2025-7 均考。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">数学内部：惯性定理是"二次型分类"的核心定理，也是"正定性"的判据。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-quad-standard">标准形与规范形</a><a href="#xd-quad-pos">正定二次型</a></div></div>
+</article>
+
+<article class="fcard" id="xd-quad-standard" data-sub="xiandai" data-ch="二次型" data-star="3">
+<div class="ftitle"><span class="idx">92</span>二次型的标准形与规范形<span class="en">Standard &amp; Canonical Form</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 8 题 · 公式族第 17 名（8 题）</span></div>
+<div class="intu"><b>一句话直觉：</b>标准形是"只含平方项"的二次型，规范形是"只含 $\pm1$ 和 0"的最简形式——化简二次型就是化标准形。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">两种化法：<b>正交变换法</b>（求实对称矩阵特征值，$Q^TAQ=\Lambda$，标准形系数为特征值）；<b>配方法</b>（逐次配方消元）。规范形只含 $\pm1$ 与 0。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 正交变换保长度，标准形系数为特征值；② 配方法不保长度，但更快；③ 规范形唯一由惯性指数确定。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">化标准形、求正交矩阵、由标准形反推特征值——2017-21、2018-20、2019-6、2020-20、2021-5、2022-21、2023-6、2025-7 均考，是线代出现频次最高的考点之一。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：二次型标准形是"能量函数的简化"——物理中的主轴变换、经济中的效用函数标准化。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-eigen-orth">实对称矩阵</a><a href="#xd-quad-inertia">惯性定理</a></div></div>
+</article>
+
+<article class="fcard" id="xd-quad-pos" data-sub="xiandai" data-ch="二次型" data-star="3">
+<div class="ftitle"><span class="idx">93</span>正定二次型<span class="en">Positive Definite</span><span class="stars st3">★★★</span><span class="chip-pos">主考点 1 题 · 整合 1 题</span></div>
+<div class="intu"><b>一句话直觉：</b>正定二次型是"全正"的二次型——$f(x)&gt;0$ 对所有 $x\ne0$ 成立，像"能量永远为正"。</div>
+<div class="kv"><span class="k">讲透</span><div class="v">定义：$f(x)=x^TAx&gt;0$ 对所有 $x\ne0$。判别法：顺序主子式全正；特征值全正；$f=0$ 只有零解。正定是"最强的正性"——比"半正定"（$\ge0$）更严格。</div></div>
+<div class="kv"><span class="k">陷阱</span><div class="v">① 正定要求"严格大于零"，半正定允许"等于零"；② 顺序主子式全正是"充分条件"不是"必要条件"（必要条件是所有主子式全正）；③ 特征值全正是"等价条件"。</div></div>
+<div class="kv"><span class="k">考法</span><div class="v">判断正定、求参数范围、证明正定——2016-11、2017-2、2018-18、2019-16、2020-10、2021-11、2022-13、2023-22、2024-18、2025-13、2026-17、2026-3 考过。</div></div>
+<div class="kv"><span class="k">用途</span><div class="v">现实里：正定矩阵对应"稳定系统"——控制理论中的李雅普诺夫稳定性、结构力学中的正定刚度矩阵。</div></div>
+<div class="kv rel"><span class="k">相关</span><div class="v"><a href="#xd-quad-standard">标准形与规范形</a><a href="#xd-quad-inertia">惯性定理</a></div></div>
+</article>
+
+</div>
+</section>
+
+<!-- @@NEXT7@@ -->

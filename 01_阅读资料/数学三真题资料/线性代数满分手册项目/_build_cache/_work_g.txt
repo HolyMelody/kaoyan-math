@@ -1,0 +1,107 @@
+### 其中 \(N(A)\) 是零空间
+空间剩下的维数。</p>
+<p>四种说法，说的是同一个数。</p>
+<p>若 \(A\) 有 \(n\) 列，则</p>
+<div class="display-math">\[
+\dim N(A)=n-r(A).
+\]</div>
+<p>其中 \(N(A)\) 是零空间：所有满足 \(Ax=0\) 的输入向量 \(x\)，也就是被 \(A\) 送到零向量的方向；\(\dim\) 表示维数。这就是秩—零度定理。它说明：</p>
+<ul><li>\(r(A)\) 决定被保留下来的输出维数；</li><li>\(n-r(A)\) 决定被抹掉的输入自由度；</li><li>自由变量的个数就是 \(n-r(A)\)。</li></ul>
+<h2><a class="heading-anchor" id="space-s10"></a>5. 三种解的情况</h2>
+<p>对 \(Ax=b\)，比较系数矩阵和增广矩阵的秩：</p>
+<div class="display-math
+
+### 迹就是矩阵对角线
+)，则</p>
+<div class="display-math">\[
+0=N^kx=\lambda^kx,
+\]</div>
+<p>因此全部特征值都是 0，\(\det N=0\)，迹 \(\operatorname{tr}N=0\)（迹就是矩阵对角线元素相加的结果）。</p>
+<p>同时：</p>
+<div class="display-math">\[
+(I-N)^{-1}=I+N+\cdots+N^{k-1}.
+\]</div>
+<p>这是有限项等比求和。看到幂零矩阵，先想：零特征值、有限项求逆、二项式展开。</p>
+<h3><a class="heading-anchor" id="matrix-s31"></a>幂等矩阵解决什么问题？</h3>
+<p>若</p>
+<div class="display-math">\[
+P^2=P,
+\]</div>
+<p>说明执行一次以后，再执行不会继续改变结果。若 \(Px=\lambda x\)，则</p>
+<di
+
+### 原来的 \(x\)
+((x,y)\)：</p>
+<div class="display-math">\[
+(x,y+3x)\mapsto(x,y).
+\]</div>
+<p>撤回规则也抄成矩阵。操作后的点坐标是 \((u,v)\)：\(u\) 就是它的横坐标（原来的 \(x\)），\(v\) 就是它的纵坐标（原来的 \(y+3x\)）。撤回规则：新横坐标 \(=u\)，新纵坐标 \(=v-3u\)——代入就得 \((y+3x)-3x=y\)，正好回到原来的纵坐标。系数抄下来：第一行是 \(1\) 和 \(0\)，第二行是 \(-3\) 和 \(1\)：</p>
+<div class="display-math">\[
+E^{-1}=
+\begin{pmatrix}
+1&0\\
+-3&1
+\end{pmatrix}.
+\]</div>
+<p>直接相乘可得</p>
+<div class="display-math">\[
+E^{-1}E=EE^{-1}=I.
+\]</div>
+<p>\(I\
+
+### 原来的 \(y+3x\)
+"display-math">\[
+(x,y+3x)\mapsto(x,y).
+\]</div>
+<p>撤回规则也抄成矩阵。操作后的点坐标是 \((u,v)\)：\(u\) 就是它的横坐标（原来的 \(x\)），\(v\) 就是它的纵坐标（原来的 \(y+3x\)）。撤回规则：新横坐标 \(=u\)，新纵坐标 \(=v-3u\)——代入就得 \((y+3x)-3x=y\)，正好回到原来的纵坐标。系数抄下来：第一行是 \(1\) 和 \(0\)，第二行是 \(-3\) 和 \(1\)：</p>
+<div class="display-math">\[
+E^{-1}=
+\begin{pmatrix}
+1&0\\
+-3&1
+\end{pmatrix}.
+\]</div>
+<p>直接相乘可得</p>
+<div class="display-math">\[
+E^{-1}E=EE^{-1}=I.
+\]</div>
+<p>\(I\) 的意思是“操作痕迹为零”。逆矩阵不是神秘对象，
+
+### 五种说法
+<p>用方程组的话说：每个 \(b\) 都让 \(Ax=b\) 有唯一解。</p>
+<p>用零空间的话说：只有零向量被送到零向量。</p>
+<p>用秩的话说：方阵没丢维数。</p>
+<p>用行列式的话说：面积体积没被压成零。</p>
+<p>五种说法，说的是同一件事。</p>
+<div class="display-math">\[
+\boxed{
+A\text{ 可逆}
+\Longleftrightarrow
+r(A)=n
+\Longleftrightarrow
+|A|\ne0
+\Longleftrightarrow
+Ax=0\text{ 只有零解}
+}
+\]</div>
+<h3><a class="heading-anchor" id="matrix-s15"></a>逆矩阵和其他概念是什么关系？</h3>
+<p>可逆性同时连接行列式、秩、方程组和零空间：</p>
+<div class="display-math">\[
+A\text{ 可逆}
+\Longleftr
+
+### 它与同阶矩阵可交换
+有一组基础性质：</p>
+<div class="display-math">\[
+I_n^{-1}=I_n,\qquad I_n^T=I_n,\qquad \det I_n=1,\qquad I_n^k=I_n.
+\]</div>
+<p>它与同阶矩阵可交换：</p>
+<div class="display-math">\[
+I_nA=AI_n=A.
+\]</div>
+<p>它还是所有初等矩阵的“母体”：对 \(I_n\) 做一次初等变换，就是一个初等矩阵。</p>
+<p>\(A\) 只要能经一串可逆操作变成 \(I_n\)，就说明它能撤回。后面的求逆、消元、可逆性，全从这一个判断展开。</p>
+<h2><a class="heading-anchor" id="matrix-s11"></a>4. 逆矩阵就是撤回操作</h2>
+<h3><a class="heading-anchor" id="matrix-s12"></a>为什么需要逆矩阵？</h3>
+<p>做完
+

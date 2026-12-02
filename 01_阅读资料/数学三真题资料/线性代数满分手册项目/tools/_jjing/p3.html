@@ -1,0 +1,120 @@
+<h2 id="s3"><span class="no">03</span>3. 秩</h2>
+<h3>3.1 定义（三种说法等价）</h3>
+<table>
+<tr><th>说法</th><th>内容</th></tr>
+<tr><td>子式</td><td>最高阶非零子式的阶数</td></tr>
+<tr><td>行秩</td><td>行向量组的极大无关组所含向量个数</td></tr>
+<tr><td>列秩</td><td>列向量组的极大无关组所含向量个数</td></tr>
+</table>
+<p>行秩 = 列秩 = \(r(A)\)。</p>
+<h3>3.2 秩的性质（二级重点）</h3>
+<table>
+<tr><th>公式</th><th>条件 / 备注</th></tr>
+<tr><td>\(0\le r(A)\le\min(m,n)\)</td><td>\(A\) 为 \(m\times n\)</td></tr>
+<tr><td>\(r(A)=r(A^T)\)</td><td></td></tr>
+<tr><td>\(r(AB)\le\min\{r(A),r(B)\}\)</td><td>乘积秩不超过任一因子</td></tr>
+<tr><td>\(r(A+B)\le r(A)+r(B)\)</td><td></td></tr>
+<tr><td>\(r(A)+r(B)-n\le r(AB)\)</td><td>西尔维斯特不等式（方阵情形）</td></tr>
+<tr><td>\(r(PA)=r(AQ)=r(A)\)</td><td>\(P,Q\) 可逆（初等变换保秩）</td></tr>
+<tr><td>\(r(A^*)=\begin{cases}n&r(A)=n\\1&r(A)=n-1\\0&r(A)&lt;n-1\end{cases}\)</td><td>伴随矩阵秩的降级规律</td></tr>
+<tr><td>\(r(\lambda A)=r(A)\)</td><td>\(\lambda\ne0\)；\(\lambda=0\) 时为零矩阵秩 0</td></tr>
+</table>
+<h3>3.3 秩与其他量的关系</h3>
+<table>
+<tr><th>关系</th><th>公式</th></tr>
+<tr><td>秩—零度定理</td><td>\(r(A)+\dim N(A)=n\)（\(A\) 为 \(m\times n\)）</td></tr>
+<tr><td>秩与列空间维数</td><td>\(r(A)=\dim C(A)\)</td></tr>
+<tr><td>秩与行列式</td><td>方阵：\(|A|\ne0\Leftrightarrow r(A)=n\)</td></tr>
+</table>
+<h2 id="s4"><span class="no">04</span>4. 线性方程组与向量组</h2>
+<h3>4.1 解的判定（最常考）</h3>
+<p>非齐次 \(Ax=b\)：比较 \(r(A)\) 与 \(r(A,b)\)（增广矩阵）。</p>
+<table>
+<tr><th>条件</th><th>结论</th></tr>
+<tr><td>\(r(A)=r(A,b)=n\)</td><td>唯一解</td></tr>
+<tr><td>\(r(A)=r(A,b)&lt;n\)</td><td>无穷多解：\(n-r(A)\) 个自由参数</td></tr>
+<tr><td>\(r(A)&lt;r(A,b)\)</td><td>无解（\(b\) 不在列空间）</td></tr>
+<tr><td>齐次 \(Ax=0\)</td><td>\(r(A)=n\Rightarrow\) 只有零解；\(r(A)&lt;n\Rightarrow\) 有非零解</td></tr>
+</table>
+<h3>4.2 通解结构</h3>
+<div class="box">
+<p>非齐次通解 = <b>一个特解</b> \(\eta^*\) + <b>齐次通解</b>（基础解系的线性组合）：</p>
+\[x=\eta^*+k_1\eta_1+\cdots+k_{n-r}\eta_{n-r}\]
+<p>基础解系 = 零空间的一组基，个数 = \(n-r(A)\)。求法：化行最简形 → 主元列定 \(x_{主}\)，自由列给 \(x_{自}\) → 令一个自由变量取 1、其余取 0，回代得一个 \(\eta_i\)。</p>
+</div>
+<h3>4.3 向量组线性相关</h3>
+<table>
+<tr><th>判定</th><th>等价说法</th></tr>
+<tr><td>定义</td><td>存在不全为 0 的 \(k_i\) 使 \(\sum k_i\alpha_i=0\)</td></tr>
+<tr><td>齐次方程组</td><td>\(Ac=0\) 有非零解（\(A\) 以向量为列）</td></tr>
+<tr><td>秩</td><td>\(r(A)&lt;m\)（\(m\) 个向量）</td></tr>
+<tr><td>几何</td><td>某向量能被其余向量线性表示 / 向量组张成的空间维数 &lt; \(m\)</td></tr>
+</table>
+<h3>4.4 极大无关组与秩</h3>
+<div class="box">
+<p>向量组的秩 = 极大无关组所含向量个数。性质：① 极大无关组内向量无关；② 组内每个向量都能被极大无关组线性表示；③ 极大无关组不是唯一的，但<b>个数（秩）唯一</b>。</p>
+<p>线性表示 \(b=\sum c_i\alpha_i\)：列向量观点 = 解 \(Ax=b\)；矩阵分解 \(A=GH\)：\(G\) 是极大无关组，\(H\) 的每列是对应 \(\alpha_j\) 的系数。</p>
+</div>
+<h3>4.5 线性变换与矩阵</h3>
+<table>
+<tr><th>概念</th><th>要点</th></tr>
+<tr><td>线性变换</td><td>\(T(\alpha+\beta)=T\alpha+T\beta,\ T(k\alpha)=kT\alpha\)</td></tr>
+<tr><td>矩阵表示</td><td>取一组基，变换的矩阵 = 各基向量的像按列排成</td></tr>
+<tr><td>像空间 / 列空间</td><td>\(C(A)\)：所有输出的集合；\(\dim C(A)=r(A)\)</td></tr>
+<tr><td>零空间 / 核</td><td>\(N(A)\)：被压到 0 的输入；\(\dim N(A)=n-r(A)\)</td></tr>
+<tr><td>矩阵的秩</td><td>像空间维数 = 行秩 = 列秩</td></tr>
+</table>
+<h2 id="s5"><span class="no">05</span>5. 特征值与特征向量</h2>
+<h3>5.1 定义与方程</h3>
+<div class="box">
+<p>\(A\) 作用在 \(x\) 上只拉长/压短、不拐弯的方向叫特征方向：\(Ax=\lambda x\)，\(x\ne0\)。</p>
+<p><b>特征方程：</b>\(\det(\lambda I-A)=0\)，左端是 \(\lambda\) 的 \(n\) 次多项式 = <b>特征多项式</b>。解出 \(\lambda\)，再解 \((\lambda I-A)x=0\) 得特征向量。</p>
+</div>
+<h3>5.2 计算三步（固定流程）</h3>
+<ol>
+<li>写 \(\det(\lambda I-A)=0\) 求特征值（重根要数清重数 = <b>代数重数</b>）；</li>
+<li>逐个 \(\lambda\) 解 \((\lambda I-A)x=0\)，基础解系的向量就是该特征值的特征向量；</li>
+<li>不同特征值的特征向量自动线性无关（<b>不用验证</b>）；同特征值的要验证/正交化。</li>
+</ol>
+<h3>5.3 性质（二级重点）</h3>
+<table>
+<tr><th>性质</th><th>公式</th></tr>
+<tr><td>迹 = 特征值之和</td><td>\(\operatorname{tr}(A)=\lambda_1+\cdots+\lambda_n\)</td></tr>
+<tr><td>行列式 = 特征值之积</td><td>\(|A|=\lambda_1\cdots\lambda_n\)</td></tr>
+<tr><td>\(A^k\) 的特征值</td><td>\(\lambda_i^k\)，特征向量相同</td></tr>
+<tr><td>\(f(A)\) 的特征值</td><td>\(f(\lambda_i)\)（矩阵多项式）</td></tr>
+<tr><td>\(A^{-1}\) 的特征值</td><td>\(1/\lambda_i\)（\(A\) 可逆时）</td></tr>
+<tr><td>\(A^*\) 的特征值</td><td>\(|A|/\lambda_i\)（\(A\) 可逆时）</td></tr>
+<tr><td>相似不变量</td><td>特征值、特征多项式、迹、行列式、秩都不变</td></tr>
+<tr><td>实对称矩阵</td><td>特征值全为实数；不同特征值特征向量正交</td></tr>
+</table>
+<h3>5.4 重数</h3>
+<table>
+<tr><th>术语</th><th>定义</th></tr>
+<tr><td>代数重数</td><td>特征值在特征多项式中的重数（重根重复计数）</td></tr>
+<tr><td>几何重数</td><td>\((\lambda I-A)x=0\) 的基础解系个数 = 最多能取几个线性无关特征向量 = \(\dim\) 特征空间</td></tr>
+<tr><td>关系</td><td>几何重数 ≤ 代数重数，恒成立</td></tr>
+</table>
+<h2 id="s6"><span class="no">06</span>6. 相似与对角化</h2>
+<h3>6.1 相似</h3>
+<div class="box">
+<p>\(B=P^{-1}AP\)（\(P\) 可逆）称 \(A,B\) 相似——同一个线性操作换坐标。<b>相似不变量：</b>特征值、特征多项式、迹、行列式、秩。</p>
+<p>为什么特征值不变？若 \(Av=\lambda v\)，则 \(B(P^{-1}v)=P^{-1}Av=\lambda(P^{-1}v)\)——特征值原样保留，特征向量只是换了坐标写法。</p>
+<p>相似 ≠ 初等变换（初等变换是 \(PAQ\)，保秩；相似是 \(P^{-1}AP\)，保特征结构）。</p>
+</div>
+<h3>6.2 对角化</h3>
+<table>
+<tr><th>判定</th><th>条件</th></tr>
+<tr><td>充要</td><td>\(A\) 有 \(n\) 个线性无关特征向量</td></tr>
+<tr><td>等价说法</td><td>每个特征值的几何重数 = 代数重数</td></tr>
+<tr><td>充分条件</td><td>特征值全互异（自动满足）；实对称矩阵（必可）</td></tr>
+<tr><td>反例</td><td>Jordan 块 \(J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix}\)：二重特征值只有一条特征方向，不可对角化</td></tr>
+</table>
+<h3>6.3 对角化公式与应用</h3>
+<div class="box">
+<p>设 \(P=(v_1,\ldots,v_n)\) 的列是特征向量，则</p>
+\[A=P\Lambda P^{-1},\qquad \Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\]
+<p><b>高次幂：</b>\(A^k=P\Lambda^kP^{-1}=P\,\operatorname{diag}(\lambda_1^k,\ldots,\lambda_n^k)\,P^{-1}\)（中间 \(P^{-1}P\) 消掉）。</p>
+<p><b>矩阵多项式：</b>若 \(f(A)=a_mA^m+\cdots+a_0I\)，则 \(f(A)=P\,f(\Lambda)\,P^{-1}\)，特征值为 \(f(\lambda_i)\)。常用：已知 \(A\) 满足某多项式方程（如 \(A^2-3A+2I=O\)），则特征值必在根集合里。</p>
+<p><b>求逆：</b>\(A^{-1}=P\Lambda^{-1}P^{-1}\)（特征值取倒数）。</p>
+</div>
