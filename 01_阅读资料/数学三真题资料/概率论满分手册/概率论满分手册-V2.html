@@ -1014,11 +1014,14 @@ F(x)=\int_{-\infty}^{x}f(t)\,dt,
 <p>正确：\(f_Y(y)=\dfrac{1}{2\sqrt y}\ (0\lt y\lt1)\)，验证 \(\int_0^1\tfrac{1}{2\sqrt y}dy=1\)。</p>
 <p><b>凡用公式法必须带绝对值导数因子；分布函数法则天然不会漏。</b></p>
 <h2><a class="heading-anchor" id="rv-s9"></a>7. 本节真题精讲</h2>
-<div class="exam-card"><span class="tag">2023 数三 · 解答第 22 题 · 完整真题</span>
+<div class="exam-card exam-stick"><span class="tag">2023 数三 · 解答第 22 题 · 完整真题</span>
+<div class="exam-q">
 <p><b>题目：</b>设随机变量 \(X\) 的概率密度为 \(f(x)=\dfrac{e^x}{(1+e^x)^2}\ (-\infty\lt x\lt+\infty)\)，令 \(Y=e^X\)。</p>
 <p>（Ⅰ）求 \(X\) 的分布函数；（Ⅱ）求 \(Y\) 的概率密度；（Ⅲ）\(Y\) 的期望是否存在？</p>
 <p><b>考点标签：</b>分布函数计算、函数的分布、期望存在性判定。</p>
 <p><b>方法标签：</b>密度积分求 \(F\) → 单调变换公式法/分布函数法 → \(p\) 积分判别期望发散。</p>
+</div>
+<div class="exam-a">
 <p><b>完整解答：</b>（Ⅰ）分布函数就是密度的变上限积分。注意到 \(\dfrac{d}{dx}\left(-\dfrac{1}{1+e^x}\right)=\dfrac{e^x}{(1+e^x)^2}\)，所以</p>
 <div class="display-math">\[
 F_X(x)=\int_{-\infty}^{x}\frac{e^t}{(1+e^t)^2}\,dt=\left[-\frac{1}{1+e^t}\right]_{-\infty}^{x}=\frac{e^x}{1+e^x},\qquad -\infty\lt x\lt+\infty .
@@ -1042,7 +1045,7 @@ EY=\int_0^{+\infty}\frac{y}{(1+y)^2}\,dy .
 
 <p><b>变式训练：</b>若把变换改成 \(Y=X^3\)（仍严格增），则 \(f_Y(y)=f_X(y^{1/3})\cdot\tfrac13y^{-2/3}\)；</p>
 <p>此时 \(EY=E(X^3)\) 是否存在？提示：\(X\) 的尾部 \(f_X(x)\sim e^{-|x|}\) 指数衰减，任意多项式矩都有限。但 \(e^{3X}\) 这类指数变换会再次破坏可积性——存在性的判别永远回到积分本身。</p>
-
+</div>
 </div>
 <div class="exam-card"><span class="tag">2019 数三 · 填空第 14 题 · 速览</span>
 <p><b>题目：</b>设 \(X\) 的密度为 \(f(x)=\dfrac{x}{2}\ (0\lt x\lt2)\)，\(F\) 为其分布函数，\(E(X)\) 为期望，求 \(P\{F(X)\gt E(X)-1\}\)。</p>
@@ -1485,16 +1488,16 @@ F_{\min}(z)=1-\bigl[1-F_X(z)\bigr]\bigl[1-F_Y(z)\bigr]
 <h2><a class="heading-anchor" id="joint-s9"></a>7. 本节真题精讲</h2>
 <div class="exam-card exam-stick"><span class="tag">2016 数三 · 解答第 22 题 · 完整真题</span>
 <div class="exam-q">
-<p class="exam-meta"><b>考点：</b>二维均匀密度 · 独立性检验 · 离散×连续混合分布　<b>方法：</b>几何化 + 定义验证 + 分段讨论</p>
-<div class="exam-q">
+
 <p class="exam-meta"><b>考点：</b>二维均匀密度 · 独立性检验 · 离散×连续混合分布　<b>方法：</b>几何化 + 定义验证 + 分段讨论</p>
 <p><b>题目：</b>设二维随机变量 \((X,Y)\) 在区域 \(D=\{(x,y)\mid 0\lt x\lt 1,\ x^2\lt y\lt\sqrt{x}\}\) 上服从均匀分布，令 \(U=\begin{cases}1,&X\le Y,\\0,&X\gt Y.\end{cases}\)（Ⅰ）写出 \((X,Y)\) 的概率密度；</p>
 <p>（Ⅱ）问 \(U\) 与 \(X\) 是否相互独立？说明理由；（Ⅲ）求 \(Z=U+X\) 的分布函数 \(F(z)\)。</p>
 
 </div>
 <div class="exam-a">
-<p><b>思路：</b>三问共用一张图：在 \(D\) 里固定 \(x\)，\(y\) 从 \(x^2\) 跑到 \(\sqrt{x}\)（注意 \(0\lt x\lt1\) 时 \(x^2\lt x\lt\sqrt{x}\)）。密度是常数 \(1/S_D\)，所以一切概率都是"子区域面积 ÷ 总面积"。</p>
-<p>（Ⅱ）的 \(t\) 是我们自己引入的探针，不是题目给的：独立要对"任意阈值"成立，所以拿一个一般的 \(t\in(0,1)\)，分别算 \(P(U\le0,X\le t)\) 和 \(P(U\le0)\,P(X\le t)\)，两个关于 \(t\) 的函数不相等就证完。关键在区域翻译：\(U\le0\) 意思是 \(X&gt;Y\) 即 \(y\lt x\)——它把 \(D\) 的上边界 \(\sqrt{x}\) 砍低到 \(x\)（因为 \(x\lt\sqrt{x}\)），所以 \(y\) 的积分区间是 \((x^2,x)\)，不是 \((x^2,\sqrt{x})\)；而算 \(P(X\le t)\) 时没有 \(U\le0\) 这个条件，上限仍是 \(\sqrt{x}\)。两条路上限不同，乘积自然对不上。</p>
+
+<p><b>思路：</b>三问共用一张图：在 \(D\) 里固定 \(x\)，\(y\) 从 \(x^2\) 跑到 \(\sqrt{x}\)（注意 \(0\lt x\lt1\) 时 \(x^2\lt x\lt\sqrt{x}\)：0 到 1 之间的数，<b>平方变小、开方变大</b>——比如 \(x=0.25\) 时 \(x^2=0.0625\)、\(\sqrt{x}=0.5\)）。密度是常数 \(1/S_D\)，所以一切概率都是"子区域面积 ÷ 总面积"。</p>
+<p>（Ⅱ）的 \(t\) 是我们自己引入的探针，不是题目给的：独立要对"任意阈值"成立，所以拿一个一般的 \(t\in(0,1)\)，分别算 \(P(U\le0,X\le t)\) 和 \(P(U\le0)\,P(X\le t)\)，两个关于 \(t\) 的函数不相等就证完。关键在区域翻译：\(U\) 只取 0 和 1 两个值，所以 \(U\le0\) 等价于 \(U=0\)；而 \(U=0\) 按定义就是 \(X&gt;Y\) 即 \(y\lt x\)。条件 \(y\lt x\) 比上边界 \(y=\sqrt{x}\) 更靠下（因为 \(x\lt\sqrt{x}\)），所以它把 \(D\) 的上边界"砍低"成直线 \(y=x\)，所以 \(y\) 的积分区间是 \((x^2,x)\)，不是 \((x^2,\sqrt{x})\)；而算 \(P(X\le t)\) 时没有 \(U\le0\) 这个条件，上限仍是 \(\sqrt{x}\)。两条路上限不同，乘积自然对不上。</p>
 <p>（Ⅲ）里 \(Z=U+X\)：\(U\) 只取 0 和 1，把 \(\{U+X\le z\}\) 按 \(U\) 的取值拆成两块讨论，分段点在 \(z=1\)；\(z\ge2\) 时两块合起来几乎是全概率。</p>
 <p><b>完整解答：</b>（Ⅰ）\(D\) 的面积为</p>
 <div class="display-math">\[S_D=\int_0^1\bigl(\sqrt{x}-x^2\bigr)dx=\frac{2}{3}-\frac{1}{3}=\frac{1}{3},\]</div>
@@ -1523,47 +1526,14 @@ F_{\min}(z)=1-\bigl[1-F_X(z)\bigr]\bigl[1-F_Y(z)\bigr]
 
 </div>
 </div>
-<div class="exam-card"><span class="tag">2020 数三 · 解答第 22 题 · 完整真题</span>
-<p><b>题目：</b>设二维随机变量 \((X,Y)\) 在区域 \(D=\{(x,y)\mid 0\lt y\lt\sqrt{1-x^2}\}\)（上半单位圆）上服从均匀分布，令 \(Z_1=\mathbf 1_{\{X-Y\gt 0\}}\)、\(Z_2=\mathbf 1_{\{X+Y\gt 0\}}\)。</p>
-<p>（Ⅰ）求 \((Z_1,Z_2)\) 的概率分布；（Ⅱ）求 \(Z_1\) 与 \(Z_2\) 的相关系数。</p>
-</div>
-<div class="exam-a">
-<p><b>思路：</b>三问共用一张图：在 \(D\) 里固定 \(x\)，\(y\) 从 \(x^2\) 跑到 \(\sqrt{x}\)（注意 \(0\lt x\lt1\) 时 \(x^2\lt x\lt\sqrt{x}\)）。密度是常数 \(1/S_D\)，所以一切概率都是"子区域面积 ÷ 总面积"。</p>
-<p>（Ⅱ）的 \(t\) 是我们自己引入的探针，不是题目给的：独立要对"任意阈值"成立，所以拿一个一般的 \(t\in(0,1)\)，分别算 \(P(U\le0,X\le t)\) 和 \(P(U\le0)\,P(X\le t)\)，两个关于 \(t\) 的函数不相等就证完。关键在区域翻译：\(U\le0\) 意思是 \(X&gt;Y\) 即 \(y\lt x\)——它把 \(D\) 的上边界 \(\sqrt{x}\) 砍低到 \(x\)（因为 \(x\lt\sqrt{x}\)），所以 \(y\) 的积分区间是 \((x^2,x)\)，不是 \((x^2,\sqrt{x})\)；而算 \(P(X\le t)\) 时没有 \(U\le0\) 这个条件，上限仍是 \(\sqrt{x}\)。两条路上限不同，乘积自然对不上。</p>
-<p>（Ⅲ）里 \(Z=U+X\)：\(U\) 只取 0 和 1，把 \(\{U+X\le z\}\) 按 \(U\) 的取值拆成两块讨论，分段点在 \(z=1\)；\(z\ge2\) 时两块合起来几乎是全概率。</p>
-<p><b>完整解答：</b>（Ⅰ）\(D\) 的面积为</p>
-<div class="display-math">\[S_D=\int_0^1\bigl(\sqrt{x}-x^2\bigr)dx=\frac{2}{3}-\frac{1}{3}=\frac{1}{3},\]</div>
-<p>均匀分布密度为常数 \(f(x,y)=1/S_D=3\)（\((x,y)\in D\)），其他处为 0。</p>
-<p>（Ⅱ）当 \(0\lt t\lt 1\) 时，\(\{U\le 0,X\le t\}=\{X\gt Y,\ X\le t\}\) 对应区域 \(0\lt x\lt t,\ x^2\lt y\lt x\)，于是</p>
-<div class="display-math">\[P\{U\le 0,X\le t\}=\int_0^t dx\int_{x^2}^{x}3\,dy=\int_0^t 3(x-x^2)\,dx=\frac{3}{2}t^2-t^3.\]</div>
-<p>边缘概率：\(P\{U\le 0\}=P\{X\gt Y\}\) 是区域 \(D\) 中 \(y\lt x\) 的部分，由对称性/直接积分得 \(1/2\)；</p>
-<div class="display-math">\[P\{X\le t\}=\int_0^t dx\int_{x^2}^{\sqrt{x}}3\,dy=2t^{3/2}-t^3.\]</div>
-<p>检验乘积：\(P\{U\le 0\}P\{X\le t\}=\frac12\bigl(2t^{3/2}-t^3\bigr)=t^{3/2}-\frac12t^3\)，与上面 \(\frac32t^2-t^3\) 在 \(0\lt t\lt 1\) 内不相等（如 \(t\to 0^+\) 两者阶不同），故 <b>\(U\) 与 \(X\) 不独立</b>。</p>
-<p>关键：不独立的证明只需找到一个 \(t\) 使等式失败，不必验证所有点。</p>
-<p>（Ⅲ）\(Z=U+X\)：\(U\) 只取 0、1，\(X\in(0,1)\)，故 \(Z\in(0,2)\) 且是离散+连续混合型。</p>
-<div class="display-math">\[F(z)=\begin{cases}0,&z\lt 0,\\[2mm]\dfrac{3}{2}z^2-z^3,&0\le z\lt 1,\\[3mm]\dfrac{1}{2}+2(z-1)^{3/2}-\dfrac{3}{2}(z-1)^2,&1\le z\lt 2,\\[3mm]1,&z\ge 2.\end{cases}\]</div>
-<p>各段推导：\(0\le z\lt 1\) 时 \(\{U+X\le z\}=\{U=0,\ X\le z\}\)（\(U=1\) 要求 \(X\le z-1\lt 0\) 不可能），概率即（Ⅱ）中 \(t=z\) 的积分；</p>
-<p>\(1\le z\lt 2\) 时拆成 \(\{U=0,X\le 1\}\cup\{U=1,X\le z-1\}\)，第一块概率为 \(P\{U=0\}=1/2\)，第二块把 \(x\) 的积分上限换成 \(z-1\)、下限仍为曲线 \(y=x^2\) 到 \(\sqrt{x}\)，得 \(\int_0^{z-1}3(\sqrt{x}-x)\,dx=2(z-1)^{3/2}-\frac32(z-1)^2\)；</p>
-<p>\(z\ge 2\) 时 \(U+X\le 2\) 几乎必然。</p>
-
-<p><b>解后反思：</b>本题是“均匀分布+区域几何化”的标准三板斧：密度常数化→事件翻译成子区域→独立性用定义验算。</p>
-<p>混合型 \(Z=U+X\) 的分布函数要按 \(U\) 的取值分类讨论，每段对应一个平面区域，绝不能套连续型卷积公式——\(U\) 是离散的，卷积不适用。</p>
-<p><b>易错边界：</b></p>
-<p>① 密度常数必须由区域面积归一，写成 3 而非 \(1/3\)；</p>
-<p>② 独立性验证时边缘概率 \(P\{X\le t\}\) 的积分限是 \(y\) 从 \(x^2\) 到 \(\sqrt{x}\)，与 \(P\{U\le0,X\le t\}\) 的上限 \(y=x\) 不同，混用即错；</p>
-<p>③ 分段点 \(z=1\) 是 \(U\) 跳变与 \(X\) 上界的交汇处，漏掉 \(z\ge 2\) 段等于分布函数不趋于 1。</p>
-
-<p><b>变式训练：</b>若把 \(U\) 改为 \(U=\mathbf 1_{\{X\gt Y\}}\)（即题中 \(U\) 的补），则 \(P\{U=1\}=1/2\)，\(Z=U+X\) 的分布函数各段系数互换角色；</p>
-<p>再试 \(W=X-Y\)（连续型差），其分布函数为 \(P(X-Y\le w)\) 对应直线 \(y=x-w\) 下方区域面积比，建议独立完成并检验 \(F_W(-\infty)=0\)、\(F_W(+\infty)=1\)。</p>
-
-</div>
-</div>
-</div>
-<div class="exam-card"><span class="tag">2020 数三 · 解答第 22 题 · 完整真题</span>
+<div class="exam-card exam-stick"><span class="tag">2020 数三 · 解答第 22 题 · 完整真题</span>
+<div class="exam-q">
 <p><b>题目：</b>设二维随机变量 \((X,Y)\) 在区域 \(D=\{(x,y)\mid 0\lt y\lt\sqrt{1-x^2}\}\)（上半单位圆）上服从均匀分布，令 \(Z_1=\mathbf 1_{\{X-Y\gt 0\}}\)、\(Z_2=\mathbf 1_{\{X+Y\gt 0\}}\)。</p>
 <p>（Ⅰ）求 \((Z_1,Z_2)\) 的概率分布；（Ⅱ）求 \(Z_1\) 与 \(Z_2\) 的相关系数。</p>
 <p><b>考点标签：</b>joint.distribution（区域均匀→0-1 联合分布律）+ joint.region_prob（面积比）+ moment.covariance（协方差/相关系数预演）。</p>
 <p><b>方法标签：</b>几何概型化：概率=面积比；0-1 变量联合分布由“半圆被两条直线分割”的四块面积确定；相关系数用 \(E(Z_1Z_2)-E(Z_1)E(Z_2)\) 标准化。</p>
+</div>
+<div class="exam-a">
 <p><b>完整解答：</b>\(D\) 是上半单位圆，面积 \(S_D=\pi/2\)，均匀分布下概率=面积比。</p>
 <p>用极坐标看直线 \(y=x\)（即 \(\theta=\pi/4\)）与 \(y=-x\)（即 \(\theta=3\pi/4\)）把半圆分成三块扇形：</p>
 <div class="display-math">\[
@@ -1618,6 +1588,7 @@ P\{Z_1=1,Z_2=0\}=0,\quad P\{Z_1=0,Z_2=0\}=\tfrac14
 <p>③ 0-1 变量方差公式 \(p(1-p)\) 要记牢，写成 \(p^2(1-p)^2\) 是常见错误。</p>
 
 <p><b>变式训练：</b>若改问 \(Z_1,Z_2\) 的独立性：联合分布中 \(P\{Z_1=1,Z_2=0\}=0\) 但两边缘概率均为正，乘积非零——故不独立，与 \(\rho=1/3\ne 0\) 一致（不相关与独立的关系留待主题二细辨）。</p>
+</div>
 </div>
 <h2><a class="heading-anchor" id="joint-s10"></a>8. 易错点清单</h2>
 <div class="table-scroll"><table class="t"><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
@@ -1927,11 +1898,14 @@ E(e^{-X})=\int_0^2 e^{-x}\cdot\tfrac12\,dx=\tfrac12\bigl(1-e^{-2}\bigr)
 <p>\(E(X)=0\)，\(E(Y)=E(X^2)=D(X)+[E(X)]^2=1\)，\(E(XY)=E(X^3)=0\)（标准正态分布关于 0 对称，奇次矩为 0）。</p>
 <p>故 \(\operatorname{Cov}(X,Y)=0-0\cdot1=0\)，不相关。但 \(Y=X^2\) 是 \(X\) 的确定函数：给定 \(X=2\) 则 \(Y=4\) 概率为 1，与边缘分布矛盾，故不独立。<b>结论：</b>不相关只切断“线性”关联，独立要求彻底无关联；二维正态是唯一例外。</p>
 <h2><a class="heading-anchor" id="moment-s9"></a>7. 本节真题精讲</h2>
-<div class="exam-card"><span class="tag">2021 数三 · 填空第 16 题 · 完整真题</span>
+<div class="exam-card exam-stick"><span class="tag">2021 数三 · 填空第 16 题 · 完整真题</span>
+<div class="exam-q">
 <p><b>题目：</b>甲、乙两个盒子中各装有 2 个红球和 2 个白球，先从甲盒中任取一球，观察颜色后放入乙盒中，再从乙盒中任取一个球。</p>
 <p>令 \(X,Y\) 分别表示从甲盒和乙盒中取到的红球个数，则 \(X\) 与 \(Y\) 的相关系数为 ______。</p>
 <p><b>考点标签：</b>相关系数、协方差、0-1 变量的期望与方差、条件概率。</p>
 <p><b>方法标签：</b>识别 0-1 变量 → 分步求联合分布 → \(E(XY)=P(X=1,Y=1)\) → 协方差 → 相关系数。</p>
+</div>
+<div class="exam-a">
 <p><b>完整解答：</b>\(X,Y\) 都只取 0 或 1，且</p>
 <div class="display-math">\[
 P(X=1)=\tfrac12,\quad P(X=0)=\tfrac12,\quad E(X)=\tfrac12,\quad D(X)=\tfrac14.
@@ -1956,6 +1930,7 @@ E(XY)=P(X=1,Y=1)=P(X=1)\,P(Y=1\mid X=1)=\tfrac12\cdot\tfrac35=\tfrac{3}{10},
 <p><b>易错边界：</b>若误以为两次抽取独立，会得 \(E(XY)=1/4\)、协方差为 0——错误根源是把“边际概率相同”误当“事件独立”（主题五已辨析）。</p>
 <p><b>变式训练：</b>若甲盒改为 1 红 3 白、乙盒仍为 2 红 2 白，先从甲取一球放入乙再从乙取一球，求 \(\rho\)。</p>
 <p>提示：\(P(Y=1\mid X=1)=3/5\)、\(P(Y=1\mid X=0)=2/5\) 中只有第一式改变，\(E(XY)=\frac14\cdot\frac35=\frac{3}{20}\)，可得 \(\rho=\frac{3/20-1/4}{1/4}=-\frac15\)（负相关：甲取红球反而……想想为什么符号反了——甲盒红球少，放入白球的概率更大，乙盒红球被稀释）。</p>
+</div>
 </div>
 <div class="exam-card"><span class="tag">2023 数三 · 填空第 16 题 · 速览</span>
 <p>设 \(X\sim B(1,p)\)、\(Y\sim B(2,p)\) 且独立，求 \(X+Y\) 与 \(X-Y\) 的相关系数。</p>
@@ -2265,7 +2240,8 @@ P\Bigl(\lim_{n\to\infty}\bar X_n=\mu\Bigr)=1.
 <p>再用正态近似对照：\(S\) 的均值 17.5、方差 \(5\times\frac{35}{12}\approx14.58\)、标准差 \(\approx3.82\)，带连续性修正 \(P(S=20)\approx\Phi\bigl(\frac{2.5}{3.82}\bigr)-\Phi\bigl(\frac{1.5}{3.82}\bigr)\approx\Phi(0.654)-\Phi(0.393)\approx0.091\)，与真值 0.084 同量级、偏差约 8%。</p>
 <p>结论：CLT 给的是连续化后的近似，离散取值、尾部、强偏态处必须做连续性修正并留误差余量；小样本能精确枚举就别指望 CLT 给准数。</p>
 <h2><a class="heading-anchor" id="limit-s9"></a>7. 本节真题精讲</h2>
-<div class="exam-card"><span class="tag">2022 数三 · 选择第 9 题 · 完整真题</span>
+<div class="exam-card exam-stick"><span class="tag">2022 数三 · 选择第 9 题 · 完整真题</span>
+<div class="exam-q">
 <p><b>题目：</b>设随机变量序列 \(X_1,X_2,\ldots,X_n,\ldots\) 独立同分布，且 \(X_i\) 的概率密度为
 \[
 f(x)=\begin{cases}1-|x|, & |x|\lt 1,\\ 0, & \text{其他}.\end{cases}
@@ -2274,6 +2250,8 @@ f(x)=\begin{cases}1-|x|, & |x|\lt 1,\\ 0, & \text{其他}.\end{cases}
 <p>选项为 \(0,\ \frac16,\ \frac13,\ \frac12\)（按选项顺序）。</p>
 <p><b>考点标签：</b>辛钦大数定律 + 二阶矩计算（偶函数对称积分）。</p>
 <p><b>方法标签：</b>识别“函数的样本均值”结构 → 验证大数定律条件 → 收敛值=期望 → 对称性化简积分。</p>
+</div>
+<div class="exam-a">
 <p><b>完整解答：</b>令 \(Y_i=X_i^2\)。由于 \(X_i\) 独立同分布，\(Y_1,Y_2,\ldots\) 也独立同分布；\(Y_i\ge0\) 且在 \([-1,1]\) 上有界，故 \(EY_i=EX_i^2\) 存在且有限。</p>
 <p>由辛钦大数定律，
 \[
@@ -2294,6 +2272,7 @@ E(X_1^2)=\int_{-1}^{1}x^2(1-|x|)\,dx=2\int_0^1 x^2(1-x)\,dx
 
 <p><b>变式训练：</b>若把题目改成 \(\frac1n\sum_{i=1}^n|X_i|\) 依概率收敛于？答案：\(E|X|=2\int_0^1 x(1-x)\,dx=2\left(\frac12-\frac13\right)=\frac13\)。</p>
 <p>同法可对任意函数 \(g(X_i)\) 使用，只要 \(Eg(X_i)\) 存在。</p>
+</div>
 </div>
 <div class="exam-card"><span class="tag">1989 数三 · 填空第 5 题 · 速览</span>
 <p>由切比雪夫不等式，任意方差存在的随机变量 \(X\) 满足 \(P\{|X-\mu|\ge3\sigma\}\le\dfrac{\sigma^2}{(3\sigma)^2}=\dfrac19\)。</p>
@@ -2621,11 +2600,14 @@ E(X_1^2)=\int_{-1}^{1}x^2(1-|x|)\,dx=2\int_0^1 x^2(1-x)\,dx
 <p><b>例 3（MLE vs 无偏的边界）：</b>同上指数分布，若改估 \(g(\theta)=1/\theta\)，由不变性 \(\widehat{1/\theta}=1/\bar X\)。</p>
 <p>但 \(E(1/\bar X)\ne 1/\theta\)（由 Jensen 不等式，\(1/\bar X\) 有偏）——<b>MLE 经不变性得到的估计不一定无偏</b>。这组对照说明：MLE 的卖点是“大样本一致、计算直接”，无偏性要另算。</p>
 <h2><a class="heading-anchor" id="stats-s10"></a>8. 本节真题精讲</h2>
-<div class="exam-card"><span class="tag">2024 数三 · 解答第 22 题 · 完整真题</span>
+<div class="exam-card exam-stick"><span class="tag">2024 数三 · 解答第 22 题 · 完整真题</span>
+<div class="exam-q">
 <p><b>题目：</b>设总体 \(X\) 服从 \([0,\theta]\) 上的均匀分布，\(\theta\in(0,+\infty)\) 未知，\(X_1,\ldots,X_n\) 为简单随机样本，\(X_{(n)}=\max\{X_1,\ldots,X_n\}\)，\(T_c=cX_{(n)}\)。</p>
 <p>（1）求 \(c\)，使 \(E(T_c)=\theta\)；（2）记 \(h(c)=E(T_c-\theta)^2\)，求使 \(h(c)\) 最小的 \(c\)。</p>
 <p><b>考点标签：</b>次序统计量（最大值）密度、无偏性、均方误差最小化。</p>
 <p><b>方法标签：</b>分布函数法求 \(X_{(n)}\) 密度 → 矩积分期望 → 一阶条件定无偏常数 → 二次函数顶点定 MSE 最优常数。</p>
+</div>
+<div class="exam-a">
 <p><b>完整解答：</b>\(X\) 的分布函数 \(F(x)=\begin{cases}0,&x&lt;0,\\ x/\theta,&0\le x&lt\theta,\\ 1,&x\ge\theta.\end{cases}\) 最大次序统计量密度公式 \(f_{(n)}(x)=n[F(x)]^{n-1}f(x)\)，代入得</p>
 <div class="display-math">\[f_{(n)}(x)=\begin{cases}\dfrac{n}{\theta^n}x^{n-1},&0\le x\le\theta,\\ 0,&\text{其他}.\end{cases}\]</div>
 <p>（1）\(E(X_{(n)})=\int_0^\theta x\cdot\frac{n}{\theta^n}x^{n-1}dx=\frac{n}{\theta^n}\cdot\frac{\theta^{n+1}}{n+1}=\frac{n}{n+1}\theta\)，故 \(E(T_c)=\frac{cn}{n+1}\theta=\theta\) 当且仅当</p>
@@ -2646,11 +2628,15 @@ E(X_1^2)=\int_{-1}^{1}x^2(1-|x|)\,dx=2\int_0^1 x^2(1-x)\,dx
 <p><b>变式训练：</b>若改为 \(X_{(1)}=\min\{X_1,\ldots,X_n\}\)，其密度 \(f_{(1)}(x)=n[1-F(x)]^{n-1}f(x)=\frac{n}{\theta}\left(1-\frac x\theta\right)^{n-1}\)（\(0\le x\le\theta\)），可验证 \(E(X_{(1)})=\frac{\theta}{n+1}\)。</p>
 <p>试求：使 \(E(cX_{(1)})=\theta\) 的 \(c\)（答：\(c=n+1\)），并仿照第 (2) 问讨论 \(cX_{(1)}\) 的最小均方误差估计（提示：先算 \(E(X_{(1)}^2)=\frac{2\theta^2}{(n+1)(n+2)}\)，再对 \(c\) 求二次函数顶点）。</p>
 </div>
-<div class="exam-card"><span class="tag">2022 数三 · 解答第 22 题 · 完整真题</span>
+</div>
+<div class="exam-card exam-stick"><span class="tag">2022 数三 · 解答第 22 题 · 完整真题</span>
+<div class="exam-q">
 <p><b>题目：</b>设 \(X_1,\ldots,X_n\) 来自均值为 \(\theta\) 的指数分布总体的简单随机样本，\(Y_1,\ldots,Y_m\) 来自均值为 \(2\theta\) 的指数分布总体的简单随机样本，两样本相互独立，\(\theta&gt;0\) 未知。</p>
 <p>利用两样本求 \(\theta\) 的最大似然估计量 \(\hat\theta\)，并求 \(D(\hat\theta)\)。</p>
 <p><b>考点标签：</b>两独立总体合并似然、指数分布 MLE、估计量方差。</p>
 <p><b>方法标签：</b>分参数写密度 → 连乘合并似然 → 对数求导 → 独立和的方差公式。</p>
+</div>
+<div class="exam-a">
 <p><b>完整解答：</b>均值 \(\theta\) 的指数分布密度 \(f_X(x)=\frac1\theta e^{-x/\theta}\ (x&gt;0)\)，均值 \(2\theta\) 的密度 \(f_Y(y)=\frac{1}{2\theta}e^{-y/(2\theta)}\ (y&gt;0)\)。合并似然</p>
 <div class="display-math">\[
 \begin{gathered}
@@ -2673,6 +2659,7 @@ L(\theta)=\prod_{i=1}^n\frac1\theta e^{-X_i/\theta}\cdot\prod_{j=1}^m\frac1{2\th
 
 <p><b>变式训练：</b>若 \(Y\) 总体改为均值 \(\theta\)（与 \(X\) 完全同分布），则两样本可合并为 \(m+n\) 个 i.i.d. 样本，\(\hat\theta=\frac{\sum X_i+\sum Y_j}{m+n}\)，\(D(\hat\theta)=\frac{\theta^2}{m+n}\)。</p>
 <p>思考：为什么方差不变？（提示：有效信息量由总样本数决定，与参数是否共享无关——总信息 \(m+n\) 个观测。）</p>
+</div>
 </div>
 <div class="exam-card"><span class="tag">2023 数三 · 选择第 10 题 · 速览</span>
 <p>设 \(X_1,X_2\) 为来自 \(N(\mu,\sigma^2)\) 的简单随机样本，\(\sigma\) 未知，\(\hat\sigma=a|X_1-X_2|\)，若 \(E(\hat\sigma)=\sigma\) 求 \(a\)。</p>
@@ -3001,10 +2988,13 @@ P(D\mid +)=\frac{P(D)P(+|D)}{P(D)P(+|D)+P(D^c)P(+|D^c)}
 <p>\(P(A)=13/52=1/4\)，\(P(B)=12/52=3/13\)，\(P(AB)=3/52\)（红桃人头）。\(P(A)P(B)=\frac14\times\frac{3}{13}=\frac{3}{52}=P(AB)\)——独立。</p>
 <h2><a class="heading-anchor" id="events-s10"></a>8. 本节真题精讲</h2>
 <p class="lead" data-lead="events-s10"><b>一句话：</b>真题只考一件事：把文字翻成集合或区域，剩下全是算术。</p>
-<div class="exam-card"><span class="tag">2025 数三 · 填空第 16 题 · 完整真题</span>
+<div class="exam-card exam-stick"><span class="tag">2025 数三 · 填空第 16 题 · 完整真题</span>
+<div class="exam-q">
 <p><b>题目：</b>设 \(A,B,C\) 为三个随机事件，且 \(A\) 与 \(B\) 相互独立，\(B\) 与 \(C\) 相互独立，\(A\) 与 \(C\) 互不相容，\(P(A)=P(C)=\frac14\)，\(P(B)=\frac12\)。</p>
 <p>求在「至少有一个发生」的条件下，「恰有一个发生」的概率。</p>
 <p><b>考点标签：</b>互不相容 + 两两独立（<b>不是</b>相互独立）+ 条件概率缩圈。</p>
+</div>
+<div class="exam-a">
 <p><b>完整解答：</b>记 \(E\) 为「至少一个发生」，\(F\) 为「恰有一个发生」。</p>
 <p><b>第一步，算 \(P(E)\)。</b>独立性给 \(P(AB)=P(A)P(B)=\frac14\times\frac12=\frac18\)、\(P(BC)=\frac18\)；互不相容给 \(P(AC)=0\)，而 \(ABC\subset AC\)，故 \(P(ABC)=0\)。于是</p>
 <div class="display-math">\[P(E)=\tfrac14+\tfrac12+\tfrac14-\tfrac18-\tfrac18-0+0=\tfrac34.\]</div>
@@ -3015,6 +3005,7 @@ P(D\mid +)=\frac{P(D)P(+|D)}{P(D)P(+|D)+P(D^c)P(+|D^c)}
 <p><b>解后反思：</b>这题的钩子是「互不相容」和「两两独立」同时出现——\(A\) 与 \(C\) 互斥。所以三者<b>不是</b>相互独立，\(P(ABC)\) 只能靠 \(ABC\subset AC=\varnothing\) 判成 0，不能写成 \(P(A)P(B)P(C)\)。</p>
 <p><b>变式训练：</b>把条件换成「\(A,B,C\) 相互独立」，\(P(A)=P(C)=\frac14\)、\(P(B)=\frac12\)，求 \(P(A\cup B\cup C)\)。</p>
 <p>答案：\(1-\frac34\times\frac12\times\frac34=1-\frac9{32}=\frac{23}{32}\)——独立类先取对立，互斥类才用容斥，两套打法对照着记。</p>
+</div>
 </div>
 <div class="exam-card"><span class="tag">2020 数三 · 选择第 7 题 · 速览</span>
 <p>设 \(A,B,C\) 为三个随机事件，\(P(A)=P(B)=P(C)=\frac14\)，\(P(AB)=0\)，\(P(AC)=P(BC)=\frac1{12}\)，求「恰有一个发生」的概率。</p>

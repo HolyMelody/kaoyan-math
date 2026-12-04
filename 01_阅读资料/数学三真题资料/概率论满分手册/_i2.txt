@@ -1,0 +1,90 @@
+﻿========================= 2020解答22 @ 97723
+<div class="exam-card"><span class="tag">2020 数三 · 解答第 22 题 · 完整真题</span>
+<p><b>题目：</b>设二维随机变量 \((X,Y)\) 在区域 \(D=\{(x,y)\mid 0\lt y\lt\sqrt{1-x^2}\}\)（上半单位圆）上服从均匀分布，令 \(Z_1=\mathbf 1_{\{X-Y\gt 0\}}\)、\(Z_2=\mathbf 1_{\{X+Y\gt 0\}}\)。</p>
+<p>（Ⅰ）求 \((Z_1,Z_2)\) 的概率分布；（Ⅱ）求 \(Z_1\) 与 \(Z_2\) 的相关系数。</p>
+</div>
+<div class="exam-a">
+<p><b>思路：</b>三问共用一张图：在 \(D\) 里固定 \(x\)，\(y\) 从 \(x^2\) 跑到 \(\sqrt{x}\)（注意 \(0\lt x\lt1\) 时 \(x^2\lt x\lt\sqrt{x}\)）。密度是常数 \(1/S_D\)，所以一切概率都是"子区域面积 ÷ 总面积"。</p>
+<p>（Ⅱ）的 \(t\) 是我们自己引入的探针，不是题目给的：独立要对"任意阈值"成立，所以拿一个一般的 \(t\in(0,1)\)，分别算 \(P(U\le0,X\le t)\) 和 \(P(U\le0)\,P(X\le t)\)，两个关于 \(t\) 的函数不相等就证完。关键在区域翻译：\(U\le0\) 意思是 \(X&gt;Y\) 即 \(y\lt x\)——它把 \(D\) 的上边界 \(\sqrt{x}\) 砍低到 \(x\)（因为 \(x\lt\sqrt{x}\)），所以 \(y\) 的积分区间是 \((x^2,x)\)，不是 \((x^2,\sqrt{x})\)；而算 \(P(X\le t)\) 时没有 \(U\le0\) 这个条件，上限仍是 \(\sqrt{x}\)。两条路上限不同，乘积自然对不上。</p>
+<p>（Ⅲ）里 \(Z=U+X\)：\(U\) 只取 0 和 1，把 \(\{U+X\le z\}\) 按 \(U\) 的取值拆成两块讨论，分段点在 \(z=1\)；\(z\ge2\) 时两块合起来几乎是全概率。</p>
+<p><b>完整解答：</b>（Ⅰ）\(D\) 的面积为</p>
+<div class="display-math">\[S_D=\int_0^1\bigl(\sqrt{x}-x^2\bigr)dx=\frac{2}{3}-\frac{1}{3}=\frac{1}{3},\]</div>
+<p>均匀分布密度为常数 \(f(x,y)=1/S_D=3\)（\((x,y)\in D\)），其他处为 0。</p>
+<p>（Ⅱ）当 \(0\lt t\lt 1\) 时，\(\{U\le 0,X\le t\}=\{X\gt Y,\ X\le t\}\) 对应区域 \(0\lt x\lt t,\ x^2\lt y\lt x\)，于是</p>
+<div class="display-math">\[P\{U\le 0,X\le t\}=\int_0^t dx\int_{x^2}^{x}3\,dy=\int_0^t 3(x-x^2)\,dx=\frac{3}{2}t^2-t^3.\]</div>
+<p>边缘概率：\(P\{U\le 0\}=P\{X\gt Y\}\) 是区域 \(D\) 中 \(y\lt x\) 的部分，由对称性/直接积分得 \(1/2\)；</p>
+<div class="display-math">\[P\{X\le t\}=\int_0^t dx\int_{x^2}^{\sqrt{x}}3\,dy=2t^{3/2}-t^3.\]</div>
+<p>检验乘积：\(P\{U\le 0\}P\{X\le t\}=\frac12\bigl(2t^{3/2}-t^3\bigr)=t^{3/2}-\frac12t^3\)，与上面 \(\frac32t^2-t^3\) 在 \(0\lt t\lt 1\) 内不相等（如 \(t\to 0^+\) 两者阶不同），故 <b>\(U\) 与 \(X\) 不独立</b>。</p>
+<p>关键：不独立的证明只需找到一个 \(t\) 使等式失败，不必验证所有点。</p>
+<p>（Ⅲ）\(Z=U+X\)：\(U\) 只取 0、1，\(X\in(0,1)\)，故 \(Z\in(0,2)\) 且是离散+连续混合型。</p>
+<div class="display-math">\[F(z)=\begin{cases}0,&z\lt 0,\\[2mm]\dfrac{3}{2}z^2-z^3,&0\le z\lt 1,\\[3mm]\dfrac{1}{2}+2(z-1)^{3/2}-\dfrac{3}{2}(z-1)^2,&1\le z\lt 2,\\[3mm]1,&z\ge 2.\end{cases}\]</div>
+<p>各段推导：\(0\le z\lt 1\) 时 \(\{U+X\le z\}=\{U=0,\ X\le z\}\)（\(U=1\) 要求 \(X\le z-1\lt 0\) 不可能），概率即（Ⅱ）中 \(t=z\) 的积分；</p>
+<p>\(1\le z\lt 2\) 时拆成 \(\{U=0,X\le 1\}\cup\{U=1,X\le z-1\}\)，第一块概率为 \(P\{U=0\}=1/2\)，第二块把 \(x\) 的积分上限换成 \(z-1\)、下限仍为曲线 \(y=x^2\) 到 \(\sqrt{x}\)，得 \(\int_0^{z-1}3(\sqrt{x}-x)\,dx=2(z-1)^{3/2}-\frac32(z-1)^2\)；</p>
+<p>\(z\ge 2\) 时 \(U+X\le 2\) 几乎必然。</p>
+
+<p><b>解后反思：</b>本题是“均匀分布+区域几何化”的标准三板斧：密度常数化→事件翻译成子区域→独立性用定义验算。</p>
+<p>混合型 \(Z=U+X\) 的分布函数要按 \(U\) 的取值分类讨论，每段对应一个平面区域，绝不能套连续型卷
+
+========================= 2023速览 @ 132769
+<div class="exam-card"><span class="tag">2023 数三 · 填空第 16 题 · 速览</span>
+<p>设 \(X\sim B(1,p)\)、\(Y\sim B(2,p)\) 且独立，求 \(X+Y\) 与 \(X-Y\) 的相关系数。</p>
+<p><b>方法标签：</b>协方差双线性 + 方差可加。</p>
+<p>由 \(D(X)=p(1-p)\)、\(D(Y)=2p(1-p)\)，独立性使交叉项为零：\(\operatorname{Cov}(X+Y,X-Y)=D(X)-D(Y)=-p(1-p)\)，而 \(D(X+Y)=D(X-Y)=3p(1-p)\)，故 \(\rho=-\frac{p(1-p)}{3p(1-p)}=-\frac13\)。</p>
+<p><b>记住结论：</b>\(\operatorname{Cov}(X+Y,X-Y)=D(X)-D(Y)\)，分子与 \(p\) 无关，比值必为常数。</p>
+
+</div>
+<div class="exam-card"><span class="tag">2022 数三 · 选择第 8 题 · 速览</span>
+<p>设 \(X\sim N(0,4)\)、\(Y\sim B(3,\frac13)\)，\(X,Y\) 不相关，求 \(D(X-3Y+1)\)。<b>方法标签：</b>不相关⇒协方差为 0⇒方差可加。</p>
+<p>\(D(X)=4\)、\(D(Y)=3\cdot\frac13\cdot\frac23=\frac23\)；常数项 1 不影响方差，故 \(D(X-3Y+1)=D(X)+9D(Y)=4+9\cdot\frac23=10\)，选 D。</p>
+<p><b>关键：</b>只需“不相关”即可拆方差，不必独立；且 \(N(0,4)\) 的第二参数 4 是<b>方差</b>不是标准差。</p>
+</div>
+<div class="exam-card"><span class="tag">2016 数三 · 选择第 8 题 · 速览</span>
+<p>设 \(X\sim N(1,2)\)、\(Y\sim N(1,4)\) 独立，求 \(D(XY)\)。</p>
+<p><b>方法标签：</b>方差定义 + 独立性拆混合矩。\(D(XY)=E(X^2)E(Y^2)-[E(X)E(Y)]^2=[D(X)+1][D(Y)+1]-1=3\cdot5-1=14\)，选 C。</p>
+<p><b>陷阱：</b>\(D(XY)\ne D(X)D(Y)=8\)——积的方差没有可乘性，必须回到定义拆矩。</p>
+</div>
+<h2><a class="heading-anchor" id="moment-s10"></a>8. 易错点清单</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
+<tr><td data-th="错误说法">\(E(XY)=E(X)E(Y)\) 恒成立</td><td data-th="正确说法">仅当 \(X,Y\) 独立时成立</td><td data-th="理由">2021 填空 16：\(E(XY)=3/10\ne1/4\)</td></tr>
+<tr><td data-th="错误说法">\(D(XY)=D(X)D(Y)\)</td><td data-th="正确说法">方差无可乘性，须用定义拆混合矩</td><td data-th="理由">2016 选择 8：正确值 14，乘积 8 是干扰项</td></tr>
+<tr><td data-th="错误说法">\(D(X)=E(X^2)-[E(X)]^2\) 写成 \([E(X)]^2-E(X^2)\)</td><td data-th="正确说法">顺序是 \(E(X^2)\) 减 \([E(X)]^2\)</td><td data-th="理由">方差恒非负，反序必为负</td></tr>
+<tr><td data-th="错误说法">\(D(aX+b)=a^2D(X)+b\)</td><td data-th="正确说法">常数项不进方差：\(D(aX+b)=a^2D(X)\)</td><td data-th="理由">波动只看离散程度，与平移无关；2022 选择 8 的 \(+1\) 是干扰项</td></tr>
+<tr><td data-th="错误说法">\(D(X+Y)=D(X)+D(Y)\) 直接用</td><td data-th="正确说法">需不相关（或独立）；一般式为 \(DX+DY\pm2\operatorname{Cov}\)</td><td data-th="理由">2023 填空 16：符号错误会把 \(-1/3\) 算成别的值</td></tr>
+<tr><td data-th="错误说法">\(\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)\) 符号可能不同</td><td data-th="正确说法">协方差对称：两者恒等</td><td data-th="理由">定义 \(E[(X-EX)(Y-EY)]\) 对 \(X,Y\) 对称</td></tr>
+<tr><td data-th="错误说法">不相关就是独立</td><td data-th="正确说法">独立⇒不相关；反之不然；二维正态是唯一例外</td><td data-th="理由">\(Y=X^2\) 反例；2019 解答 22(Ⅲ) 亲考</td></tr>
+<tr><td data-th="错误说法">\(|\rho|\) 可以大于 1</td><td data-th="正确说法">\(|\rho(X,Y)|\le1\)，等号当且仅当线性关系</td><td data-th="理由">柯西不等式；\(\rho=\pm1\) 对应完全线性相关</td></tr>
+<tr><td data-t
+
+========================= 2025填空16 @ 223724
+<div class="exam-card"><span class="tag">2025 数三 · 填空第 16 题 · 完整真题</span>
+<p><b>题目：</b>设 \(A,B,C\) 为三个随机事件，且 \(A\) 与 \(B\) 相互独立，\(B\) 与 \(C\) 相互独立，\(A\) 与 \(C\) 互不相容，\(P(A)=P(C)=\frac14\)，\(P(B)=\frac12\)。</p>
+<p>求在「至少有一个发生」的条件下，「恰有一个发生」的概率。</p>
+<p><b>考点标签：</b>互不相容 + 两两独立（<b>不是</b>相互独立）+ 条件概率缩圈。</p>
+<p><b>完整解答：</b>记 \(E\) 为「至少一个发生」，\(F\) 为「恰有一个发生」。</p>
+<p><b>第一步，算 \(P(E)\)。</b>独立性给 \(P(AB)=P(A)P(B)=\frac14\times\frac12=\frac18\)、\(P(BC)=\frac18\)；互不相容给 \(P(AC)=0\)，而 \(ABC\subset AC\)，故 \(P(ABC)=0\)。于是</p>
+<div class="display-math">\[P(E)=\tfrac14+\tfrac12+\tfrac14-\tfrac18-\tfrac18-0+0=\tfrac34.\]</div>
+<p><b>第二步，算 \(P(F)\)。</b>「恰有一个」＝单个概率之和 − 2×两两交之和 + 3×三交：</p>
+<div class="display-math">\[P(F)=\Bigl(\tfrac14+\tfrac12+\tfrac14\Bigr)-2\Bigl(\tfrac18+0+\tfrac18\Bigr)+3\times0=1-\tfrac14=\tfrac12.\]</div>
+<p><b>第三步，条件概率缩圈。</b>\(F\subset E\)（恰有一个发生必然至少有一个发生），所以分子不必再算 \(P(FE)\)：</p>
+<div class="display-math">\[P(F\mid E)=\frac{P(F)}{P(E)}=\frac{1/2}{3/4}=\frac23.\]</div>
+<p><b>解后反思：</b>这题的钩子是「互不相容」和「两两独立」同时出现——\(A\) 与 \(C\) 互斥。所以三者<b>不是</b>相互独立，\(P(ABC)\) 只能靠 \(ABC\subset AC=\varnothing\) 判成 0，不能写成 \(P(A)P(B)P(C)\)。</p>
+<p><b>变式训练：</b>把条件换成「\(A,B,C\) 相互独立」，\(P(A)=P(C)=\frac14\)、\(P(B)=\frac12\)，求 \(P(A\cup B\cup C)\)。</p>
+<p>答案：\(1-\frac34\times\frac12\times\frac34=1-\frac9{32}=\frac{23}{32}\)——独立类先取对立，互斥类才用容斥，两套打法对照着记。</p>
+</div>
+<div class="exam-card"><span class="tag">2020 数三 · 选择第 7 题 · 速览</span>
+<p>设 \(A,B,C\) 为三个随机事件，\(P(A)=P(B)=P(C)=\frac14\)，\(P(AB)=0\)，\(P(AC)=P(BC)=\frac1{12}\)，求「恰有一个发生」的概率。</p>
+<p>核心方法：「恰好一个」＝单个概率之和 − 2×两两交之和 + 3×三交；由 \(P(AB)=0\) 得 \(ABC=\varnothing\)，故 \(P(ABC)=0\)：</p>
+<div class="display-math">\[\Bigl(\tfrac14+\tfrac14+\tfrac14\Bigr)-2\Bigl(0+\tfrac1{12}+\tfrac1{12}\Bigr)=\tfrac34-\tfrac13=\tfrac5{12}.\]</div>
+<p><b>方法标签：</b>「恰有一个 / 恰有两个」的容斥写法 + 三交为零的判定。</p>
+</div>
+<div class="exam-card"><span class="tag">2016 数三 · 选择第 7 题 · 速览</span>
+<p>设 \(A,B\) 为两个随机事件，\(0\lt P(A)\lt1\)、\(0\lt P(B)\lt1\)，若 \(P(A\mid B)=1\)，则（　）。</p>
+<p>核心方法：\(P(A\mid B)=1\Rightarrow P(AB)=P(B)\)，即 \(B\) 几乎完全被 \(A\) 盖住。于是 \(P(A\cup B)=P(A)\)，由此得 \(P(\bar B\mid\bar A)=\frac{1-P(A\cup B)}{1-P(A)}=1\)（正确答案）；</p>
+<p>而 \(P(B\mid A)=\frac{P(B)}{P(A)}\) 一般不为 1，\(P(A\mid\bar B)=\frac{P(A)-P(B)}{1-P(B)}\) 一般不为 0——四个选项的差别全在「条件与被条件」的位置。</p>
+
+<p><b>方法标签：</b>条件概率为 1 的集合含义 + 四个方向的条件概率对照。</p>
+</div>
+<h2><a class="heading-anchor" id="events-s11"></a>9. 易错点清单</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
+<tr><td data-th="错误说法">互斥就是对立</td><td data-th="正确说法">互斥只要求交为空；对立还要求并为全集</td><td data-th="理由">“点数是1”与“点数
+
