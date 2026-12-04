@@ -176,9 +176,9 @@ body.mobile{
 
 /* ---------- 阅读进度条 ---------- */
 #readProgress{
-  position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;
   background:linear-gradient(90deg,#b45309,#d97706);
-  transition:width .08s linear;
+  transform:scaleX(0);transform-origin:0 50%;
   pointer-events:none;
 }
 
@@ -356,7 +356,6 @@ body.mobile{
   gap:8px;
   padding:10px 0;
   background:rgba(247,248,244,.96);
-  backdrop-filter:blur(6px);
   border-bottom:1px solid #d5ddd2;
 }
 .book-nav a{
@@ -2818,7 +2817,7 @@ P(D\mid +)=\frac{P(D)P(+|D)}{P(D)P(+|D)+P(D^c)P(+|D^c)}
 </tbody></table></div>
 <p class="small">全表 31 个词条按五个主题排序，与正文出现顺序一致。概率、分布函数等基础记号不再重复收录。</p>
 </section>
-</main><script>window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','button'],strict:false});});</script><script>document.querySelectorAll('.display-math').forEach(el=>el.setAttribute('tabindex','0'));</script><script>const t=document.getElementById('tocToggle'),m=document.getElementById('bookToc'),f=document.getElementById('tocFab'),k=document.getElementById('tocMask');function tog(o){var open=o===undefined?!m.classList.contains('open'):o;m.classList.toggle('open',open);if(k)k.classList.toggle('on',open);}if(t){document.querySelectorAll('main.book h1,main.book h2,main.book h3').forEach((h,i)=>{if(!h.id)h.id='section-'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName.toLowerCase();m.appendChild(a);});t.onclick=()=>tog();if(f)f.onclick=()=>tog();if(k)k.onclick=()=>tog(false);m.addEventListener('click',e=>{if(e.target.tagName==='A')tog(false)});addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});const links=[...m.querySelectorAll('a')],heads=[...document.querySelectorAll('main.book h1,main.book h2,main.book h3')];if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-12% 0px -72% 0px'});heads.forEach(h=>io.observe(h));}}</script><script>(function(){var p=document.getElementById('readProgress');if(!p)return;function u(){var h=document.documentElement,b=document.body;p.style.width=(h.scrollTop||b.scrollTop)/(h.scrollHeight-b.clientHeight)*100+'%';}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script><script>
+</main><script>window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','button'],strict:false});document.querySelectorAll('.katex-mathml').forEach(function(e){e.remove()});});</script><script>document.querySelectorAll('.display-math').forEach(el=>el.setAttribute('tabindex','0'));</script><script>const t=document.getElementById('tocToggle'),m=document.getElementById('bookToc'),f=document.getElementById('tocFab'),k=document.getElementById('tocMask');function tog(o){var open=o===undefined?!m.classList.contains('open'):o;m.classList.toggle('open',open);if(k)k.classList.toggle('on',open);}if(t){document.querySelectorAll('main.book h1,main.book h2,main.book h3').forEach((h,i)=>{if(!h.id)h.id='section-'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName.toLowerCase();m.appendChild(a);});t.onclick=()=>tog();if(f)f.onclick=()=>tog();if(k)k.onclick=()=>tog(false);m.addEventListener('click',e=>{if(e.target.tagName==='A')tog(false)});addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});const links=[...m.querySelectorAll('a')],heads=[...document.querySelectorAll('main.book h1,main.book h2,main.book h3')];if('IntersectionObserver'in window){let cur=null;const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&en.target.id!==cur){cur=en.target.id;links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));}});},{rootMargin:'-12% 0px -72% 0px'});heads.forEach(h=>io.observe(h));}}</script><script>(function(){var p=document.getElementById('readProgress');if(!p)return;function u(){var h=document.documentElement,b=document.body;var rr=(h.scrollTop||b.scrollTop)/(h.scrollHeight-b.clientHeight);p.style.transform='scaleX('+(rr<0?0:rr>1?1:rr)+')';}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script><script>
 /* 规则91执行器v2：公式按scrollWidth迭代缩放至真正放下；表格放不下自动转卡片。打印媒体下不动作。 */
 (function(){
 function pr(){try{return matchMedia('print').matches}catch(e){return false}}
@@ -2831,18 +2830,19 @@ function limitFor(k){
 }
 function fitMath(){
  if(pr())return;
- document.querySelectorAll('.katex').forEach(function(k){
-  k.style.fontSize='';
-  var fs=parseFloat(getComputedStyle(k).fontSize)||16;
-  for(var it=0;it<5;it++){
-   var r=k.getBoundingClientRect();
-   var avail=limitFor(k)-r.left-2;
-   var need=k.scrollWidth;
-   if(need<=avail||fs<=8)break;
-   fs=Math.max(8,fs*avail/need*0.96);
-   k.style.fontSize=fs.toFixed(2)+'px';
+ var ks=document.querySelectorAll('.katex'),n=ks.length,i;
+ for(i=0;i<n;i++)ks[i].style.fontSize='';
+ var jobs=[];
+ for(i=0;i<n;i++){
+  var k=ks[i],r=k.getBoundingClientRect();
+  var avail=limitFor(k)-r.left-2,need=k.scrollWidth,v='';
+  if(need>avail+1){
+   var fs=parseFloat(getComputedStyle(k).fontSize)||16;
+   if(fs>8)v=(Math.max(8,fs*avail/need*0.96)).toFixed(2)+'px';
   }
- });
+  if(v)jobs.push([k,v]);
+ }
+ for(i=0;i<jobs.length;i++)jobs[i][0].style.fontSize=jobs[i][1];
 }
 function fitTables(){
  if(pr())return;

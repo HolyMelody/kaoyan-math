@@ -20,9 +20,9 @@ body.mobile{
 
 /* ---------- 阅读进度条 ---------- */
 #readProgress{
-  position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;
   background:linear-gradient(90deg,#b45309,#d97706);
-  transition:width .08s linear;
+  transform:scaleX(0);transform-origin:0 50%;
   pointer-events:none;
 }
 
@@ -200,7 +200,6 @@ body.mobile{
   gap:8px;
   padding:10px 0;
   background:rgba(247,248,244,.96);
-  backdrop-filter:blur(6px);
   border-bottom:1px solid #d5ddd2;
 }
 .book-nav a{
