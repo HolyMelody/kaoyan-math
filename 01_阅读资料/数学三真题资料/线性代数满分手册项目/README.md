@@ -21,7 +21,7 @@
 ## 内容源说明（2026-12-04 审计）
 - `mobile/index.html` 是移动书籍版的**唯一内容源**（四主题版正文）。
 - `source/four-theme-draft/*.md` 为 2026-11-30 旧稿，缺少后续全部交互组件（exam-card、proof-ladder、inline-lab、expert 等），**勿运行** `tools/build_site.js`、`source/four-theme-draft/build_book.js`、`tools/build_two_versions.js`——它们会用旧稿覆盖当前成品。
-- 根目录 `线性代数满分手册-手机版/V2/印刷版.html` 为内联 KaTeX 字体的自包含版，由 mobile/index.html 同步生成；修改正文后需重新同步（同步脚本待补）。
+- 根目录 `线性代数满分手册-手机版/V2/印刷版.html` 为内联 KaTeX 字体的自包含版。修改 `mobile/index.html` 后运行 `py -X utf8 tools/build_standalone.py all` 重新生成三个 HTML；PDF 用无头浏览器 `--no-pdf-header-footer` 打印生成（参考 commit 记录）。
 
 
 

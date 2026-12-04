@@ -1,0 +1,33 @@
+<style>@page{size:A4;margin:17mm 15mm 18mm}@media print{body{font-size:10.5pt}}</style>
+
+<style>
+@media print{
+  @page{size:A4;margin:17mm 14mm 18mm}
+  body{font-family:"Noto Serif SC","Source Han Serif SC","SimSun","Songti SC",serif!important;font-size:12.2pt;line-height:1.85;color:#1a1a1a}
+  .book p,.book li,.book td,.book th,.book blockquote{font-family:inherit}
+  .book h1{font-size:20pt;margin:0 0 14pt}
+  .book h2{font-size:15.5pt;margin:26pt 0 10pt}
+  .book h3{font-size:12.8pt;margin:18pt 0 8pt}
+  .book h4{font-size:11.5pt}
+  .book .lead{font-size:11.5pt}
+  .book table{font-size:9.6pt;line-height:1.55}
+  .book td,.book th{padding:5px 9px}
+  .table-scroll{overflow:visible!important}
+  .book .proof-card,.book .exam-card,.book .pitfall,.book .expert,.book .figure{padding:12px 16px}
+  .book a{color:inherit!important;text-decoration:none!important}
+  .display-math{margin:10pt 0}
+  .book img{max-width:100%}
+}
+@media screen{body{font-family:"Noto Serif SC","Source Han Serif SC","SimSun","Songti SC",serif}}
+</style>
+<style>
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table,.table-scroll thead,.table-scroll tbody,.table-scroll tr,.table-scroll td{display:block;width:100%}
+  .table-scroll thead{display:none}
+  .table-scroll tr{border:1px solid var(--line);border-radius:8px;margin:10px 0;padding:8px 12px;background:#fff}
+  .table-scroll td{border:none;padding:4px 0;font-size:13.5px;line-height:1.6;text-align:left;word-break:break-word}
+  .table-scroll td[data-th]:not([data-th=""])::before{content:attr(data-th) "： ";font-weight:700;color:var(--teal)}
+}
+@media (max-width:560px){.book .display-math{font-size:.86em;padding:8px 10px}}
+</style>

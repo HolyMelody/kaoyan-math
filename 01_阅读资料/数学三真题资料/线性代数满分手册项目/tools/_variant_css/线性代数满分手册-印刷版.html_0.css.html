@@ -1,0 +1,16 @@
+<style>
+/* == 规则91补充：横向滚动零容忍（仅屏幕媒体；打印/PDF不受影响）== */
+@media screen{
+.book .display-math{overflow-x:visible}
+.book .display-math .katex-display{overflow-x:visible}
+.table-scroll.cards{overflow-x:visible}
+.table-scroll.cards table,.table-scroll.cards thead,.table-scroll.cards tbody,.table-scroll.cards tr,.table-scroll.cards td{display:block;width:100%}
+.table-scroll.cards thead{display:none}
+.table-scroll.cards tr{border:1px solid var(--line,#d5ddd2);border-radius:8px;margin:10px 0;padding:8px 12px;background:#fff}
+.table-scroll.cards td{border:none;padding:4px 0;font-size:13.5px;line-height:1.6;text-align:left;word-break:break-word}
+.table-scroll.cards td[data-th]:not([data-th=""])::before{content:attr(data-th) "\FF1A ";font-weight:700;color:var(--teal,#0b7d78)}
+.table-scroll.cards td .katex{font-size:1em}
+.katex-mathml{display:none!important}
+html{overflow-x:clip}
+}
+</style>
