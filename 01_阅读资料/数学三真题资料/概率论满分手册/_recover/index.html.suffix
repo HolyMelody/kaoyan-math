@@ -1,0 +1,1671 @@
+
+/* 真题卡·题目吸顶+解答内滚（仅屏幕；打印/PDF走线性排版不受影响） */
+.exam-stick .exam-q{position:sticky;top:10px;z-index:8;background:#f8f9f5;border:1px solid #d5ddd2;border-left:5px solid #2f5f9e;border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 10px;box-shadow:0 6px 14px rgba(50,60,55,.14)}
+.exam-stick .exam-a{max-height:62vh;overflow-y:auto;overscroll-behavior:contain;padding:2px 10px 2px 2px;scrollbar-width:thin;scrollbar-color:#b9c4cf transparent}
+.exam-stick .exam-a::-webkit-scrollbar{width:8px}
+.exam-stick .exam-a::-webkit-scrollbar-thumb{background:#c6cfc4;border-radius:4px}
+.exam-stick .exam-a::-webkit-scrollbar-track{background:transparent}
+.exam-meta{font-size:13px;color:#5b6d7e}
+<div class="exam-card exam-stick"><span class="tag">2016 数三 · 解答第 22 题 · 完整真题</span>
+<div class="exam-q">
+<p class="exam-meta"><b>考点：</b>二维均匀密度 · 独立性检验 · 离散×连续混合分布　<b>方法：</b>几何化 + 定义验证 + 分段讨论</p>
+<p><b>题目：</b>设二维随机变量 \((X,Y)\) 在区域 \(D=\{(x,y)\mid 0\lt x\lt 1,\ x^2\lt y\lt\sqrt{x}\}\) 上服从均匀分布，令 \(U=\begin{cases}1,&X\le Y,\\0,&X\gt Y.\end{cases}\)（Ⅰ）写出 \((X,Y)\) 的概率密度；</p>
+<p>（Ⅱ）问 \(U\) 与 \(X\) 是否相互独立？说明理由；（Ⅲ）求 \(Z=U+X\) 的分布函数 \(F(z)\)。</p>
+
+</div>
+<div class="exam-a">
+<p><b>思路：</b>三问共用一张图：在 \(D\) 里固定 \(x\)，\(y\) 从 \(x^2\) 跑到 \(\sqrt{x}\)（注意 \(0\lt x\lt1\) 时 \(x^2\lt x\lt\sqrt{x}\)）。密度是常数 \(1/S_D\)，所以一切概率都是"子区域面积 ÷ 总面积"。</p>
+<p>（Ⅱ）的 \(t\) 是我们自己引入的探针，不是题目给的：独立要对"任意阈值"成立，所以拿一个一般的 \(t\in(0,1)\)，分别算 \(P(U\le0,X\le t)\) 和 \(P(U\le0)\,P(X\le t)\)，两个关于 \(t\) 的函数不相等就证完。关键在区域翻译：\(U\le0\) 意思是 \(X&gt;Y\) 即 \(y\lt x\)——它把 \(D\) 的上边界 \(\sqrt{x}\) 砍低到 \(x\)（因为 \(x\lt\sqrt{x}\)），所以 \(y\) 的积分区间是 \((x^2,x)\)，不是 \((x^2,\sqrt{x})\)；而算 \(P(X\le t)\) 时没有 \(U\le0\) 这个条件，上限仍是 \(\sqrt{x}\)。两条路上限不同，乘积自然对不上。</p>
+<p>（Ⅲ）里 \(Z=U+X\)：\(U\) 只取 0 和 1，把 \(\{U+X\le z\}\) 按 \(U\) 的取值拆成两块讨论，分段点在 \(z=1\)；\(z\ge2\) 时两块合起来几乎是全概率。</p>
+<p><b>完整解答：</b>（Ⅰ）\(D\) 的面积为</p>
+<div class="display-math">\[S_D=\int_0^1\bigl(\sqrt{x}-x^2\bigr)dx=\frac{2}{3}-\frac{1}{3}=\frac{1}{3},\]</div>
+<p>均匀分布密度为常数 \(f(x,y)=1/S_D=3\)（\((x,y)\in D\)），其他处为 0。</p>
+<p>（Ⅱ）当 \(0\lt t\lt 1\) 时，\(\{U\le 0,X\le t\}=\{X\gt Y,\ X\le t\}\) 对应区域 \(0\lt x\lt t,\ x^2\lt y\lt x\)，于是</p>
+<div class="display-math">\[P\{U\le 0,X\le t\}=\int_0^t dx\int_{x^2}^{x}3\,dy=\int_0^t 3(x-x^2)\,dx=\frac{3}{2}t^2-t^3.\]</div>
+<p>边缘概率：\(P\{U\le 0\}=P\{X\gt Y\}\) 是区域 \(D\) 中 \(y\lt x\) 的部分，由对称性/直接积分得 \(1/2\)；</p>
+<div class="display-math">\[P\{X\le t\}=\int_0^t dx\int_{x^2}^{\sqrt{x}}3\,dy=2t^{3/2}-t^3.\]</div>
+<p>检验乘积：\(P\{U\le 0\}P\{X\le t\}=\frac12\bigl(2t^{3/2}-t^3\bigr)=t^{3/2}-\frac12t^3\)，与上面 \(\frac32t^2-t^3\) 在 \(0\lt t\lt 1\) 内不相等（如 \(t\to 0^+\) 两者阶不同），故 <b>\(U\) 与 \(X\) 不独立</b>。</p>
+<p>关键：不独立的证明只需找到一个 \(t\) 使等式失败，不必验证所有点。</p>
+<p>（Ⅲ）\(Z=U+X\)：\(U\) 只取 0、1，\(X\in(0,1)\)，故 \(Z\in(0,2)\) 且是离散+连续混合型。</p>
+<div class="display-math">\[F(z)=\begin{cases}0,&z\lt 0,\\[2mm]\dfrac{3}{2}z^2-z^3,&0\le z\lt 1,\\[3mm]\dfrac{1}{2}+2(z-1)^{3/2}-\dfrac{3}{2}(z-1)^2,&1\le z\lt 2,\\[3mm]1,&z\ge 2.\end{cases}\]</div>
+<p>各段推导：\(0\le z\lt 1\) 时 \(\{U+X\le z\}=\{U=0,\ X\le z\}\)（\(U=1\) 要求 \(X\le z-1\lt 0\) 不可能），概率即（Ⅱ）中 \(t=z\) 的积分；</p>
+<p>\(1\le z\lt 2\) 时拆成 \(\{U=0,X\le 1\}\cup\{U=1,X\le z-1\}\)，第一块概率为 \(P\{U=0\}=1/2\)，第二块把 \(x\) 的积分上限换成 \(z-1\)、下限仍为曲线 \(y=x^2\) 到 \(\sqrt{x}\)，得 \(\int_0^{z-1}3(\sqrt{x}-x)\,dx=2(z-1)^{3/2}-\frac32(z-1)^2\)；</p>
+<p>\(z\ge 2\) 时 \(U+X\le 2\) 几乎必然。</p>
+
+<p><b>解后反思：</b>本题是“均匀分布+区域几何化”的标准三板斧：密度常数化→事件翻译成子区域→独立性用定义验算。</p>
+<p>混合型 \(Z=U+X\) 的分布函数要按 \(U\) 的取值分类讨论，每段对应一个平面区域，绝不能套连续型卷积公式——\(U\) 是离散的，卷积不适用。</p>
+<p><b>易错边界：</b></p>
+<p>① 密度常数必须由区域面积归一，写成 3 而非 \(1/3\)；</p>
+<p>② 独立性验证时边缘概率 \(P\{X\le t\}\) 的积分限是 \(y\) 从 \(x^2\) 到 \(\sqrt{x}\)，与 \(P\{U\le0,X\le t\}\) 的上限 \(y=x\) 不同，混用即错；</p>
+<p>③ 分段点 \(z=1\) 是 \(U\) 跳变与 \(X\) 上界的交汇处，漏掉 \(z\ge 2\) 段等于分布函数不趋于 1。</p>
+
+<p><b>变式训练：</b>若把 \(U\) 改为 \(U=\mathbf 1_{\{X\gt Y\}}\)（即题中 \(U\) 的补），则 \(P\{U=1\}=1/2\)，\(Z=U+X\) 的分布函数各段系数互换角色；</p>
+<p>再试 \(W=X-Y\)（连续型差），其分布函数为 \(P(X-Y\le w)\) 对应直线 \(y=x-w\) 下方区域面积比，建议独立完成并检验 \(F_W(-\infty)=0\)、\(F_W(+\infty)=1\)。</p>
+
+</div>
+</div>
+<div class="exam-card"><span class="tag">2020 数三 · 解答第 22 题 · 完整真题</span>
+<p><b>题目：</b>设二维随机变量 \((X,Y)\) 在区域 \(D=\{(x,y)\mid 0\lt y\lt\sqrt{1-x^2}\}\)（上半单位圆）上服从均匀分布，令 \(Z_1=\mathbf 1_{\{X-Y\gt 0\}}\)、\(Z_2=\mathbf 1_{\{X+Y\gt 0\}}\)。</p>
+<p>（Ⅰ）求 \((Z_1,Z_2)\) 的概率分布；（Ⅱ）求 \(Z_1\) 与 \(Z_2\) 的相关系数。</p>
+<p><b>考点标签：</b>joint.distribution（区域均匀→0-1 联合分布律）+ joint.region_prob（面积比）+ moment.covariance（协方差/相关系数预演）。</p>
+<p><b>方法标签：</b>几何概型化：概率=面积比；0-1 变量联合分布由“半圆被两条直线分割”的四块面积确定；相关系数用 \(E(Z_1Z_2)-E(Z_1)E(Z_2)\) 标准化。</p>
+<p><b>完整解答：</b>\(D\) 是上半单位圆，面积 \(S_D=\pi/2\)，均匀分布下概率=面积比。</p>
+<p>用极坐标看直线 \(y=x\)（即 \(\theta=\pi/4\)）与 \(y=-x\)（即 \(\theta=3\pi/4\)）把半圆分成三块扇形：</p>
+<div class="display-math">\[
+\begin{gathered}
+P\{Z_1=1\}=P\{X\gt Y\}=\frac{\pi/8}{\pi/2}=\frac14\\
+P\{Z_2=1\}=P\{X+Y\gt 0\}=\frac{3\pi/8}{\pi/2}=\frac34
+\end{gathered}
+\]</div><figure class="figure"><svg viewBox="0 0 700 300" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="半单位圆被两条直线分成的三个扇形区域及其概率">
+<text x="185" y="24" text-anchor="middle" font-size="14" fill="#103452">上半单位圆被 y=x 与 y=−x 分成三个扇形</text>
+<defs><marker id="mC1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5b6d7e"/></marker></defs>
+<path d="M55,185 A130,130 0 0 1 315,185 Z" fill="#dbe9f2" fill-opacity="0.55" stroke="#4a6fa5" stroke-width="1.8"/>
+<line x1="30" y1="185" x2="340" y2="185" stroke="#5b6d7e" stroke-width="1.6" marker-end="url(#mC1)"/>
+<line x1="185" y1="235" x2="185" y2="35" stroke="#5b6d7e" stroke-width="1.6" marker-end="url(#mC1)"/>
+<line x1="185" y1="185" x2="277" y2="93" stroke="#92400e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="185" y1="185" x2="93" y2="93" stroke="#92400e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M185,185 L315,185 L277,93 Z" fill="#f6d9b8" fill-opacity="0.9"/>
+<path d="M185,185 L277,93 L93,93 Z" fill="#fff" fill-opacity="0.65"/>
+<path d="M185,185 L93,93 L55,185 Z" fill="#e4ece2" fill-opacity="0.9"/>
+<line x1="185" y1="185" x2="277" y2="93" stroke="#92400e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="185" y1="185" x2="93" y2="93" stroke="#92400e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<circle cx="185" cy="185" r="3" fill="#33475c"/>
+<text x="248" y="160" text-anchor="middle" font-size="12" fill="#92400e" font-weight="bold">X&gt;Y 且 X+Y&gt;0</text>
+<text x="248" y="178" text-anchor="middle" font-size="12" fill="#92400e">P = 1/4</text>
+<text x="185" y="140" text-anchor="middle" font-size="12" fill="#1d4e79" font-weight="bold">X≤Y 且 X+Y&gt;0</text>
+<text x="185" y="158" text-anchor="middle" font-size="12" fill="#1d4e79">P = 1/2</text>
+<text x="122" y="160" text-anchor="middle" font-size="12" fill="#3c5a44" font-weight="bold">X+Y≤0</text>
+<text x="122" y="178" text-anchor="middle" font-size="12" fill="#3c5a44">P = 1/4</text>
+<text x="275" y="80" font-size="11" fill="#92400e">y=x（θ=45°）</text>
+<text x="82" y="80" font-size="11" fill="#92400e">y=−x（θ=135°）</text>
+<text x="330" y="200" font-size="10" fill="#8a9aa8">1</text><text x="40" y="200" font-size="10" fill="#8a9aa8">−1</text>
+<line x1="400" y1="60" x2="400" y2="240" stroke="#d5ddd2" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="550" y="85" text-anchor="middle" font-size="13" fill="#103452" font-weight="bold">扇形面积 ÷ 半圆面积 π/2</text>
+<text x="550" y="115" text-anchor="middle" font-size="12" fill="#5b6d7e">橙色扇形角 45° → 面积 π/8 → P=1/4</text>
+<text x="550" y="140" text-anchor="middle" font-size="12" fill="#5b6d7e">中间扇形角 90° → 面积 π/4 → P=1/2</text>
+<text x="550" y="165" text-anchor="middle" font-size="12" fill="#5b6d7e">左侧扇形角 45° → 面积 π/8 → P=1/4</text>
+<text x="550" y="200" text-anchor="middle" font-size="12" fill="#92400e">{X&gt;Y}⊂{X+Y&gt;0}：橙色整个</text>
+<text x="550" y="220" text-anchor="middle" font-size="12" fill="#92400e">落在蓝色里，所以 P{Z1=1,Z2=0}=0</text>
+</svg><figcaption>这道真题的「面积比」是三块扇形面积各除以半圆面积 π/2：两条直线 y=x、y=−x 把半圆切成 45°+90°+45° 三块，概率直接读成 1/4、1/2、1/4——联合分布律就是这三块面积的归一化。</figcaption></figure>
+<p>又 \(\{X\gt Y\}\subset\{X+Y\gt 0\}\)（支撑 \(D\) 内 \(y\gt 0\)，故 \(x\gt y\gt 0\) 时必有 \(x+y\gt 0\)；边界测度为零可忽略），故</p>
+<div class="display-math">\[
+\begin{gathered}
+P\{Z_1=1,Z_2=1\}=\tfrac14,\quad P\{Z_1=0,Z_2=1\}=\tfrac12\\
+P\{Z_1=1,Z_2=0\}=0,\quad P\{Z_1=0,Z_2=0\}=\tfrac14
+\end{gathered}
+\]</div>
+<p>（Ⅱ）\(EZ_1=\frac14,\ EZ_2=\frac34\)，0-1 变量方差 \(DZ=p(1-p)\)，故 \(DZ_1=DZ_2=\frac{3}{16}\)；</p>
+<p>又 \(Z_1Z_2=Z_1\)（因 \(\{Z_1=1\}\subset\{Z_2=1\}\)），所以 \(E(Z_1Z_2)=\frac14\)，</p>
+<div class="display-math">\[\operatorname{Cov}(Z_1,Z_2)=\frac14-\frac14\cdot\frac34=\frac1{16},\qquad \rho=\frac{1/16}{\sqrt{3/16}\sqrt{3/16}}=\frac{1/16}{3/16}=\frac13.\]</div>
+<p><b>解后反思：</b>本题漂亮在“连续均匀→离散 0-1”的降维：连续平面区域被两条直线切成扇形，概率全是面积比，联合分布律直接读出来。</p>
+<p>第二问的技巧是发现 \(Z_1Z_2=Z_1\)——包含关系让乘积期望免积分。</p>
+<p><b>易错边界：</b></p>
+<p>① 面积必须除以 \(S_D=\pi/2\) 而不是单位圆面积 \(\pi\)，漏除因子 2 会让概率和不为 1；</p>
+<p>② \(\{X&gt;Y\}\subset\{X+Y&gt;0\}\) 的包含关系要严格验证（第三象限不在 \(D\) 内），直接假设包含可能出错；</p>
+<p>③ 0-1 变量方差公式 \(p(1-p)\) 要记牢，写成 \(p^2(1-p)^2\) 是常见错误。</p>
+
+<p><b>变式训练：</b>若改问 \(Z_1,Z_2\) 的独立性：联合分布中 \(P\{Z_1=1,Z_2=0\}=0\) 但两边缘概率均为正，乘积非零——故不独立，与 \(\rho=1/3\ne 0\) 一致（不相关与独立的关系留待主题二细辨）。</p>
+</div>
+<h2><a class="heading-anchor" id="joint-s10"></a>8. 易错点清单</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
+<tr><td data-th="错误说法">边缘分布能还原联合分布</td><td data-th="正确说法">边缘决定不了联合；必须补“独立”才有 \(f=f_Xf_Y\)</td><td data-th="理由">同边缘可对应无穷多种联合（本节引子反例）</td></tr>
+<tr><td data-th="错误说法">联合密度的积分限总是 \(-\infty\) 到 \(+\infty\)</td><td data-th="正确说法">边缘密度积分限由支撑区域决定</td><td data-th="理由">\(f(x,y)\) 只在 \(D\) 上非零，越界部分积分为零但要写对区间</td></tr>
+<tr><td data-th="错误说法">条件密度 \(f(x,y)/f_X(x)\)</td><td data-th="正确说法">条件 \(Y\mid X\) 要除以 \(f_X(x)\)，条件 \(X\mid Y\) 除以 \(f_Y(y)\)</td><td data-th="理由">分母是“被条件变量”的边缘密度，写反即条件与被条件颠倒</td></tr>
+<tr><td data-th="错误说法">\(E(XY)=E(X)E(Y)\) 恒成立</td><td data-th="正确说法">仅独立时成立；不独立须对联合分布求和/积分</td><td data-th="理由">\(E(XY)\) 的定义就是二重积分，拆积需要 \(f=f_Xf_Y\)</td></tr>
+<tr><td data-th="错误说法">max/min 对密度相乘</td><td data-th="正确说法">对分布函数操作：\(F_{\max}=F_XF_Y\)、\(F_{\min}=1-(1-F_X)(1-F_Y)\)</td><td data-th="理由">“全不超过”与“至少一个不超过”是事件概率的乘积/补集</td></tr>
+<tr><td data-th="错误说法">卷积公式对任何 \(X,Y\) 成立</td><td data-th="正确说法">\(f_Z=\int f_X(x)f_Y(z-x)dx\) 需要 \(X,Y\) 独立</td><td data-th="理由">不独立时 \(Z\) 的密度要对 \(f(x,y)\) 在直线 \(x+y=z\) 上积分，不是简单卷积</td></tr>
+<tr><td data-th="错误说法">事件独立推出随机变量独立</td><td data-th="正确说法">事件独立只对那两个事件成立，不等于联合密度分解</td><td data-th="理由">2022 选择第 10 题：\(\{\max=2\}\) 与 \(\{\min=1\}\) 独立但 \(X,Y\) 不独立</td></tr>
+<tr><td data-th="错误说法">支撑是圆域/三角形也可能独立</td><td data-th="正确说法">连续型支撑非矩形 \(\Rightarrow\) 必不独立</td><td data-th="理由">边缘支撑是投影区间，乘积支撑是矩形，形状不匹配</td></tr>
+<tr><td data-th="错误说法">均匀分布密度写成 \(1/S_D\) 就完事</td><td data-th="正确说法">密度常数=\(1/S_D\)，但概率计算仍是“子区域面积/\(S_D\)”</td><td data-th="理由">2020 题半圆面积是 \(\pi/2\) 不是 \(\pi\)，忘除因子概率和不为 1</td></tr>
+<tr><td data-th="错误说法">混合型 \(Z=U+X\) 可套卷积</td><td data-th="正确说法">离散+连续混合按 \(U\) 的取值分类写分段 \(F_Z\)</td><td data-th="理由">\(U\) 没有密度，卷积公式不适用；分布函数法分段讨论才通用</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="joint-s11"></a>9. 本节小结与连接</h2>
+<p>本节建立了二维随机变量的完整语言：联合分布函数 \(F(x,y)\) 与联合密度 \(f(x,y)\) 是“全部信息”，边缘密度是“投影信息”，条件密度是“缩圈信息”；独立性由乘积关系判定，且边缘分布单独不足以还原联合。</p>
+<p>函数分布统一走“先写分布函数再求导”路线，几何概型变换退化为面积比计算。</p>
+<p>真题上，2016/2020 两道解答题展示了区域均匀分布的标准解法，2022/2024/2026 的选择填空则反复考察 max/min 与边缘-联合关系。</p>
+<p>下一主题进入 <a href="#moment">数字特征</a>：期望、方差、协方差、相关系数。那里会回答本节留下的问题——\(E(XY)\) 怎样算、协方差与独立性/不相关性是什么关系、二维正态为什么“不相关即独立”。</p>
+<p class="small">实验链接：<a href="../desktop/labs.html#joint">联合分布散点</a> · <a href="../desktop/labs.html#joint">边缘分布还原</a>（desktop 端可交互，mobile 端配套说明在 labs 页）。</p>
+<div class="expert"><b>如果你已经会了：</b>\(F\) 的右连续不是技术性的礼貌要求，它就是“跳跃等于原子”。\(F\) 在每个跳跃点的高度差正好是 \(P(X=x_k)\)，右连续保证这一跳算在 \(x_k\) 自己身上；改成左连续，同一个跳跃就被划给了左边那个点，\(P(X=x_k)\) 立刻错位。所以这条性质不是定义里的装饰，是把离散部分定位到正确位置的装置。</div>
+<h2><a class="heading-anchor" id="dist-s30"></a>遇到什么题，第一步用什么（速查表）</h2>
+<p>卡住的时候先在这里找入口，再回对应小节看理由。</p>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目里的信号</th><th>第一步</th><th>去哪节</th></tr></thead><tbody>
+<tr><td data-th="题目里的信号">求分布函数 \(F(x)\)</td><td data-th="第一步">写 \(P(X\le x)\)，按 \(x\) 分段讨论</td><td data-th="去哪节">Part A §2</td></tr>
+<tr><td data-th="题目里的信号">离散型求分布律</td><td data-th="第一步">列出 \(X\) 的所有可能取值及对应概率</td><td data-th="去哪节">Part A §3</td></tr>
+<tr><td data-th="题目里的信号">连续型求密度</td><td data-th="第一步">先求 \(F(x)\) 再求导</td><td data-th="去哪节">Part A §2–3</td></tr>
+<tr><td data-th="题目里的信号">认出什么分布</td><td data-th="第一步">对六大人物卡：二项/泊松/均匀/指数/正态/几何</td><td data-th="去哪节">Part A §4</td></tr>
+<tr><td data-th="题目里的信号">\(Z=g(X)\) 的分布</td><td data-th="第一步">先写 \(F_Z(z)=P(g(X)\le z)\)，能积就积</td><td data-th="去哪节">Part A §5</td></tr>
+<tr><td data-th="题目里的信号">二维联合求边缘</td><td data-th="第一步">对另一个变量积分（连续）或求和（离散）</td><td data-th="去哪节">Part B §2–3</td></tr>
+<tr><td data-th="题目里的信号">判断独立</td><td data-th="第一步">连续型查 \(f(x,y)=f_Xf_Y\)；离散型查表</td><td data-th="去哪节">Part B §4</td></tr>
+<tr><td data-th="题目里的信号">条件分布</td><td data-th="第一步">\(f_{X\mid Y}=f(x,y)/f_Y(y)\)</td><td data-th="去哪节">Part B §3</td></tr>
+<tr><td data-th="题目里的信号">二维正态</td><td data-th="第一步">标准化；不相关⇔独立（仅此例外）</td><td data-th="去哪节">Part B §3</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="dist-s31"></a>教回去：用三句话复述这一章</h2>
+<p>合上书，试着用自己的话说出这三句。说不出来就去对应的节，不要全章重读。</p>
+<ol>
+<li><b>它解决什么问题？</b> 分布函数把“事件概率”统一成“区间概率”；一维看 \(F(x)/f(x)\)，多维必须看联合 \(F(x,y)/f(x,y)\)，边缘是投影、不能还原。</li>
+<li><b>靠什么条件？</b> \(F\) 非降、右连续、趋于 0 和 1；\(f\ge0\) 且积分为 1；独立 ⇔ 联合=边缘乘积。</li>
+<li><b>和哪个旧概念怎么连？</b> 条件概率是分布函数的地基（\(F(x)=P(X\le x)\)）；独立性的事件版在导读语言层，变量版在 Part B——同一条公理两种写法。</li>
+</ol>
+<h2><a class="heading-anchor" id="dist-s32"></a>同一个套路，换一组数</h2>
+<p>设 \(X\sim U(0,1)\)，求 \(Z=X^2\) 的密度函数。</p>
+<div class="ans-open"><p class="ans-label">答案</p><p>\(0\lt z\lt 1\) 时 \(F_Z(z)=P(X^2\le z)=P(0\le X\le\sqrt z)=\sqrt z\)，两边求导得 \(f_Z(z)=\dfrac{1}{2\sqrt z}\)；其余 \(z\) 处为 0。</p>
+<p>这就是分布函数法的标准动作：先累积、再求导。</p></div>
+<h2><a class="heading-anchor" id="ex-dist"></a>综合例题：一个区域串起整章</h2>
+<div class="eg" data-eg="ex-dist"><b>题目</b>
+<p>设 \((X,Y)\) 在 \(D=\{0\lt y\lt x\lt1\}\) 上服从均匀分布。</p>
+<p>求：(1) 密度常数；(2) 两个边缘密度，并判断独立；(3) \(Z=X+Y\) 的密度；(4) \(E(Z),D(Z),\operatorname{Cov}(X,Y)\) 与 \(\rho\)。</p>
+
+<div class="ans-open"><p class="ans-label">解答</p>
+<p>(1) \(D\) 的面积是 \(\frac12\)，所以 \(f=2\)。</p>
+<p>(2) \(f_X(x)=\int_0^x 2\,dy=2x\)，\(f_Y(y)=\int_y^1 2\,dx=2(1-y)\)。\(f_Xf_Y=4x(1-y)\ne2\)，不独立。</p>
+<p>(3) \(0\lt z\lt1\)：区域 \(\{x+y\le z\}\) 的面积是 \(\frac{z^2}{4}\)，\(F_Z(z)=\frac{z^2/4}{1/2}=\frac{z^2}{2}\)，故 \(f_Z(z)=z\)。</p>
+<p>\(1\lt z\lt2\)：补区域面积 \(\int_{z/2}^1(2x-z)\,dx=1-z+\frac{z^2}{4}\)，\(F_Z=2z-1-\frac{z^2}{2}\)，故 \(f_Z(z)=2-z\)。</p>
+<p>(4) \(E(X)=\int_0^1 2x^2 dx=\frac23\)，\(E(Y)=\int_0^1 2y(1-y)dy=\frac13\)，相加得 \(E(Z)=1\)。</p>
+<p>\(E(Z^2)=\int_0^1 z^3 dz+\int_1^2 z^2(2-z)dz=\frac14+\frac43-\frac5{12}=\frac76\)，故 \(D(Z)=\frac16\)。</p>
+<p>\(E(XY)=\int_0^1\int_0^x 2xy\,dy\,dx=\frac14\)，\(\operatorname{Cov}=\frac14-\frac29=\frac1{36}\)；</p>
+<p>\(D(X)=D(Y)=\frac1{18}\)，\(\rho=\frac{1/36}{1/18}=\frac12\)。</p>
+<p>核对：\(D(X)+D(Y)+2\operatorname{Cov}=\frac1{18}+\frac1{18}+\frac1{18}=\frac16=D(Z)\) ✓</p>
+</div></div>
+<h2><a class="heading-anchor" id="dist-s33"></a>本章回收：剥掉比喻之后</h2>
+<p>比喻可以忘，下面五条是评分点本身：\(F(x)\) 非降、右连续、\(F(-\infty)=0\)、\(F(+\infty)=1\)；\(f(x)\ge0\) 且 \(\int f=1\)；联合分布唯一决定边缘与条件。反之不行；独立 ⇔ 联合=边缘乘积；函数分布首选分布函数法。</p>
+<p>五条背下来，这一章的题就没有结构性障碍。</p>
+</section>
+<section class="book-section" id="moment"><h1><a class="heading-anchor" id="moment-s1"></a>主题二：数字特征</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html#joint">协方差与相关系数实验</a></blockquote><h2><a class="heading-anchor" id="moment-s0a"></a>读这一章之前：三分钟回血</h2>
+<div class="proof-note"><b>这一章只回答三个问题。</b>
+<ol>
+<li><b>为什么不直接用分布函数？</b> \(F(x)\) 信息全但太复杂。期望 \(E(X)\)、方差 \(D(X)\)、协方差 \(\operatorname{Cov}(X,Y)\) 是分布的“三围”——信息有损，但计算大幅简化，选择填空的主力。</li>
+<li><b>期望和方差各管什么？</b> 期望是分布的重心（一阶矩），方差是离重心的平均距离平方（二阶中心矩）。</li>
+<li><b>协方差和相关系数管什么？</b> 两个变量是同涨同落还是此消彼长——\(\operatorname{Cov}\) 带单位、\(\rho\in[-1,1]\) 无量纲，是“联动方向”的量化。</li>
+</ol>
+<p>它调用主题一的分布函数/密度和导读的独立性定义；下面“0. 前置词”当场重认。</p></div>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目长什么样</th><th>用哪几个概念</th><th>去哪节</th></tr></thead><tbody>
+<tr><td data-th="题目长什么样">求 \(E(X)\)、\(D(X)\)</td><td data-th="用哪几个概念">分布律/密度求和、性质线性性</td><td data-th="去哪节">§1–2、§5</td></tr>
+<tr><td data-th="题目长什么样">求 \(\operatorname{Cov}\)、\(\rho\)</td><td data-th="用哪几个概念">\(E(XY)-E(X)E(Y)\)</td><td data-th="去哪节">§3</td></tr>
+<tr><td data-th="题目长什么样">判断独立/不相关/正交</td><td data-th="用哪几个概念">三兄弟关系 + 反例</td><td data-th="去哪节">§3</td></tr>
+<tr><td data-th="题目长什么样">高阶矩、矩母函数注记</td><td data-th="用哪几个概念">矩的定义与存在性</td><td data-th="去哪节">§4</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="moment-s0"></a>0. 四个前置词，当场重新认一遍</h2>
+<p>本章站在主题一和导读的肩膀上，这四个词每隔一段就要用，先当场认一遍。</p>
+<h3>分布函数/密度：期望的原料</h3>
+<p>\(E(X)=\sum x_kp_k\)（离散）或 \(\int xf(x)dx\)（连续）——期望就是“把每个取值乘以它的概率再加起来”。\(f(x)\) 来自主题一 Part A。</p>
+<h3>独立性：期望乘法拆开的唯一合法理由</h3>
+<p>独立时 \(E(XY)=E(X)E(Y)\)，于是 \(\operatorname{Cov}=0\)。注意方向：独立⇒不相关。反之只有二维正态成立——这是本章最高频的陷阱。</p>
+<h3>期望的线性性：不需要独立</h3>
+<p>\(E(aX+bY)=aE(X)+bE(Y)\) 永远成立，不需要独立；但 \(E(XY)=E(X)E(Y)\) 需要独立。这条不对称是做题分水岭。</p>
+<h3>矩：期望的推广</h3>
+<p>\(k\) 阶原点矩 \(E(X^k)\)、\(k\) 阶中心矩 \(E[(X-EX)^k]\)。期望是一阶原点矩、方差是二阶中心矩——记住这个对应，其余矩都是同一套定义换指数。</p><h2><a class="heading-anchor" id="moment-s2"></a>引子：分布太复杂，先拿三个数</h2>
+<p>前面学到的分布函数 \(F(x)=P(X\le x)\) 能刻画随机变量的<b>全部信息</b>。但它往往很复杂：一条阶梯曲线、一段密度曲线。</p>
+<p>做题和应用时，我们常常不需要这么多信息，只想问三个朴素的问题：分布的<b>中心位置</b>在哪？数据有多<b>分散</b>？两个变量是<b>同涨同落还是此消彼长</b>？</p>
+<p><strong>数字特征</strong>就是回答这三个问题的三个数：期望 \(E(X)\) 摘要中心位置，方差 \(D(X)\) 摘要离散程度，协方差与相关系数 \(\operatorname{Cov}(X,Y)\)、\(\rho(X,Y)\) 摘要两个变量的联动方向。</p>
+<p>代价是信息有损——同一组数字特征可以对应不同的分布——但收益是计算大幅简化，这正是它能在选择填空中反复出现的原因。</p>
+<p>本主题的总链条是：</p>
+<div class="display-math">\[
+\begin{gathered}E(X)\rightarrow D(X)\rightarrow \text{矩 }E(X^k)\\\rightarrow \operatorname{Cov}(X,Y)\rightarrow \rho(X,Y)\end{gathered}
+\]</div>
+<h2><a class="heading-anchor" id="moment-s3"></a>1. 数学期望 E(X)：分布的重心</h2>
+<p class="lead" data-lead="moment-s3"><b>一句话：</b>期望是重心：Σ xp 或 ∫ xf，线性运算可以随便拆。</p>
+<div class="eg" data-eg="moment-s3"><b>先算一张彩票</b>
+<p>一张彩票：中 100 元的概率 \(0.1\)，不中得 0 元。\(E(X)=100\times0.1=10\) 元。票价 8 元时，长期每张平均赚 2 元。</p>
+<p>——期望答的是“长期平均”，不是“这次会怎样”，也不是“最可能的取值”（最可能是 0）。</p><p><b>换结构：</b>同一张彩票求 \(E(X^2)=100^2\times0.1=1000\)（单位变成元²）——对 \(X^2\) 求期望，公式不变，单位跟着变。</p>
+<p><b>边界：</b>期望可以不存在——柯西分布算不出“平均”；\(\int|x|f(x)dx=\infty\) 时，这个数根本没有定义。</p>
+</div>
+
+<p>期望回答“平均取多少”。对离散型随机变量（取值 \(x_1,x_2,\ldots\)，概率 \(p_k=P(X=x_k)\)），期望是取值按概率加权的和：</p>
+<div class="display-math">\[E(X)=\sum_k x_k\,p_k.\]</div>
+<p>对连续型随机变量（密度 \(f(x)\)，即单位长度上的概率密度），求和退化为积分：</p>
+<div class="display-math">\[E(X)=\int_{-\infty}^{+\infty} x\,f(x)\,dx.\]</div>
+<p>两式的统一含义：把每个可能结果乘以它发生的概率，再全部加起来。</p>
+<p>注意期望存在的前提是上述求和/积分绝对收敛，即 \(E|X|&lt;\infty\)——密度归一化只保证 \(f\) 合法，不保证期望存在（2023 年数三第 22 题就考了 \(Y=e^X\) 的期望发散）。</p>
+<h3>1.1 函数的期望：不用先求 \(Y=g(X)\) 的分布</h3>
+<p>若想算 \(Y=g(X)\) 的期望，<b>不必</b>先求 \(Y\) 的分布律或密度——直接对原变量 \(X\) 加权即可，这叫<b>函数期望公式</b>：</p>
+<div class="display-math">\[
+\begin{gathered}
+E[g(X)]=\sum_k g(x_k)\,p_k\quad\text{（离散）}\\
+E[g(X)]=\int g(x)\,f(x)\,dx\quad\text{（连续）}
+\end{gathered}
+\]</div>
+<p>例如 \(X\sim U(0,1)\)（0 到 1 上的均匀分布），\(E(X^2)=\int_0^1 x^2\,dx=1/3\)，而不是先求 \(X^2\) 的密度再算——后者完全可行但多此一举。</p>
+<p>求 \(E[g(X)]\) 的标准动作就是“把 \(g(x)\) 塞进积分”。</p>
+<h3>1.2 期望的性质：线性性最重要</h3>
+<div class="card">
+<div class="fline"><b>性质 1（常数与线性）</b><span class="formula">\(E(aX+b)=aE(X)+b\)，其中 \(a,b\) 为常数</span></div>
+<div class="fline"><b>性质 2（线性可加）</b><span class="formula">\(E(aX+bY)=aE(X)+bE(Y)\)，<b>不需要</b> \(X,Y\) 独立</span></div>
+<div class="fline"><b>性质 3（函数期望）</b><span class="formula">\(E[g(X)]\) 按上节公式直接计算</span></div>
+</div>
+<p>性质 2 是期望最强大的地方：<b>线性性对任何两个（甚至有限个）随机变量都成立</b>，不需要独立。直觉上，期望是“加权平均”，平均的线性组合当然还是加权平均。</p>
+<p>注意它只对<b>一阶</b>运算封闭——\(E(XY)\) 不能拆成 \(E(X)E(Y)\)，除非独立（这是全章第一大易错点，见第 9 节）。</p>
+<p><b>简化工具（尾概率公式）：</b>对非负随机变量，期望可以写成“存活概率”的积分：</p>
+<div class="display-math">\[E(X)=\int_0^{+\infty} P(X&gt;x)\,dx-\int_{-\infty}^{0} P(X&lt;x)\,dx.\]</div>
+<p>当 \(X\ge 0\) 时第二项为零，只剩 \(E(X)=\int_0^{+\infty}P(X&gt;x)\,dx\)。</p>
+<p>它的用处是：有时分布函数或生存函数比密度更好算（典型用法：只给生存函数 \(P(X&gt;x)\) 而没给密度时，直接积 \(P(X&gt;x)\) 更快，比如指数分布一步得到 \(E(X)=1/\lambda\)。</p>
+<p>2020 年数三第 23 题考的是条件生存概率与 MLE，不是这条公式，别混）。</p>
+<p><b>条件期望一瞥：</b>\(E[E(Y\mid X)]=E(Y)\)——先按 \(X\) 的不同取值算条件期望，再对 \(X\) 平均，结果仍是无条件期望。这叫全期望公式，是后续抽样分布与估计的隐含工具，本节只需记住结论。</p>
+<figure class="figure"><svg viewBox="0 0 700 265" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="期望是密度曲线下区域的重心横坐标">
+<line x1="120" y1="200" x2="590" y2="200" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mM1)"/>
+<line x1="130" y1="205" x2="130" y2="55" stroke="#5b6d7e" stroke-width="1.4"/>
+<defs><marker id="mM1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5b6d7e"/></marker></defs>
+<path d="M140 200 C190 199 240 195 275 160 C300 135 325 105 350 88 C375 105 400 135 425 160 C460 195 510 199 560 200" fill="none" stroke="#b45309" stroke-width="2.6"/>
+<path d="M140 200 C190 199 240 195 275 160 C300 135 325 105 350 88 C375 105 400 135 425 160 C460 195 510 199 560 200 L560 200 L140 200 Z" fill="#b45309" fill-opacity="0.10"/>
+<line x1="350" y1="88" x2="350" y2="238" stroke="#92400e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polygon points="350,218 330,242 370,242" fill="#92400e"/>
+<text x="362" y="228" font-size="13" fill="#92400e">支点 μ = E(X)</text>
+<text x="352" y="70" text-anchor="middle" font-size="12" fill="#5b6d7e">密度曲线 f(x)</text>
+<text x="350" y="262" text-anchor="middle" font-size="13" fill="#103452">E(X)=∫x·f(x)dx：把曲线下的「质量」沿 x 加权，恰好平衡在 μ 处</text>
+<g font-size="11" fill="#8a9aa8">
+<text x="200" y="220">x</text>
+</g>
+</svg><figcaption>期望的几何意义：密度曲线下区域像一块薄板，E(X) 就是它的重心横坐标——离中心远的区域被 x 权重放大，所以 E(X)=∫xf(x)dx 是「面积加权平均」。</figcaption></figure>
+<h2><a class="heading-anchor" id="moment-s4"></a>2. 方差 D(X)：离重心有多远</h2>
+<p class="lead" data-lead="moment-s4"><b>一句话：</b>方差是离重心的平均平方距离：D(X)=E(X²)−(EX)²。</p>
+<p>期望只给中心，不管波动。两个分布可以有相同期望但一个极稳一个极飘，方差（variance，词根 <i>vary</i> 意为“分歧、偏离”）就是度量这批数据跟中心平均值有多“意见不统一”的数：</p>
+<div class="display-math">\[D(X)=\operatorname{Var}(X)=E\bigl[(X-E(X))^2\bigr].\]</div>
+<p>意思是：每个结果离期望的偏差平方后取期望。平方的用意有两个：消掉正负号（偏离方向不重要，偏离大小重要），并惩罚大偏离。实际计算用等价形式更快：</p>
+<div class="display-math">\[
+\begin{aligned}
+D(X)&=E\bigl[(X-EX)^2\bigr]=E\bigl[X^2-2X\,EX+(EX)^2\bigr]\\
+&=E(X^2)-2EX\cdot EX+(EX)^2=E(X^2)-\bigl[E(X)\bigr]^2.
+\end{aligned}
+\]</div>
+<p>推导只用了期望的线性性（第二项 \(EX\) 是常数可提出）。记住口诀：<b>方差 = 二阶原点矩 − 期望的平方</b>。</p>
+<p>注意符号方向：是 \(E(X^2)\) 减 \([E(X)]^2\)，反过来写是负数，绝无可能——方差恒非负。</p>
+<h3>2.1 方差的性质与标准差</h3>
+<div class="card">
+<div class="fline"><b>非负性</b><span class="formula">\(D(X)\ge 0\)，且 \(D(X)=0\iff X=E(X)\) 几乎必然成立（分布退化为常数）</span></div>
+<div class="fline"><b>平移不变</b><span class="formula">\(D(X+c)=D(X)\)（加常数不改变波动）</span></div>
+<div class="fline"><b>缩放平方</b><span class="formula">\(D(aX)=a^2D(X)\)（单位变了要平方）</span></div>
+<div class="fline"><b>独立可加</b><span class="formula">\(X,Y\) 独立（或不相关）时 \(D(X+Y)=D(X)+D(Y)\)</span></div>
+<div class="fline"><b>一般公式</b><span class="formula">\(D(X\pm Y)=D(X)+D(Y)\pm2\operatorname{Cov}(X,Y)\)</span></div>
+</div>
+<p>一般公式说明：两个变量同涨同落（协方差为正）时，和的波动被放大；此消彼长（协方差为负）时被抵消。</p>
+<p><b>标准差</b> \(\sigma(X)=\sqrt{D(X)}\) 与原变量同单位，量级更直观，相关系数分母就用它。</p>
+<p><b>切比雪夫不等式预告：</b>对任意随机变量与任意 \(\varepsilon&gt;0\)，</p>
+<div class="display-math">\[P\bigl(|X-E(X)|\ge\varepsilon\bigr)\le \frac{D(X)}{\varepsilon^2}.\]</div>
+<p>它给出“偏离期望超过 \(\varepsilon\) 的概率有保底上界”——方差越小，分布越集中。这是下一主题大数定律与中心极限定理的发动机，详细证明与应用在 <a href="#limit">主题三</a> 展开。</p>
+<figure class="figure"><svg viewBox="0 0 700 260" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="方差对比：同均值下宽窄两条密度曲线">
+<line x1="80" y1="205" x2="660" y2="205" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mM2)"/>
+<defs><marker id="mM2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5b6d7e"/></marker></defs>
+<path d="M125 205 C200 204 280 195 315 178 C335 168 345 166 350 165 C355 166 365 168 385 178 C420 195 500 204 575 205" fill="none" stroke="#8a9aa8" stroke-width="2.4"/>
+<path d="M237 205 C270 204 300 195 322 165 C338 145 345 132 350 125 C355 132 362 145 378 165 C400 195 430 204 462 205" fill="none" stroke="#b45309" stroke-width="2.6"/>
+<line x1="350" y1="60" x2="350" y2="240" stroke="#92400e" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="270" y1="205" x2="270" y2="140" stroke="#4a6fa5" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="430" y1="205" x2="430" y2="140" stroke="#4a6fa5" stroke-width="1.2" stroke-dasharray="4 4"/>
+<line x1="270" y1="150" x2="430" y2="150" stroke="#4a6fa5" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="350" y="112" text-anchor="middle" font-size="12" fill="#92400e">D(X) 小：窄而高，质量集中</text>
+<text x="350" y="255" text-anchor="middle" font-size="13" fill="#103452">同一中心 μ，宽度（离散程度）不同 ⇒ 方差 D(X) 不同；σ 越大曲线越扁越宽</text>
+<text x="350" y="228" text-anchor="middle" font-size="12" fill="#4a6fa5">μ ± ε 典型波动区间</text>
+<text x="462" y="150" font-size="11" fill="#8a9aa8">D(X) 大</text>
+</svg><figcaption>方差度量「离期望有多远」：两条密度曲线重心相同，窄而高者方差小、宽而矮者方差大——这正是切比雪夫不等式「方差小则偏离期望的概率有保底上界」的图像基础。</figcaption></figure>
+<div class="eg"><b>三个例子：协方差与 ρ 到底量的是什么</b>
+<p><b>例子 1（生成性：双线性让交叉项自己抵消）：</b>已知 \(D(X)=4\)、\(D(Y)=9\)、\(\operatorname{Cov}(X,Y)=3\)。</p>
+<p>展开 \(\operatorname{Cov}(X+Y,X-Y)=D(X)-D(Y)=4-9=-5\)——两个协方差项一正一负抵消。</p>
+<p>再算 \(D(X+Y)=4+9+6=19\)、\(D(X-Y)=4+9-6=7\)，所以 \(\rho(X+Y,X-Y)=\dfrac{-5}{\sqrt{19\times7}}\approx-0.434\)。2023 年数三第 16 题就是这个骨架。</p>
+
+<p><b>例子 2（换结构：\(\rho=0\) 只砍掉线性）：</b>\(X\sim N(0,1)\)，\(Y=X^2\)。</p>
+<p>\(\operatorname{Cov}(X,Y)=E(X^3)-E(X)E(Y)=0-0=0\)，故 \(\rho=0\)；但 \(P(Y\gt1)=P(|X|\gt1)=0.317\)，而 \(P(Y\gt1\mid X\gt1)=1\)——知道了 \(X\)，\(Y\) 就定了，两者绝不独立。\(\rho=0\) 只说明散点没有线性倾斜，弯的关系它看不见。</p>
+<p><b>例子 3（反例：常数变量没有相关系数）：</b>取 \(X\) 等可能取 \(\pm1\)、\(Y=X^2\equiv1\)。</p>
+<p>这时 \(\operatorname{Cov}(X,Y)=0\)、\(D(Y)=0\)，\(\rho\) 的分母是 0——<b>\(\rho\) 根本无定义</b>，不能说“\(\rho=0\) 所以不相关”。击中的是“\(\rho\) 要求两个方差都为正”：方差为零的变量在所有点上都不动，谈不上“跟着谁一起偏”。</p>
+</div>
+<h2><a class="heading-anchor" id="moment-s5"></a>3. 协方差与相关系数：联动方向的量化</h2>
+<p class="lead" data-lead="moment-s5"><b>一句话：</b>协方差量联动方向，相关系数是去掉量纲的它，取值 −1 到 1。</p>
+<div class="eg" data-eg="moment-s5"><b>先配一对</b>
+<p>\(X\) 取 \(1,2,3\) 各 \(\frac13\)，\(D(X)=\frac23\)。</p>
+<p>令 \(Y=2X\)：\(\operatorname{Cov}(X,Y)=2D(X)=\frac43\)，\(\rho=1\)；令 \(Y=-X\)，则 \(\rho=-1\)。</p>
+<p>——协方差带着量纲，换个单位数就变；\(\rho\) 把它归一化，只剩方向。</p><p><b>换结构：</b>令 \(Y=X+3\)：\(\operatorname{Cov}=D(X)=\frac23\)，\(\rho=1\)——平移只改中心，不改方向与强度。</p>
+<p><b>边界：</b>\(\rho\) 只测线性：\(Y=X^2\) 时 \(\rho=0\)，“完全依赖”却算出零相关。</p>
+</div>
+
+<p>两个随机变量 \(X,Y\) 若同涨同落，\((X-EX)\) 与 \((Y-EY)\) 同号居多，乘积偏正；若此消彼长，乘积偏负。把这个乘积取期望，就得到<b>协方差</b>：</p>
+<div class="display-math">\[
+\operatorname{Cov}(X,Y)=E\bigl[(X-E(X))(Y-E(Y))\bigr]=E(XY)-E(X)E(Y).
+\]</div>
+<p>第二个等号由期望线性性展开即得（把括号乘开，交叉项各出现一次）。协方差的三条基本性质：</p>
+<div class="card">
+<div class="fline"><b>对称性</b><span class="formula">\(\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)\)</span></div>
+<div class="fline"><b>双线性</b><span class="formula">\(\operatorname{Cov}(aX+bY,\,cU+dV)=ac\,\operatorname{Cov}(X,U)+ad\,\operatorname{Cov}(X,V)+bc\,\operatorname{Cov}(Y,U)+bd\,\operatorname{Cov}(Y,V)\)</span></div>
+<div class="fline"><b>方差特例</b><span class="formula">\(\operatorname{Cov}(X,X)=D(X)\)</span></div>
+</div>
+<p>双线性说明协方差可以像普通乘法一样逐项展开——2023 年数三第 16 题 \(\rho(X+Y,X-Y)=-1/3\) 就是靠 \(\operatorname{Cov}(X+Y,X-Y)=D(X)-D(Y)\) 一步出分子的。</p>
+<p><b>独立与不相关：</b>若 \(X,Y\) 独立，则 \(E(XY)=E(X)E(Y)\)，故协方差为 0，此时称 \(X,Y\)<b>不相关</b>。</p>
+<p>反过来<b>不成立</b>——不相关只排除了“线性联动”，排除不了更复杂的依赖。经典反例：\(X\sim N(0,1)\)（标准正态分布），\(Y=X^2\)。此时 \(E(XY)=E(X^3)=0\)（正态分布三阶矩为零），\(E(X)E(Y)=0\cdot1=0\)，故不相关；但 \(Y\) 完全由 \(X\) 决定，显然不独立。</p>
+<p>2019 年数三第 22 题第 (Ⅲ) 问正是让你判断 X 与 Z 是否独立——前两问刚把它们做成「不相关」，答案是不独立，于是「不相关推不出独立」有了实考依据。</p>
+<p><b>唯一例外：</b>二维正态分布中，不相关 \(\Longleftrightarrow\) 独立（\(\rho=0\) 时联合密度恰好分解为两个边缘密度之积）。</p>
+<p>这是全章唯一可以“反向”使用的地方，2020 年数三第 8 题直接拿它判定独立。</p>
+<p><b>相关系数</b>解决协方差的量纲问题（身高-体重的协方差单位是厘米·千克，无法横向比较）：</p>
+<div class="display-math">\[\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sqrt{D(X)}\sqrt{D(Y)}}=\frac{\operatorname{Cov}(X,Y)}{\sigma(X)\sigma(Y)}.\]</div>
+<p>它是无量纲的标准化联动强度，恒有 \(|\rho|\le 1\)：\(\rho=1\) 表示完全正线性相关（\(Y=aX+b,\ a&gt;0\)），\(\rho=-1\) 表示完全负线性相关（\(a&lt;0\)），\(\rho=0\) 即不相关。</p>
+<p>由柯西不等式可证 \(|\rho|\le1\)，等号成立当且仅当两变量几乎必然存在线性关系。</p>
+<figure class="figure"><svg viewBox="0 0 700 240" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="相关系数散点形态：负一、零、正一">
+<g font-size="13" fill="#103452" text-anchor="middle">
+<text x="105" y="24">ρ = −1</text><text x="350" y="24">ρ = 0</text><text x="595" y="24">ρ = +1</text>
+</g>
+<g stroke="#d9e2e9" stroke-width="1">
+<rect x="15" y="45" width="180" height="145" fill="none"/><rect x="260" y="45" width="180" height="145" fill="none"/><rect x="505" y="45" width="180" height="145" fill="none"/>
+</g>
+<g stroke="#cbd8e2" stroke-width="1">
+<line x1="15" y1="117" x2="195" y2="117"/><line x1="105" y1="45" x2="105" y2="190"/>
+<line x1="260" y1="117" x2="440" y2="117"/><line x1="350" y1="45" x2="350" y2="190"/>
+<line x1="505" y1="117" x2="685" y2="117"/><line x1="595" y1="45" x2="595" y2="190"/>
+</g>
+<line x1="25" y1="55" x2="185" y2="180" stroke="#b45309" stroke-width="2.4"/>
+<g fill="#4a6fa5">
+<circle cx="332" cy="102" r="3.4"/><circle cx="368" cy="78" r="3.4"/><circle cx="345" cy="135" r="3.4"/><circle cx="375" cy="105" r="3.4"/><circle cx="320" cy="130" r="3.4"/><circle cx="385" cy="90" r="3.4"/><circle cx="338" cy="150" r="3.4"/><circle cx="360" cy="160" r="3.4"/><circle cx="315" cy="85" r="3.4"/><circle cx="390" cy="140" r="3.4"/><circle cx="350" cy="95" r="3.4"/><circle cx="368" cy="125" r="3.4"/>
+</g>
+<line x1="515" y1="180" x2="675" y2="55" stroke="#b45309" stroke-width="2.4"/>
+<g font-size="12" fill="#5b6d7e" text-anchor="middle">
+<text x="105" y="210">完全负线性</text><text x="350" y="210">无联动</text><text x="595" y="210">完全正线性</text>
+</g>
+</svg><figcaption>相关系数 ρ 把「联动方向与强度」压缩成一个 [−1,1] 的数：ρ=±1 时散点严格共线（Y 与 X 存在线性关系），ρ=0 时散点无倾向——但 ρ=0 只表示不相关，不保证独立。</figcaption></figure>
+<h2><a class="heading-anchor" id="moment-s6"></a>4. 矩与矩母函数：数字特征的推广</h2>
+<p class="lead" data-lead="moment-s6"><b>一句话：</b>k 阶矩就是 E(X^k)；矩母函数是它的打包，求导取 0 处即各阶矩。</p>
+<div class="eg" data-eg="moment-s6"><b>先看一眼指纹</b>
+<p>\(X\sim E(1)\)：\(E(X)=1\)，\(E(X^2)=2\)，\(D(X)=1\)，三阶矩 \(E(X^3)=3!=6\)。</p>
+<p>——一串矩就是分布的指纹：各阶矩都对上，形状基本就被锁死。</p><p><b>换结构：</b>\(X\sim U(0,1)\)：\(E(X^k)=\int_0^1 x^k\,dx=\frac1{k+1}\)，三阶矩 \(\frac14\)——指数分布的 \(6\) 换成 \(\frac14\)，同一个定义换了个对象。</p>
+<p><b>边界：</b>矩不存在，矩母函数也不存在（柯西就是例子）；别把“算不出来”当成“等于零”：矩母函数是“矩的生成器”，它在 0 附近展开的系数就是各阶矩——矩不存在，展开无从谈起，函数自然不存在。</p>
+</div>
+
+<p>期望是“一阶矩”，方差本质是“二阶中心矩”。“矩”（moment）直接借用物理学里的力矩：把概率密度想成一条质量分布带，一阶原点矩 \(E(X)\) 就是杠杆的重心，二阶中心矩 \(D(X)\) 就是绕重心旋转的转动惯量。一般地：</p>
+<div class="display-math">\[
+k\text{ 阶原点矩： }E(X^k);\qquad
+k\text{ 阶中心矩： }E\bigl[(X-E(X))^k\bigr].
+\]</div>
+<p>一阶原点矩就是期望，二阶中心矩就是方差。</p>
+<p>三阶中心矩刻画分布的<b>偏度</b>（不对称方向）：密度关于中心对称时三阶中心矩为 0——2024 年数三第 8 题就用“密度关于 \(1/2\) 对称”直接判定三阶中心矩为零，省掉展开立方的繁重计算。</p>
+<p>高阶矩在数三中只需会定义与偶/奇对称性的判断。</p>
+<p><b>矩母函数</b>（moment generating function）定义为</p>
+<div class="display-math">\[M_X(t)=E\bigl(e^{tX}\bigr),\qquad t\in\mathbb{R}.\]</div>
+<p>它把“求各阶矩”打包成“求一个函数的各阶导数”：\(M_X^{(k)}(0)=E(X^k)\)。它存在（即在 0 的某邻域内有限）时各阶矩都存在。反之不然。</p>
+<p>数三不把矩母函数列为考点，但它是求和分布、识别分布的常用工具，正文例子中顺带使用时会标注“工具性记号”。</p>
+<h2><a class="heading-anchor" id="moment-s7"></a>5. 求数字特征的四条路线</h2>
+<p class="lead" data-lead="moment-s7"><b>一句话：</b>路线由已知决定：给分布律、给密度、还是给函数关系。</p>
+<div class="eg" data-eg="moment-s7"><b>先挑一条路</b>
+<p>已知 \(f(x)=2x\ (0\lt x\lt1)\)，求 \(E(X^2)=\int_0^1 x^2\cdot2x\,dx=\frac12\)；已知 \(X\sim N(2,9)\)，求 \(P(X\lt5)=\Phi\!\left(\frac{5-2}{3}\right)=\Phi(1)=0.8413\)。</p>
+<p>——同一章两条路：手上有分布就积分，手上只有均值和方差就标准化。</p><p><b>换结构：</b>手里只有 \(E(X)=2\)、\(D(X)=9\)，求 \(E(X^2)=9+4=13\)——没有分布也能算，靠的是 \(D(X)=E(X^2)-E(X)^2\) 倒过来用。</p>
+<p><b>边界：</b>\(E(X^2)=D(X)+E(X)^2\) 的前提是方差有限；总平方矩发散时，这条捷径直接失效：式子是把 \(D(X)=E(X^2)-E(X)^2\) 移项得到的，移项要求等式两边都是有限数，\(E(X^2)\) 一发散，等式本身就不成立。</p>
+</div>
+
+<p>拿到一道数字特征题，先判断手里有什么，再选路线：</p>
+<div class="table-scroll"><table class="t"><thead><tr><th>路线</th><th>已知条件</th><th>标准动作</th><th>真题例</th></tr></thead><tbody>
+<tr><td data-th="路线">① 已知分布直接套</td><td data-th="已知条件">分布律 \(p_k\)、密度 \(f(x)\) 或常见分布</td><td data-th="标准动作">离散求和 \(\sum x_kp_k\)、连续积分 \(\int xf(x)dx\)；先背常见分布 E/D 速查表</td><td data-th="真题例">2022 选择 8、2017 填空 14</td></tr>
+<tr><td data-th="路线">② 函数期望</td><td data-th="已知条件">要求 \(E[g(X)]\)，不必求 \(g(X)\) 的分布</td><td data-th="标准动作">\(E[g(X)]=\sum g(x_k)p_k\) 或 \(\int g(x)f(x)dx\)</td><td data-th="真题例">2020 填空 14、2023 选择 8、2025 解答 22</td></tr>
+<tr><td data-th="路线">③ 已知数字特征反推</td><td data-th="已知条件">给归一性、期望、方差等若干条件，分布里有未知参数</td><td data-th="标准动作">列方程组：归一性 \(\sum p_k=1\) + \(E(X)=\) 已知值 + 必要时 \(E(X^2)\)，联立解参数</td><td data-th="真题例">2017 填空 14</td></tr>
+<tr><td data-th="路线">④ 混合矩拆分</td><td data-th="已知条件">\(X,Y\) 独立，要求 \(E(XY)\)、\(D(XY)\)、\(\operatorname{Cov}\)、\(\rho\)</td><td data-th="标准动作">独立性把混合矩拆开：\(E(XY)=EX\cdot EY\)、\(E(X^2Y^2)=E(X^2)E(Y^2)\)；协方差用双线性展开</td><td data-th="真题例">2016 选择 8、2021 填空 16、2023 填空 16</td></tr>
+</tbody></table></div>
+<p>路线选择的核心判断：<b>题目给的是“分布”还是“数字”</b>。给分布就积分/求和；给数字就列方程；给两个变量的关系就先问独不独立——独立决定能不能拆混合矩。</p>
+<h2><a class="heading-anchor" id="moment-s8"></a>6. 三个示范</h2>
+<p><b>例 1（正常 · 离散分布求 E 与 D）：</b>设 \(X\) 的分布律为 \(P(X=0)=1/4\)、\(P(X=1)=1/2\)、\(P(X=2)=1/4\)。求 \(E(X)\)、\(D(X)\)。</p>
+<div class="display-math">\[
+\begin{gathered}
+E(X)=0\cdot\tfrac14+1\cdot\tfrac12+2\cdot\tfrac14=1\\
+E(X^2)=0+\tfrac12+4\cdot\tfrac14=\tfrac32\\
+D(X)=\tfrac32-1=\tfrac12
+\end{gathered}
+\]</div>
+<p>这其实是 \(B(2,1/2)\)（二项分布），期望 1、方差 \(2\cdot\frac12\cdot\frac12=\frac12\)，与直接套公式一致——先验证定义再背表是最稳的顺序。</p>
+<p><b>例 2（变式 · 函数期望走积分）：</b>设 \(X\sim U(0,2)\)（0 到 2 上的均匀分布），求 \(E(X^2)\) 与 \(E(e^{-X})\)。</p>
+<div class="display-math">\[
+\begin{gathered}
+E(X^2)=\int_0^2 x^2\cdot\tfrac12\,dx=\tfrac43\\
+E(e^{-X})=\int_0^2 e^{-x}\cdot\tfrac12\,dx=\tfrac12\bigl(1-e^{-2}\bigr)
+\end{gathered}
+\]</div>
+<p>两点提醒：均匀分布密度是常数 \(1/(b-a)=1/2\)，别忘乘；\(E(e^{-X})\) 不等于 \(e^{-E(X)}=e^{-1}\)——期望与指数函数不能交换，这是“\(E[g(X)]\ne g(E(X))\)”的直接体现。</p>
+<p><b>例 3（反例 · 不相关不等于独立）：</b>设 \(X\sim N(0,1)\)，\(Y=X^2\)。验证 \(X,Y\) 不相关但不独立。</p>
+<p>\(E(X)=0\)，\(E(Y)=E(X^2)=D(X)+[E(X)]^2=1\)，\(E(XY)=E(X^3)=0\)（标准正态分布关于 0 对称，奇次矩为 0）。</p>
+<p>故 \(\operatorname{Cov}(X,Y)=0-0\cdot1=0\)，不相关。但 \(Y=X^2\) 是 \(X\) 的确定函数：给定 \(X=2\) 则 \(Y=4\) 概率为 1，与边缘分布矛盾，故不独立。<b>结论：</b>不相关只切断“线性”关联，独立要求彻底无关联；二维正态是唯一例外。</p>
+<h2><a class="heading-anchor" id="moment-s9"></a>7. 本节真题精讲</h2>
+<div class="exam-card"><span class="tag">2021 数三 · 填空第 16 题 · 完整真题</span>
+<p><b>题目：</b>甲、乙两个盒子中各装有 2 个红球和 2 个白球，先从甲盒中任取一球，观察颜色后放入乙盒中，再从乙盒中任取一个球。</p>
+<p>令 \(X,Y\) 分别表示从甲盒和乙盒中取到的红球个数，则 \(X\) 与 \(Y\) 的相关系数为 ______。</p>
+<p><b>考点标签：</b>相关系数、协方差、0-1 变量的期望与方差、条件概率。</p>
+<p><b>方法标签：</b>识别 0-1 变量 → 分步求联合分布 → \(E(XY)=P(X=1,Y=1)\) → 协方差 → 相关系数。</p>
+<p><b>完整解答：</b>\(X,Y\) 都只取 0 或 1，且</p>
+<div class="display-math">\[
+P(X=1)=\tfrac12,\quad P(X=0)=\tfrac12,\quad E(X)=\tfrac12,\quad D(X)=\tfrac14.
+\]</div>
+<p>第二步的关键：乙盒的成分取决于第一步放入的球的颜色，用条件概率分两种情况：</p>
+<ul><li>若 \(X=1\)（放入红球），乙盒变为 3 红 2 白，\(P(Y=1\mid X=1)=\frac{3}{5}\)；</li><li>若 \(X=0\)（放入白球），乙盒为 2 红 3 白，\(P(Y=1\mid X=0)=\frac{2}{5}\)。</li></ul>
+<p>于是 \(E(Y)=\frac12\cdot\frac35+\frac12\cdot\frac25=\frac12\)，同理 \(D(Y)=\frac14\)。混合矩直接用条件概率拆：</p>
+<div class="display-math">\[
+E(XY)=P(X=1,Y=1)=P(X=1)\,P(Y=1\mid X=1)=\tfrac12\cdot\tfrac35=\tfrac{3}{10},
+\]</div>
+<p>（0-1 变量的乘积 \(XY\) 只在 \(X=Y=1\) 时为 1，这是省掉联合分布表的技巧。）于是</p>
+<div class="display-math">\[
+\operatorname{Cov}(X,Y)=\tfrac{3}{10}-\tfrac12\cdot\tfrac12=\tfrac{1}{20};\qquad
+\rho(X,Y)=\frac{1/20}{\sqrt{1/4}\sqrt{1/4}}=\frac{1/20}{1/4}=\frac15.
+\]</div>
+<p><b>解后反思：</b>这题的链条是“条件概率 → 联合概率 → 混合矩 → 协方差 → 标准化”。</p>
+<p>三个易丢分点：</p>
+<p>①忘记乙盒多放了一只球导致条件概率写错（\(3/5\) 写成 \(1/2\)）；</p>
+<p>②忘记除以 \(\sigma(X)\sigma(Y)=1/4\)，直接答 \(1/20\)；</p>
+<p>③把 \(E(XY)\) 当成 \(E(X)E(Y)\)——本题两变量<b>不独立</b>，正因为甲盒取出红球会提高乙盒取红概率，这正是协方差为正的来源。</p>
+
+<p><b>易错边界：</b>若误以为两次抽取独立，会得 \(E(XY)=1/4\)、协方差为 0——错误根源是把“边际概率相同”误当“事件独立”（主题五已辨析）。</p>
+<p><b>变式训练：</b>若甲盒改为 1 红 3 白、乙盒仍为 2 红 2 白，先从甲取一球放入乙再从乙取一球，求 \(\rho\)。</p>
+<p>提示：\(P(Y=1\mid X=1)=3/5\)、\(P(Y=1\mid X=0)=2/5\) 中只有第一式改变，\(E(XY)=\frac14\cdot\frac35=\frac{3}{20}\)，可得 \(\rho=\frac{3/20-1/4}{1/4}=-\frac15\)（负相关：甲取红球反而……想想为什么符号反了——甲盒红球少，放入白球的概率更大，乙盒红球被稀释）。</p>
+</div>
+<div class="exam-card"><span class="tag">2023 数三 · 填空第 16 题 · 速览</span>
+<p>设 \(X\sim B(1,p)\)、\(Y\sim B(2,p)\) 且独立，求 \(X+Y\) 与 \(X-Y\) 的相关系数。</p>
+<p><b>方法标签：</b>协方差双线性 + 方差可加。</p>
+<p>由 \(D(X)=p(1-p)\)、\(D(Y)=2p(1-p)\)，独立性使交叉项为零：\(\operatorname{Cov}(X+Y,X-Y)=D(X)-D(Y)=-p(1-p)\)，而 \(D(X+Y)=D(X-Y)=3p(1-p)\)，故 \(\rho=-\frac{p(1-p)}{3p(1-p)}=-\frac13\)。</p>
+<p><b>记住结论：</b>\(\operatorname{Cov}(X+Y,X-Y)=D(X)-D(Y)\)，分子与 \(p\) 无关，比值必为常数。</p>
+
+</div>
+<div class="exam-card"><span class="tag">2022 数三 · 选择第 8 题 · 速览</span>
+<p>设 \(X\sim N(0,4)\)、\(Y\sim B(3,\frac13)\)，\(X,Y\) 不相关，求 \(D(X-3Y+1)\)。<b>方法标签：</b>不相关⇒协方差为 0⇒方差可加。</p>
+<p>\(D(X)=4\)、\(D(Y)=3\cdot\frac13\cdot\frac23=\frac23\)；常数项 1 不影响方差，故 \(D(X-3Y+1)=D(X)+9D(Y)=4+9\cdot\frac23=10\)，选 D。</p>
+<p><b>关键：</b>只需“不相关”即可拆方差，不必独立；且 \(N(0,4)\) 的第二参数 4 是<b>方差</b>不是标准差。</p>
+</div>
+<div class="exam-card"><span class="tag">2016 数三 · 选择第 8 题 · 速览</span>
+<p>设 \(X\sim N(1,2)\)、\(Y\sim N(1,4)\) 独立，求 \(D(XY)\)。</p>
+<p><b>方法标签：</b>方差定义 + 独立性拆混合矩。\(D(XY)=E(X^2)E(Y^2)-[E(X)E(Y)]^2=[D(X)+1][D(Y)+1]-1=3\cdot5-1=14\)，选 C。</p>
+<p><b>陷阱：</b>\(D(XY)\ne D(X)D(Y)=8\)——积的方差没有可乘性，必须回到定义拆矩。</p>
+</div>
+<h2><a class="heading-anchor" id="moment-s10"></a>8. 易错点清单</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
+<tr><td data-th="错误说法">\(E(XY)=E(X)E(Y)\) 恒成立</td><td data-th="正确说法">仅当 \(X,Y\) 独立时成立</td><td data-th="理由">2021 填空 16：\(E(XY)=3/10\ne1/4\)</td></tr>
+<tr><td data-th="错误说法">\(D(XY)=D(X)D(Y)\)</td><td data-th="正确说法">方差无可乘性，须用定义拆混合矩</td><td data-th="理由">2016 选择 8：正确值 14，乘积 8 是干扰项</td></tr>
+<tr><td data-th="错误说法">\(D(X)=E(X^2)-[E(X)]^2\) 写成 \([E(X)]^2-E(X^2)\)</td><td data-th="正确说法">顺序是 \(E(X^2)\) 减 \([E(X)]^2\)</td><td data-th="理由">方差恒非负，反序必为负</td></tr>
+<tr><td data-th="错误说法">\(D(aX+b)=a^2D(X)+b\)</td><td data-th="正确说法">常数项不进方差：\(D(aX+b)=a^2D(X)\)</td><td data-th="理由">波动只看离散程度，与平移无关；2022 选择 8 的 \(+1\) 是干扰项</td></tr>
+<tr><td data-th="错误说法">\(D(X+Y)=D(X)+D(Y)\) 直接用</td><td data-th="正确说法">需不相关（或独立）；一般式为 \(DX+DY\pm2\operatorname{Cov}\)</td><td data-th="理由">2023 填空 16：符号错误会把 \(-1/3\) 算成别的值</td></tr>
+<tr><td data-th="错误说法">\(\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)\) 符号可能不同</td><td data-th="正确说法">协方差对称：两者恒等</td><td data-th="理由">定义 \(E[(X-EX)(Y-EY)]\) 对 \(X,Y\) 对称</td></tr>
+<tr><td data-th="错误说法">不相关就是独立</td><td data-th="正确说法">独立⇒不相关；反之不然；二维正态是唯一例外</td><td data-th="理由">\(Y=X^2\) 反例；2019 解答 22(Ⅲ) 亲考</td></tr>
+<tr><td data-th="错误说法">\(|\rho|\) 可以大于 1</td><td data-th="正确说法">\(|\rho(X,Y)|\le1\)，等号当且仅当线性关系</td><td data-th="理由">柯西不等式；\(\rho=\pm1\) 对应完全线性相关</td></tr>
+<tr><td data-th="错误说法">\(N(\mu,\sigma^2)\) 的第二参数是标准差</td><td data-th="正确说法">第二参数是<b>方差</b> \(\sigma^2\)</td><td data-th="理由">大纲记号约定；2025 选择 8、2022 选择 8 实战</td></tr>
+<tr><td data-th="错误说法">密度归一化则期望必存在</td><td data-th="正确说法">需另验 \(E|X|&lt;\infty\)</td><td data-th="理由">2023 解答 22：\(X\) 有期望而 \(Y=e^X\) 期望发散</td></tr>
+<tr><td data-th="错误说法">\(E[g(X)]=g(E(X))\)</td><td data-th="正确说法">一般不成立，只对特殊函数/分布成立</td><td data-th="理由">例 2：\(E(e^{-X})\ne e^{-E(X)}\)</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="moment-s11"></a>9. 本节小结与连接</h2>
+<p>本节建立了数字特征的完整工具箱：期望 \(E(X)\) 用定义（离散求和/连续积分）与函数期望公式计算，线性性无需独立；方差 \(D(X)=E(X^2)-[E(X)]^2\) 度量离散程度，独立（或不相关）时可加；</p>
+<p>协方差 \(\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)\) 与相关系数 \(\rho\in[-1,1]\) 度量联动，独立⇒不相关但反之不然（二维正态例外）；矩是数字特征的推广，矩母函数是求矩的工具性记号。</p>
+
+<p>求法上记住四条路线：已知分布直接套、函数期望走积分、数字条件列方程反推、独立变量拆混合矩。</p>
+<p>下一节进入主题三“大数定律与中心极限定理”：方差在这里迎来它的高光时刻——切比雪夫不等式 \(P(|X-EX|\ge\varepsilon)\le D(X)/\varepsilon^2\) 用方差给概率一个保底上界，在此基础上证明大数定律，再推向正态极限。</p>
+<p class="small">实验链接：<a href="../desktop/labs.html#joint">协方差与相关系数实验</a>（desktop 端可交互，mobile 端配套说明在 labs 页）。</p><div class="expert"><b>如果你已经会了：</b>协方差就是惯性积。把概率想成铺在平面上的质量，\((E(X),E(Y))\) 是重心，\(D(X),D(Y)\) 是两个方向的转动惯量，\(\operatorname{Cov}\) 是两根轴的惯性积——只有两轴不正交时才不为零。\(\rho\) 就是把它除以两个标准差，得到“两根轴的夹角余弦”；三角形区域那题 \(\rho=\frac12\)，几何上正是主轴转了 \(60^\circ\)。金融工程里的马科维茨投资组合理论，正是用方差度量风险、用负协方差实现资产对冲。</div>
+<h2><a class="heading-anchor" id="moment-s30"></a>遇到什么题，第一步用什么（速查表）</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目里的信号</th><th>第一步</th><th>去哪节</th></tr></thead><tbody>
+<tr><td data-th="题目里的信号">求 \(E(X)\)</td><td data-th="第一步">分布律求和 / 密度积分，能用线性性就拆开</td><td data-th="去哪节">§1、§5</td></tr>
+<tr><td data-th="题目里的信号">求 \(D(X)\)</td><td data-th="第一步">先求 \(E(X^2)\)，再 \(D=E(X^2)-[E(X)]^2\)</td><td data-th="去哪节">§2</td></tr>
+<tr><td data-th="题目里的信号">求 \(\operatorname{Cov}(X,Y)\)</td><td data-th="第一步">\(E(XY)-E(X)E(Y)\)，\(E(XY)\) 用联合分布</td><td data-th="去哪节">§3</td></tr>
+<tr><td data-th="题目里的信号">求 \(\rho\)</td><td data-th="第一步">\(\operatorname{Cov}/\sqrt{D(X)D(Y)}\)，值域 \([-1,1]\)</td><td data-th="去哪节">§3</td></tr>
+<tr><td data-th="题目里的信号">独立还是不相关</td><td data-th="第一步">独立⇒不相关；不相关⇏独立（除二维正态）</td><td data-th="去哪节">§3</td></tr>
+<tr><td data-th="题目里的信号">高阶矩/矩母函数</td><td data-th="第一步">按定义求导或求和，注意存在性条件</td><td data-th="去哪节">§4</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="moment-s31"></a>教回去：用三句话复述这一章</h2>
+<ol>
+<li><b>它解决什么问题？</b> 分布太复杂，拿三个数概括：期望=重心、方差=散布、协方差/相关系数=联动方向。</li>
+<li><b>靠什么条件？</b> 期望线性性不需独立；\(E(XY)=E(X)E(Y)\) 需独立；独立⇒不相关，反之仅二维正态。</li>
+<li><b>和哪个旧概念怎么连？</b> 期望/方差的原料是主题一的分布律/密度；协方差用主题一 Part B 的联合分布。</li>
+</ol>
+<h2><a class="heading-anchor" id="moment-s32"></a>同一个套路，换一组数</h2>
+<p>设 \(X,Y\) 独立，\(E(X)=1,\,D(X)=4,\,E(Y)=2,\,D(Y)=9\)。求 \(D(X+Y)\) 与 \(\operatorname{Cov}(X,Y)\)。</p>
+<div class="ans-open"><p class="ans-label">答案</p><p>独立⇒\(\operatorname{Cov}=0\)。\(D(X+Y)=D(X)+D(Y)+2\operatorname{Cov}=4+9+0=13\)。注意：和的方差等于方差和，前提是协方差为零。</p></div>
+<h2><a class="heading-anchor" id="ex-moment"></a>综合例题：把一个分布拆成十个“开关”</h2>
+<div class="eg" data-eg="ex-moment"><b>题目</b>
+<p>设 \(X\sim B(10,0.2)\)。</p>
+<p>求 \(E(X)\)、\(D(X)\)、\(\operatorname{Cov}(X_1,X_2)\)（若把 \(X\) 写成十个指示变量之和），并说明 \(D(X)=np(1-p)\) 是怎么来的。</p>
+
+<div class="ans-open"><p class="ans-label">解答</p>
+<p>令 \(I_i\) 表示第 \(i\) 次成功，\(X=\sum_{i=1}^{10}I_i\)，\(P(I_i=1)=0.2\)。\(E(I_i)=0.2\)，\(E(X)=10\times0.2=2\)。</p>
+<p>\(D(I_i)=0.2\times0.8=0.16\)；各次独立，故 \(D(X)=10\times0.16=1.6\)。</p>
+<p>若独立不成立，\(D\) 里还得加上 \(2\sum_{i\lt j}\operatorname{Cov}(I_i,I_j)\)——本例每项为 \(0\)。</p>
+<p>顺带：\(D(2X+3)=4D(X)=6.4\)；\(P(X=0)=0.8^{10}=0.1074\)。</p>
+</div></div>
+<h2><a class="heading-anchor" id="moment-s33"></a>本章回收：剥掉比喻之后</h2>
+<p>硬通货五条：\(E\) 线性恒成立；\(E(XY)=E(X)E(Y)\) 需独立；独立⇒不相关（反之仅二维正态）；\(D(X)=E(X^2)-[E(X)]^2\)；\(\rho\in[-1,1]\) 且 \(\rho=\pm1\) 对应完全线性相关。</p>
+<p>这五条覆盖本章 80% 的选择填空。</p></section>
+<section class="book-section" id="limit"><h1><a class="heading-anchor" id="limit-s1"></a>主题三：大数定律与中心极限定理</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html#clt">中心极限定理抽样实验</a>｜<a href="../desktop/labs.html#clt">频率收敛模拟</a></blockquote>
+<h2><a class="heading-anchor" id="limit-s0a"></a>读这一章之前：三分钟回血</h2>
+<div class="proof-note"><b>这一章只回答三个问题。</b>
+<ol>
+<li><b>大量重复之后，随机性留下了什么？</b> 两个互补的回答：大数定律说“平均值往期望收”（方向），中心极限定理说“和的分布变成钟形”（形状）。</li>
+<li><b>为什么是正态？</b> 大量独立小扰动叠加时，分布对细节不敏感，只剩“均值+方差”两个参数——正态就是这个最简形态。</li>
+<li><b>切比雪夫不等式干什么？</b> 用方差给“偏离期望”一个保底上界，是大数定律的发动机，也是填空题的保底工具。</li>
+</ol>
+<p>它调用主题二的期望/方差和独立性；“0. 前置词”当场重认。</p></div>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目长什么样</th><th>用哪几个概念</th><th>去哪节</th></tr></thead><tbody>
+<tr><td data-th="题目长什么样">用切比雪夫估概率界</td><td data-th="用哪几个概念">\(P(|X-EX|\ge\varepsilon)\le D(X)/\varepsilon^2\)</td><td data-th="去哪节">§2</td></tr>
+<tr><td data-th="题目长什么样">判断依概率收敛/大数定律</td><td data-th="用哪几个概念">频率→概率、均值→期望</td><td data-th="去哪节">§1、§3</td></tr>
+<tr><td data-th="题目长什么样">CLT 标准化求概率</td><td data-th="用哪几个概念">\(\dfrac{\bar X-\mu}{\sigma/\sqrt n}\Rightarrow N(0,1)\)</td><td data-th="去哪节">§4</td></tr>
+<tr><td data-th="题目长什么样">泊松近似/正态近似</td><td data-th="用哪几个概念">二项→泊松（np 小）、二项→正态（n 大 p 不小）</td><td data-th="去哪节">§4</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="limit-s0"></a>0. 四个前置词，当场重新认一遍</h2>
+<h3>期望与方差：CLT 的两个参数</h3>
+<p>CLT 说和的分布趋于 \(N(n\mu,n\sigma^2)\)——只需要期望和方差，不需要完整分布。这就是“数字特征够用”的极限版。</p>
+<h3>独立同分布（i.i.d.）：CLT 的入场券</h3>
+<p>\(X_1,\dots,X_n\) 独立且同分布。独立性来自导读；“同分布”指每个 \(X_i\) 都服从同一个分布——CLT 对分布形状不敏感，但要求独立。</p>
+<h3>依概率收敛：大数定律的语言</h3>
+<p>\(X_n\xrightarrow{P}a\) 意思是：对任意 \(\varepsilon>0\)，\(P(|X_n-a|\ge\varepsilon)\to0\)。大数定律说的就是样本均值依概率收敛到期望。</p>
+<h3>\(\Phi(x)\)：查表对象</h3>
+<p>标准正态分布函数 \(\Phi(x)=P(Z\le x)\)，\(Z\sim N(0,1)\)。性质：\(\Phi(-x)=1-\Phi(x)\)、\(\Phi(0)=0.5\)。CLT 题的最后一步永远是查它。</p><h2><a class="heading-anchor" id="limit-s2"></a>引子：两次“大量重复”，两个不同的答案</h2>
+<p>抛一枚硬币，正面概率是 \(1/2\)。抛 10 次，正面可能出现 3 次也可能 8 次——这时频率离 \(1/2\) 还很远；但抛一万次，正面比例几乎一定贴着 \(0.5\)，差得远就很罕见。</p>
+<p>同样，掷一颗骰子一次结果随机，但 100 颗骰子的点数平均值会稳定在 3.5 附近，不会飘到 2 或 5。</p>
+<p>这两个现象问的是同一个深层问题：<strong>大量重复之后，随机性留下了什么？</strong>概率论给出两个互补的回答：</p>
+<ul><li><strong>大数定律</strong>回答“平均值往哪里去”——样本均值依概率收敛到理论期望，频率稳定到概率。它只给方向，不给形状；</li><li><strong>中心极限定理</strong>回答“波动长什么样”——无论每个变量原本什么分布，大量独立同分布变量之和的标准化分布都趋于正态。它给形状，用来算概率。</li></ul>
+<p>一个管“收敛”，一个管“形态”，合起来才是“大量重复”的完整图景。本节先建立两者共同的语言：依概率收敛。</p>
+<h2><a class="heading-anchor" id="limit-s3"></a>1. 依概率收敛：大数定律的语言</h2>
+<p class="lead" data-lead="limit-s3"><b>一句话：</b>依概率收敛：偏差超过 ε 的概率趋于 0，不是每次都压住。</p>
+<div class="eg" data-eg="limit-s3"><b>先让误差超出去</b>
+<p>\(X_n\) 取 \(0\) 或 \(\frac1n\) 各一半：\(E(X_n)=\frac1{2n}\)，\(D(X_n)=\frac1{4n^2}\)。</p>
+<p>切比雪夫给 \(P\bigl(|X_n-E(X_n)|\ge0.1\bigr)\le\frac{1/(4n^2)}{0.01}=\frac{25}{n^2}\)，\(n=100\) 时上界 \(0.0025\)。</p>
+<p>——“概率趋于 0”就是这种句子：误差一给定，越往后越不可能超出去。</p><p><b>换结构：</b>\(X_n\) 与 \(n\) 无关地取 0 或 1 各一半：它不收敛——取 \(\varepsilon=0.3\)，概率恒为 1，界不随 \(n\) 变小。</p>
+<p><b>边界：</b>依概率收敛弱于“必然收敛”：序列可以在无穷多个 \(n\) 上偏出去，只要这些 \(n\) 的总体概率趋于 0。</p>
+</div>
+
+<p>前面讲的极限都是“确定性”的：数列 \(a_n\to a\) 表示误差 \(|a_n-a|\) 最终小于任意给定的数。</p>
+<p>但随机变量序列 \(X_n\) 的取值本身是随机的，不可能逐点收敛；大数定律需要的是一个更弱、也更现实的收敛概念——允许个别试验结果离谱，只要求“离谱的概率趋于 0”。</p>
+<div class="display-math">\[
+X_n\xrightarrow{\ P\ }a\quad\Longleftrightarrow\quad
+\lim_{n\to\infty}P\bigl(|X_n-a|\ge\varepsilon\bigr)=0,\quad\text{对任意 }\varepsilon&gt;0.
+\]</div>
+<p>读法：对任意正数 \(\varepsilon\)（不管多小，比如 0.001），当 \(n\) 充分大时，\(X_n\) 偏离 \(a\) 超过 \(\varepsilon\) 的概率可以小于任意指定的正数。</p>
+<p>这里 \(\varepsilon\) 是“容差”，收敛只要求容差内概率趋于 1，不要求误差本身趋于 0——某一次抽样仍可能差很远，只是这种抽样越来越罕见。</p>
+<p>常用记号：\(\bar X_n=\frac1n\sum_{i=1}^n X_i\) 表示前 \(n\) 个变量的样本均值；\(f_n(A)\) 表示事件 \(A\) 在 \(n\) 次重复试验中发生的频率。</p>
+<p>大数定律的各种形式，本质都是说某个统计量 \(\xrightarrow{P}\) 到一个常数。</p>
+<h3>1.1 性质（速记一行）</h3>
+<p>若 \(X_n\xrightarrow{P}a\)，\(Y_n\xrightarrow{P}b\)，则对任意常数 \(c,d\)：\(cX_n+dY_n\xrightarrow{P}ca+db\)；若另有 \(g\) 在 \(a\) 连续，则 \(g(X_n)\xrightarrow{P}g(a)\)。</p>
+<p>即依概率收敛对线性组合封闭、对连续函数封闭——证明只需用三角不等式拆误差，不展开。</p>
+<h2><a class="heading-anchor" id="limit-s4"></a>2. 切比雪夫不等式：大数定律的发动机</h2>
+<p class="lead" data-lead="limit-s4"><b>一句话：</b>方差给上界：P(|X−EX|≥ε)≤D(X)/ε²，条件只有期望方差存在。</p>
+<div class="eg" data-eg="limit-s4"><b>先给一个上界</b>
+<p>只知道期望 \(E(X)=10\)、方差 \(D(X)=4\)，问 \(P(|X-10|\ge4)\)：切比雪夫给 \(\le\frac{4}{16}=\frac14\)。</p>
+<p>——分布完全未知也能给上界；代价是松，真实概率可能只有 \(0.05\)。</p><p><b>换结构：</b>同一个 \(D=4\)，取 \(\varepsilon=2\) 得界 \(\frac44=1\)（等于没说）；取 \(\varepsilon=8\) 得 \(\frac4{64}=\frac1{16}\)——要求的偏差越宽，界才越紧。</p>
+<p><b>边界：</b>切比雪夫要求方差存在；柯西分布方差无穷，这条不等式给不出任何界。</p>
+</div>
+
+<p>依概率收敛的定义给了“目标”，但要证明某个统计量确实收敛，需要一条能把“偏离期望的概率”和“方差大小”直接挂钩的不等式——这就是切比雪夫不等式（Chebyshev，俄国数学家，1867 年）：</p>
+<div class="display-math">\[
+P\bigl(|X-EX|\ge\varepsilon\bigr)\le\frac{D(X)}{\varepsilon^2},
+\qquad\text{等价地}\qquad
+P\bigl(|X-EX|&lt;\varepsilon\bigr)\ge1-\frac{D(X)}{\varepsilon^2}.
+\]</div>
+<p>条件只有一个：\(EX\) 与 \(D(X)\) 都存在。</p>
+<p>结论是一个<b>保底上界</b>——不管 \(X\) 的分布长什么样，只要方差有限，偏离期望超过 \(\varepsilon\) 的概率就不超过 \(D(X)/\varepsilon^2\)。</p>
+<h3>2.1 证明思路（积分视角，一段话）</h3>
+<p>方差是离差平方的期望：\(D(X)=E\bigl[(X-EX)^2\bigr]\)。</p>
+<p>在“偏离事件” \(\{|X-EX|\ge\varepsilon\}\) 上，被积函数 \((X-EX)^2\ge\varepsilon^2\)，所以</p>
+<div class="display-math">\[
+\begin{gathered}
+D(X)=\int (x-EX)^2\,dF(x)\\
+\ge\int_{|x-EX|\ge\varepsilon}(x-EX)^2\,dF(x)\\
+\ge\varepsilon^2 P\bigl(|X-EX|\ge\varepsilon\bigr)
+\end{gathered}
+\]</div>
+<p>两边除以 \(\varepsilon^2\) 即得。</p>
+<p>离散型把积分换成求和、连续型把积分写成 \(\int (x-EX)^2 f(x)\,dx\)，论证完全相同。</p>
+<p>要点只有一个：<strong>方差是全区间的“总离差”，而偏离事件只贡献其中一部分，且每一份都至少 \(\varepsilon^2\)</strong>——所以概率被 \(D(X)/\varepsilon^2\) 卡住。</p>
+<p><b>例 1（正常）：</b>某零件长度 \(X\) 期望 10、方差 4。</p>
+<p>求长度偏离 10 超过 1.5 的概率上界。</p>
+<p>取 \(\varepsilon=1.5\)：\(P(|X-10|\ge1.5)\le 4/1.5^2\approx1.78\)，这个界大于 1，没有信息——切比雪夫只在 \(\varepsilon^2&gt;D(X)\) 时才给出小于 1 的有效界。</p>
+<p>换 \(\varepsilon=4\)：上界 \(4/16=0.25\)，即偏离超过 4 的概率至多 25%。</p>
+
+<p><b>例 2（变式，三倍标准差）：</b>任意分布（不必正态！）都有 \(P(|X-EX|\ge3\sigma)\le\sigma^2/(3\sigma)^2=1/9\approx0.111\)。</p>
+<p>这就是著名的“3σ 法则”的保底版本——它不要求正态，只要求方差存在；正态分布下实际概率约 0.27%，切比雪夫给的是对任何分布都成立的 11.1% 上界。</p>
+<p><b>例 3（反例提醒）：</b>切比雪夫不能用来证明收敛本身——它只给不等式，不给极限。</p>
+<p>若只知道 \(D(X_n)\) 不趋于 0，界可能永远大于 1；大数定律能证成，靠的是样本均值的方差 \(D(\bar X_n)=\sigma^2/n\to0\) 这个额外结构。把“不等式”误当“极限定理”是本节最常见的概念混淆（详见第 9 节易错表）。</p>
+<div class="pitfall"><b>易错：</b>切比雪夫不等式的分母是 \(\varepsilon^2\) 不是 \(\varepsilon\)，分子是方差 \(D(X)\) 不是标准差 \(\sigma\)。写成 \(\sigma/\varepsilon\) 或 \(D(X)/\varepsilon\) 都是高频扣分点。</div>
+<h2><a class="heading-anchor" id="limit-s5"></a>3. 大数定律：三兄弟与一个更强的版本</h2>
+<p class="lead" data-lead="limit-s5"><b>一句话：</b>大数定律说的是平均值靠近期望，不是把欠的账还回来。</p>
+<div class="eg" data-eg="limit-s5"><b>先抛一万次</b>
+<p>抛 \(10000\) 次硬币，频率 \(\hat p\) 的方差是 \(\frac{0.25}{10000}\)。</p>
+<p>取 \(\varepsilon=0.01\)，切比雪夫给 \(P(|\hat p-0.5|\ge0.01)\le\frac{0.25/10000}{0.0001}=0.25\)；用 CLT 算，实际约 \(2\Phi(-2)=0.045\)。</p>
+<p>——界很粗，但结论是硬的：次数一多，频率一定贴住概率。</p><p><b>换结构：</b>抛 100 次：界是 \(\frac{0.25/100}{0.0001}=25\)，超过 1，等于白给——大数定律的保证要等次数够多才咬得住：概率上界大于 1 就没有信息量（概率本来 ≤1）；要让 \(\frac{D}{n\varepsilon^2}\lt1\)，\(n\) 至少要超过 \(D/\varepsilon^2=2500\) 次。</p>
+<p><b>边界：</b>辛钦大数定律只要独立同分布、期望存在；方差可以没有——切比雪夫那条路断了，结论照样成立。</p>
+</div>
+
+<p>大数定律（law of large numbers）是“平均值稳定”的严格表述。考纲要求掌握三个版本，它们条件逐级放宽、结论逐级加强：</p>
+<div class="table-scroll"><table><thead><tr><th>定律</th><th>条件</th><th>结论</th><th>考纲地位</th></tr></thead><tbody>
+<tr><td data-th="定律">切比雪夫大数定律</td><td data-th="条件">独立、方差存在（不必同分布）</td><td data-th="结论">\(\bar X_n-\frac1n\sum EX_i\xrightarrow{P}0\)</td><td data-th="考纲地位">了解，用来证别的</td></tr>
+<tr><td data-th="定律">伯努利大数定律</td><td data-th="条件">独立重复试验、每次成功概率 \(p\)</td><td data-th="结论">频率 \(f_n(A)\xrightarrow{P}p\)</td><td data-th="考纲地位">重点（频率稳定性）</td></tr>
+<tr><td data-th="定律">辛钦大数定律</td><td data-th="条件">独立同分布、期望存在（方差可不存在）</td><td data-th="结论">\(\bar X_n\xrightarrow{P}\mu=EX_1\)</td><td data-th="考纲地位">重点（真题直接考）</td></tr>
+</tbody></table></div>
+<h3>3.1 用切比雪夫证独立同分布情形（推导一遍）</h3>
+<p>设 \(X_1,X_2,\ldots\) 独立同分布，\(EX_i=\mu\)、\(DX_i=\sigma^2\)（有限）。</p>
+<p>对样本均值 \(\bar X_n=\frac1n\sum X_i\)：由期望线性性 \(E\bar X_n=\mu\)；由独立性方差可加 \(D\bar X_n=\frac1{n^2}\cdot n\sigma^2=\frac{\sigma^2}{n}\)。代入切比雪夫：</p>
+<div class="display-math">\[
+P\bigl(|\bar X_n-\mu|\ge\varepsilon\bigr)\le\frac{\sigma^2/n}{\varepsilon^2}=\frac{\sigma^2}{n\varepsilon^2}\xrightarrow[n\to\infty]{}0.
+\]</div>
+<p>这正是 \(\bar X_n\xrightarrow{P}\mu\) 的定义——大数定律得证。看清结构：<strong>方差每加一个样本就除以 \(n\)，平均的波动被 \(n\) 次重复稀释</strong>，这是“平均稳定”的全部数学原因。</p>
+<p>伯努利大数定律就是它的特例：取 \(X_i=I\{A\text{ 第 }i\text{ 次发生}\}\)（指示变量，取 1 或 0），则 \(\bar X_n=f_n(A)\) 恰为频率，\(EX_i=p\)，结论即 \(f_n(A)\xrightarrow{P}p\)。</p>
+<p>辛钦大数定律把条件再放宽：只要求期望存在，方差可以不存在——证明不再走切比雪夫，改用截尾（把变量截断到有限区间再用切比雪夫逼近），考纲只要求知道结论与条件差异。</p>
+<h3>3.2 强大数定律：考纲的一行表述</h3>
+<p>考纲要求“了解”强大数定律，表述为：若 \(X_1,X_2,\ldots\) 独立同分布且 \(EX_1\) 存在，则
+\[
+P\Bigl(\lim_{n\to\infty}\bar X_n=\mu\Bigr)=1.
+\]
+注意与弱大数的区别：弱大数说“对每个 \(\varepsilon\)，偏离概率趋于 0”（概率意义下的收敛）；</p>
+<p>强大数说“几乎所有的试验序列上，\(\bar X_n\) 都真的收敛到 \(\mu\)”（几乎必然收敛）。</p>
+<p>前者允许极少数序列永远不收敛，后者不允许——强大数严格更强，但考研只需会写这行表述，不要求证明。</p>
+<h3>3.3 应用：频率、均值与矩估计的思想预告</h3>
+<p>伯努利大数定律是“频率趋近概率”的理论保证，也是概率定义“频率解释”的数学化身：频率不是概率，但样本量足够大时两者几乎重合。</p>
+<p>辛钦大数定律更一般——它说<b>任何</b>独立同分布变量的样本均值都收敛到期望，包括 \(\bar{(X^2)}\to E(X^2)\) 这类高阶矩均值。</p>
+<p>下一章数理统计的<b>矩估计</b>正是把这个思想反过来用：既然 \(\frac1n\sum X_i^k\xrightarrow{P}EX^k\)，就用样本矩 \(\frac1n\sum x_i^k\) 去替换未知总体矩 \(EX^k\)，解出参数——大数定律是矩估计“为什么合理”的理论背书。</p>
+<p><b>例 1（频率稳定）：</b>某产品次品率 \(p=0.02\)。</p>
+<p>产线每天生产 \(n\) 件，次品频率 \(f_n\xrightarrow{P}0.02\)。</p>
+<p>取 \(\varepsilon=0.01\)，大数定律保证 \(n\) 足够大时 \(P(|f_n-0.02|\ge0.01)\) 任意小——所以质检抽样中“某批频率显著高于 0.02”才值得怀疑工艺漂移。</p>
+<p><b>例 2（非同分布也有定律）：</b>切比雪夫大数定律允许 \(X_i\) 不同分布（只要独立、方差一致有界），结论改为 \(\bar X_n\xrightarrow{P}\frac1n\sum EX_i\) 的平均意义——这解释了为什么“平均工资稳定”不要求每个人工资分布相同。</p>
+<p><b>例 3（反例：依赖会破坏定律）：</b>若 \(X_i\) 全部相同（\(X_i=X\)），则 \(\bar X_n=X\) 不收敛到 \(EX\)——独立性是大数定律不可缺少的条件。</p>
+<p>极端相关的序列会让“重复”失去稀释作用，方差不再除以 \(n\)。</p>
+<h2><a class="heading-anchor" id="limit-s6"></a>4. 中心极限定理：和的分布为何是钟形</h2>
+<p class="lead" data-lead="limit-s6"><b>一句话：</b>n 够大时和的分布近似正态：标准化后用 Φ 查表。</p>
+<div class="eg" data-eg="limit-s6"><b>先加一百个</b>
+<p>100 个 \(U(0,1)\) 相加：\(E=50\)，\(D=\frac{100}{12}=8.33\)，标准差 \(2.89\)。</p>
+<p>\(P(\text{和}\lt55)\approx\Phi\!\left(\frac{55-50}{2.89}\right)=\Phi(1.73)=0.958\)。</p>
+<p>——形状（矩形）根本没用到，只用均值和方差就估出了概率，这是 CLT 的全部价值。</p><p><b>换结构：</b>把 \(U(0,1)\) 换成 \(E(1)\)（均值 1、方差 1）：100 个相加，\(E=100\)、\(D=100\)、标准差 10——分布换了，进公式的只有均值和方差。</p>
+<p><b>边界：</b>CLT 要“独立同分布 + 方差有限”；重尾到方差无穷时，标准化以后不收敛到正态。</p>
+</div>
+
+<p>大数定律只说均值收敛到常数，但没说“均值附近怎么波动”。</p>
+<p>中心极限定理（central limit theorem, CLT）补上了这一半：大量独立同分布变量之和，标准化后趋于<b>标准正态分布</b>——那条钟形曲线几乎是自然界的默认形状。</p>
+<h3>4.1 考纲形式：列维-林德伯格中心极限定理</h3>
+<p>设 \(X_1,X_2,\ldots\) 独立同分布，\(EX_i=\mu\)，\(DX_i=\sigma^2\)（\(0&lt;\sigma^2&lt;\infty\)）。</p>
+<p>记 \(S_n=\sum_{i=1}^n X_i\)，则对任意实数 \(x\)：</p>
+<div class="display-math">\[
+\lim_{n\to\infty}P\left\{\frac{S_n-n\mu}{\sqrt{n}\,\sigma}\le x\right\}=\Phi(x),
+\qquad\text{即}\qquad
+\frac{S_n-n\mu}{\sigma\sqrt{n}}\xrightarrow{\ d\ }N(0,1).
+\]</div>
+<p>其中 \(\Phi(x)\) 是标准正态分布函数（下一节细讲），\(\xrightarrow{d}\) 表示“依分布收敛”。</p>
+<p>标准化分母 \(\sigma\sqrt{n}\) 不是随手写的：\(S_n\) 的期望是 \(n\mu\)、方差是 \(n\sigma^2\)。所以 \(\frac{S_n-n\mu}{\sqrt{n\sigma^2}}\) 才是“均值 0、方差 1”的标准化变量——分子减中心、分母除标准差，每一步都有数字特征做依据。</p>
+<h3>4.2 两个补充说明</h3>
+<p><b>林德伯格条件一句话：</b>CLT 还有更一般的版本（林德伯格-列维定理）允许 \(X_i\) 不同分布，只要每个变量对总和的贡献“不太大”——形式上要求各变量截尾后的二阶矩和趋于 0。</p>
+<p>考研只需知道“存在放宽独立同分布条件的版本”，不要求默写条件。</p>
+<p><b>棣莫弗-拉普拉斯定理：</b>CLT 的特例——当 \(X_i\) 是 0-1 变量（事件是否发生的指示变量）时，\(S_n\sim B(n,p)\)，标准化即 \(\frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1)\)。</p>
+<p>它是历史上第一个中心极限定理，也是“二项分布大样本近似正态”的理论依据；与泊松定理（\(n\to\infty,np\to\lambda\) 时 \(B(n,p)\to P(\lambda)\)）是两条不同的极限路径，别混。</p>
+<h3>4.3 CLT 三步法（解题模板）</h3>
+<p>凡“大量独立同分布变量之和/均值的概率”且 \(n\) 大，按三步走：</p>
+<ol><li><b>标准化：</b>算 \(\mu=EX_i\)、\(\sigma^2=DX_i\)，写出 \(Z=\frac{S_n-n\mu}{\sigma\sqrt{n}}\) 或等价地 \(\frac{\bar X_n-\mu}{\sigma/\sqrt{n}}\)；</li><li><b>查 Φ：</b>把目标事件翻译成 \(Z\) 的区间，利用 \(\Phi\) 对称性化成 \(\Phi(a)-\Phi(b)\) 或 \(2\Phi(a)-1\) 型；</li><li><b>还原：</b>把 \(Z\) 的临界值换回 \(S_n\) 或 \(\bar X_n\) 的原始刻度，读出近似概率。</li></ol>
+<p>也可等价表述为：当 \(n\) 大时，\(S_n\) 近似服从 \(N(n\mu,\,n\sigma^2)\)，\(\bar X_n\) 近似服从 \(N\bigl(\mu,\,\frac{\sigma^2}{n}\bigr)\)——直接对和/均值用正态近似，免去每次标准化。但要记住方差是 \(n\sigma^2\) 或 \(\sigma^2/n\)，不是 \(\sigma^2\)。</p>
+<figure class="figure"><svg viewBox="0 0 700 260" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="中心极限定理：原分布到正态的演变">
+<defs><marker id="mL1" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#8a9aa8"/></marker></defs>
+<text x="135" y="24" text-anchor="middle" font-size="14" fill="#103452">X_i 原分布（任意形状）</text>
+<text x="370" y="24" text-anchor="middle" font-size="14" fill="#103452">S_n 标准化，n 增大</text>
+<text x="600" y="24" text-anchor="middle" font-size="14" fill="#103452">n→∞ ⇒ N(0,1)</text>
+<g stroke="#cbd8e2" stroke-width="1">
+<line x1="50" y1="205" x2="220" y2="205"/><line x1="285" y1="205" x2="455" y2="205"/><line x1="520" y1="205" x2="680" y2="205"/>
+</g>
+<g fill="#8a9aa8">
+<rect x="55" y="110" width="17" height="95"/><rect x="76" y="127" width="17" height="78"/><rect x="97" y="143" width="17" height="62"/><rect x="118" y="157" width="17" height="48"/><rect x="139" y="169" width="17" height="36"/><rect x="160" y="178" width="17" height="27"/><rect x="181" y="186" width="17" height="19"/><rect x="202" y="191" width="17" height="14"/>
+</g>
+<g fill="#d97706">
+<rect x="292" y="180" width="17" height="25"/><rect x="313" y="160" width="17" height="45"/><rect x="334" y="130" width="17" height="75"/><rect x="355" y="105" width="17" height="100"/><rect x="376" y="90" width="17" height="115"/><rect x="397" y="105" width="17" height="100"/><rect x="418" y="130" width="17" height="75"/><rect x="439" y="160" width="17" height="45"/>
+</g>
+<path d="M535 205 C555 203 575 196 592 178 C605 163 615 140 625 118 C635 100 645 92 655 90 C662 89 668 90 674 91 C678 93 682 96 686 98" fill="none" stroke="#b45309" stroke-width="2.6"/>
+<line x1="228" y1="120" x2="272" y2="120" stroke="#8a9aa8" stroke-width="1.8" marker-end="url(#mL1)"/>
+<line x1="473" y1="120" x2="515" y2="120" stroke="#8a9aa8" stroke-width="1.8" marker-end="url(#mL1)"/>
+<g font-size="12" fill="#5b6d7e" text-anchor="middle">
+<text x="135" y="228">任意分布（此处示偏态）</text><text x="370" y="228">独立同分布求和后渐成钟形</text><text x="603" y="228">标准化后即 N(0,1)</text>
+</g>
+<text x="135" y="248" text-anchor="middle" font-size="11" fill="#8a9aa8">均值 μ、方差 σ² 有限即可</text>
+</svg><figcaption>中心极限定理的图像版：无论原分布长什么样，大量独立同分布变量之和标准化后都收敛到标准正态钟形——这就是「正态是自然界默认形状」的原因，也是用 Φ(x) 查表的全部依据。</figcaption></figure>
+<h2><a class="heading-anchor" id="limit-s7"></a>5. 标准正态分布函数 \(\Phi(x)\)：查表必备性质</h2>
+<p class="lead" data-lead="limit-s7"><b>一句话：</b>Φ 只用三条：Φ(−x)=1−Φ(x)、Φ(0)=0.5、先标准化再查表。</p>
+<div class="eg" data-eg="limit-s7"><b>先查一次表</b>
+<p>\(\Phi(0)=0.5\)，\(\Phi(1.96)=0.975\)，\(\Phi(-1)=1-\Phi(1)=0.1587\)。</p>
+<p>——表里只有正的那半页，负的一律靠 \(1-\Phi(-x)\) 折算。</p><p><b>换结构：</b>查另一边：\(\Phi(2.58)=0.995\)、\(\Phi(-1.96)=0.025\)——同一张表，正负两边靠对称折算。</p>
+<p><b>边界：</b>对称性是 \(\Phi(-x)=1-\Phi(x)\)；写成 \(\Phi(-x)=-\Phi(x)\) 会算出负概率。</p>
+</div>
+
+<p>标准正态分布 \(N(0,1)\) 的分布函数记为 \(\Phi(x)=\int_{-\infty}^x\frac{1}{\sqrt{2\pi}}e^{-t^2/2}\,dt\)，即“标准正态变量不超过 \(x\) 的概率”。</p>
+<p>CLT 的全部实战都靠它，四条性质必须形成条件反射：</p>
+<div class="card">
+<div class="fline"><b>性质 1（对称性）</b><span class="formula">\(\Phi(-x)=1-\Phi(x)\)，即 \(\Phi(x)+\Phi(-x)=1\)</span></div>
+<div class="fline"><b>性质 2（中心值）</b><span class="formula">\(\Phi(0)=\dfrac12\)</span></div>
+<div class="fline"><b>性质 3（区间概率）</b><span class="formula">\(P(|Z|\le a)=2\Phi(a)-1\)（\(Z\sim N(0,1)\)，\(a&gt;0\)）</span></div>
+<div class="fline"><b>性质 4（一般正态换算）</b><span class="formula">若 \(Y\sim N(\mu,\sigma^2)\)，则 \(P(Y\le y)=\Phi\bigl(\frac{y-\mu}{\sigma}\bigr)\)</span></div>
+</div>
+<p>性质 1 的几何意义：标准正态密度关于 0 对称，\(x\) 左侧面积与 \(-x\) 右侧面积相等，合起来是 1。查表时只给 \(x\ge0\) 的值，负数一律用对称性折算——这是选择填空中“不查负数列”的原因。</p>
+<p>常用值：\(\Phi(1)\approx0.8413\)、\(\Phi(1.645)\approx0.95\)、\(\Phi(1.96)\approx0.975\)、\(\Phi(2)\approx0.9772\)。</p>
+<p>题目若说“上 \(\alpha\) 分位点 \(u_\alpha\)”，指 \(\Phi(u_\alpha)=1-\alpha\)（如 \(u_{0.05}=1.645\)），注意与“下侧概率 \(\alpha\)”的区别。</p>
+
+<figure class="figure"><svg viewBox="0 0 700 275" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="标准正态分布函数曲线与对称性">
+<line x1="80" y1="215" x2="665" y2="215" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mL2)"/>
+<line x1="80" y1="220" x2="80" y2="40" stroke="#5b6d7e" stroke-width="1.4"/>
+<defs><marker id="mL2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5b6d7e"/></marker></defs>
+<path d="M80 215 C140 214 190 214 225 211 C260 200 285 190 310 172 C335 150 355 135 370 127 C390 110 415 85 442 68 L442 215 Z" fill="#f6d9b8" fill-opacity="0.6"/>
+<path d="M80 215 C140 214 190 214 225 211 C260 200 285 190 310 172 C335 150 355 135 370 127 C390 110 415 85 442 68 C462 55 480 50 500 46 C540 42 600 40 660 40" fill="none" stroke="#b45309" stroke-width="2.6"/>
+<line x1="370" y1="40" x2="370" y2="215" stroke="#8a9aa8" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="80" y1="127" x2="370" y2="127" stroke="#8a9aa8" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="442" y1="68" x2="442" y2="215" stroke="#92400e" stroke-width="1.3" stroke-dasharray="5 4"/>
+<circle cx="442" cy="68" r="4.2" fill="#92400e"/>
+<text x="370" y="232" text-anchor="middle" font-size="12" fill="#202a35">0</text>
+<text x="225" y="232" text-anchor="middle" font-size="12" fill="#202a35">−2</text>
+<text x="515" y="232" text-anchor="middle" font-size="12" fill="#202a35">2</text>
+<text x="442" y="255" text-anchor="middle" font-size="12" fill="#92400e">a（Φ(a)≈0.84 的水平高度即图中阴影）</text>
+<text x="455" y="60" font-size="13" fill="#92400e">Φ(a)=P(Z≤a)</text>
+<text x="500" y="30" text-anchor="middle" font-size="13" fill="#103452">Φ(−x)=1−Φ(x)：关于 (0, ½) 中心对称，查表只查 x≥0</text>
+<text x="80" y="33" font-size="11" fill="#5b6d7e">Φ(x)</text>
+</svg><figcaption>Φ(x) 是「标准正态变量不超过 x 的概率」：S 形单调从 0 爬到 1，Φ(0)=½，左右对称互补——查表、折算负数、算区间概率 2Φ(a)−1 全靠这条曲线。</figcaption></figure>
+<h2><a class="heading-anchor" id="limit-s8"></a>6. 三个示范：收敛、标准化、对称折算</h2>
+<p><b>例 1（大数定律，正常）：</b>设 \(X_i\) 独立同分布，\(EX_i=2\)、\(DX_i=9\)。</p>
+<p>问 \(n\) 多大时 \(P(|\bar X_n-2|\ge0.5)\le0.01\)？由切比雪夫：\(P\le\frac{9/n}{0.25}=\frac{36}{n}\)，要求 \(36/n\le0.01\) 得 \(n\ge3600\)——切比雪夫给出的是<b>保底充分条件</b>，实际所需 \(n\) 可能小得多，但它不依赖分布形状。</p>
+<p><b>例 2（CLT，正常）：</b>某城市每日快递量近似独立，单日均值 \(\mu=500\) 件、标准差 \(\sigma=100\) 件。</p>
+<p>问 30 天总量超过 16000 件的概率近似值？\(S_{30}\) 近似 \(N(30\times500,\ 30\times100^2)=N(15000,\ 300000)\)，标准差 \(\sqrt{300000}\approx547.7\)。</p>
+<p>\(P(S_{30}\gt16000)\approx1-\Phi\bigl(\frac{16000-15000}{547.7}\bigr)=1-\Phi(1.83)\approx0.034\)——总量超出均值 1000 件只相当于 1.83 个标准差，概率约 3.4%，不是「几乎不可能」。</p>
+<p>方差按 \(n\) 累加、标准差按 \(\sqrt{n}\) 增长，这是 CLT 的第一直觉。</p>
+
+<p><b>例 3（CLT 对称性，变式）：</b>掷 100 颗均匀骰子，点数和在 335 到 365 之间的概率近似？单骰 \(\mu=3.5\)、\(\sigma^2=\frac{35}{12}\approx2.917\)，\(S_{100}\) 近似 \(N(350,291.7)\)，标准差 \(\approx17.08\)。</p>
+<p>\(P(335\le S_{100}\le365)=\Phi\bigl(\frac{15}{17.08}\bigr)-\Phi\bigl(\frac{-15}{17.08}\bigr)=2\Phi(0.878)-1\approx2\times0.810-1=0.62\)。对称区间直接用 \(2\Phi(a)-1\)，省去两次查表。</p>
+<p><b>例 4（反例：n 不够大别硬套）：</b>掷 5 次骰子问“和为 20 的概率近似正态值”——CLT 的招牌是大样本，\(n=5\) 时最多给个「大概」，不能当准数。</p>
+<p>此时先算真值：用隔板法数“5 个 1～6 相加等于 20”的有序结果，\(\binom{19}{4}-5\binom{13}{4}+10\binom{7}{4}=3876-3575+350=651\)，概率 \(651/7776\approx0.0837\)。</p>
+<p>再用正态近似对照：\(S\) 的均值 17.5、方差 \(5\times\frac{35}{12}\approx14.58\)、标准差 \(\approx3.82\)，带连续性修正 \(P(S=20)\approx\Phi\bigl(\frac{2.5}{3.82}\bigr)-\Phi\bigl(\frac{1.5}{3.82}\bigr)\approx\Phi(0.654)-\Phi(0.393)\approx0.091\)，与真值 0.084 同量级、偏差约 8%。</p>
+<p>结论：CLT 给的是连续化后的近似，离散取值、尾部、强偏态处必须做连续性修正并留误差余量；小样本能精确枚举就别指望 CLT 给准数。</p>
+<h2><a class="heading-anchor" id="limit-s9"></a>7. 本节真题精讲</h2>
+<div class="exam-card"><span class="tag">2022 数三 · 选择第 9 题 · 完整真题</span>
+<p><b>题目：</b>设随机变量序列 \(X_1,X_2,\ldots,X_n,\ldots\) 独立同分布，且 \(X_i\) 的概率密度为
+\[
+f(x)=\begin{cases}1-|x|, & |x|\lt 1,\\ 0, & \text{其他}.\end{cases}
+\]
+则当 \(n\to\infty\) 时，\(\dfrac1n\sum_{i=1}^n X_i^2\) 依概率收敛于（　）。</p>
+<p>选项为 \(0,\ \frac16,\ \frac13,\ \frac12\)（按选项顺序）。</p>
+<p><b>考点标签：</b>辛钦大数定律 + 二阶矩计算（偶函数对称积分）。</p>
+<p><b>方法标签：</b>识别“函数的样本均值”结构 → 验证大数定律条件 → 收敛值=期望 → 对称性化简积分。</p>
+<p><b>完整解答：</b>令 \(Y_i=X_i^2\)。由于 \(X_i\) 独立同分布，\(Y_1,Y_2,\ldots\) 也独立同分布；\(Y_i\ge0\) 且在 \([-1,1]\) 上有界，故 \(EY_i=EX_i^2\) 存在且有限。</p>
+<p>由辛钦大数定律，
+\[
+\frac1n\sum_{i=1}^n Y_i=\frac1n\sum_{i=1}^n X_i^2\xrightarrow{\ P\ }E(X_1^2).
+\]
+计算二阶矩：密度 \(1-|x|\) 关于 0 偶对称，故
+\[
+E(X_1^2)=\int_{-1}^{1}x^2(1-|x|)\,dx=2\int_0^1 x^2(1-x)\,dx
+=2\left(\frac13-\frac14\right)=2\times\frac1{12}=\frac16.
+\]
+所以 \(\frac1n\sum X_i^2\xrightarrow{P}\frac16\)，选 B。</p>
+<p><b>解后反思：</b>这题的“钩子”有两层。第一层是<b>对象替换</b>：收敛的对象是 \(X_i^2\) 的均值而非 \(X_i\) 的均值——大数定律对任意独立同分布变量成立，\(X_i^2\) 只是恰好也是独立同分布。</p>
+<p>第二层是<b>收敛值</b>：答案是 \(E(X^2)\) 而非 \((EX)^2\) 或 \(EX\)，二阶矩要老实积分。若误把对象当成 \(\bar X_n\)，会错选 \(EX=0\)（密度偶对称）；若忘了绝对值处理，积分会算错。</p>
+<p><b>易错边界：</b></p>
+<p>① 大数定律要求的是 \(Y_i=X_i^2\) 独立同分布——它成立是因为变换不破坏独立同分布，不需要 \(X_i^2\) 与 \(X_i\) 独立；</p>
+<p>② 收敛值必须是 \(E(Y)=EX^2\)，用样本均值收敛到<b>自身期望</b>，不是收敛到 \(\mu^2\)；</p>
+<p>③ 密度含 \(|x|\) 时，\([-1,1]\) 上偶函数积分等于 \(2\int_0^1\)，这是本题计算的关键技巧。</p>
+
+<p><b>变式训练：</b>若把题目改成 \(\frac1n\sum_{i=1}^n|X_i|\) 依概率收敛于？答案：\(E|X|=2\int_0^1 x(1-x)\,dx=2\left(\frac12-\frac13\right)=\frac13\)。</p>
+<p>同法可对任意函数 \(g(X_i)\) 使用，只要 \(Eg(X_i)\) 存在。</p>
+</div>
+<div class="exam-card"><span class="tag">1989 数三 · 填空第 5 题 · 速览</span>
+<p>由切比雪夫不等式，任意方差存在的随机变量 \(X\) 满足 \(P\{|X-\mu|\ge3\sigma\}\le\dfrac{\sigma^2}{(3\sigma)^2}=\dfrac19\)。</p>
+<p><b>方法标签：</b>直接代入 \(\varepsilon=3\sigma\)，注意分子用方差 \(\sigma^2\)、分母用 \(\varepsilon^2=9\sigma^2\)。</p>
+</div>
+<div class="exam-card"><span class="tag">2001 数三 · 解答第 19 题 · 速览</span>
+<p>每箱产品质量均值 50、标准差 5，货车限重 5 吨，问最多装多少箱使超重概率小？思路：箱重之和 \(S_n\) 近似 \(N(50n,25n)\)，用 CLT 标准化 \(\frac{S_n-50n}{5\sqrt n}\approx N(0,1)\)，要求 \(P(S_n&gt;5000)\) 小则解 \(\frac{5000-50n}{5\sqrt n}\) 与分位数比较，得 \(n\le98\)。</p>
+<p><b>方法标签：</b>CLT 三步法——标准化、查 \(\Phi\)、还原不等式求最大整数。</p>
+</div>
+<h2><a class="heading-anchor" id="limit-s10"></a>8. 易错点清单</h2>
+<div class="table-scroll"><table><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
+<tr><td data-th="错误说法">CLT 适用于任意一组随机变量</td><td data-th="正确说法">考纲形式要求独立同分布且方差有限</td><td data-th="理由">独立保证方差可加 \(n\sigma^2\)，同分布保证每项贡献相当；破坏任一条件需另证（林德伯格条件）</td></tr>
+<tr><td data-th="错误说法">标准化只除以 \(\sigma\)</td><td data-th="正确说法">和 \(S_n\) 的标准化分母是 \(\sigma\sqrt n\)；均值 \(\bar X_n\) 的分母是 \(\sigma/\sqrt n\)</td><td data-th="理由">\(S_n\) 方差是 \(n\sigma^2\)，标准差才是 \(\sigma\sqrt n\)；漏 \(\sqrt n\) 是 CLT 第一大失分点</td></tr>
+<tr><td data-th="错误说法">\(\Phi(-x)\) 要查负数列</td><td data-th="正确说法">用 \(\Phi(-x)=1-\Phi(x)\) 折算成正数</td><td data-th="理由">标准正态密度关于 0 对称，查表只给 \(x\ge0\)</td></tr>
+<tr><td data-th="错误说法">大数定律收敛到 \((EX)^2\) 或其他矩</td><td data-th="正确说法">收敛到变量自身的期望 \(EX\)</td><td data-th="理由">对 \(Y_i=g(X_i)\)，收敛值是 \(E[g(X)]\)；2022 选择 9 实战</td></tr>
+<tr><td data-th="错误说法">频率等于概率</td><td data-th="正确说法">频率依概率收敛于概率，二者不相等</td><td data-th="理由">伯努利大数定律是极限关系不是恒等式；有限次试验频率仍波动</td></tr>
+<tr><td data-th="错误说法">切比雪夫不等式给出精确概率</td><td data-th="正确说法">它只给保底上界 \(D(X)/\varepsilon^2\)</td><td data-th="理由">界可能大于 1 而无信息；要近似值用 CLT 查 \(\Phi\)</td></tr>
+<tr><td data-th="错误说法">弱大数和强大数是一回事</td><td data-th="正确说法">弱大数是依概率收敛，强大数是几乎必然收敛</td><td data-th="理由">前者允许例外序列存在，后者要求概率 1 的序列都收敛；考纲对强大数只要求表述</td></tr>
+<tr><td data-th="错误说法">\(S_n\) 近似正态时方差仍写 \(\sigma^2\)</td><td data-th="正确说法">\(S_n\approx N(n\mu,\,n\sigma^2)\)，方差乘 \(n\)</td><td data-th="理由">独立可加性：和的方差是各方差之和；直接套单变量参数是常见错误</td></tr>
+<tr><td data-th="错误说法">泊松定理和棣莫弗-拉普拉斯是一回事</td><td data-th="正确说法">前者 \(B(n,p)\to P(\lambda)\)（稀有事件），后者 \(B(n,p)\) 标准化后 \(\to N(0,1)\)</td><td data-th="理由">极限路径不同：一个 \(np\to\lambda\) 有限，一个 \(n\to\infty,p\) 固定；适用场景相反</td></tr>
+<tr><td data-th="错误说法">\(\bar X_n\) 的方差是 \(\sigma^2\)</td><td data-th="正确说法">独立时 \(D(\bar X_n)=\sigma^2/n\)</td><td data-th="理由">方差可加性除以 \(n^2\)：\(D(\frac1n\sum X_i)=\frac{1}{n^2}\cdot n\sigma^2\)</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="limit-s11"></a>9. 本节小结与连接</h2>
+<p>本节建立了“大量重复”的完整理论：依概率收敛给出语言，切比雪夫不等式给出保底工具，大数定律（切比雪夫/伯努利/辛钦）证明均值与频率稳定，强大数定律给出更强的几乎必然版本；中心极限定理（列维-林德伯格一般形式 + 棣莫弗-拉普拉斯二项特例）证明和的标准化分布趋于 \(N(0,1)\)，配合 \(\Phi\) 的对称性完成概率近似计算。</p>
+<p>两条主线的分工要记牢：<strong>大数定律管“到哪去”，中心极限定理管“怎么波动”</strong>。</p>
+<p>前者是收敛保证，后者是形态刻画；切比雪夫是两者之间的桥梁——它既是不等式（保底界）又是大数定律的证明工具。</p>
+<p>下一个主题数理统计正是站在这两根支柱上：样本均值 \(\bar X\) 在大样本下近似正态（CLT），样本矩依概率收敛于总体矩（大数定律）。这就是矩估计“用样本矩替换总体矩”合法性的全部依据，也是三大抽样分布与参数估计的出发点。</p>
+<p class="small">实验链接：<a href="../desktop/labs.html#clt">中心极限定理抽样实验</a> · <a href="../desktop/labs.html#clt">频率收敛模拟</a>（desktop 端可交互，mobile 端配套说明在 labs 页）。</p><div class="expert"><b>如果你已经会了：</b>CLT 是卷积在磨平分布。独立和的密度是卷积，\(n\) 次卷积等于把原密度反复和自身平滑——细节被抹掉，只剩均值和方差。换成特征函数看更直接：各因子相乘，除二次项以外的相位在 \(n\) 增大时互相抵消，所以“钟形”不是假设，是卷积的不动点。</div>
+<h2><a class="heading-anchor" id="limit-s30"></a>遇到什么题，第一步用什么（速查表）</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目里的信号</th><th>第一步</th><th>去哪节</th></tr></thead><tbody>
+<tr><td data-th="题目里的信号">“估计 \(P(|X-EX|\ge\varepsilon)\) 上界”</td><td data-th="第一步">切比雪夫：\(\le D(X)/\varepsilon^2\)</td><td data-th="去哪节">§2</td></tr>
+<tr><td data-th="题目里的信号">“n 很大时频率/均值趋于…”</td><td data-th="第一步">大数定律：→概率/期望</td><td data-th="去哪节">§1、§3</td></tr>
+<tr><td data-th="题目里的信号">“和的分布近似正态，求概率”</td><td data-th="第一步">标准化 \(\dfrac{S_n-n\mu}{\sqrt{n}\sigma}\)，查 \(\Phi\)</td><td data-th="去哪节">§4</td></tr>
+<tr><td data-th="题目里的信号">“二项分布近似”</td><td data-th="第一步">\(np\) 小→泊松；\(n\) 大 \(p\) 不小→正态</td><td data-th="去哪节">§4</td></tr>
+<tr><td data-th="题目里的信号">“对称区间概率”</td><td data-th="第一步">\(\Phi\) 对称性：\(P(|Z|\le a)=2\Phi(a)-1\)</td><td data-th="去哪节">§5</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="limit-s31"></a>教回去：用三句话复述这一章</h2>
+<ol>
+<li><b>它解决什么问题？</b> 大量重复时随机性留下什么：大数定律给方向（收敛到期望），中心极限定理给形状（和的分布变正态）。</li>
+<li><b>靠什么条件？</b> 切比雪夫只需方差有限；大数定律需独立同分布+期望存在；CLT 需独立同分布+方差有限。</li>
+<li><b>和哪个旧概念怎么连？</b> 全部建立在主题二的期望/方差上；“频率稳定于概率”是大数定律的直观版。</li>
+</ol>
+<h2><a class="heading-anchor" id="limit-s32"></a>同一个套路，换一组数</h2>
+<p>设 \(X_1,\dots,X_{100}\) 独立同分布，\(E(X_i)=2,\,D(X_i)=4\)。用切比雪夫不等式估计 \(P(|\bar X-2|\ge0.5)\) 的上界。</p>
+<div class="ans-open"><p class="ans-label">答案</p><p>\(D(\bar X)=D(X)/n=4/100=0.04\)。切比雪夫：\(P(|\bar X-2|\ge0.5)\le 0.04/0.25=0.16\)。</p></div>
+<h2><a class="heading-anchor" id="ex-limit"></a>综合例题：切比雪夫与 CLT 对同一个数</h2>
+<div class="eg" data-eg="ex-limit"><b>题目</b>
+<p>设 \(X_1,\dots,X_{100}\) 独立同分布，\(E(X_i)=2\)、\(D(X_i)=9\)。用切比雪夫与 CLT 各估计 \(P(|\bar X-2|\ge1)\)，并比较。</p>
+
+<div class="ans-open"><p class="ans-label">解答</p>
+<p>\(D(\bar X)=\frac{9}{100}=0.09\)。</p>
+<p>切比雪夫：\(P(|\bar X-2|\ge1)\le0.09\)。</p>
+<p>CLT：\(\bar X\approx N(2,0.09)\)，标准差 \(0.3\)，\(1\) 是 \(3.33\) 倍标准差，概率约 \(2\Phi(-3.33)=0.00086\)。</p>
+<p>结论：界差三个数量级。切比雪夫不要分布、只给粗保证；CLT 要“独立同分布 + 方差有限”，换来接近精确的数。</p>
+</div></div>
+<h2><a class="heading-anchor" id="limit-s33"></a>本章回收：剥掉比喻之后</h2>
+<p>硬通货：依概率收敛定义；切比雪夫不等式；弱大数定律（频率→概率、均值→期望）；CLT 标准化形式；\(\Phi\) 的对称与查表性质。</p>
+<p>真题直接命题少，但它是统计推断的理论地基——主题四的估计量大样本性质全靠这里。</p></section>
+<section class="book-section" id="stats"><h1><a class="heading-anchor" id="stats-s1"></a>主题四：数理统计</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html">最大似然估计实验</a>｜<a href="../desktop/labs.html#clt">中心极限定理抽样实验</a></blockquote>
+<h2><a class="heading-anchor" id="stats-s0a"></a>读这一章之前：三分钟回血</h2>
+<div class="proof-note"><b>这一章只回答三个问题。</b>
+<ol>
+<li><b>箭头调了个头：已知分布求概率 → 已知样本反推总体。</b> 抽 10 件产品测寿命，只能拿这 10 个数“猜”真实均值——怎么猜合理、猜得好不好，都是本章的问题。</li>
+<li><b>样本均值/方差服从什么分布？</b> 正态总体下，\(\bar X\) 是正态、\((n-1)S^2/\sigma^2\sim\chi^2\)、标准化后是 \(t\)、两独立卡方比是 \(F\)——三大抽样分布是估计的工具箱。</li>
+<li><b>怎么估？怎么评？</b> 矩估计用样本矩替换总体矩；最大似然找“最像这批数据”的参数；无偏性/均方误差是评分标准。</li>
+</ol>
+<p>它调用前面全部主题：分布函数、期望方差、独立性、正态分布、极限定理。</p></div>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目长什么样</th><th>用哪几个概念</th><th>去哪节</th></tr></thead><tbody>
+<tr><td data-th="题目长什么样">求样本均值/方差的分布</td><td data-th="用哪几个概念">三大抽样分布 + 自由度</td><td data-th="去哪节">§2、§6</td></tr>
+<tr><td data-th="题目长什么样">矩估计求参数</td><td data-th="用哪几个概念">样本矩=总体矩，解方程组</td><td data-th="去哪节">§3</td></tr>
+<tr><td data-th="题目长什么样">最大似然估计</td><td data-th="用哪几个概念">写似然函数，取对数求导</td><td data-th="去哪节">§4</td></tr>
+<tr><td data-th="题目长什么样">判断估计量无偏/求 MSE</td><td data-th="用哪几个概念">\(E(\hat\theta)=\theta\)？\(\operatorname{MSE}=D(\hat\theta)+\text{偏差}^2\)</td><td data-th="去哪节">§5</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="stats-s0"></a>0. 五个前置词，当场重新认一遍</h2>
+<h3>总体与样本：估计的两端</h3>
+<p>总体是“全部个体”的分布（通常含未知参数 \(\theta\)）；样本是抽出的 \(n\) 个观测值 \(X_1,\dots,X_n\)，假设独立同分布于总体。统计量是样本的函数（如 \(\bar X, S^2\)）。</p>
+<h3>期望与方差：无偏性的判据</h3>
+<p>估计量 \(\hat\theta\) 无偏 ⟺ \(E(\hat\theta)=\theta\)，所以判断无偏就是算期望——主题二的工具直接搬过来。</p>
+<h3>正态分布与标准化：三大分布的地基</h3>
+<p>\(\bar X\sim N(\mu,\sigma^2/n)\)；\(Z=(\bar X-\mu)/(\sigma/\sqrt n)\sim N(0,1)\)。</p>
+<p>当 \(\sigma\) 未知时用 \(S\) 代替，分母从正态变成 \(t\)——这就是 \(t\) 分布的来源。</p>
+<h3>\(\chi^2\)、\(t\)、\(F\)：三个新分布</h3>
+<p>\(\chi^2\)：标准正态平方和；\(t\)：标准正态÷独立卡方开根；\(F\)：两独立卡方之比（各除自由度）。它们是“正态总体 + 样本量有限”的精确分布。</p>
+<h3>似然函数：MLE 的原料</h3>
+<p>把样本观测值看作参数 \(\theta\) 的函数 \(L(\theta)=\prod f(x_i;\theta)\)，找让它最大的 \(\theta\)。取对数是标准技巧（连乘变连加）。</p><h2><a class="heading-anchor" id="stats-s2"></a>这一主题要解决什么问题</h2>
+<p>前面四个主题都在做同一件事：<strong>已知分布，求概率</strong>。本主题把箭头调了个头——<strong>已知一堆样本数据，反推背后的总体分布</strong>。</p>
+<p>这就是“数理统计”（mathematical statistics）这个名字的全部含义。</p>
+<blockquote>工厂抽检 10 件产品，测得平均寿命 1000 小时——真实的平均寿命到底是多少？只能拿这 10 个数去“猜”。怎么猜才合理？猜出来的数质量怎么评价？</blockquote>
+<p>正态分布的均值和方差通常是未知的。</p>
+<p>抽样之后，我们只能算出样本均值 \(\bar X\) 和样本方差 \(S^2\)，问题是：它们服从什么分布？拿它们去估计 \(\mu,\sigma^2\) 有哪些方法？哪个估计更好？</p>
+<p>数理统计的总链条是：</p>
+<div class="display-math">\[
+\begin{gathered}\text{总体 }X\sim f(x;\theta)\ (\theta\text{ 未知})\rightarrow\text{简单随机样本 }X_1,\ldots,X_n\\\rightarrow\text{统计量 }(\bar X,S^2,\ldots)\rightarrow\text{三大抽样分布 }\chi^2,t,F\\\rightarrow\text{矩估计 / 最大似然估计}\rightarrow\text{无偏性与均方误差评选}\end{gathered}
+\]</div>
+<p>先立一条数三红线：本主题只考到<strong>点估计</strong>为止。假设检验（显著性检验、两类错误）和区间估计（置信区间）是数学一内容，数三不考，本手册不展开。</p>
+<h2><a class="heading-anchor" id="stats-s3"></a>1. 基本概念：总体、样本、统计量</h2>
+<p class="lead" data-lead="stats-s3"><b>一句话：</b>统计量只含样本、不含未知参数；抽样分布就是它的分布。</p>
+<div class="eg" data-eg="stats-s3"><b>先抽五只灯泡</b>
+<p>1000 只灯泡里抽 5 只，寿命 \(980,990,975,1005,1000\)：\(\bar X=990\)，偏差 \(-10,0,-15,15,10\)，\(S^2=\frac{100+0+225+225+100}{4}=162.5\)。</p>
+<p>——这两个数都不含未知参数，所以叫统计量；同一批数据能造出无数个统计量，选哪个看你想估什么。</p><p><b>换结构：</b>同一批数据把分母换成 \(n\)：\(\frac{650}{5}=130\)，与 \(S^2=162.5\) 差一档——分子相同、分母是约定，别把两种方差混着用。</p>
+<p><b>边界：</b>统计量不许含未知参数：\(\frac{\bar X-\mu}{S/\sqrt n}\) 里有未知的 \(\mu\)，它只是枢轴量，不是统计量。</p>
+</div>
+
+<h3>1.1 总体与样本</h3>
+<p><strong>总体</strong>（population）指研究对象的全部个体，用一个随机变量 \(X\) 表示，其分布函数或密度（含未知参数 \(\theta\)）就是要研究的对象。</p>
+<p>比如“某厂全部灯泡的寿命”是一个总体，\(X\sim E(\theta)\)。</p>
+<p><strong>样本</strong>（sample）是从总体中抽取的 \(n\) 个个体的观测值 \(X_1,X_2,\ldots,X_n\)。</p>
+<p>要保证样本“有代表性”，数三默认采用<strong>简单随机样本</strong>：\(X_1,\ldots,X_n\) 相互独立且与 \(X\) 同分布（i.i.d.，independent and identically distributed）。</p>
+<p>实际抽到的具体数值（比如 \(1023, 998, \ldots\)）叫<b>样本观测值</b>。</p>
+<h3>1.2 统计量：样本的函数，但不许含未知参数</h3>
+<p><strong>统计量</strong>（statistic）是样本的任意确定性函数，记作 \(T=T(X_1,\ldots,X_n)\)。它本身是一个随机变量——换一批样本它就换一个值。</p>
+<div class="card">
+<div class="fline"><b>核心约束</b><span class="formula">统计量的表达式中<b>不允许出现未知参数</b> \(\theta\)。\(\bar X=\frac1n\sum X_i\) 是统计量；\(\sum X_i-\theta\) 不是，因为含 \(\theta\)。</span></div>
+<div class="fline"><b>常用统计量</b><span class="formula">样本均值 \(\bar X=\dfrac1n\sum_{i=1}^n X_i\)；样本方差 \(S^2=\dfrac{1}{n-1}\sum_{i=1}^n(X_i-\bar X)^2\)</span></div>
+</div>
+<p>注意 \(S^2\) 的分母是 \(n-1\) 而不是 \(n\)：因为 \(\bar X\) 用样本自身估计了 \(\mu\)，损失了 1 个自由度，\(n-1\) 才能保证 \(S^2\) 是 \(\sigma^2\) 的无偏估计（无偏性下一节细讲）。</p>
+<p>这个 \(n-1\) 是抽样分布里自由度的来源，也是选择题最高频的坑。</p>
+<h2><a class="heading-anchor" id="stats-s4"></a>2. 三大抽样分布：χ²、t、F</h2>
+<p class="lead" data-lead="stats-s4"><b>一句话：</b>χ² 是平方和，t 是正态除卡方开方，F 是两个卡方之比。</p>
+<p>正态总体的样本均值、样本方差本身不是正态分布，而是三种“新分布”。它们不要求背密度函数（数三不考），只要会<b>识别结构</b>和<b>查分位数</b>。</p>
+<h3>2.1 χ² 分布（卡方分布）</h3>
+<p>若 \(Z_1,Z_2,\ldots,Z_\nu\) 相互独立且都服从标准正态分布 \(N(0,1)\)，则它们的平方和</p>
+<div class="display-math">\[\chi^2(\nu)=\sum_{i=1}^{\nu}Z_i^2\]</div>
+<p>服从自由度为 \(\nu\) 的 \(\chi^2\) 分布，记作 \(\chi^2\sim\chi^2(\nu)\)。</p>
+<p><strong>自由度 \(\nu\) 就是独立标准正态变量的个数</strong>——平方后失去正负号信息，“自由”的维度只剩 \(\nu\) 个。</p>
+<p>性质：\(E(\chi^2(\nu))=\nu\)，\(D(\chi^2(\nu))=2\nu\)；可加性：独立的 \(\chi^2\) 变量相加，自由度相加。</p>
+<div class="eg"><b>三个例子：那个 \(n-1\) 是怎么来的</b>
+<p><b>例子 1（生成性：数值对一遍）：</b>\(n=5\)、\(\sigma^2=1\) 时，\(\dfrac{(n-1)S^2}{\sigma^2}=4S^2\sim\chi^2(4)\)，于是 \(E(4S^2)=4\)、\(D(4S^2)=8\)。</p>
+<p>换句话说 \(E(S^2)=1=\sigma^2\)——无偏就是这么来的。</p>
+<p><b>例子 2（换结构：样本量变了，自由度跟着变）：</b>把 \(n\) 换成 10：\(\dfrac{9S^2}{\sigma^2}\sim\chi^2(9)\)，\(E=9\)。</p>
+<p>自由度不是“有几个数”，而是“有几个数可以自由变”——\(\bar X\) 定下来之后，最后一个 \(X_i\) 被前 \(n-1\) 个决定了，所以只剩 \(n-1\) 个自由度。</p>
+<p><b>例子 3（反例：把 \(\frac1n\sum(X_i-\bar X)^2\) 直接当卡方）：</b>记 \(U=\frac1n\sum(X_i-\bar X)^2=\frac45S^2\)（\(n=5\)）。</p>
+<p>若写 \(U/\sigma^2\sim\chi^2(4)\) 就错了：\(U/\sigma^2=\frac{4}{5}\cdot\frac{4S^2}{4}=\frac{\chi^2(4)}{5}\)，期望只有 \(0.8\)，方差 \(0.32\)，都不是 \(\chi^2(4)\) 的 4 与 8。</p>
+<p>击中的是“自由度绑定在 \(\frac{(n-1)S^2}{\sigma^2}\) 这个特定组合上，不是任意平均”。</p>
+
+</div>
+<h3>2.2 t 分布</h3>
+<p>若 \(T\sim N(0,1)\) 与 \(V\sim\chi^2(\nu)\) 相互独立，则</p>
+<div class="display-math">\[t=\frac{T}{\sqrt{V/\nu}}\sim t(\nu),\]
+</div>
+<p>即“标准正态 ÷ √（独立卡方 ÷ 自由度）”。分子代表“估计的波动”，分母代表“波动的估计误差”——用样本方差代替总体方差后产生的分布。</p>
+<p>\(t(\nu)\) 关于 0 对称，\(\nu\to\infty\) 时趋于 \(N(0,1)\)。</p>
+<h3>2.3 F 分布</h3>
+<p>若 \(U\sim\chi^2(m)\)、\(V\sim\chi^2(n)\) 相互独立，则</p>
+<div class="display-math">\[F=\frac{U/m}{V/n}\sim F(m,n),\]
+</div>
+<p>两个卡方各自除以自己的自由度再作商。记号 \(F(m,n)\) 中 \(m\) 是<b>分子</b>的自由度、\(n\) 是<b>分母</b>的——顺序不能颠倒，这是最常见的书写错误。</p>
+<h3>2.4 分位数表怎么用</h3>
+<p>三大分布表给的都是<b>上侧分位点</b>：\(\chi^2_\alpha(\nu)\) 是一个临界值，它满足 \(P(\chi^2&gt;\chi^2_\alpha)=\alpha\)——意思是卡方变量超过这个临界值的概率恰好是 \(\alpha\)。\(t_\alpha(\nu)\)、\(F_\alpha(m,n)\) 的读法完全一样，只是换了分布。</p>
+<p>查表时利用两条对称关系。第一条：\(t\) 分布关于 0 对称，所以 \(t_{1-\alpha}=-t_\alpha\)——比如 \(t_{0.025}(\nu)\) 配双侧 95% 置信用，符号要从表里另一边折算；自由度很大时 \(t\) 趋于标准正态，此时 \(t_{0.025}\approx u_{0.025}=1.96\)。第二条：\(F\) 分布有倒数关系 \(F_\alpha(m,n)=1/F_{1-\alpha}(n,m)\)——分子分母的自由度对调、上下侧概率对调，查表遇到反的写法就用它翻回来。数三选择题常直接给出分位点值让你判断分布归属，看到“标准正态/卡方/自由度”字样就按定义拼结构。</p>
+<div class="pitfall"><b>易错：</b>χ²、t、F 都要求参与构造的变量<b>相互独立</b>且来自正态总体。若分子分母不独立（比如都含 \(\bar X\)），结构就破了——2018 年第 8 题的干扰项正是这样凑出来的。</div>
+<figure class="figure"><svg viewBox="0 0 700 250" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="卡方、t、F三种抽样分布形状对比">
+<text x="102" y="24" text-anchor="middle" font-size="14" fill="#b45309">χ²(ν)：右偏、从 0 起</text>
+<text x="347" y="24" text-anchor="middle" font-size="14" fill="#4a6fa5">t(ν)：对称、重尾</text>
+<text x="592" y="24" text-anchor="middle" font-size="14" fill="#0b7d78">F(m,n)：右偏长尾</text>
+<g stroke="#cbd8e2" stroke-width="1">
+<line x1="20" y1="200" x2="190" y2="200"/><line x1="265" y1="200" x2="435" y2="200"/><line x1="510" y1="200" x2="680" y2="200"/>
+</g>
+<path d="M20 200 C45 199 70 185 90 160 C110 135 130 125 150 140 C170 160 185 185 190 195" fill="none" stroke="#b45309" stroke-width="2.4"/>
+<path d="M265 200 C290 199 310 185 330 150 C345 125 355 115 365 118 C375 122 385 140 400 160 C415 178 425 190 435 196" fill="none" stroke="#4a6fa5" stroke-width="2.4"/>
+<path d="M510 200 C540 198 565 185 590 155 C615 128 640 115 660 118 C672 122 678 140 680 160" fill="none" stroke="#0b7d78" stroke-width="2.4"/>
+<g font-size="12" fill="#5b6d7e" text-anchor="middle">
+<text x="105" y="220">平方和 ≥ 0，只取正值</text><text x="350" y="220">ν→∞ 趋于 N(0,1)</text><text x="595" y="220">两个 χ² 之比</text>
+</g>
+</svg><figcaption>三大抽样分布只考「识别结构 + 查分位数」：χ² 是标准正态平方和（右偏、非负），t 是「正态 ÷ √卡方」（对称、ν 大时近正态），F 是「卡方/自由度之比」（右偏长尾）——形状差异全由构造决定。</figcaption></figure>
+<h2><a class="heading-anchor" id="stats-s5"></a>3. 矩估计：用样本矩替换总体矩</h2>
+<p class="lead" data-lead="stats-s5"><b>一句话：</b>矩估计拿样本矩顶替总体矩，解出参数——可能不唯一。</p>
+<p><strong>矩估计</strong>（method of moments）的思想朴素到近乎粗暴：分布的参数 \(\theta\) 决定了矩（期望、方差）。反过来矩也含 \(\theta\)。</p>
+<p>那么就用样本算出的矩去“顶替”总体矩，解出 \(\theta\)。</p>
+<h3>3.1 标准步骤</h3>
+<p>设总体含 \(k\) 个未知参数 \(\theta_1,\ldots,\theta_k\)。</p>
+<ol><li>写出总体的前 \(k\) 阶矩（或中心矩）关于 \(\theta\) 的表达式，如 \(E(X),E(X^2),\ldots\)；</li><li>用样本矩替换：一阶样本矩 \(\bar X\) 顶替 \(E(X)\)，二阶样本矩 \(\overline{X^2}=\frac1n\sum X_i^2\) 顶替 \(E(X^2)\)（注意：矩估计用分母 \(n\)，不是 \(n-1\)）；</li><li>解方程组得 \(\hat\theta_1,\ldots,\hat\theta_k\)。</li></ol>
+<p>一个参数常只需一阶矩：\(E(X)=g(\theta)\) 解出 \(\theta\)。两个参数常用 \(E(X)\) 与 \(D(X)\)，也可用 \(E(X)\) 与 \(E(X^2)\)。</p>
+<div class="eg"><b>三个例子：矩估计的分母为什么是 \(n\)</b>
+<p><b>例子 1（生成性：一组数算到底）：</b>样本 \(1,2,3\)（\(n=3\)）。</p>
+<p>\(\bar X=2\)；\(\hat\sigma^2=\frac13\bigl[(1-2)^2+(2-2)^2+(3-2)^2\bigr]=\frac23\)；而 \(S^2=\frac{1}{2}\times2=1\)。</p>
+<p>两条路线对齐：\(\frac{n-1}{n}S^2=\frac23\times1=\frac23\) ✓。分母恒为 \(n\)，因为“样本矩”就是 \(\frac1n\sum x_i^k\)，定义里没有 \(n-1\)。</p>
+
+<p><b>例子 2（换结构：一阶矩不够，换二阶矩）：</b>\(X\sim U(0,\theta)\)。</p>
+<p>用一阶矩：\(E(X)=\frac{\theta}{2}\Rightarrow\hat\theta=2\bar X\)；改用二阶矩：\(E(X^2)=\frac{\theta^2}{3}\Rightarrow\hat\theta=\sqrt{3\overline{X^2}}\)。</p>
+<p>同一组样本 \(1,2,3\)：前者 \(2\bar X=4\)，后者 \(\sqrt{3\times\frac{14}{3}}=\sqrt{14}\approx3.74\)。两个答案不同——矩估计<b>不唯一</b>，取哪阶矩都合法，只要方程能解。</p>
+
+<p><b>例子 3（反例：把 \(S^2\) 当矩估计）：</b>同例子 1，若写 \(\hat\sigma^2=S^2=1\)，就混了对象：\(S^2\) 是无偏修正（分母 \(n-1\)），矩估计是 \(\frac23\)（分母 \(n\)），两者差 \(\frac{n}{n-1}\) 倍。</p>
+<p>击中的是“无偏”和“矩估计”是两套标准：前者问期望等不等于真值，后者问是不是用样本矩顶替总体矩。</p>
+</div>
+<h3>3.2 例：均匀分布 \(U(0,\theta)\) 的矩估计</h3>
+<p>\(X\sim U(0,\theta)\)，\(E(X)=\theta/2\)。</p>
+<p>令 \(\bar X=\theta/2\)，得矩估计 \(\hat\theta=2\bar X\)。</p>
+<p>验证：\(E(2\bar X)=2\cdot\theta/2=\theta\)，恰好无偏——矩估计不保证无偏，但这里运气好。</p>
+<h3>3.3 例：泊松分布 \(P(\lambda)\) 的矩估计</h3>
+<p>\(E(X)=D(X)=\lambda\)，一阶矩就够：\(\bar X=\lambda\)，得 \(\hat\lambda=\bar X\)。这也是泊松分布的最大似然估计，两个方法在这里殊途同归。</p>
+<h3>3.4 优缺点</h3>
+<p><strong>优点</strong>：想法直白、计算量小、不需求导，离散型、复杂型分布都能套；<strong>缺点</strong>：只用了低阶矩，丢弃了分布形状的大量信息，精度通常不如最大似然；估计量不一定无偏、性质不好分析。</p>
+<p>考研里矩估计常作为“送分题”出现，套路固定。</p>
+<h2><a class="heading-anchor" id="stats-s6"></a>4. 最大似然估计（MLE）：哪组参数最“像”这批数据</h2>
+<p class="lead" data-lead="stats-s6"><b>一句话：</b>MLE 让这份样本最可能出现：写似然、取对数、求导置零。</p>
+<p><strong>最大似然估计</strong>（maximum likelihood estimation）刻意把“概率”和“似然”劈成两半：概率是“规则已知，猜数据出现的机会”；似然是“数据已经死死钉在眼前，反推哪套规则最像真的”。把这份样本出现的“像真度”看成 \(\theta\) 的函数，取使它最大的那个 \(\theta\)，就是 MLE——现代 AI 训练里的交叉熵损失函数，本质上就是最大化似然。</p>
+<h3>4.1 似然函数的构造</h3>
+<p>连续总体：样本独立同分布，每个观测值 \(x_i\) 的密度为 \(f(x_i;\theta)\)，故</p>
+<div class="display-math">\[L(\theta)=\prod_{i=1}^{n}f(x_i;\theta).\]</div>
+<p>离散总体同理，把密度换成分布律 \(P\{X=x_i\}=p(x_i;\theta)\)，连乘。</p>
+<p>注意：<strong>似然函数不是概率</strong>——它是密度（或概率）的连乘积，只是把已观测到的固定数据当作变量、参数当作自变量来看待。写成 \(L(\theta)\) 时样本值 \(x_i\) 已经落定，不再随机。</p>
+<h3>4.2 求解三步</h3>
+<ol><li>写出 \(L(\theta)\)，通常先取对数化简：\(\ln L(\theta)=\sum\ln f(x_i;\theta)\)（对数单调，不改变最值点）；</li><li>对 \(\theta\) 求导令 \(\dfrac{d\ln L}{d\theta}=0\)，解出驻点；</li><li>验证是最大值（二阶导为负、端点比较，或直接说明似然趋于 0）。</li></ol>
+<p>多参数时对每个参数偏导为零，解方程组。</p>
+<div class="eg"><b>三个例子：似然最大化到底在做什么</b>
+<p><b>例子 1（生成性：正态走一遍求导）：</b>样本 \(1,2,3\)。</p>
+<p>对数似然 \(\ell=-\frac{n}{2}\ln(2\pi\sigma^2)-\frac{1}{2\sigma^2}\sum(x_i-\mu)^2\)。对 \(\mu\) 求导置零得 \(\hat\mu=\bar X=2\)；</p>
+<p>对 \(\sigma^2\) 求导置零得 \(\hat\sigma^2=\frac1n\sum(x_i-\bar X)^2=\frac23\)。和矩估计碰巧同值。但理由完全不同：一个来自“矩相等”，一个来自“这份样本最不意外”。</p>
+
+<p><b>例子 2（换结构：支撑含参数，求导失效）：</b>\(X\sim U(0,\theta)\)，\(L(\theta)=\theta^{-n}\)（当 \(0\le x_{(n)}\le\theta\)）。</p>
+<p>\(\theta\) 在分母上，\(L\) 随 \(\theta\) 增大单调下降——导数没有零点。可行域的下界是 \(\theta\ge x_{(n)}\)。所以最大值只能落在边界：\(\hat\theta=x_{(n)}=\max x_i\)。样本 \(1,2,3\) 给 \(\hat\theta=3\)。</p>
+<p><b>例子 3（反例：MLE 不保证无偏）：</b>上例的 \(\hat\theta=\max\) 有 \(E(\hat\theta)=\frac{n}{n+1}\theta=\frac34\theta\)（\(n=3\)），系统性偏小。</p>
+<p>击中“MLE 只是最像这组数据的参数，不是平均意义下正确的参数”——评价它得另算期望，这也是“有偏 ≠ 差”的入口：它方差更小，MSE 未必更差。</p>
+</div>
+<h3>4.3 不变性</h3>
+<div class="card">
+<div class="fline"><b>不变性原理</b><span class="formula">若 \(\hat\theta\) 是 \(\theta\) 的最大似然估计，则对任意函数 \(g\)，\(g(\hat\theta)\) 就是 \(g(\theta)\) 的最大似然估计。</span></div>
+</div>
+<p>例：正态总体 \(\sigma^2\) 的 MLE 是 \(\hat\sigma^2=\frac1n\sum(X_i-\bar X)^2\)，那么 \(\sigma\) 的 MLE 就是 \(\hat\sigma=\sqrt{\hat\sigma^2}\)，<b>不需要重新构造似然求导</b>。</p>
+<p>但反过来要小心：直接对 \(\sigma\) 求导得到的结果应与开方一致——若不一致，说明求导过程出错。</p>
+<h3>4.4 例：正态总体 \(N(\mu,\sigma^2)\) 两参数的 MLE</h3>
+<p>密度 \(f(x;\mu,\sigma^2)=\dfrac{1}{\sqrt{2\pi}\sigma}\exp\left(-\dfrac{(x-\mu)^2}{2\sigma^2}\right)\)，故</p>
+<div class="display-math">\[\ln L=-\frac n2\ln(2\pi)-n\ln\sigma-\frac{1}{2\sigma^2}\sum_{i=1}^n(x_i-\mu)^2.\]</div>
+<p>先对 \(\mu\) 求导：\(\dfrac{\partial\ln L}{\partial\mu}=\dfrac{1}{\sigma^2}\sum(x_i-\mu)=0\)，得 \(\hat\mu=\bar X\)——MLE 的均值估计与矩估计相同。</p>
+<p>再对 \(\sigma^2\) 求导（把 \(\sigma^2\) 看成整体参数更省事）：令 \(\tau=\sigma^2\)，\(\ln L=-\frac n2\ln\tau-\frac{1}{2\tau}\sum(x_i-\mu)^2+\text{常数}\)，\(\dfrac{\partial\ln L}{\partial\tau}=-\dfrac{n}{2\tau}+\dfrac{1}{2\tau^2}\sum(x_i-\mu)^2=0\)，得</p>
+<div class="display-math">\[\hat\sigma^2_{\mathrm{MLE}}=\frac1n\sum_{i=1}^n(X_i-\bar X)^2.\]</div>
+<div class="pitfall"><b>关键对比：</b>MLE 的方差估计分母是 \(n\)，而无偏的样本方差 \(S^2\) 分母是 \(n-1\)。所以 \(\hat\sigma^2_{\mathrm{MLE}}=\frac{n-1}{n}S^2\) 是<b>有偏的</b>（系统性偏小）——MLE 不保证无偏，这是选择题和大题都爱考的边界。</div>
+<h3>4.5 含参数支撑：求导失效的情形</h3>
+<p>当分布的支撑（取值范围）本身含参数时，似然函数里可能出现示性函数，求导失效，MLE 常出现在<b>边界</b>。</p>
+<p>典型例子：\(X\sim U(0,\theta)\)，密度 \(f(x;\theta)=\frac1\theta\)（\(0\le x\le\theta\)）。</p>
+<p>若样本最大值为 \(x_{(n)}\)，则当 \(\theta&lt;x_{(n)}\) 时似然为 0（数据不可能来自该 \(\theta\)），当 \(\theta\ge x_{(n)}\) 时 \(L(\theta)=\theta^{-n}\) 随 \(\theta\) 增大而减小，故最大值在最小允许值处取得：</p>
+<div class="display-math">\[\hat\theta_{\mathrm{MLE}}=x_{(n)}=\max\{x_1,\ldots,x_n\}.\]</div>
+<p>此时 MLE 不是“解方程”而是“找边界”。</p>
+<p>注意它也是有偏的：\(E(X_{(n)})=\frac{n}{n+1}\theta\ne\theta\)，要修正需乘 \(\frac{n+1}{n}\)（2024 年第 22 题的前半就是这个修正）。</p>
+<figure class="figure"><svg viewBox="0 0 700 265" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="最大似然估计：似然曲线的峰值即估计量">
+<line x1="90" y1="210" x2="660" y2="210" stroke="#5b6d7e" stroke-width="1.4" marker-end="url(#mS2)"/>
+<line x1="90" y1="215" x2="90" y2="45" stroke="#5b6d7e" stroke-width="1.4"/>
+<defs><marker id="mS2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#5b6d7e"/></marker></defs>
+<path d="M90 210 C125 209 155 200 183 187 C210 172 240 140 270 110 C295 88 315 68 330 62 C342 60 352 64 365 75 C390 98 420 112 450 118 C480 124 520 140 555 158 C590 175 620 190 648 196" fill="none" stroke="#b45309" stroke-width="2.6"/>
+<line x1="330" y1="62" x2="330" y2="210" stroke="#92400e" stroke-width="1.3" stroke-dasharray="6 4"/>
+<circle cx="330" cy="62" r="4.5" fill="#92400e"/>
+<g font-size="11" fill="#8a9aa8">
+<circle cx="120" cy="222" r="2.6"/><circle cx="160" cy="222" r="2.6"/><circle cx="200" cy="222" r="2.6"/><circle cx="240" cy="222" r="2.6"/><circle cx="280" cy="222" r="2.6"/><circle cx="320" cy="222" r="2.6"/><circle cx="360" cy="222" r="2.6"/><circle cx="400" cy="222" r="2.6"/><circle cx="440" cy="222" r="2.6"/><circle cx="480" cy="222" r="2.6"/><circle cx="520" cy="222" r="2.6"/><circle cx="560" cy="222" r="2.6"/><circle cx="600" cy="222" r="2.6"/><circle cx="640" cy="222" r="2.6"/>
+</g>
+<text x="330" y="240" text-anchor="middle" font-size="12" fill="#202a35">θ̂_MLE：使 L(θ) 最大的参数值</text>
+<text x="95" y="55" font-size="13" fill="#103452">似然曲线 L(θ)=∏f(xᵢ;θ)（示意）</text>
+<text x="95" y="76" font-size="12" fill="#5b6d7e">样本点已落定（轴下刻度），参数 θ 是自变量；实际求导的是 ln L，单调变换不改峰值位置</text>
+</svg><figcaption>MLE 的图像直觉：把「这组数据有多像」画成 θ 的函数，峰值就是估计量；对数化只为求导方便（ln 单调），最大值点不变。含参支撑时峰值常在边界（如 U(0,θ) 取样本最大值）。</figcaption></figure>
+<h2><a class="heading-anchor" id="stats-s7"></a>5. 估计量的评选：无偏性与均方误差</h2>
+<p class="lead" data-lead="stats-s7"><b>一句话：</b>无偏看期望等于真值，MSE 看平均平方误差——有偏也可能更稳。</p>
+<div class="eg" data-eg="stats-s7"><b>先修一次偏差</b>
+<p>\(X_1,\dots,X_n\sim U(0,\theta)\)：\(\hat\theta_1=2\bar X\) 无偏（\(E=\theta\)）；\(\hat\theta_2=\max X_i\) 有偏，\(E=\frac{n}{n+1}\theta\)，乘 \(\frac{n+1}{n}\) 才无偏。</p>
+<p>——有偏不等于差：\(\hat\theta_2\) 方差更小，均方误差可能反而更低。</p><p><b>换结构：</b>\(n=3\) 时 \(E(\max)=\frac34\theta\)，修正系数 \(\frac43\)；\(n=100\) 时 \(E(\max)=\frac{100}{101}\theta\)，偏差只剩约 \(1\%\)——样本越大，偏得越少。</p>
+<p><b>边界：</b>无偏是对某个 \(\theta\) 说的，不是“永远准”；修正成无偏以后方差常常变大，两种好处不能同时拿满。</p>
+</div>
+
+<h3>5.1 无偏性：数三的核心标准</h3>
+<p>估计量 \(\hat\theta\) 称为 \(\theta\) 的<b>无偏估计</b>（unbiased estimator），若</p>
+<div class="display-math">\[E(\hat\theta)=\theta\quad\text{对一切 }\theta\text{ 成立}.\]</div>
+<p>含义：估计量“不偏不倚”，反复抽样取平均正好落在真值上。注意无偏性要求对<b>参数空间中每个 \(\theta\)</b> 都成立，不是只在某个值成立。</p>
+<p><strong>判定方法</strong>只有一条路：算 \(E(\hat\theta)\)，与 \(\theta\) 比较。</p>
+<p>常用工具是期望的线性性、独立性下方差可加、以及正态/指数等常见分布的矩。反例要警惕：\(\bar X\) 无偏估 \(\mu\) 但 \(\bar X^2\) 不无偏估 \(\mu^2\)（因为 \(E(\bar X^2)=\mu^2+\sigma^2/n\)）；MLE 的 \(\hat\sigma^2\) 有偏如上。</p>
+<h3>5.2 均方误差 MSE：会算即可</h3>
+<p>无偏只是“平均不偏”，不代表“每次都准”。衡量估计量整体质量用<b>均方误差</b>（mean squared error）：</p>
+<div class="display-math">\[\mathrm{MSE}(\hat\theta)=E\bigl[(\hat\theta-\theta)^2\bigr].\]</div>
+<p>把 \(\hat\theta-\theta\) 拆成“随机波动 + 系统偏差”：记 \(b(\hat\theta)=E(\hat\theta)-\theta\) 为偏差，展开平方取期望（交叉项中 \(E(\hat\theta-\theta-E(\hat\theta-\theta))\) 与常数偏差乘积期望为 0），得</p>
+<div class="display-math">\[\mathrm{MSE}(\hat\theta)=D(\hat\theta)+\bigl[E(\hat\theta)-\theta\bigr]^2=\text{方差}+\text{偏差}^2.\]</div>
+<p>三项结构值得记牢：<strong>方差项</strong>衡量随机抖动，<strong>偏差平方项</strong>衡量系统性偏离。无偏估计的 MSE 就等于方差。所以“无偏估计中方差最小者最优”——这就是<b>有效性</b>（efficiency）的数三口径。</p>
+<p>反直觉点：一个<b>有偏</b>估计若方差足够小，MSE 可能比所有无偏估计都小。2024 年第 22 题第 (2) 问正是考这个——均方误差最优点对应的 \(c\) 与无偏修正的 \(c\) 不同。</p>
+<h3>5.3 一行带过：最优无偏估计</h3>
+<p>在所有无偏估计中方差最小的那个称为<b>最小方差无偏估计</b>（UMVUE）。数三只要求知道定义，证明一般不考。</p>
+<div class="pitfall"><b>边界：</b>一致性（估计量随样本量增大依概率收敛到真值）大纲为「了解」级，一句话：\(\hat\theta\xrightarrow{P}\theta\)，样本越大越可能靠近真值；不展开。假设检验、区间估计数三不考，不出现。</div>
+<figure class="figure"><svg viewBox="0 0 700 255" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="无偏与有偏估计量的抽样分布对比">
+<text x="190" y="26" text-anchor="middle" font-size="14" fill="#103452">无偏：E(θ̂)=θ</text>
+<text x="555" y="26" text-anchor="middle" font-size="14" fill="#103452">有偏：E(θ̂)=θ+b</text>
+<line x1="60" y1="200" x2="320" y2="200" stroke="#5b6d7e" stroke-width="1.4"/>
+<line x1="380" y1="200" x2="660" y2="200" stroke="#5b6d7e" stroke-width="1.4"/>
+<path d="M77 200 C110 199 140 192 165 168 C180 152 187 142 190 136 C193 142 200 152 215 168 C240 192 270 199 302 200" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="2.4"/>
+<line x1="190" y1="60" x2="190" y2="205" stroke="#92400e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="190" y="222" text-anchor="middle" font-size="13" fill="#92400e">θ</text>
+<text x="190" y="52" text-anchor="middle" font-size="12" fill="#92400e">分布中心恰在 θ</text>
+<path d="M460 200 C495 199 520 192 540 172 C550 158 554 148 555 140 C556 148 560 158 570 172 C590 192 620 199 650 200" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="2.4"/>
+<line x1="480" y1="60" x2="480" y2="205" stroke="#92400e" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="480" y1="110" x2="555" y2="110" stroke="#4a6fa5" stroke-width="1.6" marker-end="url(#mS3)" marker-start="url(#mS3)"/>
+<text x="517" y="100" text-anchor="middle" font-size="11" fill="#4a6fa5">b(θ̂)</text>
+<text x="480" y="222" text-anchor="middle" font-size="13" fill="#92400e">θ</text>
+<text x="555" y="52" text-anchor="middle" font-size="12" fill="#92400e">中心偏到 θ+b</text>
+<defs><marker id="mS3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4a6fa5"/></marker></defs>
+<text x="190" y="246" text-anchor="middle" font-size="12" fill="#5b6d7e">反复抽样取平均正好落在真值</text>
+<text x="555" y="246" text-anchor="middle" font-size="12" fill="#5b6d7e">系统性偏离 b，MSE 多出 b² 项</text>
+</svg><figcaption>无偏性的图像版：估计量本身是随机变量，反复抽样它有自己的分布——无偏要求这条分布的「重心」正好压在真参数 θ 上；有偏则整体偏移 b，均方误差 = 方差 + b²。</figcaption></figure>
+<h2><a class="heading-anchor" id="stats-s8"></a>6. 正态总体的经典结论（总表）</h2>
+<p class="lead" data-lead="stats-s8"><b>一句话：</b>四条一张表：X̄ 正态、S² 卡方、两者独立、t 与 F 由此拼出。</p>
+<div class="eg" data-eg="stats-s8"><b>先查一张表</b>
+<p>\(n=16\)，\(\bar X=10\)，\(S^2=4\)：\(T=\frac{\bar X-\mu}{S/\sqrt{16}}\sim t(15)\)，\(P(|T|\le2.131)=0.95\)。</p>
+<p>——这张表只给结构（谁除以谁、自由度多少），密度函数数三不考。</p><p><b>换结构：</b>换成卡方：\(\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(15)\)，均值 15、方差 30——与 \(t\) 一样，读的都是“结构 + 自由度”。</p>
+<p><b>边界：</b>\(t\) 与 \(F\) 都要求总体正态；总体不正态、\(n\) 又小时，这些精确分布全部失效。</p>
+</div>
+
+<p>设 \(X_1,\ldots,X_n\) 是来自 \(N(\mu,\sigma^2)\) 总体的简单随机样本，\(\bar X=\frac1n\sum X_i\)，\(S^2=\frac{1}{n-1}\sum(X_i-\bar X)^2\)。</p>
+<p>以下结论<b>全部以“正态总体 + 独立同分布”为前提</b>，缺一不可：</p>
+<div class="table-scroll"><table><thead><tr><th>统计量</th><th>分布</th><th>自由度/参数</th><th>用途</th></tr></thead><tbody>
+<tr><td data-th="统计量">\(\bar X\)</td><td data-th="分布">\(N\left(\mu,\dfrac{\sigma^2}{n}\right)\)</td><td data-th="自由度/参数">方差缩小为 \(\sigma^2/n\)</td><td data-th="用途">估计均值</td></tr>
+<tr><td data-th="统计量">\(\dfrac{(n-1)S^2}{\sigma^2}\)</td><td data-th="分布">\(\chi^2(n-1)\)</td><td data-th="自由度/参数">\(n-1\)，不是 \(n\)</td><td data-th="用途">估计/检验方差（检验不考）</td></tr>
+<tr><td data-th="统计量">\(\bar X\) 与 \(S^2\)</td><td data-th="分布">相互独立</td><td data-th="自由度/参数">——</td><td data-th="用途">构造 t、F 的前提</td></tr>
+<tr><td data-th="统计量">\(\dfrac{\bar X-\mu}{S/\sqrt n}\)</td><td data-th="分布">\(t(n-1)\)</td><td data-th="自由度/参数">\(n-1\)</td><td data-th="用途">均值的标准化（σ 未知时）</td></tr>
+<tr><td data-th="统计量">两独立正态样本：\(\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\)</td><td data-th="分布">\(F(n-1,m-1)\)</td><td data-th="自由度/参数">各自样本量减 1</td><td data-th="用途">两总体方差比较</td></tr>
+</tbody></table></div>
+<p>逐条记牢推导骨架：\(\bar X\) 是独立正态的线性组合故仍正态，方差除以 \(n\)；\(S^2\) 是 \(n-1\) 个独立标准正态平方的平均（样本均值占掉 1 个自由度），故 \((n-1)S^2/\sigma^2\sim\chi^2(n-1)\)；</p>
+<p>把 \(\dfrac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)\) 与 \(\dfrac{(n-1)S^2/\sigma^2}{n-1}\sim\chi^2(n-1)/(n-1)\) 拼成 t 的定义，独立性保证结构合法；</p>
+<p>F 同理由两个独立卡方作商。</p>
+
+<p><strong>在线应用：</strong>2023 年第 9 题让你把两个方差比拼成 F——第一样本 \(\frac{(n-1)S_1^2}{\sigma^2}\sim\chi^2(n-1)\)，第二样本方差是 \(2\sigma^2\) 故 \(\frac{(m-1)S_2^2}{2\sigma^2}\sim\chi^2(m-1)\)，商得 \(\frac{2S_1^2}{S_2^2}\sim F(n-1,m-1)\)。</p>
+<p>看到“两个正态总体的样本方差比”，先各自标准化成卡方再作商，系数 \(2\sigma^2/\sigma^2\) 不要丢。</p>
+<h2><a class="heading-anchor" id="stats-s9"></a>7. 例子三连</h2>
+<p><b>例 1（矩估计：两参数正态）：</b>设 \(X\sim N(\mu,\sigma^2)\) 两参数均未知。</p>
+<p>矩估计的动作就一句话：<b>总体矩换成样本矩，解出参数</b>。具体到正态两参数：总体期望 \(E(X)=\mu\) 用样本均值 \(\bar X\) 顶替，得 \(\hat\mu=\bar X\)；总体方差 \(D(X)=\sigma^2\) 用样本平方差 \(\frac1n\sum_{i=1}^n(X_i-\bar X)^2\) 顶替，解得 \(\hat\sigma^2=\frac1n\sum_{i=1}^n(X_i-\bar X)^2=\frac{n-1}{n}S^2\)。注意这里的 \(S^2\) 是无偏修正（分母 \(n-1\)），矩估计用的却是分母 \(n\) 的版本——两者差一个因子 \(\frac{n-1}{n}\)，别混。</p>
+<p><b>两条路线只差写法</b>：若改用原点矩 \(E(X^2)=\mu^2+\sigma^2\) 代入，解出来仍是同一个 \(\frac{n-1}{n}S^2\)——分母永远是 \(n\)。</p>
+
+<p>注意 \(S^2\)（分母 \(n-1\)）是无偏修正，<b>不是</b>矩估计，两者差一个系数 \(\frac{n}{n-1}\)，这正是 08 表「矩估计必须用分母 \(n\)」那条的来历。</p>
+<p><b>例 2（MLE 速算）：</b>\(X\sim E(\theta)\)（均值为 \(\theta\) 的指数分布），密度 \(f(x;\theta)=\frac1\theta e^{-x/\theta}\)。</p>
+<p>\(\ln L=-n\ln\theta-\frac1\theta\sum x_i\)，求导 \(-\frac n\theta+\frac{\sum x_i}{\theta^2}=0\)，得 \(\hat\theta=\bar X\)。与矩估计一致（指数分布一阶矩即均值）。验证无偏：\(E(\bar X)=\theta\)，MLE 恰好无偏。</p>
+<p><b>例 3（MLE vs 无偏的边界）：</b>同上指数分布，若改估 \(g(\theta)=1/\theta\)，由不变性 \(\widehat{1/\theta}=1/\bar X\)。</p>
+<p>但 \(E(1/\bar X)\ne 1/\theta\)（由 Jensen 不等式，\(1/\bar X\) 有偏）——<b>MLE 经不变性得到的估计不一定无偏</b>。这组对照说明：MLE 的卖点是“大样本一致、计算直接”，无偏性要另算。</p>
+<h2><a class="heading-anchor" id="stats-s10"></a>8. 本节真题精讲</h2>
+<div class="exam-card"><span class="tag">2024 数三 · 解答第 22 题 · 完整真题</span>
+<p><b>题目：</b>设总体 \(X\) 服从 \([0,\theta]\) 上的均匀分布，\(\theta\in(0,+\infty)\) 未知，\(X_1,\ldots,X_n\) 为简单随机样本，\(X_{(n)}=\max\{X_1,\ldots,X_n\}\)，\(T_c=cX_{(n)}\)。</p>
+<p>（1）求 \(c\)，使 \(E(T_c)=\theta\)；（2）记 \(h(c)=E(T_c-\theta)^2\)，求使 \(h(c)\) 最小的 \(c\)。</p>
+<p><b>考点标签：</b>次序统计量（最大值）密度、无偏性、均方误差最小化。</p>
+<p><b>方法标签：</b>分布函数法求 \(X_{(n)}\) 密度 → 矩积分期望 → 一阶条件定无偏常数 → 二次函数顶点定 MSE 最优常数。</p>
+<p><b>完整解答：</b>\(X\) 的分布函数 \(F(x)=\begin{cases}0,&x&lt;0,\\ x/\theta,&0\le x&lt\theta,\\ 1,&x\ge\theta.\end{cases}\) 最大次序统计量密度公式 \(f_{(n)}(x)=n[F(x)]^{n-1}f(x)\)，代入得</p>
+<div class="display-math">\[f_{(n)}(x)=\begin{cases}\dfrac{n}{\theta^n}x^{n-1},&0\le x\le\theta,\\ 0,&\text{其他}.\end{cases}\]</div>
+<p>（1）\(E(X_{(n)})=\int_0^\theta x\cdot\frac{n}{\theta^n}x^{n-1}dx=\frac{n}{\theta^n}\cdot\frac{\theta^{n+1}}{n+1}=\frac{n}{n+1}\theta\)，故 \(E(T_c)=\frac{cn}{n+1}\theta=\theta\) 当且仅当</p>
+<div class="display-math">\[c=\frac{n+1}{n}.\]</div>
+<p>（2）\(E(X_{(n)}^2)=\int_0^\theta x^2\cdot\frac{n}{\theta^n}x^{n-1}dx=\frac{n}{\theta^n}\cdot\frac{\theta^{n+2}}{n+2}=\frac{n}{n+2}\theta^2\)。于是</p>
+<div class="display-math">\[h(c)=E(T_c-\theta)^2=c^2E(X_{(n)}^2)-2c\theta E(X_{(n)})+\theta^2=\theta^2\left(\frac{n}{n+2}c^2-\frac{2n}{n+1}c+1\right),\]</div>
+<p>这是关于 \(c\) 的开口向上二次函数，顶点在 \(c=\dfrac{B}{A}\)：\(A=\frac{n}{n+2}\)，一次项系数 \(-2B=-\frac{2n}{n+1}\) 即 \(B=\frac{n}{n+1}\)，故</p>
+<div class="display-math">\[c=\frac{n/(n+1)}{n/(n+2)}=\frac{n+2}{n+1}.\]</div>
+<p>此时最小均方误差 \(h_{\min}=\theta^2\left(1-\frac{n(n+2)}{(n+1)^2}\right)=\dfrac{\theta^2}{(n+1)^2}\)。</p>
+<p><b>解后反思：</b>本题两问用的是同一个 \(X_{(n)}\)，区别只在目标函数：第 (1) 问把期望对齐到 \(\theta\)（无偏条件，一阶方程）；第 (2) 问把“期望平方误差”对齐到最小（二次函数顶点）。</p>
+<p>注意两个答案不同——无偏的 \(c=\frac{n+1}{n}\)（\(n=10\) 时约 1.1，\(n\) 越大越接近 1），MSE 最优的 \(c=\frac{n+2}{n+1}\)（同样趋近 1，但总略小于前者）。</p>
+<p>有偏一点、方差小一点，综合 MSE 反而更低，这正是“无偏 ≠ 最优”的活教材。</p>
+<p><b>易错边界：</b></p>
+<p>① \(f_{(n)}(x)\) 的公式是 \(n[F(x)]^{n-1}f(x)\)，对的是<b>分布函数的幂次</b>，不是密度相乘；</p>
+<p>② \(h(c)\) 展开时 \(E(T_c-\theta)^2=c^2E(X_{(n)}^2)-2c\theta E(X_{(n)})+\theta^2\)，别漏掉交叉项里的 \(E(X_{(n)})\)；</p>
+<p>③ 顶点公式是 \(c=B/A\)（一元二次 \(Ac^2-2Bc+C\)），不是 \(-B/(2A)\) 的符号混淆——代入验证最稳。</p>
+
+<p><b>变式训练：</b>若改为 \(X_{(1)}=\min\{X_1,\ldots,X_n\}\)，其密度 \(f_{(1)}(x)=n[1-F(x)]^{n-1}f(x)=\frac{n}{\theta}\left(1-\frac x\theta\right)^{n-1}\)（\(0\le x\le\theta\)），可验证 \(E(X_{(1)})=\frac{\theta}{n+1}\)。</p>
+<p>试求：使 \(E(cX_{(1)})=\theta\) 的 \(c\)（答：\(c=n+1\)），并仿照第 (2) 问讨论 \(cX_{(1)}\) 的最小均方误差估计（提示：先算 \(E(X_{(1)}^2)=\frac{2\theta^2}{(n+1)(n+2)}\)，再对 \(c\) 求二次函数顶点）。</p>
+</div>
+<div class="exam-card"><span class="tag">2022 数三 · 解答第 22 题 · 完整真题</span>
+<p><b>题目：</b>设 \(X_1,\ldots,X_n\) 来自均值为 \(\theta\) 的指数分布总体的简单随机样本，\(Y_1,\ldots,Y_m\) 来自均值为 \(2\theta\) 的指数分布总体的简单随机样本，两样本相互独立，\(\theta&gt;0\) 未知。</p>
+<p>利用两样本求 \(\theta\) 的最大似然估计量 \(\hat\theta\)，并求 \(D(\hat\theta)\)。</p>
+<p><b>考点标签：</b>两独立总体合并似然、指数分布 MLE、估计量方差。</p>
+<p><b>方法标签：</b>分参数写密度 → 连乘合并似然 → 对数求导 → 独立和的方差公式。</p>
+<p><b>完整解答：</b>均值 \(\theta\) 的指数分布密度 \(f_X(x)=\frac1\theta e^{-x/\theta}\ (x&gt;0)\)，均值 \(2\theta\) 的密度 \(f_Y(y)=\frac{1}{2\theta}e^{-y/(2\theta)}\ (y&gt;0)\)。合并似然</p>
+<div class="display-math">\[
+\begin{gathered}
+L(\theta)=\prod_{i=1}^n\frac1\theta e^{-X_i/\theta}\cdot\prod_{j=1}^m\frac1{2\theta}e^{-Y_j/(2\theta)}\\
+=\frac{1}{2^m\theta^{m+n}}\exp\Bigl(-\frac1\theta\sum_i X_i-\frac1{2\theta}\sum_j Y_j\Bigr)
+\end{gathered}
+\]</div>
+<p>取对数 \(\ln L=-m\ln2-(m+n)\ln\theta-\frac1\theta\sum X_i-\frac{1}{2\theta}\sum Y_j\)，求导</p>
+<div class="display-math">\[\frac{d\ln L}{d\theta}=-\frac{m+n}{\theta}+\frac{\sum X_i}{\theta^2}+\frac{\sum Y_j}{2\theta^2}=0,\]</div>
+<p>乘 \(\theta^2\) 整理：\((m+n)\theta=\sum X_i+\frac12\sum Y_j\)，即</p>
+<div class="display-math">\[\hat\theta=\frac{2\sum_{i=1}^nX_i+\sum_{j=1}^mY_j}{2(m+n)}.\]</div>
+<p>方差：指数分布 \(D(X_i)=\theta^2\)，\(D(Y_j)=(2\theta)^2=4\theta^2\)，两样本独立故</p>
+<div class="display-math">\[D(\hat\theta)=\frac{4\cdot n\theta^2+4\cdot m\theta^2}{4(m+n)^2}=\frac{\theta^2}{m+n}.\]</div>
+<p><b>解后反思：</b>两参数不同（\(\theta\) 与 \(2\theta\)）的同族分布合并似然，是“参数共享”结构的标准处理：指数部分系数不同导致 \(\sum Y_j\) 带 \(1/2\)，常数部分 \(2^m\) 进对数后只贡献常数项、不影响求导结果。</p>
+<p>验证无偏：\(E(\hat\theta)=\frac{2n\theta+2m\theta}{2(m+n)}=\theta\)，恰为无偏估计，故 \(\mathrm{MSE}(\hat\theta)=D(\hat\theta)=\theta^2/(m+n)\)。</p>
+<p><b>易错边界：</b></p>
+<p>① 指数分布的均值参数化是 \(E(X)=\theta\)、方差 \(\theta^2\)——别和率参数 \(\lambda=1/\theta\) 的写法混用；</p>
+<p>② 合并似然时 \(Y\) 样本的密度常数是 \(\frac{1}{2\theta}\) 不是 \(\frac1\theta\)，漏掉这个 2 会让 \(\hat\theta\) 系数全错；</p>
+<p>③ \(D(\hat\theta)\) 中 \(Y\) 的系数是 \(\left(\frac{1}{2(m+n)}\right)^2\cdot 4\theta^2\) 量级，展开成 \(4m\theta^2/[4(m+n)^2]\) 别错位。</p>
+
+<p><b>变式训练：</b>若 \(Y\) 总体改为均值 \(\theta\)（与 \(X\) 完全同分布），则两样本可合并为 \(m+n\) 个 i.i.d. 样本，\(\hat\theta=\frac{\sum X_i+\sum Y_j}{m+n}\)，\(D(\hat\theta)=\frac{\theta^2}{m+n}\)。</p>
+<p>思考：为什么方差不变？（提示：有效信息量由总样本数决定，与参数是否共享无关——总信息 \(m+n\) 个观测。）</p>
+</div>
+<div class="exam-card"><span class="tag">2023 数三 · 选择第 10 题 · 速览</span>
+<p>设 \(X_1,X_2\) 为来自 \(N(\mu,\sigma^2)\) 的简单随机样本，\(\sigma\) 未知，\(\hat\sigma=a|X_1-X_2|\)，若 \(E(\hat\sigma)=\sigma\) 求 \(a\)。</p>
+<p><b>方法标签：</b>差的正态分布 \(X_1-X_2\sim N(0,2\sigma^2)\) → 半正态一阶矩 \(E|Y|=\tau\sqrt{2/\pi}\)，其中 \(\tau=\sqrt2\sigma\)，得 \(E|X_1-X_2|=\frac{2\sigma}{\sqrt\pi}\)，令 \(a\cdot\frac{2\sigma}{\sqrt\pi}=\sigma\) 得 \(a=\frac{\sqrt\pi}{2}\)。</p>
+<p><b>钩子：</b>无偏性方程是“系数 × 期望 = 真值”的一次方程，先算出含 \(\sigma\) 的期望再解系数。</p>
+
+</div>
+<h2><a class="heading-anchor" id="stats-s11"></a>9. 易错点清单</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
+<tr><td data-th="错误说法">似然函数 \(L(\theta)\) 是样本的概率</td><td data-th="正确说法">是密度/分布律关于参数的连乘积，样本值已固定</td><td data-th="理由">概率对样本求和为 1；似然对参数求最大</td></tr>
+<tr><td data-th="错误说法">MLE 一定无偏</td><td data-th="正确说法">MLE 不保证无偏，须另算 \(E(\hat\theta)\)</td><td data-th="理由">正态 \(\hat\sigma^2_{\mathrm{MLE}}=\frac{n-1}{n}S^2\) 系统性偏小</td></tr>
+<tr><td data-th="错误说法">不变性可乱用：\(g\) 的 MLE 不能直接写 \(g(\hat\theta)\)</td><td data-th="正确说法">不变性成立：\(\hat\theta\) 是 \(\theta\) 的 MLE ⇒ \(g(\hat\theta)\) 是 \(g(\theta)\) 的 MLE</td><td data-th="理由">最大化 \(L\) 与最大化 \(g\) 的像是同一件事；但估出的量仍可能有偏</td></tr>
+<tr><td data-th="错误说法">含参支撑也能求导得 MLE</td><td data-th="正确说法">支撑含参数时似然含示性函数，MLE 常在边界</td><td data-th="理由">\(U(0,\theta)\)：\(\theta&lt;\max x_i\) 时似然为 0，MLE \(=x_{(n)}\)</td></tr>
+<tr><td data-th="错误说法">样本方差分母是 \(n\)</td><td data-th="正确说法">无偏的 \(S^2\) 分母是 \(n-1\)；MLE 的方差分母是 \(n\)</td><td data-th="理由">用 \(\bar X\) 代 \(\mu\) 损失 1 个自由度；两条线别混</td></tr>
+<tr><td data-th="错误说法">\(\chi^2\)、\(t\)、\(F\) 构造不需要独立</td><td data-th="正确说法">分子分母必须相互独立（正态总体前提下）</td><td data-th="理由">不独立则比值不服从对应分布；2018-8、2023-9 实战</td></tr>
+<tr><td data-th="错误说法">\(F\) 分布记号 \(F(m,n)\) 顺序无所谓</td><td data-th="正确说法">\(m\) 是分子卡方自由度，\(n\) 是分母的</td><td data-th="理由">\(F_\alpha(m,n)=1/F_{1-\alpha}(n,m)\)，顺序敏感</td></tr>
+<tr><td data-th="错误说法">无偏估计就是最好的估计</td><td data-th="正确说法">无偏中方差最小才最优；有偏估计 MSE 可能更小</td><td data-th="理由">\(\mathrm{MSE}=D+b^2\)，2024-22(2) 实考</td></tr>
+<tr><td data-th="错误说法">\(\mathrm{MSE}=D(\hat\theta)-[E\hat\theta-\theta]^2\)</td><td data-th="正确说法">\(\mathrm{MSE}=D(\hat\theta)+[E\hat\theta-\theta]^2\)，方差与偏差<b>平方相加</b></td><td data-th="理由">展开 \((\hat\theta-\theta)^2\) 交叉项期望为零，符号必为正</td></tr>
+<tr><td data-th="错误说法">矩估计必须用 \(S^2\)（\(n-1\) 分母）</td><td data-th="正确说法">矩估计用样本矩（分母 \(n\)），不必套无偏修正</td><td data-th="理由">矩估计只要求方程可解；\(n-1\) 是无偏性给的修正，与方法无关</td></tr>
+<tr><td data-th="错误说法">\(E(\hat\theta)=\theta\) 只需在某个 \(\theta\) 成立</td><td data-th="正确说法">须对参数空间<b>每个</b> \(\theta\) 成立</td><td data-th="理由">无偏性是函数等式，不是点态等式</td></tr>
+<tr><td data-th="错误说法">两独立样本方差比直接写 \(S_1^2/S_2^2\sim F\)</td><td data-th="正确说法">先各自除以总体方差标准化成卡方再作商</td><td data-th="理由">\(S_i^2/\sigma_i^2\) 不是卡方，缺标准化因子就不是 F</td></tr>
+</tbody></table></div>
+<div class="expert"><b>如果你已经会了：</b>自由度是被约束吃掉的维数。\(\chi^2\) 里那 \(n\) 个平方，用 \(\bar X\) 替代 \(\mu\) 时消耗掉一个约束（\(\sum(X_i-\bar X)=0\)），自由度就从 \(n\) 掉到 \(n-1\)；\(t\) 分布尾巴更厚，是因为分母里那个 \(S\) 自己也在抖，把不确定性又乘了一遍。</div>
+<h2><a class="heading-anchor" id="ex-stats"></a>综合例题：同一组数据，三种估计量</h2>
+<div class="eg" data-eg="ex-stats"><b>题目</b>
+<p>\(X_1,\dots,X_4\) 来自 \(U(0,\theta)\)，观测值 \(1,2,3,4\)。求矩估计、最大似然估计；把 \(\max\) 修正成无偏后，与 \(2\bar X\) 比方差。</p>
+
+<div class="ans-open"><p class="ans-label">解答</p>
+<p>\(\bar X=2.5\)，矩估计 \(\hat\theta=2\bar X=5\)。</p>
+<p>似然 \(L(\theta)=\theta^{-4}\)（要求 \(\theta\ge\max x_i=4\)），在可行域上单调递减，故 MLE \(\hat\theta=4\)。</p>
+<p>\(\max\) 的期望是 \(\frac{n}{n+1}\theta=\frac45\theta\)，修正 \(\frac54\max\) 得无偏，取值为 \(5\)。</p>
+<p>方差：\(D(2\bar X)=\frac{4D(X)}{4}=\frac{\theta^2}{12}\approx0.0833\theta^2\)；\(D(\frac54\max)=\frac{25}{16}\cdot\frac{4\theta^2}{25\cdot6}=\frac{1}{24}\theta^2\approx0.0417\theta^2\)。</p>
+<p>两者都无偏，后者更小——修正后的极值估计更有效。</p>
+</div></div>
+<h2><a class="heading-anchor" id="stats-s12"></a>10. 本节小结：五个主题的全书收束</h2>
+<p>数理统计是把前五主题“倒过来用”：样本均值的正态性来自正态线性组合封闭，样本方差的卡方分布来自标准正态平方和，t 与 F 来自“正态 ÷ 卡方估计”的拼接；矩估计与最大似然是两条估计路线，前者用矩等式、后者用概率乘积最大化；无偏性与均方误差是给估计量打分的两把尺子。</p>
+<p><strong>全书知识图谱回顾：</strong></p>
+<div class="display-math">\[
+\begin{gathered}\text{主题五 事件与概率}\rightarrow\text{主题一 一维分布}\rightarrow\text{主题一 多维分布}\\\rightarrow\text{主题二 数字特征}\rightarrow\text{主题三 极限定理}\rightarrow\text{主题四 数理统计}\\\text{独立性贯穿全程：独立}\Rightarrow\text{不相关}\Rightarrow\text{矩可分解}\Rightarrow\text{抽样分布可乘}\\\text{正态分布是主线：}N(\mu,\sigma^2)\Rightarrow\chi^2,t,F\Rightarrow\text{估计与评选}\end{gathered}
+\]</div>
+<p><strong>后续建议：</strong></p>
+<p>① 把六节各自的“易错点清单”合并成一张总表，考前一周每天过一遍；</p>
+<p>② 2016–2026 共 55 道概率真题（2016–2020 每年 5 题：选择 7、8／填空 14／解答 22、23；2021 年起每年 5 题：选择 8、9、10／填空 16／解答 22）按“函数分布 / 数字特征 / 估计与抽样分布”三类重做一遍，限时训练；</p>
+<p>③ 公式速查回到 <a href="../精华版/index.html">公式精华版</a> 与公式手册核对记号（尤其 \(N(\mu,\sigma^2)\) 第二参数是方差、\(S^2\) 分母 \(n-1\)、MLE 分母 \(n\) 三处）；</p>
+<p>④ 对“独立 ⇒ 不相关 ⇒ 正态例外”、“似然 vs 概率”、“无偏 vs MSE 最优”三组反直觉结论，各写一个自己的例子，写得出才算真会。</p>
+
+<p class="small">实验链接：<a href="../desktop/labs.html">最大似然估计实验</a> · <a href="../desktop/labs.html#clt">中心极限定理抽样实验</a>（desktop 端可交互）。</p>
+<h2><a class="heading-anchor" id="stats-s30"></a>遇到什么题，第一步用什么（速查表）</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目里的信号</th><th>第一步</th><th>去哪节</th></tr></thead><tbody>
+<tr><td data-th="题目里的信号">求 \(\bar X\) 或 \(S^2\) 的分布</td><td data-th="第一步">正态总体：\(\bar X\) 正态、\((n-1)S^2/\sigma^2\sim\chi^2\)</td><td data-th="去哪节">§2、§6</td></tr>
+<tr><td data-th="题目里的信号">含 \(\sigma\) 未知的统计量分布</td><td data-th="第一步">用 \(S\) 代 \(\sigma\)，得 \(t\) 分布</td><td data-th="去哪节">§2</td></tr>
+<tr><td data-th="题目里的信号">两样本方差比的分布</td><td data-th="第一步">独立卡方比 → \(F\)</td><td data-th="去哪节">§2</td></tr>
+<tr><td data-th="题目里的信号">矩估计</td><td data-th="第一步">样本矩=总体矩，列方程组解</td><td data-th="去哪节">§3</td></tr>
+<tr><td data-th="题目里的信号">最大似然估计</td><td data-th="第一步">写 \(L(\theta)\)，取对数求导=0</td><td data-th="去哪节">§4</td></tr>
+<tr><td data-th="题目里的信号">判断无偏</td><td data-th="第一步">算 \(E(\hat\theta)\) 是否等于 \(\theta\)</td><td data-th="去哪节">§5</td></tr>
+<tr><td data-th="题目里的信号">求 MSE</td><td data-th="第一步">\(\operatorname{MSE}=D(\hat\theta)+[E(\hat\theta)-\theta]^2\)</td><td data-th="去哪节">§5</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="stats-s31"></a>教回去：用三句话复述这一章</h2>
+<ol>
+<li><b>它解决什么问题？</b> 已知样本反推总体：抽样分布是工具，矩估计/MLE 是算法，无偏性是评分标准。</li>
+<li><b>靠什么条件？</b> 三大分布要求正态总体+独立同分布；矩估计只需矩存在；MLE 需似然函数可微。</li>
+<li><b>和哪个旧概念怎么连？</b> 无偏性判据是期望（主题二）；抽样分布建立在正态分布（主题一）和独立性（导读）上；大样本性质靠主题三的极限定理。</li>
+</ol>
+<h2><a class="heading-anchor" id="stats-s32"></a>同一个套路，换一组数</h2>
+<p>设 \(X_1,\dots,X_n\) 取自 \(N(\mu,1)\)，\(\bar X\) 是样本均值。求 \(\bar X\) 的分布，并判断 \(\bar X\) 是否是 \(\mu\) 的无偏估计。</p>
+<div class="ans-open"><p class="ans-label">答案</p><p>\(\bar X\sim N(\mu,1/n)\)。\(E(\bar X)=\mu\)，所以是无偏估计。方差 \(D(\bar X)=1/n\to0\)，样本量越大估计越准——这正是“一致性”的直观基础。</p></div>
+<h2><a class="heading-anchor" id="stats-s33"></a>本章回收：剥掉比喻之后</h2>
+<p>硬通货：三大抽样分布的构造与自由度；矩估计=样本矩替换总体矩；MLE=似然函数最大化（先取对数）；无偏 ⟺ \(E(\hat\theta)=\theta\)；\(\operatorname{MSE}=D(\hat\theta)+\text{偏差}^2\)。</p>
+<p>数三不考假设检验与区间估计——本章到此为止，别学过头。</p></section>
+<section class="book-section" id="calc"><h1><a class="heading-anchor" id="calc-s1"></a>主题五：概率计算专题</h1>
+<blockquote>配套操作：<a href="../desktop/labs.html#cond">条件概率更新</a>｜<a href="../desktop/labs.html#bayes">贝叶斯后验演示</a>｜<a href="../desktop/labs.html#count">古典概型计数</a>｜<a href="../desktop/labs.html#inclusion">容斥文氏图</a>｜<a href="../desktop/labs.html#geom">几何概型蒙特卡洛</a></blockquote>
+<h2><a class="heading-anchor" id="calc-s0a"></a>读这一章之前：三分钟回血</h2>
+<div class="proof-note"><b>这一章只回答三个问题。</b>
+<ol>
+<li><b>为什么放在最后？</b> 它是一袋相对独立的解题技巧——古典概型数格子、几何概型算面积、条件概率缩圈、全概率分层、贝叶斯更新。主干（分布→特征→统计）不依赖它，系统成型后回来拿收益最大。</li>
+<li><b>古典/几何概型解决什么？</b> 有限等可能结果用计数（排列组合），连续区域用面积/体积比——都是“有利/总数”的思想。</li>
+<li><b>条件概率、全概率、贝叶斯是什么关系？</b> 条件概率是“缩圈更新”；全概率是“按原因分层求和”；贝叶斯是“把条件概率倒过来”——三者是同一台机器的三个挡位。</li>
+</ol>
+<p>导读语言层已给最小定义，本章“0. 前置词”展开成可做题版本。</p></div>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目长什么样</th><th>用哪几个概念</th><th>去哪节</th></tr></thead><tbody>
+<tr><td data-th="题目长什么样">“随机取/摸球/抽签”计数题</td><td data-th="用哪几个概念">古典概型：有利/总数</td><td data-th="去哪节">§3</td></tr>
+<tr><td data-th="题目长什么样">“随机落点/会面”几何题</td><td data-th="用哪几个概念">几何概型：长度/面积比</td><td data-th="去哪节">§4</td></tr>
+<tr><td data-th="题目长什么样">“已知 A 求 B”条件概率</td><td data-th="用哪几个概念">缩圈：\(P(B\mid A)=P(AB)/P(A)\)</td><td data-th="去哪节">§5</td></tr>
+<tr><td data-th="题目长什么样">“分情况讨论”复杂概率</td><td data-th="用哪几个概念">全概率公式</td><td data-th="去哪节">§6</td></tr>
+<tr><td data-th="题目长什么样">“已知结果反推原因”</td><td data-th="用哪几个概念">贝叶斯公式</td><td data-th="去哪节">§6</td></tr>
+<tr><td data-th="题目长什么样">“两事件是否独立”</td><td data-th="用哪几个概念">\(P(AB)=P(A)P(B)\) 验证</td><td data-th="去哪节">§7</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="calc-s2"></a>为什么把它放在最后</h2>
+<p>前面四个主题（分布→特征→极限→统计）已经构成概率论的主干系统。这个主题是一袋相对独立的<strong>计算技巧</strong>：古典概型数格子、几何概型算面积、条件概率缩圈、全概率分层、贝叶斯更新、独立性判定。</p>
+<p>它们不在主干依赖链上——分布、期望、估计都不需要先学古典概型才能开始。</p>
+<p>所以它被放在最后：<strong>系统成型之后再回来拿工具箱</strong>。</p>
+<p>而且学到这里会有一个回收时刻——你会发现二项分布、泊松分布这些“分布章的人物卡”，骨子里就是伯努利试验概型的加权和；独立性在事件层和随机变量层是同一条公理的两种写法。</p>
+<p>导读的语言层已经给了最小弹药（样本空间、概率公理、条件概率、独立性各一句话）。本主题把它们展开成完整可做题的版本：</p>
+<p><b>一条主线：</b>样本空间 \(\Omega\) → 事件 \(A,B,C\) → 概率公理化 → 条件概率 \(P(A\mid B)\) → 全概率/贝叶斯 → 古典与几何概型 → 独立性。</p>
+<p>链上每一环后面各有一节，撞上问题再往下翻。</p>
+
+<p>概率论的全部大厦都建在一个朴素问题上：一个事件发生的可能性有多大？掷一枚骰子，点数大于 4 的概率是多少？连掷三次至少一次出现 6 的概率是多少？已知某检测呈阳性，真正患病的概率是多少？这三个问题分别对应概率论的三大支柱：<strong>古典概型</strong>（数格子）、<strong>独立重复试验</strong>（乘法原理）、<strong>条件概率与贝叶斯</strong>（在已知信息下更新判断）。</p>
+<p>下面十节把这三根柱子连同公理化定义、几何概型、独立性逐一立起来。</p>
+<h2><a class="heading-anchor" id="calc-s0"></a>0. 四个前置词，当场重新认一遍</h2>
+<h3>样本空间与事件：一切的舞台</h3>
+<p>样本空间 \(\Omega\) 是所有可能结果的集合；事件是它的子集。概率 \(P(A)\) 就是给事件打的分——公理三条：非负、\(P(\Omega)=1\)、可列可加。</p>
+<h3>条件概率：信息更新的数学</h3>
+<p>\(P(A\mid B)=P(AB)/P(B)\)。画面：已知 \(B\) 发生，样本空间缩到 \(B\)，重新算 \(A\) 的占比。这是“已知…求…”类题目的唯一入口。</p>
+<h3>乘法公式：链式拆分</h3>
+<p>\(P(AB)=P(A)P(B\mid A)=P(B)P(A\mid B)\)。多步试验的概率就是逐步乘条件概率——独立时退化为 \(P(A)P(B)\)。</p>
+<h3>独立性：互不影响</h3>
+<p>\(P(AB)=P(A)P(B)\)。事件独立是随机变量独立（主题一 Part B §4）的地基——同一条公理，两层写法。</p><h2><a class="heading-anchor" id="events-s3"></a>1. 随机试验与样本空间</h2>
+<p class="lead" data-lead="events-s3"><b>一句话：</b>事件就是样本空间的子集；会数点、会画区域，概率题就开了一半。</p>
+<div class="eg" data-eg="events-s3"><b>先列全</b>
+<p>掷两枚骰子：\(\Omega\) 有 \(36\) 个样本点；\(A=\)“和为 7” 含 \((1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\) 六个，\(P(A)=\frac6{36}=\frac16\)。</p>
+<p>——概率的分母先是样本点总数；\(\Omega\) 列不全，后面全错。</p><p><b>换结构：</b>改掷三枚骰子：\(\Omega\) 有 216 点，“和为 10”含 27 个点，\(P=\frac{27}{216}=\frac18\)——点数变了，计数方法不变。</p>
+<p><b>边界：</b>样本点必须互斥且穷尽；把“和为 7”和“和为 8”塞进同一个样本点，分母就已经废了。</p>
+</div>
+
+<p>一个“随机试验”说白了就是：做一件事，结果不提前知道，但所有可能结果事先能列全。把每个可能的结果叫<b>样本点</b>，全部样本点凑成的集合叫<b>样本空间</b>，记作 \(\Omega\)。</p>
+<p>比如掷一枚骰子，样本空间 \(\Omega=\{1,2,3,4,5,6\}\)，每个数字都是一个样本点。</p>
+<p>一个“随机事件”就是样本空间的某个子集——它对应“某几个结果凑在一起发生”这件事。掷骰子时，“点数是偶数”对应子集 \(\{2,4,6\}\)。</p>
+<p>特别地：整个 \(\Omega\) 叫<b>必然事件</b>（一定会发生），空集 \(\varnothing\) 叫<b>不可能事件</b>（永远不会发生）。</p>
+<div class="card">
+<div class="fline"><b>约定</b><span class="formula">样本点用小写字母（如 \(\omega\)），事件用大写字母（如 \(A,B,C\)）</span></div>
+</div>
+<h3>1.1 事件之间的关系，先认清四种</h3>
+<div class="table-scroll"><table class="t"><thead><tr><th>关系</th><th>说法</th><th>集合语言</th><th>概率语言</th></tr></thead><tbody>
+<tr><td data-th="关系">包含</td><td data-th="说法">\(A\) 发生则 \(B\) 必发生</td><td data-th="集合语言">\(A\subseteq B\)</td><td data-th="概率语言">\(P(A)\le P(B)\)</td></tr>
+<tr><td data-th="关系">互斥</td><td data-th="说法">\(A,B\) 不能同时发生</td><td data-th="集合语言">\(AB=\varnothing\)</td><td data-th="概率语言">\(P(AB)=0\)</td></tr>
+<tr><td data-th="关系">对立</td><td data-th="说法">\(A\) 与 \(A^c\) 恰好一真</td><td data-th="集合语言">\(A\cup A^c=\Omega,\ A\cap A^c=\varnothing\)</td><td data-th="概率语言">\(P(A)+P(A^c)=1\)</td></tr>
+<tr><td data-th="关系">独立</td><td data-th="说法">互不影响</td><td data-th="集合语言">——（用概率乘积定义）</td><td data-th="概率语言">\(P(AB)=P(A)P(B)\)</td></tr>
+</tbody></table></div>
+<p class="small">约定：\(AB\)（或 \(A\cap B\)）表示“\(A,B\) 同时发生”，\(A\cup B\) 表示“\(A\) 或 \(B\) 至少一个发生”。后面公式里 \(A^c\) 或 \(\bar A\) 都表示对立事件。</p>
+<p><b>例 1（相容 vs 互斥）：</b>掷两枚骰子，\(A=\)“点数和为 7”，\(B=\)“点数和为偶数”。</p>
+<p>和为 7 是奇数，不可能同时是偶数，所以 \(AB=\varnothing\)，两事件互斥，但 \(A\) 与 \(B\) 都非空、各自能发生。这就是“互斥”的意思——不相交不等于一个不可能。</p>
+<p><b>例 2（对立不等于互斥）：</b>事件 \(A\) 与它的对立事件 \(A^c\) 必然互斥，但不是所有互斥事件都是对立事件。</p>
+<p>\(P(A)=0.3\) 时 \(P(A^c)=0.7\)，两者概率加起来是 1；而“掷骰子点数是 1”与“点数是 2”互斥但并非对立，因为“点数是 3”既不是 1 也不是 2。判断对立只看 \(A\cup A^c=\Omega\) 是否成立——全集是否被两者盖满。</p>
+<p><b>例 3（独立的直觉）：</b>连续掷两次骰子，第一次掷出 6 不影响第二次掷出 6 的可能性。这就是独立。形式化定义见第 7 节。</p>
+<h3>1.2 完备事件组</h3>
+<p>若事件 \(A_1,A_2,\ldots,A_n\) 两两互斥且 \(A_1\cup A_2\cup\cdots\cup A_n=\Omega\)，就称它们构成一个<b>完备事件组</b>。</p>
+<p>它是“分类讨论”的正式说法：任何一次试验结果必然落进且只落进其中一个 \(A_i\)。比如“产品来自甲厂/乙厂/丙厂”三种来源两两互斥且覆盖全部可能，就是完备事件组——第 6 节全概率公式就靠它分层。</p>
+<h2><a class="heading-anchor" id="events-s4"></a>2. 概率的公理化定义</h2>
+<p class="lead" data-lead="events-s4"><b>一句话：</b>三条公理只保证账本不打架：非负、全域为 1、互斥可加。</p>
+<div class="eg" data-eg="events-s4"><b>先证一步</b>
+<p>只用三条公理：\(P(\Omega)=P(\Omega\cup\varnothing)=P(\Omega)+P(\varnothing)\)，故 \(P(\varnothing)=0\)；又 \(A\cup A^c=\Omega\)，故 \(P(A^c)=1-P(A)\)。</p>
+<p>——不数格子也能推出结论，这就是把概率公理化的意思。</p><p><b>换结构：</b>\(A=\)“点数 \(\le3\)”、\(B=\)“偶数”：\(P(A\cup B)=\frac12+\frac12-\frac16=\frac56\)——相交时必须把多算的交集减回去。</p>
+<p><b>边界：</b>可列可加只对互不相容的序列成立；对相交事件直接写 \(P(A\cup B)=P(A)+P(B)\)，就多算了一次交集。</p>
+</div>
+
+<p>直觉上概率是“次数比例”，但掷骰子掷 1000 次出现 6 点 170 次，这个比例只是估计。数学上必须给概率一个不依赖“重复试验”的定义。</p>
+<p>Kolmogorov（科尔莫哥洛夫，苏联数学家，1933 年建立公理化体系）用三条公理刻画：</p>
+<div class="card">
+<div class="fline"><b>公理一（非负性）</b><span class="formula">对任意事件 \(A\)，\(P(A)\ge 0\)</span></div>
+<div class="fline"><b>公理二（规范性）</b><span class="formula">\(P(\Omega)=1\)</span></div>
+<div class="fline"><b>公理三（可数可加性）</b><span class="formula">若 \(A_1,A_2,\ldots\) 两两互斥，则 \(P\bigl(\bigcup_{i=1}^\infty A_i\bigr)=\sum_{i=1}^\infty P(A_i)\)</span></div>
+</div>
+<p>三条公理的分工：公理一保证概率不会是负数；公理二把“必然”钉死在 1；公理三是核心——“互不重叠的事件概率可加”。</p>
+<p>注意它要求<b>可数无穷</b>个事件也成立，这比“有限可加”强，是连续型概率能自洽的根基。</p>
+<h3>2.1 由公理推出的性质（每条都给理由）</h3>
+<p><b>性质 1：对立事件。</b>\(A\) 与 \(A^c\) 互斥且 \(A\cup A^c=\Omega\)，由公理二、三：\(1=P(\Omega)=P(A)+P(A^c)\)，即</p>
+<div class="display-math">\[P(A^c)=1-P(A).\]</div>
+<p><b>性质 2：容斥。</b>任意两事件 \(A\cup B\) 可拆成不重叠的三块：先把 \(B\) 拆成 \(B=(A\cap B)\cup(B\setminus A)\)，再用 \(A\cap(B\setminus A)=\varnothing\) 把并集拆开，整理得</p>
+<div class="display-math">\[P(A\cup B)=P(A)+P(B)-P(AB).\]</div>
+<p>那个减掉的 \(P(AB)\) 就是“重叠部分被数了两次”要剔除——这就是容斥原理的概率版，纯集合运算加公理三推出，无需额外假设。</p>
+<p><b>性质 3：单调性。</b>若 \(A\subseteq B\)，则 \(B=A\cup(B\setminus A)\) 且两块互斥，故 \(P(B)=P(A)+P(B\setminus A)\ge P(A)\)。包含的事件概率不可能更小。</p>
+<p><b>性质 4（Boole 不等式）：</b>对任意有限个事件，\(P\bigl(\bigcup_{i=1}^n A_i\bigr)\le\sum_{i=1}^n P(A_i)\)——并起来不会比各自加起来还大，因为重叠部分至多被重复计数，容斥后只会更小。</p>
+<p>这条在估计“至少发生一个”的概率上界时常用。</p>
+<h2><a class="heading-anchor" id="events-s5"></a>3. 古典概型：等可能时的计数</h2>
+<p class="lead" data-lead="events-s5"><b>一句话：</b>等可能就数点；分子分母数同一类东西，答案不会错。</p>
+<div class="eg" data-eg="events-s5"><b>先排一次座</b>
+<p>5 人随机坐 5 个位子，\(A=\)“甲乙相邻”：总数 \(5!=120\)，有利 \(2\times4!=48\)，\(P(A)=\frac{48}{120}=\frac25\)。</p>
+<p>——分子分母必须同一套口径（都按座位排列数）；换口径必错。</p><p><b>换结构：</b>5 人围成一圈：总数 \(4!=24\)，甲乙相邻 \(2\times3!=12\)，\(P=\frac12\)——从“排排坐”换成“围圈”，口径整体换成圆排列。</p>
+<p><b>边界：</b>等可能一破，古典公式就废：骰子灌了铅之后，“每个点 \(\frac16\)”先崩，后面计数再对也没用。</p>
+</div>
+
+<p>当样本空间 \(\Omega\) 是<b>有限个</b>且每个样本点<b>等可能</b>的试验，概率退化为纯计数：</p>
+<div class="display-math">\[P(A)=\frac{(A)\text{ 含有的样本点个数}}{(\Omega)\text{ 的样本点总数}}=\frac{m}{n}.\]</div>
+<p>分子分母必须数的是“同一个层级”的东西：掷两枚骰子问“点数和为 7”，分母是 \(6\times6=36\) 个“有序对”样本点（\((1,6),(2,5),\ldots,(6,1)\) 共 6 个有利样本点），不是 21 个“无序组合”。数错层级是古典概型第一大失分点。</p>
+<h3>3.1 计数三件套</h3>
+<div class="table-scroll"><table class="t"><thead><tr><th>工具</th><th>公式</th><th>什么时候用</th></tr></thead><tbody>
+<tr><td data-th="工具">排列</td><td data-th="公式">\(P(n,k)=\dfrac{n!}{(n-k)!}\)</td><td data-th="什么时候用">有顺序、取 \(k\) 个排队</td></tr>
+<tr><td data-th="工具">组合</td><td data-th="公式">\(C(n,k)=\dfrac{n!}{k!(n-k)!}\)</td><td data-th="什么时候用">无顺序、只选不排</td></tr>
+<tr><td data-th="工具">可重复排列</td><td data-th="公式">\(n^k\)</td><td data-th="什么时候用">每次独立从 \(n\) 个里选一个，共 \(k\) 次</td></tr>
+</tbody></table></div>
+<p><b>例 1（正常）：</b>从 5 男 4 女中随机取 3 人，恰好 2 男 1 女的概率。</p>
+<p>总数 \(C(5+4,3)=84\)；有利 \(C(5,2)C(4,1)=10\times4=40\)，故 \(P=40/84=10/21\)。关键在于“无顺序取人”→ 用组合不用排列。</p>
+<p><b>例 2（变式：至少一次）</b>，“至少”类事件正面数很麻烦，改数对立：3 个人生日都不同的概率 = \(1-\)“至少两人同生日”。</p>
+<p>若一年按 365 天、各人生日独立均匀，“3 人生日全不同”= \(\dfrac{365\times364\times363}{365^3}\approx0.9916\)。所以“至少两人同生日”≈0.0084——这就是著名的生日悖论：23 人时该概率就超过 50%，直觉远低估了碰撞概率。</p>
+<p><b>例 3（反例提醒）：</b>袋中 3 红 2 白，“任取两球同色”不能用 \(C(3,2)+C(2,2)\) 直接除以 \(C(5,2)\) 然后忘除——正确是 \(\frac{C(3,2)+C(2,2)}{C(5,2)}=\frac{4}{10}=0.4\)。</p>
+<p>反例是“分子分母不在同一计数层级”或“漏了放回/不放回”的区分；不放回时后一次抽取的样本空间变了。这时要用条件概率或乘法定理，不能当独立处理。</p>
+<figure class="figure"><svg viewBox="0 0 700 295" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="古典概型样本点网格与至少一次对立转化">
+<text x="130" y="20" text-anchor="middle" font-size="13" fill="#103452">掷两枚骰子：36 个等可能有序样本点（行×列）</text>
+<g stroke="#cbd8e2" stroke-width="1">
+<line x1="40" y1="46" x2="40" y2="226"/><line x1="70" y1="46" x2="70" y2="226"/><line x1="100" y1="46" x2="100" y2="226"/><line x1="130" y1="46" x2="130" y2="226"/><line x1="160" y1="46" x2="160" y2="226"/><line x1="190" y1="46" x2="190" y2="226"/><line x1="220" y1="46" x2="220" y2="226"/>
+<line x1="40" y1="46" x2="220" y2="46"/><line x1="40" y1="76" x2="220" y2="76"/><line x1="40" y1="106" x2="220" y2="106"/><line x1="40" y1="136" x2="220" y2="136"/><line x1="40" y1="166" x2="220" y2="166"/><line x1="40" y1="196" x2="220" y2="196"/><line x1="40" y1="226" x2="220" y2="226"/>
+</g>
+<g fill="#f6d9b8" stroke="#b45309" stroke-width="1.4">
+<rect x="190" y="46" width="30" height="30"/><rect x="160" y="76" width="30" height="30"/><rect x="130" y="106" width="30" height="30"/><rect x="100" y="136" width="30" height="30"/><rect x="70" y="166" width="30" height="30"/><rect x="40" y="196" width="30" height="30"/>
+</g>
+<g font-size="11" fill="#5b6d7e" text-anchor="middle">
+<text x="55" y="38">1</text><text x="85" y="38">2</text><text x="115" y="38">3</text><text x="145" y="38">4</text><text x="175" y="38">5</text><text x="205" y="38">6</text>
+<text x="32" y="66" text-anchor="end">1</text><text x="32" y="96" text-anchor="end">2</text><text x="32" y="126" text-anchor="end">3</text><text x="32" y="156" text-anchor="end">4</text><text x="32" y="186" text-anchor="end">5</text><text x="32" y="216" text-anchor="end">6</text>
+</g>
+<rect x="40" y="238" width="14" height="14" fill="#f6d9b8" stroke="#b45309" stroke-width="1.2"/>
+<text x="62" y="250" font-size="12" fill="#5b6d7e">「和为 7」的有利格子共 6 个</text>
+<line x1="238" y1="140" x2="268" y2="140" stroke="#8a9aa8" stroke-width="1.5" marker-end="url(#mE1)"/>
+<defs><marker id="mE1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8a9aa8"/></marker></defs>
+<rect x="272" y="140" width="410" height="118" rx="8" fill="#fdf6ec" stroke="#e0c39a"/>
+<text x="288" y="166" font-size="14" fill="#103452">「点数和为 7」：P = 6/36 = 1/6</text>
+<text x="288" y="192" font-size="13" fill="#202a35">「至少一次」对立转化：</text>
+<text x="288" y="216" font-size="14" fill="#92400e">P(至少一次 6) = 1 − (5/6)³ ≈ 0.421</text>
+<text x="288" y="240" font-size="12" fill="#5b6d7e">正面数「至少」要算很多情形；对立只数「一次都不发生」</text>
+</svg><figcaption>古典概型把概率变成「数格子」：分子分母必须数同一层级的样本点；「至少一次」类问题先取对立，正面枚举会多得多。</figcaption></figure>
+<h3>3.2 伯努利概型（独立重复试验）</h3>
+<p>若同一试验独立重复 \(n\) 次，每次成功概率都是 \(p\)，则“恰好成功 \(k\) 次”对应 \(C(n,k)\) 种位置排列，每种概率 \(p^k(1-p)^{n-k}\)。所以</p>
+<div class="display-math">\[P(A_k)=C(n,k)p^k(1-p)^{n-k}.\]</div>
+<p>这就是二项分布的概率质量函数，后面随机变量主题会正式命名。</p>
+<h2><a class="heading-anchor" id="events-s6"></a>4. 几何概型：连续样本空间</h2>
+<p class="lead" data-lead="events-s6"><b>一句话：</b>连续就换面积：概率 = 有利区域 ÷ 总区域。</p>
+<div class="eg" data-eg="events-s6"><b>先画两个三角</b>
+<p>在 \([0,1]\) 上随机取两点，\(A=\)“两点距离小于 \(0.5\)”：不满足的区域是两个边长 \(0.5\) 的三角形，面积合计 \(2\times\frac{0.5^2}{2}=0.25\)，故 \(P(A)=0.75\)。</p>
+<p>——连续情形里概率不再是数格子，而是量面积。</p><p><b>换结构：</b>会面问题：两人各在 8:00–9:00 随机到、最多等 15 分钟，\(P=1-\left(1-\frac{15}{60}\right)^2=0.4375\)——还是面积比，只是区域变成了正方形里的一条带子。</p>
+<p><b>边界：</b>几何概型要求落点在区域上均匀；密度不均匀时，面积比不再是概率。</p>
+</div>
+
+<p>当样本空间是几何区域（线段、平面区域、空间区域）且“等可能”含义变成“落点在区域内任意位置等可能”时，概率用“度量之比”：</p>
+<div class="display-math">\[P(A)=\frac{(A)\text{ 对应区域的测度（长度/面积/体积）}}{(\Omega)\text{ 的测度}}.\]</div>
+<p><b>例 1：</b>向边长为 1 的正方形内随机投一点，求落在中心为顶点、半径 \(r\) 圆内的概率。</p>
+<p>分母面积 1，分子是四分之一圆面积 \(\pi r^2/4\)，故 \(P=\pi r^2/4\)（要求 \(r\le 1\) 保证圆不出界）。</p>
+<p><b>例 2（变式，“会面问题”）：</b>甲乙约定某时刻在某地会面，各自到达时间在 \([0,T]\) 内均匀分布，先到等 \(t\) 时间。设甲到达时刻 \(x\)、乙 \(y\)，会面条件是 \(|x-y|\le t\)。</p>
+<p>在边长 \(T\) 的正方形 \([0,T]^2\) 内，“会面”区域是对角带 \(|x-y|\le t\)，面积 \(T^2-2\cdot\frac12(T-t)^2=T^2-(T-t)^2\)，故 \(P=1-(1-t/T)^2\)。</p>
+<p><b>例 3（反例）：</b>连续分布下“恰好命中某一点”概率为 0——单点测度为零。很多学生误以为“概率为 0 的事件不可能发生”，错；“不可能”对应空集，概率 0 只说明“几乎不会”。</p>
+<p>这是几何概型与公理化概率微妙之处，后面连续型分布同理。</p>
+<div class="pitfall"><b>易错：</b>几何概型里“随机选两数”必须指明取值范围且独立均匀；若题目说“随机选一数”但没给分布，不能默认均匀。2019 年数三第 8 题正是靠“均匀分布”条件排除干扰项。</div>
+<h2><a class="heading-anchor" id="events-s7"></a>5. 条件概率：缩圈更新</h2>
+<p class="lead" data-lead="events-s7"><b>一句话：</b>条件概率就是缩圈：样本空间换成 B，重新算占比。</p>
+<div class="eg" data-eg="events-s7"><b>先缩一次圈</b>
+<p>掷一枚骰子，\(A=\)“点数 \(\le3\)”，\(B=\)“点数为偶数”。</p>
+<p>\(P(A)=\frac12\)，而 \(P(A\mid B)=\frac{P(AB)}{P(B)}=\frac{1/6}{1/2}=\frac13\)。——同一个 \(A\)，把样本空间缩到 \(B\) 里面再算，概率就从 \(\frac12\) 变成了 \(\frac13\)。</p><p><b>换结构：</b>方向反过来求 \(P(B\mid A)\)：\(B=\)“偶数”、\(A=\)“\(\le3\)”，\(P(B\mid A)=\frac{1/6}{1/2}=\frac13\)——缩圈的对象一换，答案跟着换。</p>
+<p><b>边界：</b>\(P(B)=0\) 时条件概率没有定义——“已知一个零概率事件发生”不能拿来缩圈。</p>
+</div>
+
+<p>“已知 \(B\) 发生了，问 \(A\) 的概率”（英文读作 <i>A given B</i>，字面就是“在 \(B\) 已经既成事实的前提下”）——这时样本空间从 \(\Omega\) 缩小到 \(B\) 内部。</p>
+<p>在缩小后的世界里重新归一化：原来分母是 \(P(\Omega)=1\)，现在只看 \(B\) 这块地盘，它的“总质量”是 \(P(B)\)。所以</p>
+<div class="display-math">\[P(A\mid B)=\frac{P(AB)}{P(B)},\qquad P(B)>0.\]</div>
+<p>这就是条件概率定义。直觉上它是“把 \(B\) 当成新的样本空间”。由定义立刻推出<b>乘法公式</b>：</p>
+<div class="display-math">\[P(AB)=P(B)\,P(A\mid B)=P(A)\,P(B\mid A).\]</div>
+<div class="card">
+<div class="fline"><b>条件概率的公理性质</b><span class="formula">固定 \(P(B)&gt;0\) 后，\(P(\cdot\mid B)\) 满足普通概率的全部三条公理，因此对立与容斥同样成立：\(P(A^c\mid B)=1-P(A\mid B)\)，\(P(A_1\cup A_2\mid B)=P(A_1\mid B)+P(A_2\mid B)-P(A_1A_2\mid B)\)。</span></div>
+</div>
+<p>三种写法等价，选哪种取决于哪个条件概率已知。多步试验（如不放回抽球）常连乘：从袋中不放回取 2 球，第二次取到红球的概率要乘上“第一次后袋中红球数变了”的条件概率。</p>
+<h3>5.1 苏格拉底一问：为什么分母是 \(P(B)\) 而不是 \(P(A)\)？</h3>
+<div class="qa-open"><p class="qa-q"><b>问：条件概率 \(P(A|B)\) 的分母应该是？</b></p><p>答：分母是 \(P(B)\)，不是 \(P(A)\)。理由是 \(P(A|B)\) 的意思是“在 \(B\) 已发生的前提下 \(A\) 发生”，我们把世界缩到 \(B\) 里面，这个新世界的总概率是 \(P(B)\)。</p>
+<p>如果写成 \(P(A\cap B)/P(A)\)，那是 \(P(B|A)\)——条件和被条件的位置不能颠倒，这是填空题最常见的方向性错误。</p></div>
+<p><b>例 1（不放回抽球）：</b>袋中 4 红 6 白，任取 2 球，求第二次取到红球的概率。分两步：第一次取红（概率 \(4/10\)）后第二次取红 \(3/9\)；第一次取白（\(6/10\)）后第二次取红 \(4/9\)。</p>
+<p>全概率：\(P=\frac{4}{10}\cdot\frac{3}{9}+\frac{6}{10}\cdot\frac{4}{9}=\frac{12+24}{90}=\frac{2}{5}\)。</p>
+<p>也可以由对称性直接看出第二次取红概率仍是 \(4/10=2/5\)——不放回时各次取到红球的边际概率相同。但<b>各次之间不独立</b>。</p>
+<p><b>例 2（条件概率的“信息价值”）：</b>某疾病患病率 1%，检测灵敏度 99%（患病时检出概率）、特异度 95%（未患病时阴性概率）。</p>
+<p>已知某人阳性，真正患病的概率只有约 16.7%——因为未患病人群基数大，假阳性淹没了真阳性。这就是贝叶斯反直觉的核心，第 6 节细算。</p>
+<h2><a class="heading-anchor" id="events-s8"></a>6. 全概率公式与贝叶斯公式</h2>
+<p class="lead" data-lead="events-s8"><b>一句话：</b>全概率把几条路加起来，贝叶斯拿结果反推是哪条路。</p>
+<div class="eg" data-eg="events-s8"><b>先分两层</b>
+<p>甲盒 2 红 2 白，乙盒 1 红 3 白。</p>
+<p>随机选一盒再取一球：\(P(\text{红})=\frac12\cdot\frac12+\frac12\cdot\frac14=\frac38\)；反推 \(P(\text{甲}\mid\text{红})=\frac{1/4}{3/8}=\frac23\)。</p>
+<p>——正着算是“分层求和”，反着算是“拿结果除回去”。</p><p><b>换结构：</b>反推另一层：\(P(\text{乙}\mid\text{红})=\frac{1/8}{3/8}=\frac13\)——贝叶斯对每一层都能反推，各层答案正好互补。</p>
+<p><b>边界：</b>全概率要求分层两两互斥、并且并起来正好是 \(\Omega\)；漏掉一层，各层之和就不等于 1。</p>
+</div>
+
+<p>很多问题的结构是“先按某个分类变量分层，再在每层内部算条件概率，最后汇总”。</p>
+<p>设 \(A_1,\ldots,A_n\) 是完备事件组（两两互斥且覆盖 \(\Omega\)），要算事件 \(B\) 的概率：无论试验落在哪一层，\(B\) 发生的概率都是“该层的先验概率 × 层内条件概率”之和，即<b>全概率公式</b>：</p>
+<div class="display-math">\[P(B)=\sum_{i=1}^n P(A_i)\,P(B\mid A_i).\]</div>
+<p>推导只用两条：\(B=\bigcup_i (A_i\cap B)\)（完备组覆盖所有可能）+ 各项互斥可加。它的概率论含义是“按原因分类求结果”。</p>
+<p>反过来，已知结果 \(B\) 发生了，问“它最可能来自哪一层”——这需要<b>贝叶斯公式</b>，本质是把全概率公式对 \(P(A_i)\) 解出来：</p>
+<div class="display-math">\[P(A_i\mid B)=\frac{P(A_i)\,P(B\mid A_i)}{P(B)}=\frac{P(A_i)\,P(B\mid A_i)}{\sum_{j=1}^n P(A_j)\,P(B\mid A_j)}.\]</div>
+<p>分子是“第 \(i\) 层的贡献”，分母是“所有层的贡献之和”——所以后验概率就是各层贡献的<b>归一化份额</b>。</p>
+<p>这正是第 5 节医生例子的数学化：阳性结果后，真正患病概率 = 真阳性贡献 /（真阳性+假阳性贡献）。</p>
+<h3>6.1 完整算例（医生检测）</h3>
+<p>沿用第 5 节数据：患病率 \(P(D)=0.01\)，灵敏度 \(P(+|D)=0.99\)，特异度 \(P(-|D^c)=0.95\) 即假阳性率 \(P(+|D^c)=0.05\)。某人阳性，求真正患病概率：</p>
+<div class="display-math">\[
+P(D\mid +)=\frac{P(D)P(+|D)}{P(D)P(+|D)+P(D^c)P(+|D^c)}
+\]</div>
+<div class="display-math">\[
+=\frac{0.01\times0.99}{0.01\times0.99+0.99\times0.05}=\frac{0.0099}{0.0594}\approx0.167
+\]</div>
+<p>阳性后患病概率只有 16.7%——因为假阳性基数（99% 人口 × 5%）远大于真阳性基数（1% × 99%）。</p>
+<p>这不是检测差，是先验患病率太低；要提高后验必须提高灵敏度或降低假阳性率，或者对高风险人群先验概率更高时再测。</p>
+<figure class="figure"><svg viewBox="0 0 700 330" font-family="system-ui,'Microsoft YaHei','PingFang SC',sans-serif" role="img" aria-label="全概率与贝叶斯概率树：原因到结果再回推后验">
+<defs><marker id="mE2" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#8a9aa8"/></marker></defs>
+<circle cx="72" cy="165" r="15" fill="#103452"/>
+<text x="72" y="170" text-anchor="middle" font-size="12" fill="#fff">试验</text>
+<path d="M86 152 Q 128 118 168 92" fill="none" stroke="#8a9aa8" stroke-width="1.6" marker-end="url(#mE2)"/>
+<path d="M86 178 Q 128 212 168 238" fill="none" stroke="#8a9aa8" stroke-width="1.6" marker-end="url(#mE2)"/>
+<rect x="170" y="64" width="112" height="44" rx="8" fill="#fdf1e3" stroke="#d97706" stroke-width="1.6"/>
+<text x="226" y="82" text-anchor="middle" font-size="13" fill="#202a35">A₁：患病</text>
+<text x="226" y="99" text-anchor="middle" font-size="11" fill="#5b6d7e">P(A₁)=0.01</text>
+<rect x="170" y="216" width="112" height="44" rx="8" fill="#fdf1e3" stroke="#d97706" stroke-width="1.6"/>
+<text x="226" y="234" text-anchor="middle" font-size="13" fill="#202a35">A₂：未患病</text>
+<text x="226" y="251" text-anchor="middle" font-size="11" fill="#5b6d7e">P(A₂)=0.99</text>
+<text x="120" y="118" font-size="11" fill="#92400e">0.01</text>
+<text x="124" y="212" font-size="11" fill="#92400e">0.99</text>
+<path d="M282 84 Q 372 96 466 146" fill="none" stroke="#8a9aa8" stroke-width="1.6" marker-end="url(#mE2)"/>
+<path d="M282 232 Q 372 224 466 184" fill="none" stroke="#8a9aa8" stroke-width="1.6" marker-end="url(#mE2)"/>
+<text x="372" y="104" text-anchor="middle" font-size="11" fill="#202a35">P(+|A₁)=0.99</text>
+<text x="378" y="222" text-anchor="middle" font-size="11" fill="#202a35">P(+|A₂)=0.05</text>
+<text x="386" y="128" text-anchor="middle" font-size="12" fill="#92400e" font-weight="bold">贡献 0.0099</text>
+<text x="392" y="206" text-anchor="middle" font-size="12" fill="#92400e" font-weight="bold">贡献 0.0495</text>
+<rect x="468" y="143" width="112" height="44" rx="8" fill="#e9f4f2" stroke="#0b7d78" stroke-width="1.8"/>
+<text x="524" y="161" text-anchor="middle" font-size="13" fill="#202a35">结果 B：阳性</text>
+<text x="524" y="178" text-anchor="middle" font-size="11" fill="#5b6d7e">P(B)=两贡献之和</text>
+<rect x="60" y="280" width="580" height="36" rx="8" fill="#fdf6ec" stroke="#e0c39a"/>
+<text x="350" y="303" text-anchor="middle" font-size="13" fill="#92400e">P(A₁|B) = 0.0099 / (0.0099 + 0.0495) ≈ 0.167 —— 后验是「本层贡献 ÷ 全部贡献」的归一化份额</text>
+</svg><figcaption>概率树把全概率公式画成「原因 → 结果」的两层箭头：正向沿边相乘求 P(B)，反向把分子归一化即得贝叶斯后验。</figcaption></figure>
+<h2><a class="heading-anchor" id="events-s9"></a>7. 独立性：定义、判定与陷阱</h2>
+<p class="lead" data-lead="events-s9"><b>一句话：</b>独立看 P(AB)=P(A)P(B)；互斥是 P(AB)=0——两者几乎相反。</p>
+<div class="eg" data-eg="events-s9"><b>先赌一次独立</b>
+<p>掷两枚骰子，\(A=\)“第一枚是 6”，\(B=\)“和为 7”：\(P(A)=P(B)=\frac16\)，\(P(AB)=\frac1{36}=P(A)P(B)\)，所以独立——尽管“和为 7”看起来依赖第一枚。</p>
+<p>——独立是算式裁定的，不是感觉裁定的。</p><p><b>换结构：</b>把 \(B\) 换成 \(C=\)“和为 12”：\(P(C)=\frac1{36}\)，\(P(AC)=\frac1{36}\ne P(A)P(C)=\frac1{216}\)——“和为 12”被第一枚锁死了，不独立。</p>
+<p><b>边界：</b>两两独立不等于相互独立：可以造出三个事件两两独立、但 \(P(ABC)\ne P(A)P(B)P(C)\)——这正是选择题的常用构造。</p>
+</div>
+
+<p>两个事件 \(A,B\) 称为<b>相互独立</b>，若</p>
+<div class="display-math">\[P(AB)=P(A)P(B).\]</div>
+<p>含义：知道 \(A\) 发生与否不改变 \(B\) 的概率。</p>
+<p>验证方式就是算 \(P(AB)\) 是否等于乘积——注意必须用<b>定义验证</b>，不能只凭“看起来无关”就断言独立。若 \(P(AB)=P(A)P(B)\) 且都非零，则 \(P(A|B)=P(A)\)、\(P(B|A)=P(B)\)，条件概率退化为无条件概率。</p>
+<p>对 \(n\) 个事件，<b>相互独立</b>要求任意 \(k\)（\(2\le k\le n\)）个事件的联合概率等于各自概率之积——不是只验证两两！两两独立不蕴含整体独立，这是高频陷阱。</p>
+<div class="pitfall"><b>易错：</b>① 互斥与独立是两回事：互斥事件若概率都非零则必不独立（\(P(AB)=0\ne P(A)P(B)\)）；只有概率为 0 的互斥事件才可能既互斥又独立。② “不放回抽球”各次边际概率相同但事件不独立——第一次取红改变了第二次的条件概率。③ 两两独立 ≠ 相互独立，必须验证所有子集的乘积公式。</div>
+<p><b>例 1：</b>掷两枚均匀骰子，\(A=\)“第一枚为 6”，\(B=\)“点数和为 7”。</p>
+<p>\(P(A)=1/6\)，\(P(B)=6/36=1/6\)，\(P(AB)=P(\text{第一枚6且和为7})=P(\text{第二枚为1})=1/36\)。而 \(P(A)P(B)=1/36\)，相等——两事件独立。注意 \(A,B\) 并不互斥（第一枚 6、第二枚 1 时同时发生）。</p>
+<p><b>例 2：</b>从 52 张扑克牌中抽一张，\(A=\)“红桃”，\(B=\)“人头牌（J/Q/K）”。</p>
+<p>\(P(A)=13/52=1/4\)，\(P(B)=12/52=3/13\)，\(P(AB)=3/52\)（红桃人头）。\(P(A)P(B)=\frac14\times\frac{3}{13}=\frac{3}{52}=P(AB)\)——独立。</p>
+<h2><a class="heading-anchor" id="events-s10"></a>8. 本节真题精讲</h2>
+<p class="lead" data-lead="events-s10"><b>一句话：</b>真题只考一件事：把文字翻成集合或区域，剩下全是算术。</p>
+<div class="exam-card"><span class="tag">2025 数三 · 填空第 16 题 · 完整真题</span>
+<p><b>题目：</b>设 \(A,B,C\) 为三个随机事件，且 \(A\) 与 \(B\) 相互独立，\(B\) 与 \(C\) 相互独立，\(A\) 与 \(C\) 互不相容，\(P(A)=P(C)=\frac14\)，\(P(B)=\frac12\)。</p>
+<p>求在「至少有一个发生」的条件下，「恰有一个发生」的概率。</p>
+<p><b>考点标签：</b>互不相容 + 两两独立（<b>不是</b>相互独立）+ 条件概率缩圈。</p>
+<p><b>完整解答：</b>记 \(E\) 为「至少一个发生」，\(F\) 为「恰有一个发生」。</p>
+<p><b>第一步，算 \(P(E)\)。</b>独立性给 \(P(AB)=P(A)P(B)=\frac14\times\frac12=\frac18\)、\(P(BC)=\frac18\)；互不相容给 \(P(AC)=0\)，而 \(ABC\subset AC\)，故 \(P(ABC)=0\)。于是</p>
+<div class="display-math">\[P(E)=\tfrac14+\tfrac12+\tfrac14-\tfrac18-\tfrac18-0+0=\tfrac34.\]</div>
+<p><b>第二步，算 \(P(F)\)。</b>「恰有一个」＝单个概率之和 − 2×两两交之和 + 3×三交：</p>
+<div class="display-math">\[P(F)=\Bigl(\tfrac14+\tfrac12+\tfrac14\Bigr)-2\Bigl(\tfrac18+0+\tfrac18\Bigr)+3\times0=1-\tfrac14=\tfrac12.\]</div>
+<p><b>第三步，条件概率缩圈。</b>\(F\subset E\)（恰有一个发生必然至少有一个发生），所以分子不必再算 \(P(FE)\)：</p>
+<div class="display-math">\[P(F\mid E)=\frac{P(F)}{P(E)}=\frac{1/2}{3/4}=\frac23.\]</div>
+<p><b>解后反思：</b>这题的钩子是「互不相容」和「两两独立」同时出现——\(A\) 与 \(C\) 互斥。所以三者<b>不是</b>相互独立，\(P(ABC)\) 只能靠 \(ABC\subset AC=\varnothing\) 判成 0，不能写成 \(P(A)P(B)P(C)\)。</p>
+<p><b>变式训练：</b>把条件换成「\(A,B,C\) 相互独立」，\(P(A)=P(C)=\frac14\)、\(P(B)=\frac12\)，求 \(P(A\cup B\cup C)\)。</p>
+<p>答案：\(1-\frac34\times\frac12\times\frac34=1-\frac9{32}=\frac{23}{32}\)——独立类先取对立，互斥类才用容斥，两套打法对照着记。</p>
+</div>
+<div class="exam-card"><span class="tag">2020 数三 · 选择第 7 题 · 速览</span>
+<p>设 \(A,B,C\) 为三个随机事件，\(P(A)=P(B)=P(C)=\frac14\)，\(P(AB)=0\)，\(P(AC)=P(BC)=\frac1{12}\)，求「恰有一个发生」的概率。</p>
+<p>核心方法：「恰好一个」＝单个概率之和 − 2×两两交之和 + 3×三交；由 \(P(AB)=0\) 得 \(ABC=\varnothing\)，故 \(P(ABC)=0\)：</p>
+<div class="display-math">\[\Bigl(\tfrac14+\tfrac14+\tfrac14\Bigr)-2\Bigl(0+\tfrac1{12}+\tfrac1{12}\Bigr)=\tfrac34-\tfrac13=\tfrac5{12}.\]</div>
+<p><b>方法标签：</b>「恰有一个 / 恰有两个」的容斥写法 + 三交为零的判定。</p>
+</div>
+<div class="exam-card"><span class="tag">2016 数三 · 选择第 7 题 · 速览</span>
+<p>设 \(A,B\) 为两个随机事件，\(0\lt P(A)\lt1\)、\(0\lt P(B)\lt1\)，若 \(P(A\mid B)=1\)，则（　）。</p>
+<p>核心方法：\(P(A\mid B)=1\Rightarrow P(AB)=P(B)\)，即 \(B\) 几乎完全被 \(A\) 盖住。于是 \(P(A\cup B)=P(A)\)，由此得 \(P(\bar B\mid\bar A)=\frac{1-P(A\cup B)}{1-P(A)}=1\)（正确答案）；</p>
+<p>而 \(P(B\mid A)=\frac{P(B)}{P(A)}\) 一般不为 1，\(P(A\mid\bar B)=\frac{P(A)-P(B)}{1-P(B)}\) 一般不为 0——四个选项的差别全在「条件与被条件」的位置。</p>
+
+<p><b>方法标签：</b>条件概率为 1 的集合含义 + 四个方向的条件概率对照。</p>
+</div>
+<h2><a class="heading-anchor" id="events-s11"></a>9. 易错点清单</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>错误说法</th><th>正确说法</th><th>理由</th></tr></thead><tbody>
+<tr><td data-th="错误说法">互斥就是对立</td><td data-th="正确说法">互斥只要求交为空；对立还要求并为全集</td><td data-th="理由">“点数是1”与“点数是2”互斥但不对立</td></tr>
+<tr><td data-th="错误说法">概率为 0 的事件不可能发生</td><td data-th="正确说法">概率 0 只表示“几乎不发生”，不可能事件是空集</td><td data-th="理由">几何概型中单点概率为 0</td></tr>
+<tr><td data-th="错误说法">条件概率分母用 \(P(A)\)</td><td data-th="正确说法">\(P(A|B)\) 分母是 \(P(B)\)</td><td data-th="理由">已知 \(B\) 发生，世界缩到 \(B\) 内</td></tr>
+<tr><td data-th="错误说法">不放回抽样各次独立</td><td data-th="正确说法">边际概率相同但事件不独立</td><td data-th="理由">第一次结果改变第二次的条件概率</td></tr>
+<tr><td data-th="错误说法">两两独立即相互独立</td><td data-th="正确说法">必须验证任意子集的乘积公式</td><td data-th="理由">存在经典反例（四事件两两独立但整体不独立）</td></tr>
+<tr><td data-th="错误说法">\(P(A\cup B)=P(A)+P(B)\)</td><td data-th="正确说法">要减去 \(P(AB)\)</td><td data-th="理由">重叠部分被数了两次</td></tr>
+<tr><td data-th="错误说法">全概率公式不用完备组</td><td data-th="正确说法">\(A_i\) 必须两两互斥且并为 \(\Omega\)</td><td data-th="理由">否则会重复计数或漏计</td></tr>
+<tr><td data-th="错误说法">贝叶斯公式分母是 \(P(A_i)\)</td><td data-th="正确说法">分母是 \(P(B)=\sum P(A_j)P(B|A_j)\)</td><td data-th="理由">后验是各层贡献的归一化份额</td></tr>
+<tr><td data-th="错误说法">古典概型分子分母可不同层级</td><td data-th="正确说法">必须数同一层级的样本点</td><td data-th="理由">有序对 vs 无序组合数值不同</td></tr>
+<tr><td data-th="错误说法">“至少一次”正面硬数</td><td data-th="正确说法">改数对立事件“一次都不发生”</td><td data-th="理由">对立概率 \(=1-P(\text{对立})\) 通常更简单</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="events-s12"></a>10. 本节小结与连接</h2>
+<p>本节建立了概率的公理化地基（非负/规范/可数可加），推出容斥、单调、对立等性质；给出了古典概型（等可能计数）、几何概型（测度之比）、条件概率（缩圈更新）、全概率/贝叶斯（分层汇总与归一化）、独立性（乘积定义与判定）六条主线。</p>
+<p>下一节进入随机变量：把“事件”升级为“数值化的观测”，概率从“事件的概率”变成“随机变量取某值/落某区间的概率”，为分布函数、数字特征、极限定理铺路。</p>
+<p class="small">实验链接：<a href="../desktop/labs.html#cond">条件概率模拟</a> · <a href="../desktop/labs.html#bayes">贝叶斯收敛演示</a> · <a href="../desktop/labs.html#count">古典概型计数</a>（desktop 端可交互，mobile 端配套说明在 labs 页）。</p>
+<div class="expert"><b>如果你已经会了：</b>贝叶斯就是按似然重新分配权重：后验 \(\propto\) 先验 \(\times\) 似然，全概率公式只是那个归一化常数。所以“先验”不是主观，它是一个权重向量；证据只做一件事——把权重从不像的原因挪到像的原因。</div>
+<h2><a class="heading-anchor" id="calc-s30"></a>遇到什么题，第一步用什么（速查表）</h2>
+<div class="table-scroll"><table class="t"><thead><tr><th>题目里的信号</th><th>第一步</th><th>去哪节</th></tr></thead><tbody>
+<tr><td data-th="题目里的信号">有限等可能结果</td><td data-th="第一步">古典概型：数有利/总数</td><td data-th="去哪节">§3</td></tr>
+<tr><td data-th="题目里的信号">连续区域/随机落点</td><td data-th="第一步">几何概型：面积/长度比</td><td data-th="去哪节">§4</td></tr>
+<tr><td data-th="题目里的信号">“已知 B 求 A”</td><td data-th="第一步">条件概率：缩圈重新算</td><td data-th="去哪节">§5</td></tr>
+<tr><td data-th="题目里的信号">“分情况”复杂事件</td><td data-th="第一步">全概率：按原因分层求和</td><td data-th="去哪节">§6</td></tr>
+<tr><td data-th="题目里的信号">“已知结果反推原因”</td><td data-th="第一步">贝叶斯：条件概率倒过来</td><td data-th="去哪节">§6</td></tr>
+<tr><td data-th="题目里的信号">独立重复试验</td><td data-th="第一步">乘法公式逐步乘</td><td data-th="去哪节">§5、§7</td></tr>
+<tr><td data-th="题目里的信号">“是否独立”</td><td data-th="第一步">验证 \(P(AB)=P(A)P(B)\)</td><td data-th="去哪节">§7</td></tr>
+</tbody></table></div>
+<h2><a class="heading-anchor" id="calc-s31"></a>教回去：用三句话复述这一章</h2>
+<ol>
+<li><b>它解决什么问题？</b> 事件发生可能性怎么算：古典/几何概型数格子算面积，条件概率缩圈更新，全概率分层求和，贝叶斯反推原因。</li>
+<li><b>靠什么条件？</b> 古典概型要求等可能；几何概型要求均匀分布；条件概率要求 \(P(B)>0\)；贝叶斯要求全概率分母非零。</li>
+<li><b>和哪个旧概念怎么连？</b> 独立性在事件层（本章）和变量层（主题一 Part B）是同一条公理；二项/泊松分布是伯努利试验概型的加权和——回收时刻。</li>
+</ol>
+<h2><a class="heading-anchor" id="calc-s32"></a>同一个套路，换一组数</h2>
+<p>某疾病患病率 1%，检测灵敏度 95%（患病者检出阳性的概率），特异度 90%（健康者检出阴性的概率）。某人检测阳性，求其真正患病的概率。</p>
+<p>（本节上面那个例子用的是 99%/95%，这里换一组数，只换数、不换套路。）</p>
+<div class="ans-open"><p class="ans-label">答案</p><p>设 \(D\) 患病、\(+\) 阳性。\(P(+)=P(+\mid D)P(D)+P(+\mid D^c)P(D^c)=0.95\times0.01+0.10\times0.99=0.0095+0.099=0.1085\)。</p>
+<p>\(P(D\mid +)=0.0095/0.1085\approx8.8\%\)。这就是贝叶斯：先验 1% 被证据“更新”到约 9%。</p></div>
+<h2><a class="heading-anchor" id="ex-calc"></a>综合例题：一道题走完概率计算全程</h2>
+<div class="eg" data-eg="ex-calc"><b>题目</b>
+<p>甲乙两厂供货，占比 \(0.6,0.4\)，次品率分别 \(0.02,0.05\)。求：(1) 任取一件是次品的概率；(2) 已知是次品，它来自甲厂的概率；(3) 任取三件，至少一件次品的概率。</p>
+
+<div class="ans-open"><p class="ans-label">解答</p>
+<p>(1) \(P(\text{次})=0.6\times0.02+0.4\times0.05=0.012+0.02=0.032\)。</p>
+<p>(2) \(P(\text{甲}\mid\text{次})=\frac{0.012}{0.032}=0.375\)——贝叶斯把“分层占比”换成“按证据重新分配”。</p>
+<p>(3) 三件独立，\(P(\text{至少一件次})=1-(1-0.032)^3=1-0.907=0.093\)。</p>
+</div></div>
+<h2><a class="heading-anchor" id="calc-s33"></a>本章回收：剥掉比喻之后</h2>
+<p>硬通货：古典概型=有利/总数；几何概型=测度比；条件概率=缩圈；乘法公式=链式；全概率=分层求和；贝叶斯=条件概率倒置；独立 ⟺ \(P(AB)=P(A)P(B)\)。</p>
+<p>最后记住回收彩蛋：二项分布 \(P(X=k)=C_n^kp^k(1-p)^{n-k}\) 就是“n 次独立试验恰好 k 次成功”的古典概型加权和——主题一的人物卡和本章的工具是同一件事。</p></section>
+<section class="book-section" id="glossary">
+<h1><a class="heading-anchor" id="glossary-s1"></a>名词概念词源与应用速查表</h1>
+<p class="lead">正文里每个名词第一次出现时已经就地解释过，这里只收两样正文没写的东西：<b>这个词本来是什么意思</b>（英文原名与造词逻辑），和<b>它在现实世界里干什么</b>。词源均为通行说法，记不住也不影响做题——它的用处是给抽象名词钉一个记忆锚点。</p>
+
+<h2><a class="heading-anchor" id="glossary-t1"></a>主题一：随机变量与分布</h2>
+<div class="table-scroll"><table><thead><tr><th>名词</th><th>英文</th><th>词源与本义</th><th>现实意义与用途</th></tr></thead><tbody>
+<tr><td data-th="名词">随机变量</td><td data-th="英文"><i>random variable</i></td><td data-th="词源与本义">“随机”+“变量”的直译——把偶然结果翻译成数字。20 世纪初概率论公理化时定型：样本点 ω 是“真实世界”，随机变量 X(ω) 是“它的数字化身”——概率论从此有了统一语言。</td><td data-th="现实意义与用途">一切不确定性建模的入口：寿命、收益、点击量、故障时间。没有随机变量就没有期望、方差、分布——它是整座概率大厦的地基。</td></tr>
+<tr><td data-th="名词">分布函数</td><td data-th="英文"><i>distribution function</i></td><td data-th="词源与本义"><i>distribution</i> 源自拉丁语 <i>distributio</i>（分发、分派）——概率像发牌一样分到各点上；分布函数 F(x) 就是“累积到 x 为止分了多少”的记录。</td><td data-th="现实意义与用途">直接读出“结果不超过 x 的概率”——所有分布都能用它统一描述；工程上它是“可靠性曲线”“累计损失分布”的数学原型。</td></tr>
+<tr><td data-th="名词">概率密度</td><td data-th="英文"><i>probability density</i></td><td data-th="词源与本义"><i>density</i> 本是物理“密度”（单位体积的质量），移植到概率：单位长度上挤了多少概率。密度可以大于 1（概率密集区），但任何区间的积分 ≤1。</td><td data-th="现实意义与用途">连续型分布的局部浓度——哪里概率厚；物理里概率密度就是“波函数模平方”（量子力学），统计里它是 KDE 核密度估计的核心。</td></tr>
+<tr><td data-th="名词">分位数</td><td data-th="英文"><i>quantile</i></td><td data-th="词源与本义"><i>quant-</i> 是拉丁语 <i>quantus</i>（多少）的词根——“把概率量切成份的数”。下侧 α 分位 u_α 满足 P(X≤u_α)=α：α=0.5 是中位数，α=0.025 是置信区间的左端。</td><td data-th="现实意义与用途">置信区间、假设检验的临界值来源；金融里 VaR（在险价值）就是 1% 分位数——“最坏 1% 情况会亏多少”直接决定风控额度。</td></tr>
+<tr><td data-th="名词">二项分布</td><td data-th="英文"><i>binomial distribution</i></td><td data-th="词源与本义"><i>bi-</i>（二）+ <i>-nomial</i>（项）——(p+q)ⁿ 展开就是“两个项”。n 次独立二选一试验的次数分布：每次只有“成功/失败”两种结局，次数累加。</td><td data-th="现实意义与用途">次品率抽检、蒙题得分、A/B 转化率、医学敏感度——“n 次重复、每次两种结局”就用它；它是正态分布和泊松分布的两端近亲。</td></tr>
+<tr><td data-th="名词">泊松分布</td><td data-th="英文"><i>Poisson distribution</i></td><td data-th="词源与本义">法国数学家西莫恩·泊松 1837 年提出；因普鲁士骑兵“被马踢死人数”数据而出名——Bortkiewicz 发现每个连队每年被马踢死人数稳定在 ~0.5 人。专管“平时极罕见、基数很大时稳定冒出来”的计数。</td><td data-th="现实意义与用途">客服来电、服务器每秒点击、放射性衰变计数、医院急诊到达——“单位时间发生次数”几乎都是泊松；它是二项分布 n→∞、p→0 的极限。</td></tr>
+<tr><td data-th="名词">正态分布</td><td data-th="英文"><i>normal / Gaussian distribution</i></td><td data-th="词源与本义">高斯 1809 年在误差理论中给出钟形曲线（de Moivre 1733 年已先见雏形）。“正态”之名后来经凯特莱推广到社会数据——“平均人”理论：身高体重、考试成绩都挤在钟形中间。</td><td data-th="现实意义与用途">测量误差、身高体重、生物统计的万金油；金融里资产收益常被建模为正态（尽管实际有肥尾）；中心极限定理保证一切“加和”都往它靠。</td></tr>
+<tr><td data-th="名词">指数分布</td><td data-th="英文"><i>exponential distribution</i></td><td data-th="词源与本义">“指数”指密度按 e^{-λx} 指数衰减——越等越可能马上发生。它的无记忆性是灵魂：剩余寿命与已等多久无关，刚用的和用了一半的设备“一样新”。</td><td data-th="现实意义与用途">设备故障间隔、银行排队间隔、粒子衰变时间、网页停留时长——“无记忆”是排队论和可靠性工程的默认假设；它是泊松过程的间隔分布。</td></tr>
+<tr><td data-th="名词">均匀分布</td><td data-th="英文"><i>uniform distribution</i></td><td data-th="词源与本义"><i>uniform</i> 源自拉丁语 <i>unus</i>（一）——“只有一个可能”即各点机会均等。几何概型的概率底座：概率 = 长度/面积/体积之比，不需要公式直接数格子。</td><td data-th="现实意义与用途">几何概率、抽样无偏性的理论基础；蒙特卡洛模拟用均匀随机数生成一切分布——它是计算机随机性的原材料。</td></tr>
+</tbody></table></div>
+
+<h2><a class="heading-anchor" id="glossary-t2"></a>主题二：数字特征</h2>
+<div class="table-scroll"><table><thead><tr><th>名词</th><th>英文</th><th>词源与本义</th><th>现实意义与用途</th></tr></thead><tbody>
+<tr><td data-th="名词">期望</td><td data-th="英文"><i>expectation</i></td><td data-th="词源与本义"><i>expectation</i> 借自日常“期待”——惠更斯 1657 年算赌金问题时引入数学：长期平均下来每局赢多少。概率加权的重心 E[X]=Σx·p。</td><td data-th="现实意义与用途">平均收益、保险定价、决策的基准线——“期望效用”是整个决策论的核心；投资组合的预期收益就是期望，风险才是方差。</td></tr>
+<tr><td data-th="名词">方差</td><td data-th="英文"><i>variance</i></td><td data-th="词源与本义">费希尔 1918 年造词，词根 <i>vary</i>（拉丁语 <i>variare</i>，变化、分歧）——数据跟中心有多“意见不统一”。中文“方差”是意译，英文强调的是“分歧程度”。</td><td data-th="现实意义与用途">马科维茨投资组合用方差度量风险——现代金融的基石；工厂良率波动控制、质量管理的 SPC 图都盯方差；方差越小说明系统越稳。</td></tr>
+<tr><td data-th="名词">标准差</td><td data-th="英文"><i>standard deviation</i></td><td data-th="词源与本义">方差的平方根——回到与数据同单位的尺度。σ=2 表示数据大致散布在均值±2σ 内；正态分布里 68-95-99.7 法则全靠它。</td><td data-th="现实意义与用途">“正负几个 σ”是统计与金融的通用语言；异常检测、六西格玛质量管理、A/B 测试显著性都用标准差定界。</td></tr>
+<tr><td data-th="名词">矩</td><td data-th="英文"><i>moment</i></td><td data-th="词源与本义">直接借用物理力矩：拉丁语 <i>moment</i>（运动、动量）——力矩让物体转动，统计矩让分布“转动”出特征。一阶原点矩=重心，二阶中心矩=转动惯量（方差），三阶=偏度。</td><td data-th="现实意义与用途">金融用三阶矩（偏度）刻画暴跌风险、四阶矩（峰度）刻画极端事件；矩母函数靠它一口气打包全部矩，是分布的“指纹”。</td></tr>
+<tr><td data-th="名词">矩母函数</td><td data-th="英文"><i>moment generating function</i></td><td data-th="词源与本义">直接借用物理力矩：拉丁语 <i>moment</i>（运动、动量）——力矩让物体转动，统计矩让分布“转动”出特征。一阶原点矩=重心，二阶中心矩=转动惯量（方差），三阶=偏度。</td><td data-th="现实意义与用途">金融用三阶矩（偏度）刻画暴跌风险、四阶矩（峰度）刻画极端事件；矩母函数靠它一口气打包全部矩，是分布的“指纹”。</td></tr>
+<tr><td data-th="名词">协方差</td><td data-th="英文"><i>covariance</i></td><td data-th="词源与本义"><i>co-</i>（共同）+ <i>variance</i>（方差）——两变量是否同向波动：同涨同跌为正，一涨一跌为负。</td><td data-th="现实意义与用途">组合对冲的搭档——负协方差让风险互相抵消；马科维茨最优组合就是在协方差矩阵约束下选权重；金融工程的核心度量。</td></tr>
+<tr><td data-th="名词">相关系数</td><td data-th="英文"><i>correlation coefficient</i></td><td data-th="词源与本义"><i>correlation</i> 源自拉丁语 <i>correlatus</i>（被关联到一起）；<i>coefficient</i> 本义“共同起作用的因子”。协方差除以两个标准差，剥掉量纲后的“纯相关”，范围 -1 到 1。</td><td data-th="现实意义与用途">-1 到 1 的同向程度；主轴夹角的余弦；数据科学里特征筛选第一步——相关性高说明信息重复，不能都进模型。</td></tr>
+</tbody></table></div>
+
+<h2><a class="heading-anchor" id="glossary-t3"></a>主题三：极限定理</h2>
+<div class="table-scroll"><table><thead><tr><th>名词</th><th>英文</th><th>词源与本义</th><th>现实意义与用途</th></tr></thead><tbody>
+<tr><td data-th="名词">大数定律</td><td data-th="英文"><i>law of large numbers</i></td><td data-th="词源与本义">名字直白：“次数够多，频率贴近概率”。伯努利 1713 年《猜度术》给出雏形（抛硬币），切比雪夫 1867 年推广到一般情况——频率依概率收敛。</td><td data-th="现实意义与用途">蒙特卡洛模拟、保险精算——用大量重复对冲偶然；A/B 测试要跑够样本量就是为了让大数定律生效；它是“频率稳定性”的数学保证。</td></tr>
+<tr><td data-th="名词">中心极限定理</td><td data-th="英文"><i>central limit theorem</i></td><td data-th="词源与本义">“中心”指和的分布围着中心正态收拢。名字 20 世纪才定型——de Moivre 1733、拉普拉斯 1810 年已把雏形说清，林德伯格 1922 年给出严格证明。一切独立小扰动的和都趋近正态。</td><td data-th="现实意义与用途">抽样推断的地基：为什么样本均值近似正态、置信区间为什么成立；金融收益建模；误差为何呈钟形——自然界大量现象都是它的影子。</td></tr>
+<tr><td data-th="名词">依概率收敛</td><td data-th="英文"><i>convergence in probability</i></td><td data-th="词源与本义"><i>convergence</i> 源自拉丁语 <i>convergere</i>（汇合到一起）。“依概率”= 不要求每次都近，只要求偏离的概率趋于零——比“处处收敛”弱，但足够估计量用。</td><td data-th="现实意义与用途">估计量相合性的严格表述：样本均值依概率收敛到总体均值；大数定律的现代语言；是“估计越来越准”的精确含义。</td></tr>
+</tbody></table></div>
+
+<h2><a class="heading-anchor" id="glossary-t4"></a>主题四：数理统计</h2>
+<div class="table-scroll"><table><thead><tr><th>名词</th><th>英文</th><th>词源与本义</th><th>现实意义与用途</th></tr></thead><tbody>
+<tr><td data-th="名词">似然</td><td data-th="英文"><i>likelihood</i></td><td data-th="词源与本义">费希尔 1922 年刻意与 <i>probability</i> 劈开：概率是“规则已知猜数据”，似然是“数据钉在眼前反推规则”。L(θ|x) 读作“在参数 θ 下看到这组数据的可能性”。</td><td data-th="现实意义与用途">几乎所有 AI 训练的核心——交叉熵损失本质就是最大化似然；语言模型预测下一个词、推荐系统预测点击率，全是在做似然最大化。</td></tr>
+<tr><td data-th="名词">最大似然估计</td><td data-th="英文"><i>maximum likelihood estimation, MLE</i></td><td data-th="词源与本义">“让这组样本出现的可能性最大的那个参数”——把似然函数对参数求导置零求解。参数估计的主力方法，统计学的“第一直觉”。</td><td data-th="现实意义与用途">ChatGPT 下一词预测的底层机制；质检抽样估次品率、医学试验估有效率、经济模型估参数——看到数据反推规律全靠它。</td></tr>
+<tr><td data-th="名词">无偏估计</td><td data-th="英文"><i>unbiased estimation</i></td><td data-th="词源与本义">“瞄准中心不偏”——估计量的平均取值正好是参数：E[θ̂]=θ。样本均值天然无偏，是合格线；有偏估计不一定坏（如样本方差除 n−1 就是为了无偏）。</td><td data-th="现实意义与用途">估计量的合格线：无偏 = 长期平均不错；金融里风险中性测度的估计、质量控制的过程能力指数都要求无偏。</td></tr>
+<tr><td data-th="名词">充分统计量</td><td data-th="英文"><i>sufficient statistic</i></td><td data-th="词源与本义">Fisher 1922 年提出：“样本的信息全在它里面”——n 个数据可压缩成几个数再做推断而不丢信息。样本均值+样本方差对正态分布就是充分统计量。</td><td data-th="现实意义与用途">把 n 个数据压成几个数再做推断——维数灾难的解药；机器学习里充分统计量就是“压缩表示”，自编码器学的就是近似充分统计量。</td></tr>
+<tr><td data-th="名词">置信区间</td><td data-th="英文"><i>confidence interval</i></td><td data-th="词源与本义">Neyman 1937 年提出；“以 1−α 的可信程度圈住参数的范围”。不说死参数，说“大概率落在哪段”——比点估计更诚实，因为承认了估计的不确定性。</td><td data-th="现实意义与用途">不说死参数，说“大概率落在哪段”——更诚实的报告方式；药品有效性、民意调查、A/B 测试的结果报告都用置信区间。</td></tr>
+<tr><td data-th="名词">假设检验 / p 值</td><td data-th="英文"><i>hypothesis testing / p-value</i></td><td data-th="词源与本义"><i>hypothesis</i> 希腊语本义“放在底下当依据”——暂时假设它为真，看数据是否支持。p 值 = “若原假设为真，出现这么极端结果的概率”（Fisher 1925）。</td><td data-th="现实意义与用途">A/B 测试、药品有效性、质检放行——p<0.05 就是“证据够强”的行业标准；它回答的是“数据是否支持假设”，不是“假设为真的概率”。</td></tr>
+</tbody></table></div>
+
+<h2><a class="heading-anchor" id="glossary-t5"></a>主题五：条件概率与事件</h2>
+<div class="table-scroll"><table><thead><tr><th>名词</th><th>英文</th><th>词源与本义</th><th>现实意义与用途</th></tr></thead><tbody>
+<tr><td data-th="名词">样本空间</td><td data-th="英文"><i>sample space</i></td><td data-th="词源与本义"><i>space</i> 本是几何“空间”——这里指所有可能结果组成的“舞台”。样本点 ω 是舞台上的一个点，事件是舞台上的一个区域。</td><td data-th="现实意义与用途">一切概率问题先圈定舞台再数格子；古典概型（有限等可能）里概率=区域/舞台；连续型里概率=积分/面积。</td></tr>
+<tr><td data-th="名词">事件</td><td data-th="英文"><i>event</i></td><td data-th="词源与本义">拉丁语 <i>evenire</i>（e- + <i>venire</i>，“走出来”）——<i>event</i> 本义“发生出来的事”。样本空间的子集：“我们关心的那类结果”——掷出偶数、来电超过 5 个。</td><td data-th="现实意义与用途">概率的研究对象；事件运算（并、交、补）对应集合运算——概率论的代数基础；工程里“事件”就是“发生了我们关心的事”。</td></tr>
+<tr><td data-th="名词">条件概率</td><td data-th="英文"><i>conditional probability</i></td><td data-th="词源与本义"><i>conditional</i> 源自拉丁语 <i>condicio</i>（条件、约定）。读作 <i>A given B</i>：“在 B 已成事实的前提下”把宇宙缩小到 B 内部重算比例。</td><td data-th="现实意义与用途">垃圾邮件过滤（在“含某词”条件下是垃圾的概率）、体检阳性后的患病风险、传感器数据融合——“已知部分信息后更新判断”是贝叶斯思维的核心。</td></tr>
+<tr><td data-th="名词">全概率公式</td><td data-th="英文"><i>law of total probability</i></td><td data-th="词源与本义">“分层求和”——把所有可能来源加总：P(A)=ΣP(A|Bᵢ)P(Bᵢ)。它是“分而治之”的概率版：大问题拆成小问题再合起来。</td><td data-th="现实意义与用途">按来源拆解的总概率：次品来自哪家厂、邮件属于哪类、故障出在哪个环节——复杂系统可靠性分析的基础工具。</td></tr>
+<tr><td data-th="名词">贝叶斯公式</td><td data-th="英文"><i>Bayes' theorem</i></td><td data-th="词源与本义">Thomas Bayes 1763 年提出，身后由普莱斯整理发表；由“结果”反推“原因”的概率倒置：P(原因|结果) ∝ P(结果|原因)·P(原因)。</td><td data-th="现实意义与用途">医学诊断（阳性后真患病的概率）、垃圾邮件过滤、司法证据的概率表述——“看到结果更新对原因的信念”是贝叶斯思维的核心。</td></tr>
+<tr><td data-th="名词">独立</td><td data-th="英文"><i>independence</i></td><td data-th="词源与本义"><i>in-</i>（不）+ <i>dependence</i>（依赖）——“知道一个发生与否，不影响另一个”。P(AB)=P(A)P(B) 是定义，也是乘法公式的前提。</td><td data-th="现实意义与用途">抽样、试验设计的理想化假设；现实里完全独立很少见（天气与股市相关），但独立假设是建模的起点——先假设独立，再检验偏离。</td></tr>
+</tbody></table></div>
+<p class="small">全表 31 个词条按五个主题排序，与正文出现顺序一致。概率、分布函数等基础记号不再重复收录。</p>
+</section>
+</main><script>window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','button'],strict:false});});</script><script>document.querySelectorAll('.display-math').forEach(el=>el.setAttribute('tabindex','0'));</script><script>const t=document.getElementById('tocToggle'),m=document.getElementById('bookToc'),f=document.getElementById('tocFab'),k=document.getElementById('tocMask');function tog(o){var open=o===undefined?!m.classList.contains('open'):o;m.classList.toggle('open',open);if(k)k.classList.toggle('on',open);}if(t){document.querySelectorAll('main.book h1,main.book h2,main.book h3').forEach((h,i)=>{if(!h.id)h.id='section-'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName.toLowerCase();m.appendChild(a);});t.onclick=()=>tog();if(f)f.onclick=()=>tog();if(k)k.onclick=()=>tog(false);m.addEventListener('click',e=>{if(e.target.tagName==='A')tog(false)});addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});const links=[...m.querySelectorAll('a')],heads=[...document.querySelectorAll('main.book h1,main.book h2,main.book h3')];if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-12% 0px -72% 0px'});heads.forEach(h=>io.observe(h));}}</script><script>(function(){var p=document.getElementById('readProgress');if(!p)return;function u(){var h=document.documentElement,b=document.body;p.style.width=(h.scrollTop||b.scrollTop)/(h.scrollHeight-b.clientHeight)*100+'%';}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script><script>
+/* 规则91执行器v2：公式按scrollWidth迭代缩放至真正放下；表格放不下自动转卡片。打印媒体下不动作。 */
+(function(){
+function pr(){try{return matchMedia('print').matches}catch(e){return false}}
+function limitFor(k){
+ var box=k.closest('.display-math');
+ if(box){return box.getBoundingClientRect().right-14;}
+ var p=k.closest('p,li,td,h1,h2,h3,h4,blockquote,summary,.lead,.ans-open,.qa-open,.eg,.expert');
+ if(p){return p.getBoundingClientRect().right-6;}
+ return document.documentElement.clientWidth-12;
+}
+function fitMath(){
+ if(pr())return;
+ document.querySelectorAll('.katex').forEach(function(k){
+  k.style.fontSize='';
+  var fs=parseFloat(getComputedStyle(k).fontSize)||16;
+  for(var it=0;it<5;it++){
+   var r=k.getBoundingClientRect();
+   var avail=limitFor(k)-r.left-2;
+   var need=k.scrollWidth;
+   if(need<=avail||fs<=8)break;
+   fs=Math.max(8,fs*avail/need*0.96);
+   k.style.fontSize=fs.toFixed(2)+'px';
+  }
+ });
+}
+function fitTables(){
+ if(pr())return;
+ document.querySelectorAll('.table-scroll').forEach(function(w){
+  var t=w.querySelector('table');if(!t)return;
+  w.classList.remove('cards');
+  if(t.getBoundingClientRect().width>w.clientWidth+2)w.classList.add('cards');
+ });
+}
+function all(){fitMath();fitTables()}
+function sched(){setTimeout(all,50);setTimeout(all,300);setTimeout(all,900);setTimeout(all,2000);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sched);else sched();
+addEventListener('load',sched);
+addEventListener('beforeprint',function(){
+ document.querySelectorAll('.katex').forEach(function(k){k.style.fontSize='';});
+ document.querySelectorAll('.table-scroll.cards').forEach(function(w){w.classList.remove('cards');});
+});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(all,150)});
+})();
+</script></body></html>

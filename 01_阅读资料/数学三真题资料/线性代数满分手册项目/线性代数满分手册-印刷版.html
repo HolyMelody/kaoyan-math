@@ -465,7 +465,22 @@ details.ans[open] summary{margin-bottom:8px}
 
 </style>
 <style>@page{size:A4;margin:16mm 12mm 18mm}@media print{body{font-size:11pt;line-height:1.8}}</style>
-</head><body class="mobile"><div id="readProgress"></div><button id="tocFab" class="toc-tab" type="button">目录</button><div id="tocMask" class="toc-mask"></div><main class="book"><nav class="book-nav"><a href="../index.html">项目入口</a><a href="../desktop/index.html">电脑互动版</a><a href="../desktop/labs.html">交互实验室</a><a href="../精华版/index.html">公式精华版</a><button id="tocToggle" type="button">目录</button></nav><aside id="bookToc" class="book-toc"></aside><section class="book-section" id="guide"><h1><a class="heading-anchor" id="guide-s1"></a>考研数学三线性代数：四个主题看完整体系</h1>
+</head><style>
+/* == 规则91补充：横向滚动零容忍（仅屏幕媒体；打印/PDF不受影响）== */
+@media screen{
+.book .display-math{overflow-x:visible}
+.book .display-math .katex-display{overflow-x:visible}
+.table-scroll.cards{overflow-x:visible}
+.table-scroll.cards table,.table-scroll.cards thead,.table-scroll.cards tbody,.table-scroll.cards tr,.table-scroll.cards td{display:block;width:100%}
+.table-scroll.cards thead{display:none}
+.table-scroll.cards tr{border:1px solid var(--line,#d5ddd2);border-radius:8px;margin:10px 0;padding:8px 12px;background:#fff}
+.table-scroll.cards td{border:none;padding:4px 0;font-size:13.5px;line-height:1.6;text-align:left;word-break:break-word}
+.table-scroll.cards td[data-th]:not([data-th=""])::before{content:attr(data-th) "\FF1A ";font-weight:700;color:var(--teal,#0b7d78)}
+.table-scroll.cards td .katex{font-size:1em}
+.katex-mathml{display:none!important}
+html{overflow-x:clip}
+}
+</style><body class="mobile"><div id="readProgress"></div><button id="tocFab" class="toc-tab" type="button">目录</button><div id="tocMask" class="toc-mask"></div><main class="book"><nav class="book-nav"><a href="../index.html">项目入口</a><a href="../desktop/index.html">电脑互动版</a><a href="../desktop/labs.html">交互实验室</a><a href="../精华版/index.html">公式精华版</a><button id="tocToggle" type="button">目录</button></nav><aside id="bookToc" class="book-toc"></aside><section class="book-section" id="guide"><h1><a class="heading-anchor" id="guide-s1"></a>考研数学三线性代数：四个主题看完整体系</h1>
 <h2><a class="heading-anchor" id="guide-s2"></a>这门课到底要解决什么</h2>
 <p>线性代数不是一堆矩阵公式，它只反复回答四个问题：</p>
 <p>方程组能不能解、解有多少？矩阵代表什么操作、能不能撤回？换个写法之后，哪些性质不变？一个矩阵怎样描述长度、角度和各个方向上的平方量？</p>
@@ -695,7 +710,7 @@ C(A)=\{Ax:x\in\mathbb R^n\}.
 </div>
 
 <h2><a class="heading-anchor" id="space-s7"></a>3. 零空间：唯一解和无穷多解的分界线</h2>
-<p class="lead" data-lead="space-s7"><b>一句话：</b>齐次方程有非零解 ⟺ 秩小于未知数个数；零空间维数 = n−r。</p>
+<p class="lead" data-lead="space-s7"><b>一句话：</b>齐次方程有非零解 ⟺ 秩小于未知数个数；零空间维数 = n−r（维数：这个解空间最多能容纳几个互不相同的方向）。</p>
 <p class="small-note">考场对应：解释“为什么有无穷多解”、写通解结构里的第二项。</p>
 <p>先把马上要用的五个词说明白。</p>
 <p>右端是零向量的方程组叫<strong>齐次方程组</strong>，写成 \(Ax=0\)。</p>
@@ -2226,7 +2241,7 @@ A^2+A=2I
 <p>例子。\(A=\begin{pmatrix}2&0&0\\0&2&0\\0&0&3\end{pmatrix}\)。\(\lambda=2\) 的特征空间是整个 \(xy\) 平面：平面上任何向量 \(v=(v_1,v_2,0)^T\) 都满足 \(Av=2v\)，方向全都不拐。</p>
 <p>这个“整片”是后面一切麻烦的源头。你在这张平面里随便取两个不共线的向量，都合法。取 \(v_1=(1,0,0)^T\)、\(v_2=(0,1,0)^T\)，内积是 0，互相垂直，很漂亮。</p>
 <p>取 \(v_1=(1,0,0)^T\)、\(v_2=(1,1,0)^T\)，它们照样张成这张平面，但内积是 1，是歪的。</p>
-<p>同一个特征值里，正交不正交取决于你怎么取——第 4 节的 Gram–Schmidt 就是专门治这个的。</p>
+<p>同一个特征值里，正交不正交取决于你怎么取——第 4 节的 Gram–Schmidt（施密特）正交化就是专门治这个的。</p>
 
 <h3><a class="heading-anchor" id="quadratic-s6"></a>张成、线性无关、基</h3>
 <p>三个词，一句话一个：</p>
@@ -2820,4 +2835,49 @@ A^2+A=2I
 </tbody></table></div>
 <p class="small">全表 35 个词条按四个主题排序，与正文出现顺序一致。正文已就地解释的（如“主元”“自由变量”“特征方程”）不再重复收录。</p>
 </section>
-</main><script>window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','button'],strict:false});});</script><script>document.querySelectorAll('.display-math').forEach(el=>el.setAttribute('tabindex','0'));</script><script>const t=document.getElementById('tocToggle'),m=document.getElementById('bookToc'),f=document.getElementById('tocFab'),k=document.getElementById('tocMask');function tog(o){var open=o===undefined?!m.classList.contains('open'):o;m.classList.toggle('open',open);if(k)k.classList.toggle('on',open);}if(t){document.querySelectorAll('main.book h1,main.book h2,main.book h3').forEach((h,i)=>{if(!h.id)h.id='section-'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName.toLowerCase();m.appendChild(a);});t.onclick=()=>tog();if(f)f.onclick=()=>tog();if(k)k.onclick=()=>tog(false);m.addEventListener('click',e=>{if(e.target.tagName==='A')tog(false)});addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});const links=[...m.querySelectorAll('a')],heads=[...document.querySelectorAll('main.book h1,main.book h2,main.book h3')];if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-12% 0px -72% 0px'});heads.forEach(h=>io.observe(h));}}</script><script>(function(){var p=document.getElementById('readProgress');if(!p)return;function u(){var h=document.documentElement,b=document.body;p.style.width=(h.scrollTop||b.scrollTop)/(h.scrollHeight-b.clientHeight)*100+'%';}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script></body></html>
+</main><script>window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code','option','button'],strict:false});});</script><script>document.querySelectorAll('.display-math').forEach(el=>el.setAttribute('tabindex','0'));</script><script>const t=document.getElementById('tocToggle'),m=document.getElementById('bookToc'),f=document.getElementById('tocFab'),k=document.getElementById('tocMask');function tog(o){var open=o===undefined?!m.classList.contains('open'):o;m.classList.toggle('open',open);if(k)k.classList.toggle('on',open);}if(t){document.querySelectorAll('main.book h1,main.book h2,main.book h3').forEach((h,i)=>{if(!h.id)h.id='section-'+i;const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;a.className=h.tagName.toLowerCase();m.appendChild(a);});t.onclick=()=>tog();if(f)f.onclick=()=>tog();if(k)k.onclick=()=>tog(false);m.addEventListener('click',e=>{if(e.target.tagName==='A')tog(false)});addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});const links=[...m.querySelectorAll('a')],heads=[...document.querySelectorAll('main.book h1,main.book h2,main.book h3')];if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));});},{rootMargin:'-12% 0px -72% 0px'});heads.forEach(h=>io.observe(h));}}</script><script>(function(){var p=document.getElementById('readProgress');if(!p)return;function u(){var h=document.documentElement,b=document.body;p.style.width=(h.scrollTop||b.scrollTop)/(h.scrollHeight-b.clientHeight)*100+'%';}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script><script>
+/* 规则91执行器v2：公式按scrollWidth迭代缩放至真正放下；表格放不下自动转卡片。打印媒体下不动作。 */
+(function(){
+function pr(){try{return matchMedia('print').matches}catch(e){return false}}
+function limitFor(k){
+ var box=k.closest('.display-math');
+ if(box){return box.getBoundingClientRect().right-14;}
+ var p=k.closest('p,li,td,h1,h2,h3,h4,blockquote,summary,.lead,.ans-open,.qa-open,.eg,.expert');
+ if(p){return p.getBoundingClientRect().right-6;}
+ return document.documentElement.clientWidth-12;
+}
+function fitMath(){
+ if(pr())return;
+ document.querySelectorAll('.katex').forEach(function(k){
+  k.style.fontSize='';
+  var fs=parseFloat(getComputedStyle(k).fontSize)||16;
+  for(var it=0;it<5;it++){
+   var r=k.getBoundingClientRect();
+   var avail=limitFor(k)-r.left-2;
+   var need=k.scrollWidth;
+   if(need<=avail||fs<=8)break;
+   fs=Math.max(8,fs*avail/need*0.96);
+   k.style.fontSize=fs.toFixed(2)+'px';
+  }
+ });
+}
+function fitTables(){
+ if(pr())return;
+ document.querySelectorAll('.table-scroll').forEach(function(w){
+  var t=w.querySelector('table');if(!t)return;
+  w.classList.remove('cards');
+  if(t.getBoundingClientRect().width>w.clientWidth+2)w.classList.add('cards');
+ });
+}
+function all(){fitMath();fitTables()}
+function sched(){setTimeout(all,50);setTimeout(all,300);setTimeout(all,900);setTimeout(all,2000);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sched);else sched();
+addEventListener('load',sched);
+addEventListener('beforeprint',function(){
+ document.querySelectorAll('.katex').forEach(function(k){k.style.fontSize='';});
+ document.querySelectorAll('.table-scroll.cards').forEach(function(w){w.classList.remove('cards');});
+});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(all,150)});
+})();
+</script></body></html>
