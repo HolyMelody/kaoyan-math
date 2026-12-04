@@ -403,7 +403,7 @@ c_1Pa_1+\cdots+c_mPa_m=P0=0.
 因为 <span class="inline-math">\(S_1\)</span> 是极大无关组，原组的每个向量都能由 <span class="inline-math">\(S_1\)</span> 表示——特别地，<span class="inline-math">\(S_2\)</span> 的每个向量也能由 <span class="inline-math">\(S_1\)</span> 表示。<br>
 由下面这条引理，<span class="inline-math">\(s \le r\)</span>。对称地，<span class="inline-math">\(r \le s\)</span>，所以 <span class="inline-math">\(r = s\)</span>。<br><br>
 <b>引理：</b>若 <span class="inline-math">\(\beta_1,\ldots,\beta_s\)</span> 均可由 <span class="inline-math">\(\alpha_1,\ldots,\alpha_r\)</span> 线性表示，且 <span class="inline-math">\(\beta_1,\ldots,\beta_s\)</span> 线性无关，则 <span class="inline-math">\(s \le r\)</span>。<br>
-<b>证明：</b>把表示系数写成矩阵方程 <span class="inline-math">\(B=AC\)</span>（<span class="inline-math">\(C\)</span> 是 <span class="inline-math">\(r \times s\)</span> 矩阵）。若 <span class="inline-math">\(s > r\)</span>，则 <span class="inline-math">\(Cx=0\)</span> 有非零解 <span class="inline-math">\(x_0\)</span>（方程个数 <span class="inline-math">\(r\)</span> 少于未知数个数 <span class="inline-math">\(s\)</span>），于是 <span class="inline-math">\(Bx_0 = ACx_0 = 0\)</span>，说明 <span class="inline-math">\(\beta_1,\ldots,\beta_s\)</span> 线性相关——矛盾。所以 <span class="inline-math">\(s \le r\)</span>。
+<b>证明：</b>把表示系数写成矩阵方程 <span class="inline-math">\(B=AC\)</span>（<span class="inline-math">\(C\)</span> 是 <span class="inline-math">\(r \times s\)</span> 矩阵）。若 <span class="inline-math">\(s \gt  r\)</span>，则 <span class="inline-math">\(Cx=0\)</span> 有非零解 <span class="inline-math">\(x_0\)</span>（方程个数 <span class="inline-math">\(r\)</span> 少于未知数个数 <span class="inline-math">\(s\)</span>），于是 <span class="inline-math">\(Bx_0 = ACx_0 = 0\)</span>，说明 <span class="inline-math">\(\beta_1,\ldots,\beta_s\)</span> 线性相关——矛盾。所以 <span class="inline-math">\(s \le r\)</span>。
 </div>
 
 <h2><a class="heading-anchor" id="space-s13"></a>8. 基础解系从哪里来</h2>
@@ -965,7 +965,7 @@ n,&r(A)=n,\\
 \end{cases}
 \]</div>
 <p>最容易记混的是中间那档：\(r(A)=n-1\) 时 \(A^*\) 不是零矩阵，而是秩 1。两行推导立刻封死：</p>
-<ul><li>因为 \(r(A)=n-1&lt;n\)，所以 \(|A|=0\)，代入恒等式得 \(AA^*=O\)，由秩不等式 \(r(A)+r(A^*)\le n\) 推出 \(r(A^*)\le 1\)；</li><li>另一方面，\(r(A)=n-1\) 说明 \(A\) 至少有一个 \(n-1\) 阶子式不为零，即 \(A^*\) 至少有一个非零元素，故 \(r(A^*)\ge 1\)。两头一夹，只能 \(r(A^*)=1\)。</li></ul>
+<ul><li>因为 \(r(A)=n-1\lt n\)，所以 \(|A|=0\)，代入恒等式得 \(AA^*=O\)，由秩不等式 \(r(A)+r(A^*)\le n\) 推出 \(r(A^*)\le 1\)；</li><li>另一方面，\(r(A)=n-1\) 说明 \(A\) 至少有一个 \(n-1\) 阶子式不为零，即 \(A^*\) 至少有一个非零元素，故 \(r(A^*)\ge 1\)。两头一夹，只能 \(r(A^*)=1\)。</li></ul>
 <p>看到伴随矩阵，优先用 \(AA^*=|A|I\)，再按题目要求选用：取行列式、比秩、求逆，或转去研究方程组。</p>
 
 <h2><a class="heading-anchor" id="matrix-s20"></a>4. 初等矩阵：把每个基本动作写成一次乘法</h2>
@@ -1384,7 +1384,7 @@ A=\begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pmatrix},
 <h3><a class="heading-anchor" id="structure-pre1"></a>方阵：行数等于列数的矩阵</h3>
 <p>只有 \(n\times n\) 的方阵才能谈行列式、逆矩阵、迹和特征值——因为只有“输入维数 = 输出维数”的操作，才能把输出和输入放在同一个空间里比较方向与体积。</p>
 <h3><a class="heading-anchor" id="structure-pre2"></a>齐次方程有非零解</h3>
-<p>对 \(n\) 阶方阵 \(M\)，\(Mx=0\) 有非零解 \(\Longleftrightarrow r(M)&lt;n \Longleftrightarrow \det M=0\)。后面求特征值用的 \(\det(\lambda I-A)=0\)，本质就是这句话。</p>
+<p>对 \(n\) 阶方阵 \(M\)，\(Mx=0\) 有非零解 \(\Longleftrightarrow r(M)\lt n \Longleftrightarrow \det M=0\)。后面求特征值用的 \(\det(\lambda I-A)=0\)，本质就是这句话。</p>
 <h3><a class="heading-anchor" id="structure-pre3"></a>多项式代入矩阵</h3>
 <p>把普通多项式 \(f(t)=t^2+t-2\) 里的 \(t\) 换成方阵 \(A\)，常数项补上单位矩阵 \(I\)，就得到矩阵多项式 \(f(A)=A^2+A-2I\)。注意常数 \(-2\) 必须写成 \(-2I\)，矩阵不能直接减一个纯数字。</p>
 
@@ -1481,7 +1481,7 @@ D=\begin{vmatrix}1&2&3\\0&1&1\\0&1&3\end{vmatrix}
 <tr><td data-th="长得像什么">每行（或每列）元素之和相等</td><td data-th="第一动作">把其余各列全加到第 1 列，提出公因式</td><td data-th="为什么管用">第 1 列变成全 1，再逐行减去第 1 行立刻化三角</td></tr>
 <tr><td data-th="长得像什么">爪形 / 箭形（只有第一行、第一列和对角线非零）</td><td data-th="第一动作">用对角元把第一列（或第一行）逐个消成 0</td><td data-th="为什么管用">消完直接变成上/下三角矩阵，主对角连乘即可</td></tr>
 <tr><td data-th="长得像什么">三对角型（只有主对角与相邻两条次对角非零）</td><td data-th="第一动作">按第一行展开，写出 \(D_n\) 与 \(D_{n-1},D_{n-2}\) 的递推式</td><td data-th="为什么管用">化成高中数列递推求通项</td></tr>
-<tr><td data-th="长得像什么">范德蒙德型（各行依次是 \(1,x_i,x_i^2,\dots,x_i^{n-1}\)）</td><td data-th="第一动作">直接套公式 \(\prod_{1\le j&lt;i\le n}(x_i-x_j)\)</td><td data-th="为什么管用">缺项时可加边补齐，再比较多项式系数</td></tr>
+<tr><td data-th="长得像什么">范德蒙德型（各行依次是 \(1,x_i,x_i^2,\dots,x_i^{n-1}\)）</td><td data-th="第一动作">直接套公式 \(\prod_{1\le j\lt i\le n}(x_i-x_j)\)</td><td data-th="为什么管用">缺项时可加边补齐，再比较多项式系数</td></tr>
 </tbody></table></div>
 <h2><a class="heading-anchor" id="structure-s10"></a>3. 伴随矩阵与特征值联动</h2>
 <p class="lead" data-lead="structure-s10"><b>一句话：</b>可逆时 A*=|A|A⁻¹，所以 A* 的特征值就是 |A|/λ。</p>
@@ -1945,7 +1945,7 @@ A^2+A=2I
 <tr><td data-th="换法之后">正负平方项个数（惯性指数）</td><td data-th="相似 \(P^{-1}AP\)">不变</td><td data-th="合同 \(C^TAC\)">不变</td></tr>
 <tr><td data-th="换法之后">正定性</td><td data-th="相似 \(P^{-1}AP\)">不变</td><td data-th="合同 \(C^TAC\)">不变</td></tr>
 </tbody></table></div>
-<p>行列式那一行值得停一下：\(\det(C^TAC)=(\det C)^T(\det A)(\det C)=(\det C)^2\det A\)。\((\det C)^2>0\)，所以大小会变、符号不会变。“符号不变、大小可变”正好对应“惯性不变、特征值可变”。</p>
+<p>行列式那一行值得停一下：\(\det(C^TAC)=(\det C)^T(\det A)(\det C)=(\det C)^2\det A\)。\((\det C)^2\gt 0\)，所以大小会变、符号不会变。“符号不变、大小可变”正好对应“惯性不变、特征值可变”。</p>
 <div class="proof-note"><b>口诀：二次型换变量用合同，线性变换换基用相似。</b>看到题目在改 \(f(x)\) 的变量（\(x=Cy\) 代进 \(x^TAx\)），就是合同；看到题目在说“同一个变换换一套坐标”（\(A\) 是变换，\(P\) 是新基），就是相似。<br><b>为什么容易混：</b>两个式子看起来只差一个符号位置，本质差别在“那对矩阵是不是互为逆”——相似的两个 \(P\) 是一对互逆的尺子（进和出），合同的两个 \(C\) 是同一支尺子的两次使用（换元后代进去，左右各挨一次）。</div>
 <p><b>一个老手也常忽略的角度：</b>正交变换让合同与相似重合。因为 \(Q^{-1}=Q^T\)，所以</p>
 <div class="display-math">\[ Q^TAQ=Q^{-1}AQ. \]</div>
@@ -1964,7 +1964,7 @@ A^2+A=2I
 
 <p><b>特权 1 凭什么成立。</b>设 \(Av=\lambda v\)。</p>
 <p>两边左乘 \(v^*\)（\(v\) 的共轭转置：每个分量取共轭，再转成横排），得 \(v^*Av=\lambda\,v^*v\)。左边是一个数，任何数都等于自己的共轭；</p>
-<p>又因 \(A\) 实对称（\(A^*=A\)），这个数还是实数。右边 \(v^*v=\|v\|^2>0\) 也是实数。实数等于“实数 × \(\lambda\)”，\(\lambda\) 只能是实数。</p>
+<p>又因 \(A\) 实对称（\(A^*=A\)），这个数还是实数。右边 \(v^*v=\|v\|^2\gt 0\) 也是实数。实数等于“实数 × \(\lambda\)”，\(\lambda\) 只能是实数。</p>
 
 <p><b>特权 2 凭什么成立。</b>设 \(Av_1=\lambda_1v_1\)，\(Av_2=\lambda_2v_2\)，且 \(\lambda_1\ne\lambda_2\)。同一个数 \(v_1^TAv_2\) 用两种算法：</p>
 <div class="display-math">\[ \begin{cases} v_1^TAv_2=v_1^T(\lambda_2v_2)=\lambda_2\,v_1^Tv_2 &\text{（先用 }Av_2=\lambda_2v_2\text{）}\\ v_1^TAv_2=(Av_1)^Tv_2=\lambda_1\,v_1^Tv_2 &\text{（用 }A^T=A\text{，把 }A\text{ 挪到 }v_1\text{ 上）} \end{cases} \]</div>
@@ -2009,7 +2009,7 @@ A^2+A=2I
 <li><b>再把剩下的部分单位化</b>：\(e_k=\dfrac{\beta_k}{\|\beta_k\|}\)。</li>
 </ol>
 <p>第 2 步在干什么？\(\alpha_k^Te_i\) 是 \(\alpha_k\) 在 \(e_i\) 方向上的投影长度（一个数），乘上 \(e_i\) 就是那段“顺着 \(e_i\) 的分量”。把每个方向的分量都减掉，剩下的 \(\beta_k\) 就与前面所有 \(e_i\) 都垂直。为什么一定垂直？验一下：</p>
-<div class="display-math">\[ e_i^T\beta_k=e_i^T\alpha_k-\sum_{j&lt;k}\bigl(\alpha_k^Te_j\bigr)\underbrace{e_i^Te_j}_{=\,0\ (i\ne j)}\;=e_i^T\alpha_k-\alpha_k^Te_i=0. \]</div>
+<div class="display-math">\[ e_i^T\beta_k=e_i^T\alpha_k-\sum_{j\lt k}\bigl(\alpha_k^Te_j\bigr)\underbrace{e_i^Te_j}_{=\,0\ (i\ne j)}\;=e_i^T\alpha_k-\alpha_k^Te_i=0. \]</div>
 <p>最后一步用到 \(e_i^Te_j\) 在 \(i\ne j\) 时为 0、\(i=j\) 时为 1。减完就直，不靠运气。</p>
 
 <h3><a class="heading-anchor" id="quadratic-s21"></a>二维：一步一步算到底</h3>
@@ -2071,8 +2071,8 @@ A^2+A=2I
 <p>系数完全不同，\(p=2,q=0\) 一模一样。这就是<b>惯性定理</b>：</p>
 <div class="proof-note"><b>惯性定理：</b>实二次型无论用哪种可逆换元化成标准形，正平方项的个数 \(p\) 与负平方项的个数 \(q\) 都不变。</div>
 <p>为什么不变？给一个不用算的论证，只用一个概念：子空间维数。</p>
-<p>在能把 \(f\) 化成 \(\sum\lambda_iy_i^2\) 的那套坐标里，前 \(p\) 个坐标轴张成一张 \(p\) 维子空间 \(W_+\)，在它上面（除原点外）\(f>0\)。所以“存在 \(p\) 维子空间使 \(f\) 恒正”这件事成立。</p>
-<p>反过来，假设有一张维数 \(d>p\) 的子空间 \(W\)，在 \(W\) 上 \(f\) 也恒正。看 \(W\) 与后 \(n-p\) 个坐标轴张成的 \(W_-\) 的交。两边维数相加 \((n-p)+d>n\)，所以必有公共的非零向量 \(z\)。可 \(z\in W_-\)，在 \(W_-\) 上 \(f\le0\)，而 \(z\in W\) 又要求 \(f(z)>0\)——矛盾。</p>
+<p>在能把 \(f\) 化成 \(\sum\lambda_iy_i^2\) 的那套坐标里，前 \(p\) 个坐标轴张成一张 \(p\) 维子空间 \(W_+\)，在它上面（除原点外）\(f\gt 0\)。所以“存在 \(p\) 维子空间使 \(f\) 恒正”这件事成立。</p>
+<p>反过来，假设有一张维数 \(d\gt p\) 的子空间 \(W\)，在 \(W\) 上 \(f\) 也恒正。看 \(W\) 与后 \(n-p\) 个坐标轴张成的 \(W_-\) 的交。两边维数相加 \((n-p)+d\gt n\)，所以必有公共的非零向量 \(z\)。可 \(z\in W_-\)，在 \(W_-\) 上 \(f\le0\)，而 \(z\in W\) 又要求 \(f(z)\gt 0\)——矛盾。</p>
 <p>所以“能容纳 \(f\) 恒正的子空间，最大维数”正好是 \(p\)。这个数只跟函数有关，跟你选哪套坐标无关，压根没提矩阵元素。同一个道理，\(q\) 也定死了。</p>
 <p>由此得到两条可直接用的判别规则：</p>
 <ul>
@@ -2089,8 +2089,8 @@ A^2+A=2I
 <p>很多问题的核心都是一句话：<b>这个量会不会在某个方向变负？</b>“正定”（positive definite，意为“确定无疑为正的”）正是能量函数取极小值、AI 梯度下降稳稳滑到碗底全局最低点的前提——都要先确认“任何方向都不往下掉”。</p>
 <p>而“任何方向”没法一个个查。正定的用途就是把这件事翻译成几个能算的矩阵条件：数几个行列式、看几个特征值。所以它不是新概念，是<b>给“处处为正”配的四个检测口</b>。</p>
 <p>定义先摆出来：设 \(A\) 是实对称矩阵，若对一切 \(x\ne0\) 都有</p>
-<div class="display-math">\[ x^TAx>0, \]</div>
-<p>就说 \(A\) 是<b>正定矩阵</b>（二次型 \(f\) 是正定的）。注意两个细节：\(x=0\) 时 \(f\) 必然为 0。所以条件只能对非零 \(x\) 提；“\(>0\)”不能放宽成“\(\ge0\)”，一放宽就变成半正定（第 1 节例 3 那种被压扁的脸）。</p>
+<div class="display-math">\[ x^TAx\gt 0, \]</div>
+<p>就说 \(A\) 是<b>正定矩阵</b>（二次型 \(f\) 是正定的）。注意两个细节：\(x=0\) 时 \(f\) 必然为 0。所以条件只能对非零 \(x\) 提；“\(\gt 0\)”不能放宽成“\(\ge0\)”，一放宽就变成半正定（第 1 节例 3 那种被压扁的脸）。</p>
 
 <h3><a class="heading-anchor" id="quadratic-s27"></a>碗：为什么“处处为正”长得像一只碗</h3>
 <p>把 \(z=f(x_1,x_2)\) 画成一张曲面。正定说的是：除了原点，曲面上每个点都在 \(z=0\) 平面之上——原点是最低点，四周往上翘，就是一只碗。用水平面 \(z=c\) 去切这只碗，切口是一圈封闭椭圆；c 越大，圈越大。</p>
@@ -2099,19 +2099,19 @@ A^2+A=2I
 
 <h3><a class="heading-anchor" id="quadratic-s28"></a>四判据是一条链，不是四张并列的卡片</h3>
 <p>教材常把它们写成“以下四条等价”，读起来像四座并列的山。其实是一条推导链，每一环都由上一环直接长出来：</p>
-<div class="display-math">\[ \underbrace{\text{所有方向 }x^TAx>0}_{\text{定义（几何）}}\ \Longleftrightarrow\ \underbrace{\lambda_i>0\ \forall i}_{\text{正交标准形}}\ \Longleftrightarrow\ \underbrace{d_k>0\ \forall k}_{\text{配方}}\ \Longleftrightarrow\ \underbrace{\Delta_k>0\ \forall k}_{\text{顺序主子式}}\ \Longleftrightarrow\ \underbrace{A=C^TC}_{\text{合同于 }I} \]</div>
+<div class="display-math">\[ \underbrace{\text{所有方向 }x^TAx\gt 0}_{\text{定义（几何）}}\ \Longleftrightarrow\ \underbrace{\lambda_i\gt 0\ \forall i}_{\text{正交标准形}}\ \Longleftrightarrow\ \underbrace{d_k\gt 0\ \forall k}_{\text{配方}}\ \Longleftrightarrow\ \underbrace{\Delta_k\gt 0\ \forall k}_{\text{顺序主子式}}\ \Longleftrightarrow\ \underbrace{A=C^TC}_{\text{合同于 }I} \]</div>
 <p><b>第一环：定义 ⟺ 特征值全正。</b>实对称矩阵能正交对角化，令 \(x=Qy\)：</p>
 <div class="display-math">\[ f=x^TAx=y^T\Lambda y=\lambda_1y_1^2+\cdots+\lambda_ny_n^2. \]</div>
-<p>右边是一串“系数乘平方”，平方非负。若所有 \(\lambda_i>0\)，只要 \(y\ne0\)（等价于 \(x\ne0\)，因为 \(Q\) 可逆），至少一个 \(y_i^2>0\)，式子必为正。</p>
+<p>右边是一串“系数乘平方”，平方非负。若所有 \(\lambda_i\gt 0\)，只要 \(y\ne0\)（等价于 \(x\ne0\)，因为 \(Q\) 可逆），至少一个 \(y_i^2\gt 0\)，式子必为正。</p>
 <p>反过来，若某个 \(\lambda_j\le0\)，取 \(y=e_j\)（也就是 \(x=Qe_j\)，那个特征向量方向），式子恰好等于 \(\lambda_j\le0\)，立刻破功。</p>
 <p>所以“全都为正”和“特征值全正”是同一句话。</p>
-<p><b>第二环：定义 ⟺ 配方系数全正。</b>换任何一套可逆坐标 \(x=Cz\)，都能把 \(f\) 写成 \(\sum d_kz_k^2\)（第 2 节的配方法）。同样的道理：平方非负，全正 \(\iff\) 所有 \(d_k>0\)。</p>
+<p><b>第二环：定义 ⟺ 配方系数全正。</b>换任何一套可逆坐标 \(x=Cz\)，都能把 \(f\) 写成 \(\sum d_kz_k^2\)（第 2 节的配方法）。同样的道理：平方非负，全正 \(\iff\) 所有 \(d_k\gt 0\)。</p>
 <p>这一环和第一环结构一模一样，只是换了个换元矩阵。</p>
 <p><b>注意：配方系数和特征值一般不是同一批数</b>（2.4 节解释过：一般合同变换不保特征值）。但它们“是不是全正”这件事必须一致——因为两者都等价于定义。这正是惯性的另一种说法。</p>
 <p><b>第三环：配方系数 ⟺ 顺序主子式。</b>这一环是本章最值钱的一座桥，下一小节单独走完。</p>
 <p><b>第四环：定义 ⟺ 合同于单位矩阵。</b>若存在可逆 \(C\) 使 \(A=C^TIC=C^TC\)，则对 \(x\ne0\)，\(Cx\ne0\)（\(C\) 可逆）。于是
-\(x^TAx=x^TC^TCx=(Cx)^T(Cx)=\|Cx\|^2>0\)。</p>
-<p>反过来，若 \(A\) 正定，配方得 \(A=LDL^T\) 且 \(D>0\)，取 \(C=\sqrt D\,L^T\)（\(\sqrt D\) 是把每个对角元开方），就有 \(A=C^TC\)。</p>
+\(x^TAx=x^TC^TCx=(Cx)^T(Cx)=\|Cx\|^2\gt 0\)。</p>
+<p>反过来，若 \(A\) 正定，配方得 \(A=LDL^T\) 且 \(D\gt 0\)，取 \(C=\sqrt D\,L^T\)（\(\sqrt D\) 是把每个对角元开方），就有 \(A=C^TC\)。</p>
 <p>这就是“正定矩阵合同于 \(I\)”的来历，也是线性代数里“正定 = 能量可以写成某个向量长度的平方”这句话的意思。</p>
 
 <h3><a class="heading-anchor" id="quadratic-s29"></a>那座桥：配方系数 = 相邻顺序主子式之比</h3>
@@ -2127,7 +2127,7 @@ A^2+A=2I
 <div class="display-math">\[ A=LDL^T, \]</div>
 <p>\(L\) 是单位下三角（对角全 1，所以 \(\det L=1\)），\(D=\operatorname{diag}(d_1,\ldots,d_n)\)，\(d_k\) 就是第 \(k\) 步的主元。取左上角 \(k\times k\) 块，它同样是 \(L_kD_kL_k^T\)，取行列式：</p>
 <div class="display-math">\[ \Delta_k=\det(L_k)\cdot(d_1\cdots d_k)\cdot\det(L_k^T)=1\cdot(d_1\cdots d_k)\cdot1. \]</div>
-<p>所以 \(\Delta_k\) 就是前 \(k\) 个主元相乘。相邻两个一除，就得到 \(d_k=\Delta_k/\Delta_{k-1}\)。全正 \(\iff\) 每个 \(\Delta_k>0\)（因为 \(\Delta_0=1>0\)，比值全正等价于分子全正）。这就是<b>西尔维斯特（Sylvester）判据</b>：实对称矩阵正定 \(\iff\) 所有顺序主子式全为正。</p>
+<p>所以 \(\Delta_k\) 就是前 \(k\) 个主元相乘。相邻两个一除，就得到 \(d_k=\Delta_k/\Delta_{k-1}\)。全正 \(\iff\) 每个 \(\Delta_k\gt 0\)（因为 \(\Delta_0=1\gt 0\)，比值全正等价于分子全正）。这就是<b>西尔维斯特（Sylvester）判据</b>：实对称矩阵正定 \(\iff\) 所有顺序主子式全为正。</p>
 <p><b>3×3 数一遍，公式和特征值双验证。</b>取</p>
 <div class="display-math">\[ A=\begin{pmatrix}2&1&0\\1&2&1\\0&1&2\end{pmatrix}. \]</div>
 <p>三个顺序主子式：\(\Delta_1=2\)；\(\Delta_2=\begin{vmatrix}2&1\\1&2\end{vmatrix}=4-1=3\)；</p>
@@ -2140,16 +2140,16 @@ A^2+A=2I
 <figcaption>左边：\(A=\begin{pmatrix}3&1\\1&2\end{pmatrix}\) 的左上角标出两级“顺序主子式”——\(\Delta_1=3\) 是左上角一个数，\(\Delta_2=5\) 是整块的行列式。右边：配方出来的两项系数 \(d_1=3\)、\(d_2=\dfrac{5}{3}\)，正好是 \(\Delta_1\) 和 \(\Delta_2/\Delta_1\)。<b>翻译回数学：</b>每配一个方，新平方项的系数就是“这块主子式 ÷ 上一块主子式”；所以“配方出来全是正项”与“顺序主子式全正”是同一件事，不用两条定理。</figcaption></figure>
 
 <h3><a class="heading-anchor" id="quadratic-s30"></a>三个例子：正定、半正定、不定</h3>
-<p><b>例 1（正定）：</b>\(f=2x_1^2+2x_1x_2+2x_2^2\)，\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)。\(\Delta_1=2>0\)，\(\Delta_2=3>0\)；特征值 \(3,1\) 全正。等高线是斜椭圆，碗。</p>
-<p><b>例 2（半正定，只差一个零）：</b>\(f=(x_1+x_2)^2\)，\(A=\begin{pmatrix}1&1\\1&1\end{pmatrix}\)。\(\Delta_1=1>0\) 但 \(\Delta_2=0\)——卡在边界上。特征值 \(2,0\)。在 \(x_1+x_2=0\) 整条线上取 0，所以不是正定，是半正定。</p>
-<p><b>例 3（不定）：</b>\(f=x_1^2+4x_1x_2+x_2^2\)，\(A=\begin{pmatrix}1&2\\2&1\end{pmatrix}\)。\(\Delta_1=1>0\)，\(\Delta_2=1-4=-3&lt;0\)——第二个主子式翻脸。特征值 \(3,-1\)，一正一负，马鞍。</p>
+<p><b>例 1（正定）：</b>\(f=2x_1^2+2x_1x_2+2x_2^2\)，\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)。\(\Delta_1=2\gt 0\)，\(\Delta_2=3\gt 0\)；特征值 \(3,1\) 全正。等高线是斜椭圆，碗。</p>
+<p><b>例 2（半正定，只差一个零）：</b>\(f=(x_1+x_2)^2\)，\(A=\begin{pmatrix}1&1\\1&1\end{pmatrix}\)。\(\Delta_1=1\gt 0\) 但 \(\Delta_2=0\)——卡在边界上。特征值 \(2,0\)。在 \(x_1+x_2=0\) 整条线上取 0，所以不是正定，是半正定。</p>
+<p><b>例 3（不定）：</b>\(f=x_1^2+4x_1x_2+x_2^2\)，\(A=\begin{pmatrix}1&2\\2&1\end{pmatrix}\)。\(\Delta_1=1\gt 0\)，\(\Delta_2=1-4=-3\lt 0\)——第二个主子式翻脸。特征值 \(3,-1\)，一正一负，马鞍。</p>
 <div class="pitfall"><b>先猜一猜：对角元全为正，是不是就正定了？</b>不一定。例 3 的 \(A\) 对角元是 1 和 1，全正，但它不定。为什么？对角元只管“沿坐标轴走”时为正（\(f(1,0)=a_{11}\)），管不住“斜着走”（\(f(1,-1)=1-4+1=-2\)）。正定要求的是所有方向，包括斜的。对角元全正只是必要条件，不是充分条件。</div>
 <p>把三种脸收进一张表，考场上对号入座：</p>
 <div class="table-scroll"><table><thead><tr><th>类型</th><th>特征值</th><th>顺序主子式</th><th>等高线</th></tr></thead><tbody>
-<tr><td data-th="类型">正定</td><td data-th="特征值">全 \(>0\)</td><td data-th="顺序主子式">全部 \(\Delta_k>0\)</td><td data-th="等高线">封闭椭圆</td></tr>
+<tr><td data-th="类型">正定</td><td data-th="特征值">全 \(\gt 0\)</td><td data-th="顺序主子式">全部 \(\Delta_k\gt 0\)</td><td data-th="等高线">封闭椭圆</td></tr>
 <tr><td data-th="类型">半正定</td><td data-th="特征值">全 \(\ge0\)，且至少一个 \(=0\)</td><td data-th="顺序主子式">\(\Delta_n=0\)（中途可能变号）</td><td data-th="等高线">退化：平行线/平面</td></tr>
-<tr><td data-th="类型">不定</td><td data-th="特征值">有正有负</td><td data-th="顺序主子式">出现负的 \(\Delta_k\)，或 \(\Delta_n&lt;0\)</td><td data-th="等高线">双曲线</td></tr>
-<tr><td data-th="类型">负定</td><td data-th="特征值">全 \(&lt;0\)</td><td data-th="顺序主子式">\(\Delta_k\) 的符号交替：\((-1)^k\Delta_k>0\)</td><td data-th="等高线">倒扣的碗（椭圆）</td></tr>
+<tr><td data-th="类型">不定</td><td data-th="特征值">有正有负</td><td data-th="顺序主子式">出现负的 \(\Delta_k\)，或 \(\Delta_n\lt 0\)</td><td data-th="等高线">双曲线</td></tr>
+<tr><td data-th="类型">负定</td><td data-th="特征值">全 \(\lt 0\)</td><td data-th="顺序主子式">\(\Delta_k\) 的符号交替：\((-1)^k\Delta_k\gt 0\)</td><td data-th="等高线">倒扣的碗（椭圆）</td></tr>
 </tbody></table></div>
 <div class="extension"><b>边界提醒：判“半正定”不能只看顺序主子式。</b>正定的判据是“顺序主子式全正”，但半正定的判据是“<b>所有</b>主子式都 \(\ge0\)”（不只左上角那串）。例 2 的 \(\Delta_2=0\) 恰好说明它不正定；要确认它是半正定，还得看别的证据（这里直接配方成 \((x_1+x_2)^2\) 最省事）。数三考半正定时，一般会给能直接配方或一眼看出零特征值的结构。</div>
 
@@ -2157,7 +2157,7 @@ A^2+A=2I
 <p>四种判据都对，选错就白算十分钟。按题目给的“料”来选：</p>
 <div class="table-scroll"><table><thead><tr><th>题目给的是什么</th><th>第一步用哪个</th><th>为什么</th></tr></thead><tbody>
 <tr><td data-th="题目给的是什么">具体数字的 2 阶、3 阶矩阵</td><td data-th="第一步用哪个">顺序主子式</td><td data-th="为什么">只算两三个小行列式，加减乘，比解特征方程快得多</td></tr>
-<tr><td data-th="题目给的是什么">含参数 \(a\) 的矩阵</td><td data-th="第一步用哪个">顺序主子式列不等式</td><td data-th="为什么">\(\Delta_k>0\) 直接给出 \(k\) 个不等式，解出 \(a\) 的范围，不用讨论特征值的正负</td></tr>
+<tr><td data-th="题目给的是什么">含参数 \(a\) 的矩阵</td><td data-th="第一步用哪个">顺序主子式列不等式</td><td data-th="为什么">\(\Delta_k\gt 0\) 直接给出 \(k\) 个不等式，解出 \(a\) 的范围，不用讨论特征值的正负</td></tr>
 <tr><td data-th="题目给的是什么">题目已经要求“求特征值/求正交矩阵 \(Q\)”</td><td data-th="第一步用哪个">特征值</td><td data-th="为什么">反正要算，顺手看符号，别另起炉灶</td></tr>
 <tr><td data-th="题目给的是什么">题目已给配方结果、或明显是平方和</td><td data-th="第一步用哪个">看平方项系数</td><td data-th="为什么">一眼的事</td></tr>
 <tr><td data-th="题目给的是什么">抽象矩阵（只知道 \(A^TA=I\)、\(A\) 可逆之类）</td><td data-th="第一步用哪个">定义，或“合同于 \(I\)”</td><td data-th="为什么">没有数字可算，只能走结构</td></tr>
@@ -2166,7 +2166,7 @@ A^2+A=2I
 
 <h2><a class="heading-anchor" id="quadratic-s32"></a>7. 完整真题：正交变换与最小值（2022 数三 21）</h2>
 <p class="lead" data-lead="quadratic-s32"><b>一句话：</b>正交变换后 f=Σλᵢyᵢ²，最值直接由最小/最大特征值读出。</p>
-<div class="exam-card"><span class="tag">2022 数学三 第 21 题（10 分）</span><p>已知二次型 \(f(x_1,x_2,x_3)=3x_1^2+4x_2^2+3x_3^2+2x_1x_3\)。求正交矩阵 \(Q\)，使正交变换 \(x=Qy\) 把 \(f\) 化为标准形，并证明 \(\min_{x\ne0}\dfrac{f(x)}{x^Tx}=2\)。</p></div>
+<div class="exam-card"><span class="tag">2022 数学三 第 21 题（12 分）</span><p>已知二次型 \(f(x_1,x_2,x_3)=3x_1^2+4x_2^2+3x_3^2+2x_1x_3\)。求正交矩阵 \(Q\)，使正交变换 \(x=Qy\) 把 \(f\) 化为标准形，并证明 \(\min_{x\ne0}\dfrac{f(x)}{x^Tx}=2\)。</p></div>
 <p>这道题把本章前六节的工具全用上了：题型 1 的模板（求 \(Q\)）、重根的正交化（第 4 节）、正交保长度（2.3 节）、最小特征值（Rayleigh 商）。逐段拆开看它用的是什么。</p>
 <p><b>第一步，写矩阵。</b>按第 1 节的翻译表：平方项给对角元 \(3,4,3\)；\(2x_1x_3\) 的系数 2 折半，\((1,3)\) 与 \((3,1)\) 位各写 1。</p>
 <div class="display-math">\[ A=\begin{pmatrix}3&0&1\\0&4&0\\1&0&3\end{pmatrix}. \]</div>
@@ -2195,7 +2195,7 @@ A^2+A=2I
 <p>取 \(y=(0,0,1)^T\)（即 \(x=Qy\) 的第三个方向），分子只剩 \(2y_3^2\)，分式恰好等于 2。下界取到了，最小值是 2。</p>
 <p>这就是<b>Rayleigh 商</b>：</p>
 <div class="display-math">\[ \min_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_{\min},\qquad \max_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_{\max}. \]</div>
-<p>直觉：把 \(x\) 限制在单位球面（\(x^Tx=1\)）上，分子就是 \(f\) 的取值；单位球面上 \(f\) 的最小值当然出现在“最平缓”的主轴方向，那里系数正是最小特征值。所有 \(\lambda>0\) 时它还是“碗底最深的方向”。</p>
+<p>直觉：把 \(x\) 限制在单位球面（\(x^Tx=1\)）上，分子就是 \(f\) 的取值；单位球面上 \(f\) 的最小值当然出现在“最平缓”的主轴方向，那里系数正是最小特征值。所有 \(\lambda\gt 0\) 时它还是“碗底最深的方向”。</p>
 <div class="proof-note"><b>这道题的作答骨架（背下来能套）：</b>① 写 \(A\)（交叉项折半）→ ② 解 \(|\lambda I-A|=0\) → ③ 逐个解 \((A-\lambda I)x=0\) → ④ 同一 \(\lambda\) 内部正交化 + 全部单位化 → ⑤ 按 \(\lambda\) 顺序排 \(Q\)，写出标准形 → ⑥ 要用最值时搬出“正交保长度 + 分子系数不低于 \(\lambda_{\min}\)”。</div>
 
 <h2><a class="heading-anchor" id="quadratic-s33"></a>8. 遇到什么题，第一步用什么（速查表）</h2>
@@ -2206,7 +2206,7 @@ A^2+A=2I
 <tr><td data-th="题目里的信号">“用配方法化标准形/规范形”</td><td data-th="第一步">挑一个带平方的变量，一次消光它的交叉项；没有平方项先和差换元</td><td data-th="去哪节">2.1、2.2</td></tr>
 <tr><td data-th="题目里的信号">“求正交矩阵 \(Q\) 使 \(Q^TAQ=\Lambda\)”</td><td data-th="第一步">写 \(A\) → 解特征方程 → 逐个解 \((A-\lambda I)x=0\) → 正交化+单位化 → 按序排 \(Q\)</td><td data-th="去哪节">第 3、4 节</td></tr>
 <tr><td data-th="题目里的信号">“特征值有重根，要写 \(Q\)”</td><td data-th="第一步">重根那片特征空间里取两个基，做 Gram–Schmidt</td><td data-th="去哪节">第 4 节</td></tr>
-<tr><td data-th="题目里的信号">“判断正定 / 求参数使正定”</td><td data-th="第一步">数字题算顺序主子式；含参列 \(\Delta_k>0\)</td><td data-th="去哪节">第 6 节</td></tr>
+<tr><td data-th="题目里的信号">“判断正定 / 求参数使正定”</td><td data-th="第一步">数字题算顺序主子式；含参列 \(\Delta_k\gt 0\)</td><td data-th="去哪节">第 6 节</td></tr>
 <tr><td data-th="题目里的信号">“证明 \(f\) 在单位球上最小值”</td><td data-th="第一步">正交变换后分子系数最小者 = \(\lambda_{\min}\)</td><td data-th="去哪节">第 6、7 节</td></tr>
 <tr><td data-th="题目里的信号">“两个二次型是否合同”</td><td data-th="第一步">各自算 \(p,q\)，相同即合同</td><td data-th="去哪节">第 5 节</td></tr>
 <tr><td data-th="题目里的信号">“合同还是相似”</td><td data-th="第一步">改 \(f\) 的变量 → 合同；改变换的基 → 相似</td><td data-th="去哪节">2.4</td></tr>
@@ -2230,7 +2230,7 @@ A^2+A=2I
 </ol>
 <div class="qa-open"><p class="qa-q"><b>换一组数，走一遍</b></p>
 <p>二次型 \(f=x_1^2+4x_1x_2+4x_2^2\)：写出矩阵，判断是否正定，写出 \(p,q\) 和规范形。</p>
-<p><b>答：</b>交叉项系数 4 折半写 2，\(A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\)。\(\Delta_1=1>0\)，\(\Delta_2=4-4=0\)，不是正定（特征值 \(5,0\)，是半正定）。配方 \(f=(x_1+2x_2)^2\)，标准形 \(z_1^2+0z_2^2\)，\(p=1,q=0\)，秩 \(r=1\)，规范形 \(y_1^2\)。</p>
+<p><b>答：</b>交叉项系数 4 折半写 2，\(A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\)。\(\Delta_1=1\gt 0\)，\(\Delta_2=4-4=0\)，不是正定（特征值 \(5,0\)，是半正定）。配方 \(f=(x_1+2x_2)^2\)，标准形 \(z_1^2+0z_2^2\)，\(p=1,q=0\)，秩 \(r=1\)，规范形 \(y_1^2\)。</p>
 </div>
 <p class="small"><b>动手巩固：</b>读懂本章后，去真题册集中手算 5 道正交变换化标准形（含重根）与含参正定判定题，彻底稳住大题。</p>
 </div>
@@ -2260,7 +2260,7 @@ A^2+A=2I
 <ol>
 <li>\(f(x)=x^TAx\)，\(A\) 取对称，交叉项系数要折半；反对称部分对 \(f\) 毫无贡献。</li>
 <li>换元 \(x=Cy\) 给出合同 \(C^TAC\)，保秩和惯性；换基 \(B=P^{-1}AP\) 是相似，保特征值。正交时两者重合，所以正交标准形的系数就是特征值。</li>
-<li>正定 \(\iff\) 所有特征值 \(>0\) \(\iff\) 所有顺序主子式 \(>0\) \(\iff\) 配方系数全正 \(\iff\) 合同于 \(I\)；而 \(d_k=\Delta_k/\Delta_{k-1}\) 是串起后两条的那座桥。</li>
+<li>正定 \(\iff\) 所有特征值 \(\gt 0\) \(\iff\) 所有顺序主子式 \(\gt 0\) \(\iff\) 配方系数全正 \(\iff\) 合同于 \(I\)；而 \(d_k=\Delta_k/\Delta_{k-1}\) 是串起后两条的那座桥。</li>
 </ol>
 
 <section class="proof-ladder"><h2>证明阶梯：从二次型到正定性</h2>
@@ -2274,17 +2274,17 @@ A^2+A=2I
 <div class="proof-card"><h3>进阶：正定为何等价于全部特征值为正</h3>
 <p>实对称矩阵可正交对角化 \(A=Q\Lambda Q^T\)。令 \(x=Qy\)：</p>
 <div class="display-math">\[ x^TAx=y^T\Lambda y=\sum_i\lambda_iy_i^2. \]</div>
-<p>若所有 \(\lambda_i>0\)，非零 \(y\) 至少有一个平方项为正，和为正。若某个 \(\lambda_j\le0\)，取 \(y=e_j\)（对应 \(x\) 为第 \(j\) 个特征向量），式子等于 \(\lambda_j\le0\)，不正定。两个方向都验完，等价成立。</p>
+<p>若所有 \(\lambda_i\gt 0\)，非零 \(y\) 至少有一个平方项为正，和为正。若某个 \(\lambda_j\le0\)，取 \(y=e_j\)（对应 \(x\) 为第 \(j\) 个特征向量），式子等于 \(\lambda_j\le0\)，不正定。两个方向都验完，等价成立。</p>
 </div>
 <div class="proof-card"><h3>桥：为什么 \(d_k=\Delta_k/\Delta_{k-1}\)</h3>
 <p>对称矩阵不换行消元得 \(A=LDL^T\)，\(L\) 单位下三角，\(D=\operatorname{diag}(d_1,\ldots,d_n)\)。左上角 \(k\times k\) 块也是 \(L_kD_kL_k^T\)。所以</p>
 <div class="display-math">\[ \Delta_k=\det(L_k)\cdot(d_1\cdots d_k)\cdot\det(L_k^T)=d_1\cdots d_k. \]</div>
-<p>相邻相除得 \(d_k=\Delta_k/\Delta_{k-1}\)（约定 \(\Delta_0=1\)）。于是“每个 \(d_k>0\)”与“每个 \(\Delta_k>0\)”完全同步，Sylvester 判据成立。</p>
+<p>相邻相除得 \(d_k=\Delta_k/\Delta_{k-1}\)（约定 \(\Delta_0=1\)）。于是“每个 \(d_k\gt 0\)”与“每个 \(\Delta_k\gt 0\)”完全同步，Sylvester 判据成立。</p>
 <p class="proof-note">边界：消元中途若出现 \(d_k=0\)，就不能继续除。这时矩阵不正定（\(\Delta_k=0\)），须改用别的判据或配方。</p>
 </div>
 <div class="proof-card"><h3>分层例题</h3>
 <p><b>基础：</b>2×2 对称矩阵判正定——只算 \(\Delta_1=a_{11}\)、\(\Delta_2=a_{11}a_{22}-a_{12}^2\) 两个数。</p>
-<p><b>进阶：</b>含参数时先写 \(\Delta_1>0\)、\(\Delta_2>0\) 两条不等式，解交集；参数让 \(\Delta_1=0\) 时要单独讨论那一档。</p>
+<p><b>进阶：</b>含参数时先写 \(\Delta_1\gt 0\)、\(\Delta_2\gt 0\) 两条不等式，解交集；参数让 \(\Delta_1=0\) 时要单独讨论那一档。</p>
 <p><b>综合：</b>题目已给正交标准形，直接从特征值读正定性、惯性指数和最小特征值，不必回头算主子式。</p>
 </div>
 </section>
@@ -2296,17 +2296,17 @@ A^2+A=2I
 <div class="display-math">\[ f=(x_1+x_2+x_3)^2+(a-1)x_2^2+x_3^2. \]</div>
 <p>交叉项 \(2x_2x_3\) 恰好被 \(-(x_2+x_3)^2\) 里的 \(-2x_2x_3\) 抵消，令 \(y_1=x_1+x_2+x_3,\ y_2=x_2,\ y_3=x_3\)（可逆换元），得 \(f=y_1^2+(a-1)y_2^2+y_3^2\)。按 \(a-1\) 的符号分三档：</p>
 <ul>
-<li>\(a>1\)：三项系数全正，规范形 \(z_1^2+z_2^2+z_3^2\)（\(p=3,q=0\)，<b>正定</b>）；</li>
+<li>\(a\gt 1\)：三项系数全正，规范形 \(z_1^2+z_2^2+z_3^2\)（\(p=3,q=0\)，<b>正定</b>）；</li>
 <li>\(a=1\)：中间项消失，规范形 \(z_1^2+z_2^2\)（\(p=2,q=0\)，半正定，秩 2）；</li>
-<li>\(a&lt;1\)：两正一负，规范形 \(z_1^2+z_2^2-z_3^2\)（\(p=2,q=1\)，不定）。</li>
+<li>\(a\lt 1\)：两正一负，规范形 \(z_1^2+z_2^2-z_3^2\)（\(p=2,q=1\)，不定）。</li>
 </ul>
-<p class="proof-note">验算：用顺序主子式核对正定条件——\(\Delta_1=1>0\)，\(\Delta_2=a-1>0\)，\(\Delta_3=a-1>0\)，同样给出 \(a>1\) ✓。</p>
+<p class="proof-note">验算：用顺序主子式核对正定条件——\(\Delta_1=1\gt 0\)，\(\Delta_2=a-1\gt 0\)，\(\Delta_3=a-1\gt 0\)，同样给出 \(a\gt 1\) ✓。</p>
 </div>
 <div class="proof-card"><h3>例题 2：参数让平方系数变 0 时的防除零分叉</h3>
 <p>设 \(f=x_1^2+2x_1x_2+ax_2^2+2x_2x_3+x_3^2\)。先配 \(x_1\) 得 \((x_1+x_2)^2+(a-1)x_2^2+2x_2x_3+x_3^2\)。此时 \(x_2^2\) 的系数是 \(a-1\)，不能直接除以 \(a-1\)，必须按它是否为 0 分叉：</p>
 <ul>
 <li>若 \(a=1\)，余项为 \(2x_2x_3+x_3^2=(x_3+x_2)^2-x_2^2\)（优先对带平方的 \(x_3\) 配方），于是 \(p=2,q=1\)；</li>
-<li>若 \(a\ne 1\)，直接对 \(x_3\) 配方反而更省事：余项写成 \((x_3+x_2)^2+(a-2)x_2^2\)，完全避开分母 \(a-1\)！一眼看出 \(a>2\) 时正定、\(a=2\) 时半正定、\(a&lt;2\) 时不定。</li>
+<li>若 \(a\ne 1\)，直接对 \(x_3\) 配方反而更省事：余项写成 \((x_3+x_2)^2+(a-2)x_2^2\)，完全避开分母 \(a-1\)！一眼看出 \(a\gt 2\) 时正定、\(a=2\) 时半正定、\(a\lt 2\) 时不定。</li>
 </ul>
 <p class="proof-note">实战巧招：含参配方时，如果某个变量平方项的系数是常数（如这里的 \(x_3^2\) 系数为 1），优先对它配方，把含参项留到最后，能直接避开“分类防除零”的麻烦。</p>
 </div>

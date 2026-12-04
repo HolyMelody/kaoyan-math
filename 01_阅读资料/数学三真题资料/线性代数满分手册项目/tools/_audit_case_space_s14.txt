@@ -1,0 +1,85 @@
+427|<h2><a class="heading-anchor" id="space-s14"></a>9. 完整真题案例：由秩和向量关系写通解</h2>
+428|<p class="lead" data-lead="space-s14"><b>一句话：</b>先定秩与自由元，再把特解 + 齐次通解拼起来。</p>
+429|<p class="small-note">考场对应：2025 数三第 21 题——给秩求参数、挑基准、把其余列表示出来。</p>
+430|<h3><a class="heading-anchor" id="space-s15"></a>2025 年数学三第 21 题的核心问题</h3>
+431|<p>设</p>
+432|<div class="display-math">\[
+433|A=
+434|\begin{pmatrix}
+435|1&-1&3&0&-1\\
+436|-1&0&-2&-a&-1\\
+437|1&1&a&2&3
+438|\end{pmatrix}
+439|\]</div>
+440|<p>的秩为 2。</p>
+441|<p>先把题里的字母对上号：\(A\) 的五列依次记作 \(\alpha_1,\ldots,\alpha_5\)；\(a\) 是矩阵里的待定参数；\(\alpha,\beta\) 是从五列里挑出的两个向量；</p>
+442|<p>\(G=(\alpha,\beta)\) 就是把这两个向量并排成的 \(3\times2\) 矩阵；\(H\) 的每一列存的，是“某个 \(\alpha_j\) 用 \(\alpha,\beta\) 拼出来的系数”。</p>
+443|<p>题目要求翻译成大白话：先定出参数 \(a\)，再从五列里挑出两个真正独立的当基准，最后把其余三列都用这两个基准表示出来——\(A=GH\) 这个等式说的就是“每一列都能被基准表示”。</p>
+444|<h3><a class="heading-anchor" id="space-s16"></a>这道题要解决的目标</h3>
+445|<p>这题不只是求参数，实际在做三件事：</p>
+446|<ul><li>用秩条件找出参数；</li><li>从全部列向量中找出真正独立的方向；</li><li>用这两个独立方向重新表示全部列向量。</li></ul>
+447|<h3><a class="heading-anchor" id="space-s17"></a>第一步，利用秩为 2</h3>
+448|<p>秩为 2，说明 \(A\) 里不存在任何一个非零的 \(3\times3\) 子式——<strong>子式</strong>就是从矩阵里挑几行几列围成的小行列式，若某个三阶子式非零，秩至少是 3，所以所有三阶子式都必须等于 0。这就给了关于 \(a\) 的方程。随便挑一组含 \(a\) 的列来列：取第 1、2、4 列组成的三阶子式：</p>
+449|<div class="display-math">\[
+450|\begin{vmatrix}
+451|1&-1&0\\
+452|-1&0&-a\\
+453|1&1&2
+454|\end{vmatrix}=0.
+455|\]</div>
+456|<p>展开可得</p>
+457|<div class="display-math">\[
+458|2a-2=0,
+459|\]</div>
+460|<p>因此</p>
+461|<div class="display-math">\[
+462|a=1.
+463|\]</div>
+464|<h3><a class="heading-anchor" id="space-s18"></a>第二步，选取极大无关组</h3>
+465|<p>代入 \(a=1\)，看前两列</p>
+466|<div class="display-math">\[
+467|\alpha=
+468|\begin{pmatrix}1\\-1\\1\end{pmatrix},
+469|\qquad
+470|\beta=
+471|\begin{pmatrix}-1\\0\\1\end{pmatrix}
+472|\]</div>
+473|<p>它们为什么无关？两列不成比例——不存在数 \(k\) 让 \(\alpha=k\beta\)，只有零组合能拼出零向量。秩的意思是“最多能挑几个无关向量”，秩 = 2，前两列已经凑满这个上限，所以它们就是极大无关组，不必再检验其余列。</p>
+474|<h3><a class="heading-anchor" id="space-s19"></a>第三步，表示其余列</h3>
+475|<p>为什么其余每一列都能用 \(\alpha,\beta\) 表示？这正是极大无关组的定义性质：原向量组里每个向量都能被极大无关组线性表示。逐列求系数：</p>
+476|<div class="display-math">\[
+477|\alpha_3=2\alpha-\beta,
+478|\qquad
+479|\alpha_4=\alpha+\beta,
+480|\qquad
+481|\alpha_5=\alpha+2\beta.
+482|\]</div>
+483|<p>因此</p>
+484|<div class="display-math">\[
+485|G=
+486|\begin{pmatrix}
+487|1&-1\\
+488|-1&0\\
+489|1&1
+490|\end{pmatrix},
+491|\qquad
+492|H=
+493|\begin{pmatrix}
+494|1&0&2&1&1\\
+495|0&1&-1&1&2
+496|\end{pmatrix}.
+497|\]</div>
+498|<p>\(H\) 的第 \(j\) 列就是 \(\alpha_j\) 的系数：第 1、2 列对应 \(\alpha,\beta\) 自己，系数自然是 \((1,0)\) 和 \((0,1)\)。所以</p>
+499|<div class="display-math">\[
+500|A=GH.
+501|\]</div>
+502|<p>这就是“用两个基准重新表示全部列”的矩阵写法。</p>
+503|<h3><a class="heading-anchor" id="space-s20"></a>这道题连接了哪些概念</h3>
+504|<p>这道题同时使用了：</p>
+505|<div class="display-math">\[
+506|\begin{gathered}\text{秩}\rightarrow\text{子式}\rightarrow\text{线性无关}\\\rightarrow\text{极大无关组}\rightarrow\text{线性表示}\rightarrow\text{矩阵分解}\end{gathered}.
+507|\]</div>
+508|<p>只把它当“求参数题”做，就看不到它和整个主题的关系。</p>
+509|
+510|<h2><a class="heading-anchor" id="space-s21"></a>10. 本主题与其他三个主题的连接</h2>
+511|<p class="lead" data-lead="space-s21"><b>一句话：</b>秩是四个主题共用的那一个数。</p>

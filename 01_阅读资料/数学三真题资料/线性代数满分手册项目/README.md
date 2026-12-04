@@ -18,7 +18,10 @@
 ## 使用
 直接双击 index.html。公式使用项目内置 KaTeX，两个版本都支持离线打开。
 
-重新生成版本，运行 node tools/build_two_versions.js。
+## 内容源说明（2026-12-04 审计）
+- `mobile/index.html` 是移动书籍版的**唯一内容源**（四主题版正文）。
+- `source/four-theme-draft/*.md` 为 2026-11-30 旧稿，缺少后续全部交互组件（exam-card、proof-ladder、inline-lab、expert 等），**勿运行** `tools/build_site.js`、`source/four-theme-draft/build_book.js`、`tools/build_two_versions.js`——它们会用旧稿覆盖当前成品。
+- 根目录 `线性代数满分手册-手机版/V2/印刷版.html` 为内联 KaTeX 字体的自包含版，由 mobile/index.html 同步生成；修改正文后需重新同步（同步脚本待补）。
 
 
 

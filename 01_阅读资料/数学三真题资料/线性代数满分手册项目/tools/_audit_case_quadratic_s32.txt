@@ -1,0 +1,38 @@
+2165|<div class="proof-note"><b>正定判定三步走（考场版）：</b><br>① 写出实对称矩阵 \(A\)（不对称先换 \((A+A^T)/2\)）；<br>② 按上表挑一个判据算出符号；<br>③ 全正 → 正定；出现 0 → 半正定（不是正定）；出现负 → 不定。含参数时，把“全正”翻译成不等式组，取交集。</div>
+2166|
+2167|<h2><a class="heading-anchor" id="quadratic-s32"></a>7. 完整真题：正交变换与最小值（2022 数三 21）</h2>
+2168|<p class="lead" data-lead="quadratic-s32"><b>一句话：</b>正交变换后 f=Σλᵢyᵢ²，最值直接由最小/最大特征值读出。</p>
+2169|<div class="exam-card"><span class="tag">2022 数学三 第 21 题（10 分）</span><p>已知二次型 \(f(x_1,x_2,x_3)=3x_1^2+4x_2^2+3x_3^2+2x_1x_3\)。求正交矩阵 \(Q\)，使正交变换 \(x=Qy\) 把 \(f\) 化为标准形，并证明 \(\min_{x\ne0}\dfrac{f(x)}{x^Tx}=2\)。</p></div>
+2170|<p>这道题把本章前六节的工具全用上了：题型 1 的模板（求 \(Q\)）、重根的正交化（第 4 节）、正交保长度（2.3 节）、最小特征值（Rayleigh 商）。逐段拆开看它用的是什么。</p>
+2171|<p><b>第一步，写矩阵。</b>按第 1 节的翻译表：平方项给对角元 \(3,4,3\)；\(2x_1x_3\) 的系数 2 折半，\((1,3)\) 与 \((3,1)\) 位各写 1。</p>
+2172|<div class="display-math">\[ A=\begin{pmatrix}3&0&1\\0&4&0\\1&0&3\end{pmatrix}. \]</div>
+2173|<p><b>第二步，解特征方程。</b>先写 \(\lambda I-A\)：</p>
+2174|<div class="display-math">\[ \lambda I-A=\begin{pmatrix}\lambda-3&0&-1\\0&\lambda-4&0\\-1&0&\lambda-3\end{pmatrix}. \]</div>
+2175|<p>按第 2 行展开——这一行只有中间一个非零元 \(\lambda-4\)，它的余子式是左上与右下的二阶块：</p>
+2176|<div class="display-math">\[ \begin{aligned} \det(\lambda I-A)&=(\lambda-4)\bigl[(\lambda-3)^2-(-1)(-1)\bigr]\\ &=(\lambda-4)(\lambda^2-6\lambda+8)=(\lambda-4)^2(\lambda-2). \end{aligned} \]</div>
+2177|<p>令它等于 0，得 \(\lambda=4\)（二重）、\(\lambda=2\)。两个 4 的来源要说清：一个是第 2 行单独贡献的 \(\lambda-4\)，另一个藏在二阶块分解出的 \((\lambda-4)\) 里。</p>
+2178|<p><b>第三步，二重根 \(\lambda=4\) 求特征向量。</b>解 \((A-4I)x=0\)：</p>
+2179|<div class="display-math">\[ A-4I=\begin{pmatrix}-1&0&1\\0&0&0\\1&0&-1\end{pmatrix}\ \Longrightarrow\ \begin{cases}-x_1+x_3=0\\0=0\\x_1-x_3=0\end{cases}\ \Longrightarrow\ x_3=x_1,\ x_2\ \text{自由}. \]</div>
+2180|<p>解向量是 \(x=(x_1,x_2,x_1)^T\)，拆成系数乘基本向量：</p>
+2181|<div class="display-math">\[ x=x_1\begin{pmatrix}1\\0\\1\end{pmatrix}+x_2\begin{pmatrix}0\\1\\0\end{pmatrix}. \]</div>
+2182|<p>取 \(x_1=1,x_2=0\) 得 \((1,0,1)^T\)，取 \(x_1=0,x_2=1\) 得 \((0,1,0)^T\)，两个都合法。它们的内积 \(1\cdot0+0\cdot1+1\cdot0=0\)，<b>恰好垂直</b>——这题运气好，不用做 Gram–Schmidt。若换成 \((1,1,1)^T\) 这种取法就歪了，第 4 节给过完整掰法。</p>
+2183|<p>单位化：\((1,0,1)^T\) 的长度是 \(\sqrt{1+0+1}=\sqrt2\)，除以 \(\sqrt2\) 得 \((\tfrac{1}{\sqrt2},0,\tfrac{1}{\sqrt2})^T\)；\((0,1,0)^T\) 长度已是 1，不动。二重根交出两个特征向量，正好够。</p>
+2184|<p><b>第四步，\(\lambda=2\) 求特征向量。</b>解 \((A-2I)x=0\)：</p>
+2185|<div class="display-math">\[ A-2I=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}\ \Longrightarrow\ \begin{cases}x_1+x_3=0\\2x_2=0\\x_1+x_3=0\end{cases}\ \Longrightarrow\ x_2=0,\ x_3=-x_1. \]</div>
+2186|<p>只有一个自由参数：\(x=(x_1,0,-x_1)^T=x_1(1,0,-1)^T\)。取 \(x_1=1\)，长度 \(\sqrt2\)，单位化得 \((\tfrac{1}{\sqrt2},0,-\tfrac{1}{\sqrt2})^T\)。</p>
+2187|<p><b>第五步，按特征值顺序排 \(Q\)。</b>目标 \(\Lambda=\operatorname{diag}(4,4,2)\)，所以 \(Q\) 的第 1、2 列来自 \(\lambda=4\)，第 3 列来自 \(\lambda=2\)（注意特征向量整体乘 \(-1\) 仍是合法的单位特征向量，写成 \(\pm(\tfrac1{\sqrt2},0,-\tfrac1{\sqrt2})^T\) 都对）：</p>
+2188|<div class="display-math">\[ Q=\begin{pmatrix}\frac1{\sqrt2}&0&\frac1{\sqrt2}\\0&1&0\\\frac1{\sqrt2}&0&-\frac1{\sqrt2}\end{pmatrix},\qquad Q^TAQ=\operatorname{diag}(4,4,2). \]</div>
+2189|<p>标准形</p>
+2190|<div class="display-math">\[ f=4y_1^2+4y_2^2+2y_3^2. \]</div>
+2191|<p><b>第六步，证最小值。</b>因为 \(Q\) 正交，长度不变：\(x^Tx=(Qy)^T(Qy)=y^Ty\)。于是分式变成两个平方和的比：</p>
+2192|<div class="display-math">\[ \frac{f(x)}{x^Tx}=\frac{4y_1^2+4y_2^2+2y_3^2}{y_1^2+y_2^2+y_3^2}. \]</div>
+2193|<p>分子每一项的系数都不低于 2，分母的系数都是 1，所以整个分式 \(\ge2\)：</p>
+2194|<div class="display-math">\[ \frac{4y_1^2+4y_2^2+2y_3^2}{y_1^2+y_2^2+y_3^2}\ \ge\ \frac{2(y_1^2+y_2^2+y_3^2)}{y_1^2+y_2^2+y_3^2}=2. \]</div>
+2195|<p>取 \(y=(0,0,1)^T\)（即 \(x=Qy\) 的第三个方向），分子只剩 \(2y_3^2\)，分式恰好等于 2。下界取到了，最小值是 2。</p>
+2196|<p>这就是<b>Rayleigh 商</b>：</p>
+2197|<div class="display-math">\[ \min_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_{\min},\qquad \max_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_{\max}. \]</div>
+2198|<p>直觉：把 \(x\) 限制在单位球面（\(x^Tx=1\)）上，分子就是 \(f\) 的取值；单位球面上 \(f\) 的最小值当然出现在“最平缓”的主轴方向，那里系数正是最小特征值。所有 \(\lambda>0\) 时它还是“碗底最深的方向”。</p>
+2199|<div class="proof-note"><b>这道题的作答骨架（背下来能套）：</b>① 写 \(A\)（交叉项折半）→ ② 解 \(|\lambda I-A|=0\) → ③ 逐个解 \((A-\lambda I)x=0\) → ④ 同一 \(\lambda\) 内部正交化 + 全部单位化 → ⑤ 按 \(\lambda\) 顺序排 \(Q\)，写出标准形 → ⑥ 要用最值时搬出“正交保长度 + 分子系数不低于 \(\lambda_{\min}\)”。</div>
+2200|
+2201|<h2><a class="heading-anchor" id="quadratic-s33"></a>8. 遇到什么题，第一步用什么（速查表）</h2>
+2202|<p class="lead" data-lead="quadratic-s33"><b>一句话：</b>给矩阵判正定用主子式；给标准形读惯性用系数符号。</p>

@@ -1,0 +1,60 @@
+1607|<li><b>反求矩阵 \(A\)：</b>题目给出 \(n\) 个线性无关特征向量 \(v_1,\dots,v_n\) 及对应特征值 \(\lambda_1,\dots,\lambda_n\) 时，按顺序拼出 \(P=(v_1,\dots,v_n)\) 与 \(\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)\)，直接由 \(A=P\Lambda P^{-1}\) 算回 \(A\)。</li>
+1608|</ul>
+1609|<h2><a class="heading-anchor" id="structure-s19"></a>7. 完整真题案例：伴随矩阵与迹</h2>
+1610|<p class="lead" data-lead="structure-s19"><b>一句话：</b>伴随 + 迹 + 行列式三件套：先定 |A| 与 tr(A)。</p>
+1611|<p class="small-note">考场对应：初等变换 → 反解出 \(A^{-1}\) → 取迹（2022 数三填空 15）。</p>
+1612|<h3><a class="heading-anchor" id="structure-s20"></a>2022 年数学三填空第 15 题</h3>
+1613|<p>设 \(A\) 为 3 阶矩阵，交换 \(A\) 的第 2 行和第 3 行，再将第 2 列的 \(-1\) 倍加到第 1 列，得到</p>
+1614|<div class="display-math">\[
+1615|B=
+1616|\begin{pmatrix}
+1617|-2&1&-1\\
+1618|1&-1&0\\
+1619|-1&0&0
+1620|\end{pmatrix}.
+1621|\]</div>
+1622|<p>求</p>
+1623|<div class="display-math">\[
+1624|\operatorname{tr}(A^{-1}).
+1625|\]</div>
+1626|<h3><a class="heading-anchor" id="structure-s21"></a>目标识别</h3>
+1627|<p>题目是把 \(A\) 做初等行、列变换得到 \(B\)。但问的是 \(A^{-1}\) 的迹——注意，<b>题目从头到尾没给 \(A\) 本身</b>，只给了变换规则和结果 \(B\)。所以思路是：把变换写成矩阵方程，反解出 \(A^{-1}\) 的表达式，再取迹。\(\operatorname{tr}\) 就是“对角线元素相加”（主题二 §4）。所以最后只需要 \(A^{-1}\) 的三个对角元。</p>
+1628|<p><b>把文字翻译成矩阵。</b> 两条规则各对应一个初等矩阵：</p>
+1629|<ul><li>“交换第 2、3 行”是行变换，行变换 = 左乘初等矩阵：</li></ul>
+1630|<div class="display-math">\[
+1631|P_1=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix},
+1632|\]</div>
+1633|<p>读法：左乘 \(P_1\) 后，任何矩阵的第 2、3 行互换（对角线是 1、第 (2,3) 和 (3,2) 位置是 1 的矩阵，左乘效果就是交换对应两行）。</p>
+1634|<ul><li>“第 2 列的 \(-1\) 倍加到第 1 列”是列变换，列变换 = 右乘初等矩阵：</li></ul>
+1635|<div class="display-math">\[
+1636|P_2=\begin{pmatrix}1&0&0\\-1&1&0\\0&0&1\end{pmatrix}.
+1637|\]</div>
+1638|<p>读法：右乘 \(P_2\) 后，任何矩阵的第 1 列会减去第 2 列（\(-1\) 出现在第 2 行第 1 列的位置，正好实现“第 2 列的 \(-1\) 倍加到第 1 列”）。</p>
+1639|<p>两步合起来：先做行变换、再做列变换，得到 \(B\)，即</p>
+1640|<div class="display-math">\[
+1641|P_1AP_2=B.
+1642|\]</div>
+1643|<p><b>反解 \(A^{-1}\)。</b> 两边取逆，逆矩阵反序：\((XYZ)^{-1}=Z^{-1}Y^{-1}X^{-1}\)。注意 \(P_1\) 是交换矩阵，自己乘自己等于 \(I\)。所以 \(P_1^{-1}=P_1\)；\(P_2\) 是列倍加，\(P_2^{-1}\) 就是把 \(-1\) 改成 \(+1\)。于是</p>
+1644|<div class="display-math">\[
+1645|A=P_1^{-1}BP_2^{-1}=P_1BP_2^{-1},\qquad A^{-1}=P_2B^{-1}P_1.
+1646|\]</div>
+1647|<p><b>算 \(B^{-1}\)。</b> 用 \([B\mid E]\) 做初等行变换（左边消成 \(E\)，右边就是 \(B^{-1}\)），得</p>
+1648|<div class="display-math">\[
+1649|B^{-1}=\begin{pmatrix}0&0&-1\\0&-1&-1\\-1&-1&1\end{pmatrix}.
+1650|\]</div>
+1651|<p><b>合成并取迹。</b> 直接乘 \(A^{-1}=P_2B^{-1}P_1\)：</p>
+1652|<div class="display-math">\[
+1653|A^{-1}=\begin{pmatrix}0&-1&0\\0&0&-1\\-1&1&-1\end{pmatrix},\qquad \operatorname{tr}(A^{-1})=0+0+(-1)=-1.
+1654|\]</div>
+1655|<p><b>更快的一条路（迹的循环性质）。</b> \(\operatorname{tr}(XYZ)=\operatorname{tr}(YZX)\)，乘积可以循环换位而不改变迹。所以不必算出 \(A^{-1}\) 的每个元素：</p>
+1656|<div class="display-math">\[
+1657|\operatorname{tr}(P_2B^{-1}P_1)=\operatorname{tr}(B^{-1}P_1P_2),
+1658|\]</div>
+1659|<p>只需把 \(B^{-1}\)、\(P_1\)、\(P_2\) 相乘后读对角线，答案同样是 \(-1\)。考试中两种走法都行，看到“求迹”先想循环性质，能省掉一半乘法。</p>
+1660|<h3><a class="heading-anchor" id="structure-s22"></a>这道题的系统关系</h3>
+1661|<div class="display-math">\[
+1662|\begin{gathered}\text{初等矩阵}\rightarrow\text{左行右列}\rightarrow\text{撤回顺序}\\\rightarrow\text{逆矩阵}\rightarrow\text{迹}\end{gathered}.
+1663|\]</div>
+1664|<p>这不是孤立的求迹题，是矩阵变换和不变量两章的交叉点。</p>
+1665|<h2><a class="heading-anchor" id="structure-s23"></a>8. 矩阵多项式的快速判断</h2>
+1666|<p class="lead" data-lead="structure-s23"><b>一句话：</b>f(A) 的特征值是 f(λ)；要它为零矩阵，看 f 是否被最小多项式整除。</p>
