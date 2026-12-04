@@ -1,0 +1,371 @@
+{
+ "year": 2019,
+ "paper": "数学三",
+ "number": 8,
+ "section": "选择题",
+ "subject": "概率论与数理统计",
+ "stem": "设随机变量 $X$ 与 $Y$ 相互独立，且都服从正态分布 $N(\\mu,\\sigma^2)$，则 $P\\{|X-Y|\\lt1\\}$（　）",
+ "options": {
+  "A": "与 $\\mu$ 无关，而与 $\\sigma^2$ 有关",
+  "B": "与 $\\mu$ 有关，而与 $\\sigma^2$ 无关",
+  "C": "与 $\\mu,\\sigma^2$ 都有关",
+  "D": "与 $\\mu,\\sigma^2$ 都无关"
+ },
+ "answer": "A",
+ "solution": "由 $X,Y$ 独立且同服从 $N(\\mu,\\sigma^2)$，得 $X-Y\\sim N(0,2\\sigma^2)$，故 $P\\{|X-Y|\\lt1\\}=P\\left\\{\\frac{|X-Y|}{\\sqrt2\\sigma}\\lt\\frac{1}{\\sqrt2\\sigma}\\right\\}=2\\Phi\\left(\\frac{1}{\\sqrt2\\sigma}\\right)-1$，只与 $\\sigma^2$ 有关、与 $\\mu$ 无关，选 A。",
+ "formulas": [
+  "$X-Y\\sim N(0,2\\sigma^2)$",
+  "$P\\{|Z|\\lt a\\}=2\\Phi(a)-1$，其中 $Z\\sim N(0,1)$"
+ ],
+ "ideas": [
+  "独立正态变量的线性组合仍服从正态分布，用均值、方差的运算把问题化为一维标准正态概率"
+ ],
+ "tricks": [
+  "同分布正态之差均值为 0、方差为 $2\\sigma^2$，一眼看出与 $\\mu$ 无关"
+ ],
+ "pitfalls": [
+  "误算 $D(X-Y)=\\sigma^2-\\sigma^2=0$ 或 $=\\sigma^2$",
+  "看到 $\\Phi$ 中含 $\\sigma$ 却答\\\"与 $\\sigma^2$ 无关\\\""
+ ],
+ "source_question": "3、2010-2022考研数学三真题.pdf（合并版，2019年 p13—p16）",
+ "source_solution": "2019年数学三真题答案解析.pdf",
+ "source_page": "comb/p13.png",
+ "verification_status": "已核对",
+ "recent_5y": false,
+ "notes": "",
+ "difficulty_index": 36,
+ "difficulty_level": "基础",
+ "difficulty_confidence": "高",
+ "difficulty_basis": "题型底分20；概念6；计算1；条件4；易错与技巧4；多问0（共 0 问）；综合关键词2",
+ "knowledge_scope": "知识点推论",
+ "estimated_steps": 3,
+ "difficulty_dimensions": {
+  "知识连接": 2,
+  "计算负荷": 2,
+  "条件处理": 1,
+  "易错风险": 2
+ },
+ "formulas_ranked": [
+  {
+   "id": "公式1",
+   "formula": "$P\\{|Z|\\lt a\\}=2\\Phi(a)-1$，其中 $Z\\sim N(0,1)$",
+   "topic": "其他公式：$P\\{|Z|\\lt a\\}=2\\Phi(a)-1$，其中 $Z\\sim N(0,1)$",
+   "importance": "专项",
+   "importance_score": 1,
+   "frequency": 1,
+   "years": [
+    2019
+   ]
+  },
+  {
+   "id": "公式2",
+   "formula": "$X-Y\\sim N(0,2\\sigma^2)$",
+   "topic": "其他公式：$X-Y\\sim N(0,2\\sigma^2)$",
+   "importance": "专项",
+   "importance_score": 1,
+   "frequency": 1,
+   "years": [
+    2019
+   ]
+  }
+ ],
+ "knowledge_ids": [
+  "moment.variance",
+  "rv.normal"
+ ],
+ "primary_knowledge_ids": [
+  "rv.normal"
+ ],
+ "integrated_knowledge_ids": [
+  "moment.variance"
+ ],
+ "tool_knowledge_ids": [],
+ "knowledge_evidence": [
+  {
+   "part": "整题",
+   "knowledge_id": "rv.normal",
+   "knowledge_title": "正态分布",
+   "chapter_id": "prob.rv",
+   "role": "direct",
+   "role_cn": "主考点",
+   "evidence": "X-Y~N(0,2σ^2)，故 P{|X-Y|<1}=2Φ(1/(√2σ))-1，只与 σ^2 有关、与 μ 无关"
+  },
+  {
+   "part": "整题",
+   "knowledge_id": "moment.variance",
+   "knowledge_title": "方差与标准差",
+   "chapter_id": "prob.moment",
+   "role": "integrated",
+   "role_cn": "整合考点",
+   "evidence": "X-Y~N(0,2σ^2)，故 P{|X-Y|<1}=2Φ(1/(√2σ))-1，只与 σ^2 有关、与 μ 无关"
+  }
+ ]
+}
+========================================
+{
+ "year": 2025,
+ "paper": "数学三",
+ "number": 8,
+ "section": "选择题",
+ "subject": "概率论与数理统计",
+ "stem": "设随机变量 $X$ 服从正态分布 $N(-1,1)$，$Y$ 服从正态分布 $N(1,2)$，若 $X$ 与 $X+2Y$ 不相关，则 $X$ 与 $X-Y$ 的相关系数为（　）",
+ "options": {
+  "A": "$\\frac{1}{3}$",
+  "B": "$\\frac{1}{2}$",
+  "C": "$\\frac{2}{3}$",
+  "D": "$\\frac{3}{4}$"
+ },
+ "answer": "D",
+ "solution": "由 $X$ 与 $X+2Y$ 不相关得 $0=\\mathrm{Cov}(X,X+2Y)=DX+2\\mathrm{Cov}(X,Y)=1+2\\mathrm{Cov}(X,Y)$，故 $\\mathrm{Cov}(X,Y)=-\\frac12$。于是 $\\mathrm{Cov}(X,X-Y)=DX-\\mathrm{Cov}(X,Y)=1+\\frac12=\\frac32$，$D(X-Y)=DX+DY-2\\mathrm{Cov}(X,Y)=1+2+1=4$，所以 $\\rho_{X,X-Y}=\\frac{\\mathrm{Cov}(X,X-Y)}{\\sqrt{DX}\\sqrt{D(X-Y)}}=\\frac{3/2}{\\sqrt{1\\cdot4}}=\\frac34$。故选 D。",
+ "formulas": [
+  "$\\mathrm{Cov}(X,aX+bY)=aDX+b\\,\\mathrm{Cov}(X,Y)$（协方差的双线性性）",
+  "$D(X\\pm Y)=DX+DY\\pm2\\mathrm{Cov}(X,Y)$",
+  "$\\rho_{XY}=\\frac{\\mathrm{Cov}(X,Y)}{\\sqrt{DX}\\sqrt{DY}}$；不相关 $\\iff \\mathrm{Cov}(X,Y)=0$"
+ ],
+ "ideas": [
+  "把“不相关”翻译成“协方差为 $0$”得到关于 $\\mathrm{Cov}(X,Y)$ 的一次方程，再用协方差的双线性性直接算目标协方差与方差，全程不需要联合分布"
+ ],
+ "tricks": [
+  "$N(\\mu,\\sigma^{2})$ 中第二个参数直接就是方差（$DY=2$），一步读出；正态性、均值 $-1$ 与 $1$ 都是干扰信息"
+ ],
+ "pitfalls": [
+  "把“不相关”当成“独立”去套正态分布的可加性",
+  "$D(X-Y)$ 中漏掉 $-2\\mathrm{Cov}(X,Y)$ 项（本题该项为 $+1$，漏掉会得 $D=3$、答案变成 $\\frac{\\sqrt3}{2}$ 不在选项中）",
+  "把 $N(1,2)$ 的 $2$ 当成标准差，误取 $DY=4$"
+ ],
+ "source_question": "2025年考研数学三真题.pdf",
+ "source_solution": "2025年数学三真题参考解析.pdf",
+ "source_page": "q2025/p03.png",
+ "verification_status": "已核对",
+ "recent_5y": true,
+ "notes": "解析见 a2025/p04.png（该题在解析 PDF 中只列出题干，未见推导，答案取自 a2025/p06.png 答案速查表；本题推导为录入时补全）",
+ "difficulty_index": 42,
+ "difficulty_level": "中等",
+ "difficulty_confidence": "高",
+ "difficulty_basis": "题型底分20；概念8；计算1；条件4；易错与技巧5；多问0（共 0 问）；综合关键词4",
+ "knowledge_scope": "知识点推论",
+ "estimated_steps": 3,
+ "difficulty_dimensions": {
+  "知识连接": 3,
+  "计算负荷": 2,
+  "条件处理": 1,
+  "易错风险": 3
+ },
+ "formulas_ranked": [
+  {
+   "id": "公式1",
+   "formula": "$\\rho_{XY}=\\frac{\\mathrm{Cov}(X,Y)}{\\sqrt{DX}\\sqrt{DY}}$；不相关 $\\iff \\mathrm{Cov}(X,Y)=0$",
+   "topic": "等价无穷小与泰勒展开",
+   "importance": "核心",
+   "importance_score": 5,
+   "frequency": 62,
+   "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  {
+   "id": "公式2",
+   "formula": "$\\mathrm{Cov}(X,aX+bY)=aDX+b\\,\\mathrm{Cov}(X,Y)$（协方差的双线性性）",
+   "topic": "随机变量数字特征",
+   "importance": "核心",
+   "importance_score": 5,
+   "frequency": 52,
+   "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  {
+   "id": "公式3",
+   "formula": "$D(X\\pm Y)=DX+DY\\pm2\\mathrm{Cov}(X,Y)$",
+   "topic": "随机变量数字特征",
+   "importance": "核心",
+   "importance_score": 5,
+   "frequency": 52,
+   "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  }
+ ],
+ "knowledge_ids": [
+  "moment.correlation",
+  "moment.covariance",
+  "moment.variance"
+ ],
+ "primary_knowledge_ids": [
+  "moment.correlation"
+ ],
+ "integrated_knowledge_ids": [
+  "moment.covariance",
+  "moment.variance"
+ ],
+ "tool_knowledge_ids": [],
+ "knowledge_evidence": [
+  {
+   "part": "整题",
+   "knowledge_id": "moment.correlation",
+   "knowledge_title": "相关系数",
+   "chapter_id": "prob.moment",
+   "role": "direct",
+   "role_cn": "主考点",
+   "evidence": "由 Cov(X,X+2Y)=DX+2Cov(X,Y)=0 得 Cov=-1/2，再用双线性性算 Cov(X,X-Y)=3/2 与 D(X-Y)=4，最后除以标准差得 3/4"
+  },
+  {
+   "part": "整题",
+   "knowledge_id": "moment.covariance",
+   "knowledge_title": "协方差",
+   "chapter_id": "prob.moment",
+   "role": "integrated",
+   "role_cn": "整合考点",
+   "evidence": "由 Cov(X,X+2Y)=DX+2Cov(X,Y)=0 得 Cov=-1/2，再用双线性性算 Cov(X,X-Y)=3/2 与 D(X-Y)=4，最后除以标准差得 3/4"
+  },
+  {
+   "part": "整题",
+   "knowledge_id": "moment.variance",
+   "knowledge_title": "方差与标准差",
+   "chapter_id": "prob.moment",
+   "role": "integrated",
+   "role_cn": "整合考点",
+   "evidence": "由 Cov(X,X+2Y)=DX+2Cov(X,Y)=0 得 Cov=-1/2，再用双线性性算 Cov(X,X-Y)=3/2 与 D(X-Y)=4，最后除以标准差得 3/4"
+  }
+ ]
+}
+========================================
+{
+ "year": 2017,
+ "paper": "数学三",
+ "number": 14,
+ "section": "填空题",
+ "subject": "概率论与数理统计",
+ "stem": "设随机变量 $X$ 的概率分布为 $P\\{X=-2\\}=\\dfrac{1}{2}$，$P\\{X=1\\}=a$，$P\\{X=3\\}=b$，若 $E(X)=0$，则 $D(X)=$ ______",
+ "options": {},
+ "answer": "$\\dfrac{9}{2}$",
+ "solution": "由分布律归一性 $\\dfrac{1}{2}+a+b=1$；又 $E(X)=-2\\times\\dfrac{1}{2}+1\\times a+3\\times b=0$，解得 $a=b=\\dfrac{1}{4}$。于是 $E(X^{2})=(-2)^{2}\\times\\dfrac{1}{2}+1^{2}\\times\\dfrac{1}{4}+3^{2}\\times\\dfrac{1}{4}=2+\\dfrac{1}{4}+\\dfrac{9}{4}=\\dfrac{9}{2}$，故 $D(X)=E(X^{2})-[E(X)]^{2}=\\dfrac{9}{2}$。",
+ "formulas": [
+  "分布律归一性：$\\sum_k p_k=1$",
+  "$E(X)=\\sum_k x_kp_k$，$D(X)=E(X^{2})-[E(X)]^{2}$"
+ ],
+ "ideas": [
+  "用“归一性 + $E(X)=0$”两个方程定出两个未知概率，再用方差公式；先定分布再算数字期望是概率题的通用路线"
+ ],
+ "tricks": [
+  "$E(X)=0$ 时 $D(X)=E(X^{2})$，可跳过方差展开式直接算 $E(X^{2})$"
+ ],
+ "pitfalls": [
+  "解方程组时符号写错：$-2\\times\\dfrac{1}{2}+a+3b=0$ 即 $a+3b=1$，与 $a+b=\\dfrac{1}{2}$ 联立才得 $a=b=\\dfrac{1}{4}$",
+  "算 $E(X^{2})$ 时漏平方，把 $X=-2$ 的项写成 $-2\\times\\dfrac{1}{2}$"
+ ],
+ "source_question": "3、2010-2022考研数学三真题.pdf（合并版，2017年 p21—p24）",
+ "source_solution": "2017年数学三真题答案解析.pdf",
+ "source_page": "comb/p22.png；a2017/p03.png—p04.png",
+ "verification_status": "已核对",
+ "recent_5y": false,
+ "notes": "",
+ "difficulty_index": 46,
+ "difficulty_level": "中等",
+ "difficulty_confidence": "高",
+ "difficulty_basis": "题型底分30；概念6；计算1；条件4；易错与技巧4；多问0（共 0 问）；综合关键词2",
+ "knowledge_scope": "知识点推论",
+ "estimated_steps": 3,
+ "difficulty_dimensions": {
+  "知识连接": 2,
+  "计算负荷": 2,
+  "条件处理": 1,
+  "易错风险": 2
+ },
+ "formulas_ranked": [
+  {
+   "id": "公式1",
+   "formula": "$E(X)=\\sum_k x_kp_k$，$D(X)=E(X^{2})-[E(X)]^{2}$",
+   "topic": "随机变量数字特征",
+   "importance": "核心",
+   "importance_score": 5,
+   "frequency": 52,
+   "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ]
+  },
+  {
+   "id": "公式2",
+   "formula": "分布律归一性：$\\sum_k p_k=1$",
+   "topic": "其他公式：分布律归一性：$\\sum_k p_k=1$",
+   "importance": "专项",
+   "importance_score": 1,
+   "frequency": 1,
+   "years": [
+    2017
+   ]
+  }
+ ],
+ "knowledge_ids": [
+  "moment.variance",
+  "rv.discrete"
+ ],
+ "primary_knowledge_ids": [
+  "moment.variance"
+ ],
+ "integrated_knowledge_ids": [
+  "rv.discrete"
+ ],
+ "tool_knowledge_ids": [],
+ "knowledge_evidence": [
+  {
+   "part": "整题",
+   "knowledge_id": "moment.variance",
+   "knowledge_title": "方差与标准差",
+   "chapter_id": "prob.moment",
+   "role": "direct",
+   "role_cn": "主考点",
+   "evidence": "由归一性 1/2+a+b=1 与 E(X)=-1+a+3b=0 解得 a=b=1/4，E(X^2)=9/2，故 D(X)=9/2"
+  },
+  {
+   "part": "整题",
+   "knowledge_id": "rv.discrete",
+   "knowledge_title": "离散型随机变量的分布律",
+   "chapter_id": "prob.rv",
+   "role": "integrated",
+   "role_cn": "整合考点",
+   "evidence": "由归一性 1/2+a+b=1 与 E(X)=-1+a+3b=0 解得 a=b=1/4，E(X^2)=9/2，故 D(X)=9/2"
+  }
+ ]
+}
+========================================
