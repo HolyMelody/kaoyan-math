@@ -1506,7 +1506,7 @@ F_{\min}(z)=1-\bigl[1-F_X(z)\bigr]\bigl[1-F_Y(z)\bigr]
 <p><b>第 1 步：选一个事件当"检验器"。</b>独立要求对一切事件都成立，证不独立只需找一个 \(t\) 让乘积公式破掉。\(U\le0\) 和 \(U=1\) 地位对称——一个管 \(y\lt x\)、一个管 \(y\gt x\)，两块区域关于直线 \(y=x\) 对称，选哪个都行；这里取 \(U\le0\)，因为它把上边界压得更低、积分区间更好写。</p>
 <p><b>第 2 步：把条件逐条翻译成 \(x\)、\(y\) 的范围。</b>\(U\le0\iff U=0\iff X&gt;Y\iff y\lt x\)；\(X\le t\iff x\lt t\)。再和 \(D\) 自带的范围 \(0\lt x\lt1,\ x^2\lt y\lt\sqrt{x}\) 取交集：</p>
 <ul>
-<li>\(x\)：要 \(0\lt x\lt1\) 又要 \(x\lt t\)，合起来 \(0\lt x\lt t\)；</li>
+<li>\(x\)：要 \(0\lt x\lt1\) 又要 \(x\lt t\)，取交集是 \(0\lt x\lt\min(1,t)\)；我们选的探针 \(t\in(0,1)\)，所以 \(\min(1,t)=t\)，合起来就是 \(0\lt x\lt t\)；</li>
 <li>\(y\)：下限仍是 \(y=x^2\)；上限要同时满足 \(y\lt\sqrt{x}\) 和 \(y\lt x\)，由 \(x\lt\sqrt{x}\) 知被压到 \(y\lt x\)。</li>
 </ul>
 <p>所以这个事件对应的就是 \(D\) 里"直线 \(y=x\) 下方、且 \(x\) 不超过 \(t\)"的那一块：</p>
@@ -1522,7 +1522,7 @@ F_{\min}(z)=1-\bigl[1-F_X(z)\bigr]\bigl[1-F_Y(z)\bigr]
 <line x1="200" y1="310" x2="200" y2="180" stroke="#7a4a12" stroke-width="1" stroke-dasharray="3 3"/>
 <text x="196" y="326" font-size="12" fill="#7a4a12" text-anchor="middle">t</text>
 <text x="120" y="225" font-size="13" fill="#7a4a12" font-weight="bold">要算的区域</text>
-<text x="300" y="72" font-size="12" fill="#4a6fa5">y=√x</text>
+<text x="252" y="56" font-size="12" fill="#4a6fa5">y=√x</text>
 <text x="238" y="238" font-size="12" fill="#0b7d78">y=x²</text>
 <text x="288" y="140" font-size="12" fill="#92400e">y=x</text>
 <text x="80" y="322" font-size="11" fill="#5b6d7e">0</text>
